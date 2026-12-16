@@ -6,3 +6,10 @@ layout.py + camtune.py are the single source → layout.json + layout-p1..4.png.
 - Only grade: the flashback (29–31) desaturated. No screentone, speed lines, impact frames or other manga effects.
 - Rough panels to refine IN INTENT in the engine: 4 (snake ECU), 13 (pet under the bench), 27 (hand on sleeve), 31 (little Mae in the crowd), 35 (beanie statue needs its beanie), 41 (the hug).
 - board.py / board-p*.png = the retired manga-panel board v1 (reference only).
+
+## v3 (2026-12-16) — board3.py / board3.json / board3-p1..4.png  (SUPERSEDES layout.json v2.1)
+- Drawn on the REAL sets: `node export_sets.mjs` exports the real kit triangles (buildTheatre/buildAgora/buildHouse) + marks + the 300 crowd seats to `sets.json`; `board3.py` imports layout.py's projector and draws over them. Kit world coordinates, NO transforms.
+- Camera standard v2 (docs/CAMERA.md): Gneef lens (vFOV 66–76°, 4–8 studs, low), scale ladder; closes only on 2/30, 25, 33, 39, 42, 45 (+27 insert).
+- Theatre blocking: challenger mark (-7,3,-16.5) facing east (cheated 30° to the audience), Medusa (3,3,-19.5) at 4x facing west (cheated); cameras on the audience side.
+- `expect` boxes per setup for the MATCH GATE; `python3 clear3.py` = kit-occlusion check (camera→heads); `python3 search3.py N` = clear camera candidates.
+- No sound effects (owner): voice only.

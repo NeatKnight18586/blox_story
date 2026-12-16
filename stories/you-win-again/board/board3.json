@@ -1,0 +1,3143 @@
+{
+ "units": "studs, kit world coordinates exactly as buildTheatre/buildAgora/buildHouse place them (x east, y up, z north/+z = theatre audience side); yaw 0 = facing +z, 90 = facing +x",
+ "vfov": "vertical field of view, degrees, 9:16 frame",
+ "anchors": {
+  "TH": "theatre kit origin, NO transform (stage top y=3; challenger mark (-7,3,-16.5); Medusa mark (3,3,-19.5) at 4x; tiers at +z)",
+  "AG": "agora kit origin, no transform",
+  "HO": "house kit origin, no transform (bedroom x>0; camera-side front wall z>4.4 and ceiling hidden)"
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "vo": "In this world, lose to MEDUSA, and the whole town forgets you.",
+   "size": "EST",
+   "scene": "TH-past",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -7,
+      3,
+      -16.5
+     ],
+     "yaw": 60,
+     "scale": 0.7,
+     "pose": "stand",
+     "face": "scared"
+    },
+    {
+     "who": "medusa",
+     "pos": [
+      3,
+      3,
+      -19.5
+     ],
+     "yaw": 300,
+     "scale": 4.0,
+     "pose": "stand",
+     "face": "stare"
+    },
+    {
+     "who": "zeus",
+     "pos": [
+      -13,
+      3,
+      -21.5
+     ],
+     "yaw": 60,
+     "scale": 1.0,
+     "pose": "armsOut",
+     "face": "smile"
+    }
+   ],
+   "props": [
+    "jarStage"
+   ],
+   "camera": {
+    "pos": [
+     -4,
+     9.2,
+     25.6
+    ],
+    "look": [
+     -2,
+     10,
+     -18
+    ],
+    "vfov": 70,
+    "roll": -8
+   },
+   "move": "push in",
+   "cuts": "push in 10% to \"forgets you\"",
+   "grade": "",
+   "note": "FRAME 0 (hook, dutch 8\u00b0): from the tiers, crowd heads in the bottom band; the giant Medusa (right) stares down the tiny beanie kid (left); Zeus + the jar upstage-left; the whole town watching.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.337,
+      0.559,
+      0.07,
+      0.074
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "medusa",
+     "box": [
+      0.443,
+      0.209,
+      0.398,
+      0.398
+     ],
+     "minVisible": 0.35
+    },
+    {
+     "id": "zeus",
+     "box": [
+      0.132,
+      0.547,
+      0.149,
+      0.088
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "vo": "We say they BLINKED out.",
+   "size": "CU",
+   "scene": "TH-past",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -7,
+      3,
+      -16.5
+     ],
+     "yaw": 60,
+     "scale": 0.7,
+     "pose": "stand",
+     "face": "closed"
+    },
+    {
+     "who": "medusa",
+     "pos": [
+      3,
+      3,
+      -19.5
+     ],
+     "yaw": 300,
+     "scale": 4.0,
+     "pose": "stand",
+     "face": "stare"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -3.94,
+     6.15,
+     -12.13
+    ],
+    "look": [
+     -7,
+     6.15,
+     -16.5
+    ],
+    "vfov": 50,
+    "roll": 6
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "Key beat: the kid's face 3/4 from the audience side, the skene behind; eyes close ON \"blinked\".",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.29,
+      0.966,
+      0.71
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "vo": "Medusa never BLINKS.",
+   "size": "LOW",
+   "scene": "TH-past",
+   "night": false,
+   "cast": [
+    {
+     "who": "medusa",
+     "pos": [
+      3,
+      3,
+      -19.5
+     ],
+     "yaw": 300,
+     "scale": 4.0,
+     "pose": "stand",
+     "face": "stare"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      -7,
+      3,
+      -16.5
+     ],
+     "yaw": 60,
+     "scale": 0.7,
+     "pose": "stand",
+     "face": "scared"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -5.4,
+     5.4,
+     -15.4
+    ],
+    "look": [
+     3,
+     19,
+     -19.5
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "From beside the kid, way up at her (low = threat): Medusa from the waist up towering over the stage, open unblinking eyes.",
+   "expect": [
+    {
+     "id": "medusa",
+     "box": [
+      0,
+      0.314,
+      1,
+      0.686
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "vo": "Snakes don't have EYELIDS.",
+   "size": "INSERT",
+   "scene": "TH-past",
+   "night": false,
+   "cast": [
+    {
+     "who": "medusa",
+     "pos": [
+      3,
+      3,
+      -19.5
+     ],
+     "yaw": 300,
+     "scale": 4.0,
+     "pose": "stand",
+     "face": "stare"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -3.14,
+     24.54,
+     -12.18
+    ],
+    "look": [
+     3,
+     23.2,
+     -19.5
+    ],
+    "vfov": 50,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "Insert: the snakes of her hair, lidless eyes.",
+   "expect": [
+    {
+     "id": "medusa",
+     "box": [
+      0,
+      0.04,
+      1,
+      0.96
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "vo": "Beat her, and she gives them all BACK. Nobody ever has.",
+   "size": "WIDE",
+   "scene": "TH-past",
+   "night": false,
+   "cast": [
+    {
+     "who": "statue",
+     "pos": [
+      17.4,
+      4,
+      -22.5
+     ],
+     "yaw": 0,
+     "scale": 0.55,
+     "pose": "stand",
+     "face": "closed"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     13.6,
+     4.6,
+     -16.0
+    ],
+    "look": [
+     21,
+     5.6,
+     -22.5
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "cut on \"Nobody\": the empty jar on its stand",
+   "grade": "",
+   "note": "The statue wing: marble kid statues receding on their plinths, the beanie statue nearest. Clue C3.",
+   "expect": [
+    {
+     "id": "statue",
+     "box": [
+      0,
+      0.325,
+      0.268,
+      0.314
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "vo": "Friday is BLINK DAY.",
+   "size": "EST",
+   "scene": "AG",
+   "night": false,
+   "cast": [
+    {
+     "who": "town",
+     "pos": [
+      -5,
+      0,
+      -2
+     ],
+     "yaw": 200,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -10,
+      0,
+      1.5
+     ],
+     "yaw": 140,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -7,
+      0,
+      -4
+     ],
+     "yaw": 250,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     4,
+     2.0,
+     7
+    ],
+    "look": [
+     -12,
+     6.5,
+     -8
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "Establish the agora, low: the Blink Day banner on the stoa, townsfolk bustling, temples behind.",
+   "expect": [
+    {
+     "id": "town",
+     "box": [
+      0.348,
+      0.447,
+      0.398,
+      0.32
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "town",
+     "box": [
+      0,
+      0.468,
+      0.106,
+      0.288
+     ],
+     "minVisible": 0.35
+    },
+    {
+     "id": "town",
+     "box": [
+      0.374,
+      0.483,
+      0.325,
+      0.259
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "vo": "Zeus picks one kid from the jar. \"NOBODY loses on Blink Day!\"",
+   "size": "FULL",
+   "scene": "AG",
+   "night": false,
+   "cast": [
+    {
+     "who": "zeus",
+     "pos": [
+      -1,
+      0,
+      0.5
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "armsOut",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -5,
+      0,
+      -2
+     ],
+     "yaw": 200,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "props": [
+    "jarZeus"
+   ],
+   "camera": {
+    "pos": [
+     0.32,
+     1.8,
+     5.44
+    ],
+    "look": [
+     -1,
+     2.6,
+     0.5
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 20% on \"NOBODY loses\"",
+   "grade": "",
+   "note": "Gneef lens, low: Zeus head-to-toe, arms wide, jar in hand; stalls and temples behind.",
+   "expect": [
+    {
+     "id": "zeus",
+     "box": [
+      0,
+      0.095,
+      1,
+      0.823
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "town",
+     "box": [
+      0,
+      0.306,
+      0.336,
+      0.467
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "vo": "I'm the best STARER in town. Nobody even DARES look at me.",
+   "size": "FULL",
+   "scene": "AG",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      10,
+      0,
+      3.6
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "cross",
+     "face": "smug"
+    },
+    {
+     "who": "town",
+     "pos": [
+      6.2,
+      0,
+      -0.5
+     ],
+     "yaw": 90,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open"
+    },
+    {
+     "who": "town",
+     "pos": [
+      13.5,
+      0,
+      -1.5
+     ],
+     "yaw": 270,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     8.73,
+     1.8,
+     8.35
+    ],
+    "look": [
+     10,
+     2.5,
+     3.6
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 20% on \"DARES\"",
+   "grade": "",
+   "note": "Hero full figure, arms crossed, smug; townsfolk pass in profile, not looking.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.205,
+      0.015,
+      0.795,
+      0.906
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "town",
+     "box": [
+      0.602,
+      0.358,
+      0.32,
+      0.375
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 9,
+   "vo": "The Minotaur never finds the STAGE.",
+   "size": "FULL",
+   "scene": "AG",
+   "night": false,
+   "cast": [
+    {
+     "who": "mino",
+     "pos": [
+      -26,
+      0,
+      3
+     ],
+     "yaw": 270,
+     "scale": 1.6,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -34.62,
+     1.8,
+     6.14
+    ],
+    "look": [
+     -26,
+     4.0,
+     3
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "The Minotaur at the far west end, facing the wrong way; the street recedes behind him toward the theatre.",
+   "expect": [
+    {
+     "id": "mino",
+     "box": [
+      0.081,
+      0.166,
+      0.869,
+      0.675
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "vo": "At roll call, the teacher skips my NAME. \"EVERYONE'S here,\" she says.",
+   "size": "WIDE",
+   "scene": "AG",
+   "night": false,
+   "cast": [
+    {
+     "who": "teacher",
+     "pos": [
+      -17.5,
+      0,
+      -6.6
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      -17.6,
+      1.5,
+      -4.6
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "handUp",
+     "face": "open"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -13.2,
+      1.5,
+      -4.6
+     ],
+     "yaw": 180,
+     "scale": 0.75,
+     "pose": "sit",
+     "face": "open"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -22,
+      1.5,
+      -4.6
+     ],
+     "yaw": 180,
+     "scale": 0.75,
+     "pose": "sit",
+     "face": "open"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -22,
+      1.5,
+      -2.0
+     ],
+     "yaw": 180,
+     "scale": 0.75,
+     "pose": "sit",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -12.5,
+     6.5,
+     4.0
+    ],
+    "look": [
+     -17.5,
+     2.6,
+     -5.0
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"EVERYONE'S\"",
+   "grade": "",
+   "note": "From the street into the stoa: the class on the benches from behind, the hero's hand up, the teacher facing them, smiling past him.",
+   "expect": [
+    {
+     "id": "teacher",
+     "box": [
+      0.375,
+      0.299,
+      0.435,
+      0.331
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0.217,
+      0.143,
+      0.519,
+      0.459
+     ],
+     "minVisible": 0.35
+    },
+    {
+     "id": "town",
+     "box": [
+      0.785,
+      0.382,
+      0.215,
+      0.285
+     ],
+     "minVisible": 0.35
+    },
+    {
+     "id": "town",
+     "box": [
+      0,
+      0.334,
+      0.247,
+      0.196
+     ],
+     "minVisible": 0.35
+    },
+    {
+     "id": "town",
+     "box": [
+      0,
+      0.355,
+      0.066,
+      0.235
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 11,
+   "vo": "Teachers hate CHAMPIONS.",
+   "size": "MED",
+   "scene": "AG",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -17.6,
+      1.5,
+      -4.6
+     ],
+     "yaw": 10,
+     "scale": 1,
+     "pose": "stand",
+     "face": "deadpan"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -13.2,
+      1.5,
+      -4.6
+     ],
+     "yaw": 180,
+     "scale": 0.75,
+     "pose": "sit",
+     "face": "open"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -22,
+      1.5,
+      -4.6
+     ],
+     "yaw": 180,
+     "scale": 0.75,
+     "pose": "sit",
+     "face": "open"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -22,
+      1.5,
+      -2.0
+     ],
+     "yaw": 180,
+     "scale": 0.75,
+     "pose": "sit",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -17.2,
+     5.4,
+     1.6
+    ],
+    "look": [
+     -17.6,
+     3.8,
+     -4.6
+    ],
+    "vfov": 66,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "He turns round to us: the one look into the lens, deadpan, knees up; the class and the stoa behind.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.001,
+      0.008,
+      0.988,
+      0.779
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 12,
+   "vo": "Even the bus won't STOP for me.",
+   "size": "WIDE",
+   "scene": "AG",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      17,
+      0,
+      4.6
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [
+    "chariot"
+   ],
+   "camera": {
+    "pos": [
+     14.48,
+     1.8,
+     -2.33
+    ],
+    "look": [
+     17,
+     2.5,
+     4.6
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "move": "pan",
+   "cuts": "",
+   "grade": "",
+   "note": "From across the street: the chariot-bus rushes through the foreground, the hero at the stop behind it.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.181,
+      0.189,
+      0.658,
+      0.563
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 13,
+   "vo": "And Medusa's little snake follows me EVERYWHERE.",
+   "size": "INSERT",
+   "scene": "AG",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -17.6,
+      1.5,
+      -4.6
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "sit",
+     "face": "open"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -13.2,
+      1.5,
+      -4.6
+     ],
+     "yaw": 180,
+     "scale": 0.75,
+     "pose": "sit",
+     "face": "open"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -22,
+      1.5,
+      -4.6
+     ],
+     "yaw": 180,
+     "scale": 0.75,
+     "pose": "sit",
+     "face": "open"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -22,
+      1.5,
+      -2.0
+     ],
+     "yaw": 180,
+     "scale": 0.75,
+     "pose": "sit",
+     "face": "open"
+    }
+   ],
+   "props": [
+    "petBench"
+   ],
+   "camera": {
+    "pos": [
+     -17.6,
+     0.8,
+     -1.0
+    ],
+    "look": [
+     -17.2,
+     0.6,
+     -3.4
+    ],
+    "vfov": 62,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "Insert, floor level: the pet peeks out under the bench, the hero's legs above. He does not see it.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0,
+      1,
+      0.326
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 14,
+   "vo": "On my PILLOW. She's WATCHING me.",
+   "size": "INSERT",
+   "scene": "HO-night",
+   "night": true,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      5.9,
+      1.8,
+      -1.4
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "sit",
+     "face": "scared"
+    }
+   ],
+   "props": [
+    "petPillow"
+   ],
+   "camera": {
+    "pos": [
+     4.2,
+     4.0,
+     -1.6
+    ],
+    "look": [
+     6.0,
+     2.5,
+     -3.6
+    ],
+    "vfov": 58,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "on \"WATCHING\": high angle down on the hero sitting up in bed, scared (MED)",
+   "grade": "",
+   "note": "Insert from beside him: the pet coiled on HIS pillow, staring back.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 15,
+   "vo": "Only my big sister, MAE, trains me.",
+   "size": "EST",
+   "scene": "HO",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      5.9,
+      1.8,
+      -1.4
+     ],
+     "yaw": 270,
+     "scale": 1,
+     "pose": "sit",
+     "face": "open"
+    },
+    {
+     "who": "mae",
+     "pos": [
+      2.6,
+      0,
+      -0.4
+     ],
+     "yaw": 90,
+     "scale": 0.92,
+     "pose": "sit",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     0.8,
+     3.4,
+     4.2
+    ],
+    "look": [
+     4.4,
+     2.4,
+     -2.0
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "Establish the bedroom, low: Mae on the floor smiling up at him on the bed edge; mirror, candle, bed.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.412,
+      0.058,
+      0.588,
+      0.536
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mae",
+     "box": [
+      0.11,
+      0.299,
+      0.664,
+      0.618
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 16,
+   "vo": "Every night, we stare, and Mae blinks FIRST. \"You win AGAIN.\"",
+   "size": "OTS",
+   "scene": "HO",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      5.9,
+      1.8,
+      -1.4
+     ],
+     "yaw": 270,
+     "scale": 1,
+     "pose": "sit",
+     "face": "stare"
+    },
+    {
+     "who": "mae",
+     "pos": [
+      2.6,
+      0,
+      -0.4
+     ],
+     "yaw": 90,
+     "scale": 0.92,
+     "pose": "sit",
+     "face": "stare"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     7.6,
+     6.6,
+     3.8
+    ],
+    "look": [
+     2.6,
+     2.0,
+     -0.6
+    ],
+    "vfov": 66,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "reverse OTS onto his face; Mae smiling on \"AGAIN\"",
+   "grade": "",
+   "note": "Over his shoulder (right foreground) onto Mae.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.647,
+      0,
+      0.353,
+      0.735
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mae",
+     "box": [
+      0.133,
+      0.286,
+      0.657,
+      0.501
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 17,
+   "vo": "\"One day, I'll WIN,\" she jokes.",
+   "size": "OTS",
+   "scene": "HO",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      5.9,
+      1.8,
+      -1.4
+     ],
+     "yaw": 270,
+     "scale": 1,
+     "pose": "sit",
+     "face": "grin"
+    },
+    {
+     "who": "mae",
+     "pos": [
+      3.4,
+      0,
+      -0.6
+     ],
+     "yaw": 90,
+     "scale": 0.92,
+     "pose": "reach",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     0.6,
+     5.4,
+     3.0
+    ],
+    "look": [
+     5.4,
+     3.8,
+     -1.4
+    ],
+    "vfov": 62,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "Reverse OTS over Mae onto his face: she pokes his beanie; he grins.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.123,
+      0.11,
+      0.877,
+      0.744
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mae",
+     "box": [
+      0,
+      0.368,
+      0.843,
+      0.632
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 18,
+   "vo": "At dinner, Mom sets three plates. Mae quietly sets a FOURTH.",
+   "size": "WIDE",
+   "scene": "HO",
+   "night": false,
+   "cast": [
+    {
+     "who": "mom",
+     "pos": [
+      -6.0,
+      0,
+      0.4
+     ],
+     "yaw": 90,
+     "scale": 1,
+     "pose": "reach",
+     "face": "open"
+    },
+    {
+     "who": "mae",
+     "pos": [
+      -2.4,
+      0,
+      -2.6
+     ],
+     "yaw": 300,
+     "scale": 0.92,
+     "pose": "reach",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -4.0,
+     6.6,
+     4.3
+    ],
+    "look": [
+     -4.2,
+     1.6,
+     -1.0
+    ],
+    "vfov": 76,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "insert, high angle down: Mae's hand and the 4th plate on \"FOURTH\"",
+   "grade": "",
+   "note": "The dining room from the open side: Mom sets plates without looking; Mae, behind the table, slips in a fourth. Clue C2.",
+   "expect": [
+    {
+     "id": "mom",
+     "box": [
+      0,
+      0.15,
+      0.553,
+      0.63
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mae",
+     "box": [
+      0.573,
+      0.113,
+      0.427,
+      0.447
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 19,
+   "vo": "So why does a champion's sister always LOSE?",
+   "size": "MED",
+   "scene": "HO",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -4,
+      0,
+      -2.8
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "sit",
+     "face": "puzzled"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -4.0,
+     4.6,
+     2.6
+    ],
+    "look": [
+     -4,
+     2.4,
+     -2.8
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "Hero at the table facing us, puzzled; the dining room behind.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.006,
+      0.165,
+      0.987,
+      0.757
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 20,
+   "vo": "Tuesday, I catch Mae at the MIRROR. Not ONE blink.",
+   "size": "MED",
+   "scene": "HO",
+   "night": false,
+   "cast": [
+    {
+     "who": "mae",
+     "pos": [
+      1.4,
+      0,
+      -1.2
+     ],
+     "yaw": 165,
+     "scale": 0.92,
+     "pose": "stand",
+     "face": "stare"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      -0.8,
+      0,
+      0.2
+     ],
+     "yaw": 90,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     2.4,
+     3.9,
+     -4.1
+    ],
+    "look": [
+     0.4,
+     3.1,
+     0.2
+    ],
+    "vfov": 76,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 20% on \"ONE\"",
+   "grade": "",
+   "note": "The mirror's point of view: Mae staring straight into it, the hero behind her in the doorway, catching her.",
+   "expect": [
+    {
+     "id": "mae",
+     "box": [
+      0,
+      0.08,
+      1,
+      0.92
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0.465,
+      0.089,
+      0.535,
+      0.839
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 21,
+   "vo": "She's been losing on PURPOSE. So I QUIT training.",
+   "size": "MED",
+   "scene": "HO",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -0.8,
+      0,
+      0.2
+     ],
+     "yaw": 90,
+     "scale": 1,
+     "pose": "stand",
+     "face": "hurt"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     3.35,
+     2.4,
+     1.31
+    ],
+    "look": [
+     -0.8,
+     3.0,
+     0.2
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push out",
+   "cuts": "",
+   "grade": "",
+   "note": "In the doorway his face falls; he turns away on \"QUIT\".",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.014,
+      1,
+      0.986
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 22,
+   "vo": "That night, nobody says \"You win AGAIN.\"",
+   "size": "WIDE",
+   "scene": "HO-night",
+   "night": true,
+   "cast": [
+    {
+     "who": "mae",
+     "pos": [
+      2.6,
+      0,
+      -0.4
+     ],
+     "yaw": 90,
+     "scale": 0.92,
+     "pose": "sit",
+     "face": "sad"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -2.76,
+     1.4,
+     2.7
+    ],
+    "look": [
+     2.6,
+     1.8,
+     -0.4
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push out",
+   "cuts": "",
+   "grade": "",
+   "note": "Behind Mae, alone on the floor, facing the empty bed.",
+   "expect": [
+    {
+     "id": "mae",
+     "box": [
+      0.166,
+      0.214,
+      0.731,
+      0.505
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 23,
+   "vo": "Friday, the whole town fills the THEATER. \"MAE!\"",
+   "size": "EST",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "zeus",
+     "pos": [
+      -4.5,
+      3,
+      -15.6
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "armsOut",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -7.0,
+     7.2,
+     -20.0
+    ],
+    "look": [
+     0,
+     9,
+     20
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "cut on \"MAE!\": Mae stands up in the tiers (FULL)",
+   "grade": "",
+   "note": "Establish from the stage, over Zeus's shoulder: the packed tiers, the whole town.",
+   "expect": [
+    {
+     "id": "zeus",
+     "box": [
+      0,
+      0.333,
+      1,
+      0.667
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 24,
+   "vo": "My sister walks down to Medusa. The sun creeps toward the LAST step.",
+   "size": "WIDE",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "mae",
+     "pos": [
+      -7,
+      3,
+      -16.5
+     ],
+     "yaw": 60,
+     "scale": 0.92,
+     "pose": "stand",
+     "face": "scared"
+    },
+    {
+     "who": "medusa",
+     "pos": [
+      3,
+      3,
+      -19.5
+     ],
+     "yaw": 300,
+     "scale": 4.0,
+     "pose": "stand",
+     "face": "stare"
+    }
+   ],
+   "props": [
+    "sundial"
+   ],
+   "camera": {
+    "pos": [
+     -6.5,
+     2.0,
+     -3.5
+    ],
+    "look": [
+     -2,
+     9.5,
+     -18
+    ],
+    "vfov": 72,
+    "roll": -6
+   },
+   "move": "push in",
+   "cuts": "insert high angle down on the sundial: the shadow near the last line",
+   "grade": "",
+   "note": "Low from the orchestra, the sundial in the foreground: Mae small on the challenger mark (left), the giant (right). Frame 0 again, now her.",
+   "expect": [
+    {
+     "id": "mae",
+     "box": [
+      0,
+      0.51,
+      0.228,
+      0.293
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "medusa",
+     "box": [
+      0.345,
+      0.05,
+      0.655,
+      0.745
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 25,
+   "vo": "Mae's eyes start to WATER.",
+   "size": "CU",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "mae",
+     "pos": [
+      -7,
+      3,
+      -16.5
+     ],
+     "yaw": 60,
+     "scale": 0.92,
+     "pose": "stand",
+     "face": "scared"
+    },
+    {
+     "who": "medusa",
+     "pos": [
+      3,
+      3,
+      -19.5
+     ],
+     "yaw": 300,
+     "scale": 4.0,
+     "pose": "stand",
+     "face": "stare"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -2.98,
+     7.14,
+     -10.75
+    ],
+    "look": [
+     -7,
+     7.140000000000001,
+     -16.5
+    ],
+    "vfov": 50,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "reverse: Medusa low (MED)",
+   "grade": "",
+   "note": "Key beat: Mae's face, eyes wet.",
+   "expect": [
+    {
+     "id": "mae",
+     "box": [
+      0,
+      0.361,
+      0.981,
+      0.639
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 26,
+   "vo": "I yell for HELP. Nobody TURNS.",
+   "size": "WIDE",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      6.07,
+      7.0,
+      28.56
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "reach",
+     "face": "yell"
+    },
+    {
+     "who": "mom",
+     "pos": [
+      8.29,
+      7.0,
+      28.0
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "sit",
+     "face": "blank"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     4.92,
+     7.8,
+     22.03
+    ],
+    "look": [
+     6.07,
+     9.5,
+     28.56
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "Low from the row below: the hero on his feet shouting; the whole crowd around him seated, facing the stage. Nobody turns.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.131,
+      0.187,
+      0.766,
+      0.582
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mom",
+     "box": [
+      0,
+      0.291,
+      0.461,
+      0.514
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 27,
+   "vo": "I grab Mom's SLEEVE. She looks right THROUGH me.",
+   "size": "INSERT",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      6.07,
+      7.0,
+      28.56
+     ],
+     "yaw": 110,
+     "scale": 1,
+     "pose": "reach",
+     "face": "yell"
+    },
+    {
+     "who": "mom",
+     "pos": [
+      8.29,
+      7.0,
+      28.0
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "sit",
+     "face": "blank"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     7.39,
+     9.6,
+     22.1
+    ],
+    "look": [
+     7.389999999999999,
+     9.6,
+     28.0
+    ],
+    "vfov": 50,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "His hand on her sleeve; her face looking straight past him to the stage.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.393,
+      0,
+      0.607,
+      1
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mom",
+     "box": [
+      0,
+      0.139,
+      0.888,
+      0.861
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 28,
+   "vo": "Mae looks UP. Only at ME.",
+   "size": "FULL",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "mae",
+     "pos": [
+      -7,
+      3,
+      -16.5
+     ],
+     "yaw": 0,
+     "scale": 0.92,
+     "pose": "stand",
+     "face": "sad"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -5.45,
+     4.0,
+     -12.25
+    ],
+    "look": [
+     -7,
+     5.53,
+     -16.5
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "cut: the hero in the crowd, the only one looking back (FULL)",
+   "grade": "",
+   "note": "Low on stage: Mae turns and looks up toward the tiers.",
+   "expect": [
+    {
+     "id": "mae",
+     "box": [
+      0.014,
+      0.143,
+      0.986,
+      0.813
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 29,
+   "vo": "Years ago, a little kid stood on this stage. He wore a red BEANIE.",
+   "size": "EST",
+   "scene": "TH-past",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -7,
+      3,
+      -16.5
+     ],
+     "yaw": 60,
+     "scale": 0.7,
+     "pose": "stand",
+     "face": "scared"
+    },
+    {
+     "who": "medusa",
+     "pos": [
+      3,
+      3,
+      -19.5
+     ],
+     "yaw": 300,
+     "scale": 4.0,
+     "pose": "stand",
+     "face": "stare"
+    },
+    {
+     "who": "zeus",
+     "pos": [
+      -13,
+      3,
+      -21.5
+     ],
+     "yaw": 60,
+     "scale": 1.0,
+     "pose": "armsOut",
+     "face": "smile"
+    }
+   ],
+   "props": [
+    "jarStage"
+   ],
+   "camera": {
+    "pos": [
+     -3,
+     11,
+     29.5
+    ],
+    "look": [
+     -2,
+     10,
+     -18
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 30% toward the kid on \"BEANIE\"",
+   "grade": "flashback grade (desaturated)",
+   "note": "0.7 s silence before. Frame 0, wider and grey.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.338,
+      0.543,
+      0.058,
+      0.064
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "medusa",
+     "box": [
+      0.48,
+      0.25,
+      0.327,
+      0.358
+     ],
+     "minVisible": 0.35
+    },
+    {
+     "id": "zeus",
+     "box": [
+      0.163,
+      0.52,
+      0.134,
+      0.076
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 30,
+   "vo": "He BLINKED. The whole town FORGOT him.",
+   "size": "CU",
+   "scene": "TH-past",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -7,
+      3,
+      -16.5
+     ],
+     "yaw": 60,
+     "scale": 0.7,
+     "pose": "stand",
+     "face": "closed"
+    },
+    {
+     "who": "medusa",
+     "pos": [
+      3,
+      3,
+      -19.5
+     ],
+     "yaw": 300,
+     "scale": 4.0,
+     "pose": "stand",
+     "face": "stare"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -3.94,
+     6.15,
+     -12.13
+    ],
+    "look": [
+     -7,
+     6.15,
+     -16.5
+    ],
+    "vfov": 50,
+    "roll": 6
+   },
+   "move": "push out",
+   "cuts": "on \"FORGOT\": push out to the kid alone on the stage (WIDE)",
+   "grade": "flashback grade",
+   "note": "Same as 2, now explained.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.29,
+      0.966,
+      0.71
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 31,
+   "vo": "Except one girl, with her hands over her EYES. \"You WON,\" she told him.",
+   "size": "FULL",
+   "scene": "TH-past",
+   "night": false,
+   "cast": [
+    {
+     "who": "mae",
+     "pos": [
+      -3.4,
+      4.6,
+      24.16
+     ],
+     "yaw": 180,
+     "scale": 0.65,
+     "pose": "cover",
+     "face": "closed"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -3.8,
+     5.5,
+     19.59
+    ],
+    "look": [
+     -3.4,
+     6.1,
+     24.16
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "on \"WON\": little Mae hugs the kid at the stage edge (FULL)",
+   "grade": "flashback grade",
+   "note": "In the crowd, one little girl with both hands over her eyes. Clue C1 paid.",
+   "expect": [
+    {
+     "id": "mae",
+     "box": [
+      0.192,
+      0.115,
+      0.577,
+      0.629
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 32,
+   "vo": "Training was the only time she could LOOK at me.",
+   "size": "MED",
+   "scene": "HO-night",
+   "night": true,
+   "cast": [
+    {
+     "who": "mae",
+     "pos": [
+      2.6,
+      0,
+      -0.4
+     ],
+     "yaw": 90,
+     "scale": 0.92,
+     "pose": "sit",
+     "face": "smile"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      5.9,
+      1.8,
+      -1.4
+     ],
+     "yaw": 270,
+     "scale": 1,
+     "pose": "sit",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     6.6,
+     4.0,
+     2.6
+    ],
+    "look": [
+     2.6,
+     1.8,
+     -0.4
+    ],
+    "vfov": 66,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "Call-back: Mae on the bedroom floor, warm lamp.",
+   "expect": [
+    {
+     "id": "mae",
+     "box": [
+      0,
+      0.154,
+      0.984,
+      0.772
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0.759,
+      0,
+      0.241,
+      0.784
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 33,
+   "vo": "Now Mae closes her eyes on PURPOSE. \"Then you won't be ALONE.\"",
+   "size": "CU",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "mae",
+     "pos": [
+      -7,
+      3,
+      -16.5
+     ],
+     "yaw": 60,
+     "scale": 0.92,
+     "pose": "stand",
+     "face": "closed"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -2.04,
+     7.14,
+     -11.54
+    ],
+    "look": [
+     -7,
+     7.140000000000001,
+     -16.5
+    ],
+    "vfov": 50,
+    "roll": 0
+   },
+   "move": "push out",
+   "cuts": "on \"ALONE\": eyes open, sad smile up at him",
+   "grade": "",
+   "note": "Key beat: on stage she closes her eyes ON PURPOSE.",
+   "expect": [
+    {
+     "id": "mae",
+     "box": [
+      0,
+      0.362,
+      1,
+      0.638
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 34,
+   "vo": "But Medusa is looking at ME. She can SEE me.",
+   "size": "LOW",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "medusa",
+     "pos": [
+      3,
+      3,
+      -19.5
+     ],
+     "yaw": 5,
+     "scale": 4.0,
+     "pose": "stand",
+     "face": "stare"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      6.07,
+      7.0,
+      28.56
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     4.5,
+     1.2,
+     -8.0
+    ],
+    "look": [
+     3,
+     18,
+     -19.5
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "cut on \"SEE\": the hero in the tiers realising (MED)",
+   "grade": "",
+   "note": "Low from the orchestra: Medusa's head has turned from Mae to the tiers, to him.",
+   "expect": [
+    {
+     "id": "medusa",
+     "box": [
+      0,
+      0.329,
+      1,
+      0.671
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 35,
+   "vo": "Her statues aren't stone kids. She CARVED every kid she beat. She's the only one who REMEMBERS us.",
+   "size": "FULL",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "statue",
+     "pos": [
+      17.4,
+      4,
+      -22.5
+     ],
+     "yaw": 0,
+     "scale": 0.55,
+     "pose": "stand",
+     "face": "closed"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     16.57,
+     4.6,
+     -17.81
+    ],
+    "look": [
+     17.4,
+     5.7,
+     -22.5
+    ],
+    "vfov": 66,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "on \"REMEMBERS\": Medusa beside her statue wing (WIDE)",
+   "grade": "",
+   "note": "The beanie statue: it's HIM. Clue C3 paid.",
+   "expect": [
+    {
+     "id": "statue",
+     "box": [
+      0.171,
+      0.289,
+      0.66,
+      0.504
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 36,
+   "vo": "Her little snake was never SPYING. It was keeping me COMPANY.",
+   "size": "MED",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      6.07,
+      7.0,
+      28.56
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "reach",
+     "face": "smile"
+    }
+   ],
+   "props": [
+    "petHand"
+   ],
+   "camera": {
+    "pos": [
+     5.67,
+     9.6,
+     23.99
+    ],
+    "look": [
+     6.07,
+     10.0,
+     28.56
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "He lifts the pet to his face; it blinks on \"COMPANY\".",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.048,
+      1,
+      0.952
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 37,
+   "vo": "So I walk onto the STAGE. You can't forget nobody TWICE.",
+   "size": "WIDE",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -5,
+      3,
+      -16.5
+     ],
+     "yaw": 65,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "determined"
+    },
+    {
+     "who": "mae",
+     "pos": [
+      -9,
+      3,
+      -17.4
+     ],
+     "yaw": 70,
+     "scale": 0.92,
+     "pose": "stand",
+     "face": "scared"
+    },
+    {
+     "who": "medusa",
+     "pos": [
+      3,
+      3,
+      -19.5
+     ],
+     "yaw": 300,
+     "scale": 4.0,
+     "pose": "stand",
+     "face": "stare"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -3,
+     2.2,
+     -3
+    ],
+    "look": [
+     -1.5,
+     10,
+     -18
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "on \"TWICE\": FULL, he steps in front of Mae",
+   "grade": "",
+   "note": "Wide from the orchestra: the hero takes the challenger mark, Mae behind him, the giant opposite.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.042,
+      0.494,
+      0.29,
+      0.304
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "medusa",
+     "box": [
+      0.403,
+      0.06,
+      0.597,
+      0.752
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 38,
+   "vo": "I look at MEDUSA. Not SCARED.",
+   "size": "OTS",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -5,
+      3,
+      -16.5
+     ],
+     "yaw": 65,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "determined"
+    },
+    {
+     "who": "medusa",
+     "pos": [
+      3,
+      3,
+      -19.5
+     ],
+     "yaw": 300,
+     "scale": 4.0,
+     "pose": "stand",
+     "face": "stare"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -7.3,
+     7.6,
+     -14.7
+    ],
+    "look": [
+     2.5,
+     18.0,
+     -19.5
+    ],
+    "vfov": 72,
+    "roll": 6
+   },
+   "move": "push in",
+   "cuts": "on \"SCARED\": his calm face, eye level (MED)",
+   "grade": "",
+   "note": "Low over his shoulder, way up at her face: the scale.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.658,
+      1,
+      0.342
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "medusa",
+     "box": [
+      0,
+      0.246,
+      1,
+      0.754
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 39,
+   "vo": "Nobody has looked at her like that in CENTURIES.",
+   "size": "CU",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "medusa",
+     "pos": [
+      3,
+      3,
+      -19.5
+     ],
+     "yaw": 300,
+     "scale": 4.0,
+     "pose": "stand",
+     "face": "moved"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -3.43,
+     21.4,
+     -8.36
+    ],
+    "look": [
+     3,
+     21.4,
+     -19.5
+    ],
+    "vfov": 50,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "Key beat, eye level (honesty): her eyes soften.",
+   "expect": [
+    {
+     "id": "medusa",
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 40,
+   "vo": "And Medusa looks AWAY. That COUNTS.",
+   "size": "WIDE",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "medusa",
+     "pos": [
+      3,
+      3,
+      -19.5
+     ],
+     "yaw": 60,
+     "scale": 4.0,
+     "pose": "stand",
+     "face": "calm"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      -5,
+      3,
+      -16.5
+     ],
+     "yaw": 65,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "determined"
+    }
+   ],
+   "props": [
+    "sundial"
+   ],
+   "camera": {
+    "pos": [
+     -3.5,
+     3.6,
+     -2.5
+    ],
+    "look": [
+     0.5,
+     12,
+     -19.5
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "on \"COUNTS\": high angle down on the sundial, the shadow stops short of the last line",
+   "grade": "",
+   "note": "TWIST IMAGE: she turns her whole body away from him; the hero small in the foreground left.",
+   "expect": [
+    {
+     "id": "medusa",
+     "box": [
+      0.326,
+      0.038,
+      0.542,
+      0.845
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.538,
+      0.184,
+      0.35
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 41,
+   "vo": "One by one, the town REMEMBERS.",
+   "size": "FULL",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "town",
+     "pos": [
+      -7.56,
+      7.0,
+      28.21
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "hug",
+     "face": "smile"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      -7.159999999999999,
+      7.0,
+      27.21
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -9.05,
+     8.2,
+     22.65
+    ],
+    "look": [
+     -7.56,
+     9.3,
+     28.21
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "grade": "",
+   "note": "A parent turns and hugs a kid who just reappeared; the crowd around.",
+   "expect": [
+    {
+     "id": "town",
+     "box": [
+      0,
+      0.071,
+      0.835,
+      0.74
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.226,
+      0.702,
+      0.612
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 42,
+   "vo": "Mom turns AROUND. She SEES me.",
+   "size": "CU",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "mom",
+     "pos": [
+      8.29,
+      7.0,
+      28.0
+     ],
+     "yaw": 284,
+     "scale": 1,
+     "pose": "stand",
+     "face": "tears"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      6.07,
+      7.0,
+      28.56
+     ],
+     "yaw": 104,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     0.92,
+     11.5,
+     26.03
+    ],
+    "look": [
+     8.29,
+     11.5,
+     28.0
+    ],
+    "vfov": 50,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "hold on \"SEES\"",
+   "grade": "",
+   "note": "PAYOFF (key beat): Mom looking straight at him, hand to mouth; the crowd behind. Brightest held frame.",
+   "expect": [
+    {
+     "id": "mom",
+     "box": [
+      0,
+      0.36,
+      0.965,
+      0.64
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0.172,
+      0.217,
+      0.828,
+      0.783
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 43,
+   "vo": "Zeus says nobody LOSES on Blink Day. For once, he's RIGHT.",
+   "size": "FULL",
+   "scene": "TH",
+   "night": false,
+   "cast": [
+    {
+     "who": "zeus",
+     "pos": [
+      -13,
+      3,
+      -21.5
+     ],
+     "yaw": 60,
+     "scale": 1.0,
+     "pose": "armsOut",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -9.84,
+     4.0,
+     -17.73
+    ],
+    "look": [
+     -13,
+     5.5,
+     -21.5
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "on \"RIGHT\": Medusa, a tiny smile, the pet back in her hair (MED)",
+   "grade": "",
+   "note": "Low (triumph): Zeus head-to-toe, arms wide, the skene behind.",
+   "expect": [
+    {
+     "id": "zeus",
+     "box": [
+      0,
+      0.107,
+      1,
+      0.801
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 44,
+   "vo": "That night, Mae stares at ME. For the first time, I blink FIRST.",
+   "size": "OTS",
+   "scene": "HO-night",
+   "night": true,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      5.9,
+      1.8,
+      -1.4
+     ],
+     "yaw": 270,
+     "scale": 1,
+     "pose": "sit",
+     "face": "stare"
+    },
+    {
+     "who": "mae",
+     "pos": [
+      2.6,
+      0,
+      -0.4
+     ],
+     "yaw": 90,
+     "scale": 0.92,
+     "pose": "sit",
+     "face": "stare"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     7.6,
+     6.6,
+     3.8
+    ],
+    "look": [
+     2.6,
+     2.0,
+     -0.6
+    ],
+    "vfov": 66,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "reverse OTS: he blinks on purpose",
+   "grade": "",
+   "note": "Same OTS as 16 (rhyme).",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.647,
+      0,
+      0.353,
+      0.735
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mae",
+     "box": [
+      0.133,
+      0.286,
+      0.657,
+      0.501
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  },
+  {
+   "shot": 45,
+   "vo": "\"You win AGAIN,\" I tell her.",
+   "size": "CU 2-SHOT",
+   "scene": "HO-night",
+   "night": true,
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      5.9,
+      1.8,
+      -1.4
+     ],
+     "yaw": 300,
+     "scale": 1,
+     "pose": "sit",
+     "face": "smile"
+    },
+    {
+     "who": "mae",
+     "pos": [
+      2.6,
+      0,
+      -0.4
+     ],
+     "yaw": 60,
+     "scale": 0.92,
+     "pose": "sit",
+     "face": "laugh"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     3.02,
+     4.56,
+     5.15
+    ],
+    "look": [
+     4.1,
+     3.9,
+     -1.0
+    ],
+    "vfov": 54,
+    "roll": 0
+   },
+   "move": "slow push in",
+   "cuts": "",
+   "grade": "",
+   "note": "Final two-shot (key beat): both faces 3/4 to us, warm lamp, Mae's surprised laugh. Ends 0.85 s after \"again\".",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.396,
+      0.056,
+      0.604,
+      0.862
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mae",
+     "box": [
+      0,
+      0.48,
+      0.669,
+      0.52
+     ],
+     "minVisible": 0.35
+    }
+   ]
+  }
+ ],
+ "version": "v3: REAL sets (sets.json from parts/locations via export_sets.mjs), REAL kit coordinates, no transforms; camera standard v2 (Gneef lens, scale ladder)",
+ "sfx": "none (owner 2026-12-16): voice only"
+}

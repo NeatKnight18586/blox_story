@@ -318,10 +318,10 @@ def render_frame(cx, p, ox, oy):
     for pts, col, tag in Q:
         pr = [cam.proj(v) for v in pts]
         if any(q is None for q in pr): continue
-        a = sum((pr[i][0]*pr[(i+1) % 4][1] - pr[(i+1) % 4][0]*pr[i][1]) for i in range(4))
-        if a <= 0: continue
+        nn = len(pr); a = sum((pr[i][0]*pr[(i+1) % nn][1] - pr[(i+1) % nn][0]*pr[i][1]) for i in range(nn))
+        if a <= 0 and tag != 'kit': continue
         if all(q[0] < -50 or q[0] > FW + 50 for q in pr) or all(q[1] < -50 or q[1] > FH + 50 for q in pr): continue
-        faces.append((sum(q[2] for q in pr)/4, pr, col))
+        faces.append((sum(q[2] for q in pr)/len(pr), pr, col))
     faces.sort(key=lambda t: -t[0])
     for _, pr, col in faces:
         if past: m = sum(col)/3; col = tuple(0.35*c + 0.65*m for c in col)
@@ -382,12 +382,13 @@ def render_map(cx, p, Q, cam, ox, oy):
     # set outlines (light)
     cx.set_source_rgba(0.6, 0.55, 0.45, 0.25)
     for pts4, col, tag in Q:
-        if abs(pts4[0][1] - pts4[2][1]) < 1e-6 and abs(pts4[0][1] - pts4[1][1]) < 1e-6:  # horizontal faces only
+        ys = [v[1] for v in pts4]
+        if max(ys) - min(ys) < 0.05 and (len(pts4) == 4 or (tag == 'kit' and min(ys) > 0.5)):  # horizontal faces only
             a = M(pts4[0][0], pts4[0][2]); cx.move_to(*a)
             for v in pts4[1:]: cx.line_to(*M(v[0], v[2]))
             cx.close_path(); cx.fill()
     # 180 line (scene)
-    line = {'TH': ((0, -40), (0, 30)), 'TH-past': ((0, -40), (0, 30)), 'HO': ((-12, -3), (12, -3)), 'HO-night': ((-12, -3), (12, -3))}.get(p['scene'])
+    line = p.get('line') or {'TH': ((0, -40), (0, 30)), 'TH-past': ((0, -40), (0, 30)), 'HO': ((-12, -3), (12, -3)), 'HO-night': ((-12, -3), (12, -3))}.get(p['scene'])
     if line:
         cx.set_source_rgb(0.85, 0.1, 0.1); cx.set_dash([4, 3]); cx.set_line_width(1.2); cx.move_to(*M(*line[0])); cx.line_to(*M(*line[1])); cx.stroke(); cx.set_dash([])
     for (who, pos, yaw, sc, pose, face) in p['cast']:
@@ -426,7 +427,7 @@ def main():
         PW, PH = COLS * CW + 16, ROWS * CH + 44
         s = cairo.ImageSurface(cairo.FORMAT_RGB24, PW, PH); cx = cairo.Context(s); cx.set_source_rgb(1, 1, 1); cx.paint()
         cx.set_source_rgb(0, 0, 0); cx.select_font_face('DejaVu Sans', 0, 1); cx.set_font_size(17); cx.move_to(14, 28)
-        cx.show_text(f"YOU WIN AGAIN — storyboard v2.1 (projected layout) · page {page // per + 1}/{math.ceil(len(PANELS)/per)} · map: dot = actor + facing, black = camera, red dashes = 180° line")
+        cx.show_text(f"YOU WIN AGAIN — storyboard v3 (REAL sets, wider framing) · page {page // per + 1}/{math.ceil(len(PANELS)/per)} · map: dot = actor + facing, black = camera, red dashes = 180° line")
         for i, p in enumerate(PANELS[page:page + per]):
             ox, oy = 12 + (i % COLS) * CW, 40 + (i // COLS) * CH
             Q, cam = render_frame(cx, p, ox, oy)
@@ -450,7 +451,12 @@ def main():
     print(len(PANELS), 'shots')
 
 import sys
-exec(open(os.path.join(HERE, 'camtune.py')).read())
+exec(open(os.path.join(HERE, 'camtune.py')).read()) if __name__ == '__main__' else None
+from math import tan
+def aim(t, span, az, elev, fov, roll=0, lookdy=0.0):
+    d = span / (2 * math.tan(math.radians(fov) / 2)); a, e = math.radians(az), math.radians(elev)
+    pos = (t[0] + d * math.sin(a) * math.cos(e), t[1] + d * math.sin(e), t[2] + d * math.cos(a) * math.cos(e))
+    return (tuple(round(v, 2) for v in pos), (t[0], t[1] + lookdy, t[2]), fov, roll)
 if __name__ == '__main__':
     if len(sys.argv) > 1: test([int(a) for a in sys.argv[1:]])
     else: main()
