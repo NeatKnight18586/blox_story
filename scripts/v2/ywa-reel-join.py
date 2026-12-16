@@ -32,7 +32,16 @@ for n in range(TOTAL):
     os.symlink(os.path.abspath(p), os.path.join(seq, f'{n:05d}.png')); last = p
 mp4 = os.path.join(OUT, NAME + '.mp4')
 cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(seq, '%05d.png')]
-if os.path.exists(VOICE): cmd += ['-i', VOICE, '-c:a', 'aac', '-b:a', '80k', '-af', 'apad']
+# SFX (D6): spec.sfxCues / sfxSilence placed + rendered by scripts/v2/sfx.py, mixed under the voice
+sfxp, sfx_hits = None, []
+try:
+    sys.path.insert(0, 'scripts/v2'); import sfx
+    placed = sfx.place({'sfxCues': ep.get('sfxCues'), 'sfxSilence': ep.get('sfxSilence')}, [], FPS); sfx_hits = placed['hits']
+    sfxp = os.path.join(FR, '_sfx.wav'); sfx.write_wav(sfxp, sfx.render_track(placed, END, FPS))
+except Exception as e:
+    print('SFX FAILED (reported, not hidden):', e); sfxp = None
+if os.path.exists(VOICE) and sfxp: cmd += ['-i', VOICE, '-i', sfxp, '-filter_complex', '[1:a]apad[a1];[2:a]apad[a2];[a1][a2]amix=inputs=2:normalize=0:duration=longest[a]', '-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '96k']
+elif os.path.exists(VOICE): cmd += ['-i', VOICE, '-c:a', 'aac', '-b:a', '80k', '-af', 'apad']
 cmd += ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '27', '-preset', 'medium', '-movflags', '+faststart', '-t', f'{END:.3f}', mp4]
 subprocess.run(cmd, check=True)
 size_mb = os.path.getsize(mp4) / 1e6
@@ -76,6 +85,7 @@ PH = lambda t: 'opening' if t < 30 else 'middle' if t < 60 else 'emotion' if t <
 pj = {'title': 'you-win-again reel: cuts per 10 s (soft band 3-6)', 'bins': [{'from': i * 10, 'cuts': c, 'phase': PH(i * 10), 'target': [3, 6], 'ok': 3 <= c <= 6} for i, c in enumerate(cuts)]}
 pjp = os.path.join(OUT, 'pacing.json'); json.dump(pj, open(pjp, 'w'), indent=1)
 subprocess.run(['python3', 'scripts/v2/pacing.py', pjp, os.path.join(OUT, 'pacing.png')], check=False)
+subprocess.run(['python3', 'scripts/v2/ywa-motion-sheet.py', '--frames', FR, '--spec', SPEC, '--out', os.path.join(OUT, NAME + '-motion.png')], check=False)
 # ---- the report
 gates = {'hard': {'black_frames': len(black), 'missing_frames': len(missing), 'assets': assets[:20], 'camera_geometry': hard[:40], 'detached_limbs': limbs[:10], 'shard_errors': errors[:20]}, 'soft': soft}
 hard_n = len(black) + len(missing) + len(assets) + len(hard) + len(limbs)
@@ -85,6 +95,7 @@ L = [f'reel: {mp4} {size_mb:.1f} MB, {END:.2f} s, {TOTAL} frames @ {FPS} fps, {l
 for x in assets[:10]: L.append('  asset: ' + str(x)[:200])
 for x in hard[:20]: L.append('  camera: ' + json.dumps(x)[:200])
 for x in errors[:10]: L.append('  error: ' + x[:200])
+L.append('SFX: ' + (', '.join(f"{h[1]}@{h[0]:.1f}" for h in sfx_hits) if sfx_hits else 'NONE') + (f" | silence {ep.get('sfxSilence')}" if sfx_hits else ''))
 L.append(f'SOFT: shots {len(S)}, luma in V1 band {in_band}/{len(lumas)}, mean luma {sum(lumas) / max(1, len(lumas)):.2f}, durations {min(durs):.1f}-{max(durs):.1f} s (mean {sum(durs) / len(durs):.1f}), cuts/10 s {cuts}')
 L.append('MISSING / ASSUMPTION:')
 for s in S:

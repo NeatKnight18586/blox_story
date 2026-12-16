@@ -15,7 +15,8 @@ const out = arg('out', 'renders/ywa-reel'), W = +arg('w', 270), H = +arg('h', 48
 const EP = JSON.parse(readFileSync('stories/you-win-again/episode.json', 'utf8')), R = EP.ywaReel, FPS = R.fps, TOTAL = Math.round(R.end * FPS);
 const shotAt = t => R.shots.findLast(s => t >= s.t0 - 1e-6) ?? R.shots[0];
 let a0 = Math.floor(TOTAL * si / sn), a1 = Math.floor(TOTAL * (si + 1) / sn); if (range) { const [x, y] = range.split('-').map(Number); a0 = x; a1 = y + 1; }
-const mine = []; for (let n = a0; n < a1; n++) { if (only.length && !only.includes(shotAt(n / FPS).n)) continue; mine.push(n); }
+const TRI = A.includes('--tri'), triSet = new Set(R.shots.flatMap(x => [Math.round(x.t0 * FPS), Math.min(TOTAL - 1, Math.round((x.t0 + x.sync.local) * FPS)), Math.min(TOTAL - 1, Math.round((x.t0 + x.dur) * FPS) - 1)]));   // --tri: only start / sync word / end of every shot (local checks, the motion sheet)
+const mine = []; for (let n = a0; n < a1; n++) { if (only.length && !only.includes(shotAt(n / FPS).n)) continue; if (TRI && !triSet.has(n)) continue; mine.push(n); }
 const res = {shard: `${si}/${sn}`, range: [a0, a1], local: LOCAL, w: W, h: H, frames: {}, shots: {}, gates: {black: [], hard: [], assets: [], limbs: []}, errors: []}, b64 = u => Buffer.from(u.split(',')[1], 'base64');
 mkdirSync(out, {recursive: true});
 let code = 0;

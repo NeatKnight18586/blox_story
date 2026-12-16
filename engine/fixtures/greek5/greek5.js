@@ -10,13 +10,13 @@ import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {GRADE_GLSL} from '../../lookv3.js';
-import {samplePose, applyPoseSample} from '../../poses.js';
+import {samplePose, applyPoseSample, blendPoses} from '../../poses.js';
 import {setFaceSet6, setDashBrows6, setFace6} from '../../../avatar-style/faces6.js';
 import {loadItem, robloxProp} from '../../roblox.js';
 import {buildStoreCastActor} from '../../store6.js';
 import {paintActor, CREW} from '../../paint5.js';
 import {THEATRE, buildTheatre, crowdSeats, stageMark, treeSpots, caveaOuter, sundialDisc, statueSlot, aislePath, seats} from '../../../parts/locations/theatre.js';
-import {solveShot, heightFrac, groupRule, isGroupShot, SHOT_TYPES, unionBox} from '../../shotkit.js';   // YWA hook previs (opt-in spec.previs)
+import {solveShot, viewDir, heightFrac, groupRule, isGroupShot, SHOT_TYPES, unionBox} from '../../shotkit.js';   // YWA hook previs (opt-in spec.previs)
 import {AGORA, buildAgora, buildChariot, mark as agoraMark, benchSeats, chariotAt, dustAt, colX, extent} from '../../../parts/locations/agora.js';
 import {HOUSE, buildHouse, mark as houseMark, plateSpots, candleAt} from '../../../parts/locations/house.js';
 import {cypressCard} from '../../../parts/locations/cypress.js';
@@ -100,14 +100,15 @@ function bakeSeated(a) {   // the theatre fixture's baker: one townsfolk -> merg
     g = g.index ? g.toNonIndexed() : g; const bag = out[head ? 'head' : 'body']; for (const m of [].concat(o.material)) (bag.get(m) ?? bag.set(m, []).get(m)).push(g); });
   const pivot = new T.Vector3().setFromMatrixPosition(hp.matrixWorld).applyMatrix4(inv);
   return {body: [...out.body].map(([m, gs]) => ({mat: m, geo: mergeGeometries(gs, false)})), head: [...out.head].map(([m, gs]) => ({mat: m, geo: mergeGeometries(gs, false)})), pivot}; }
+let CROWD = null;   // reel v2: the crowd's instance records (crowdAnim re-writes the matrices as a pure function of t)
 function crowdMeshes(bakes, scales, members) {   // as the theatre's, with a per-variant uniform scale (kids 0.7) about the root, sitting on the seat
-  const group = new T.Group(); group.name = 'crowd'; const M = new T.Matrix4(), H = new T.Matrix4(), Qn = new T.Quaternion(), Y = new T.Vector3(0, 1, 0); let tris = 0;
+  const group = new T.Group(); group.name = 'crowd'; const items = []; const M = new T.Matrix4(), H = new T.Matrix4(), Qn = new T.Quaternion(), Y = new T.Vector3(0, 1, 0); let tris = 0;
   bakes.forEach((b, v) => { const mine = members.filter(m => m.variant === v); if (!mine.length) return; const s = scales[v];
     for (const part of ['body', 'head']) for (const {mat, geo} of b[part]) { const im = new T.InstancedMesh(geo, mat, mine.length); im.castShadow = im.receiveShadow = true; im.userData.cls = 'crowd';
       mine.forEach((m, i) => { M.compose(new T.Vector3(m.pos[0], m.pos[1] - 1.5 * s, m.pos[2]), Qn.setFromAxisAngle(Y, m.yaw), new T.Vector3(s, s, s));
         if (part === 'head') { H.makeTranslation(b.pivot.x, b.pivot.y, b.pivot.z).multiply(new T.Matrix4().makeRotationY(m.headYaw)); M.multiply(H); } im.setMatrixAt(i, M); });
-      im.computeBoundingSphere(); group.add(im); tris += (geo.attributes.position.count / 3) * mine.length; } });
-  return {group, tris}; }
+      im.computeBoundingSphere(); im.frustumCulled = false; items.push({im, part, mine, s, b}); group.add(im); tris += (geo.attributes.position.count / 3) * mine.length; } });
+  CROWD = {items, members}; return {group, tris}; }
 // the PET: eye decals (open / closed) on the pet's head end; a blink = swap. The head end = the end of the longest axis whose bounding slice is thicker; the decals sit on its upper front.
 function petBlinkKit(pet, spec, hold) {   // the HEAD = the highest meshes of the coil (the raised head); forward = from the coil's centre to the head; the eyes sit on the head's top-front
   pet.updateMatrixWorld(true); hold.updateMatrixWorld(true); const b = new T.Box3().setFromObject(pet), sz = b.getSize(new T.Vector3()), cen = b.getCenter(new T.Vector3()), hb = new T.Box3(), parts = [];
@@ -143,6 +144,8 @@ async function build(spec) {
     let skip = [], temple = null;
     if (spec.temple) { try { const d = await loadItem(base, spec.temple.id); if (d?.ok && d.meshes?.length) { temple = robloxProp(T, base, d, {height: spec.temple.height ?? 14}); skip = ['G346']; } else rep.templeNote = `store temple ${spec.temple.id} not in the cache (own temple front used)`; } catch (e) { rep.templeNote = String(e).slice(0, 160); } }
     const ag = buildAgora(T, {mats: {stone: stone.mat, marble: marble.mat, wood: wood.mat, ground}, skipStore: skip}); W.AG.add(ag.group); S.ag = ag; rep.agora = ag.stats;
+    { const gm = ground.clone(); for (const k of ['map', 'normalMap', 'roughnessMap', 'aoMap']) if (gm[k]) { gm[k] = gm[k].clone(); gm[k].wrapS = gm[k].wrapT = T.RepeatWrapping; gm[k].repeat.set(70, 70); gm[k].needsUpdate = true; }   // reel v2 (owner fix B8): the agora ground continues to the horizon (no sky / water band under the street at the set's edge)
+      const pl = new T.Mesh(new T.PlaneGeometry(1600, 1600).rotateX(-Math.PI / 2), gm); pl.position.y = -.62; pl.receiveShadow = true; pl.userData.cls = 'ignore'; W.AG.add(pl); }
     if (temple) { const t = AGORA.temples.find(x => x.store); temple.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(temple), c = bb.getCenter(new T.Vector3()); temple.position.set(t.x - c.x, -bb.min.y, t.z - c.z); temple.userData.cls = 'agora'; temple.traverse(o => { o.castShadow = o.receiveShadow = true; }); W.AG.add(temple); rep.temple = {id: spec.temple.id, size: bb.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(1))}; }
     let chariot = buildChariot(T, {mats: {wood: wood.mat}}); chariot.userData.cls = 'prop';
     const own = new T.Box3().setFromObject(chariot).getSize(new T.Vector3()); rep.store = {used: [], missing: []};
@@ -312,7 +315,7 @@ async function buildPrevis(spec, rep) {
   for (let i = 1; i <= THEATRE.statues.n; i++) { const s = statueSlot(i), fi = (i - 1) % spec.folk.length, r = await actor('statue' + i, s.beanie ? spec.hero : spec.folk[fi]), c = r.a.root;   // each statue its own build (never a clone); the beanie statue = the hero body in marble (no red)
     c.traverse(o => { if (o.isMesh) { o.material = marble.mat; o.castShadow = o.receiveShadow = true; } }); place(c, s.pos, s.yaw, s.scale); const pn = SPOSE[i - 1] ?? 'idle', sit = pn === 'sit', yw = s.yaw + (((i * 37) % 7) - 3) * .09;
     applyPoseSample(r.a, samplePose(pn, 0, sit ? {ground: true} : {}), {position: [s.pos[0], s.pos[1], s.pos[2] + (sit ? s.plinth.d / 2 - .25 : 0)], yaw: yw}); c.updateMatrixWorld(true);
-    c.userData.cls = s.beanie ? 'beanie' : s.wing === 'R' ? 'statuesR' : 'statuesL'; W.TH.add(c); R.statues.push({i, beanie: !!s.beanie, pose: pn}); }
+    c.userData.cls = s.beanie ? 'beanie' : s.wing === 'R' ? 'statuesR' : 'statuesL'; W.TH.add(c); (S.statueRoots ??= []).push(c); R.statues.push({i, beanie: !!s.beanie, pose: pn}); }
   { const grp = new T.Group(); grp.name = 'jar'; grp.userData.cls = 'jar'; let vessel;
     if (LOCAL) { vessel = new T.Mesh(new T.LatheGeometry([[.001, 0], [.5, .05], [.9, .5], [.8, 1.1], [.35, 1.4], [.4, 1.6]].map(([x, y]) => new T.Vector2(x, y)), 16), new T.MeshStandardMaterial({color: '#b8683a'})); vessel.scale.setScalar(1.6); }
     else { const d = await loadItem(base, P.jar.id); if (!d?.ok || !d.meshes?.length) throw Error(`prop ${P.jar.id} (name jar) not in the cache (hard FAIL, LESSONS 4)`); vessel = fitStore(robloxProp(T, base, d, {}), {hgt: P.jar.hgt ?? 2.6}); }
@@ -399,7 +402,7 @@ function previs(rowNo, vk, {w = 540, h = 960} = {}) {
 // dial / candle are pure functions of u = the position inside the view) + the SHOT KIT camera solved ONCE per view (engine/shotkit.js solveShot: group framing + deoccluder, then angle fallbacks) + the same render path as the previs.
 // HARD gates here: camera clearance < 0.3 studs (inside geometry) or the first subject hidden behind a non-own mesh at u = 0 / .5 / 1 (a camera behind a building). Everything else is reported.
 Object.assign(SUBJ, {MAE: {actors: ['mae']}, MOM: {actors: ['mom']}, TEACHER: {actors: ['teacher']}, 'MAE-KID': {actors: ['maeKid']}, KIDS: {actors: ['kid0', 'kid1', 'kid2', 'kid3']}, PET: {cls: ['pet']}, SUNDIAL: {cls: ['sundial']}, BEANIE: {cls: ['beanie']},
-  TABLE: {cls: ['table']}, MIRROR: {cls: ['mirrorface']}, CHARIOT: {cls: ['prop']}, 'MEDUSA-UP': {actors: ['medusa'], slice: [.3, 1]}, 'MEDUSA-FACE': {actors: ['medusa'], slice: [.52, .8], xf: .5}, 'HERO-FEET': {actors: ['hero'], slice: [0, .3]}, 'HERO-HAND': {actors: ['hero'], slice: [.3, .6], xf: .3}});
+  TABLE: {cls: ['table']}, MIRROR: {cls: ['mirrorface']}, CHARIOT: {cls: ['prop']}, 'MEDUSA-UP': {actors: ['medusa'], slice: [.3, 1]}, 'MEDUSA-FACE': {actors: ['medusa'], slice: [.52, .8], xf: .5}, 'HERO-FEET': {actors: ['hero'], slice: [0, .3]}, 'HERO-HAND': {actors: ['hero'], slice: [.3, .6], xf: .3}, 'MAE-HAND': {actors: ['mae'], slice: [.3, .62], xf: .5}, 'MOM-FACE': {actors: ['mom'], slice: [.55, .95], xf: .6}, 'HERO-FACE': {actors: ['hero'], slice: [.6, 1], xf: .6}, 'MAE-FACE': {actors: ['mae'], slice: [.6, 1], xf: .6}});
 const clamp01 = x => Math.min(1, Math.max(0, x)), ease = x => { const t = clamp01(x); return t * t * (3 - 2 * t); }, lerp = (a, b, k) => a + (b - a) * k;
 const REFP = {TH: stageMark, AG: agoraMark, HO: houseMark};
 function refPos(r, o = {}) {   // 'TH:medusa' | 'AG:hero' | 'HO:heroBed' | 'AISLE:k:i' | 'SEAT:row:s' | [x, y, z] -> {pos, yaw}
@@ -412,14 +415,42 @@ function refPos(r, o = {}) {   // 'TH:medusa' | 'AG:hero' | 'HO:heroBed' | 'AISL
 }
 const at4 = (list, u) => { let cur = list?.[0]; for (const e of list ?? []) if (e[0] <= u + 1e-9) cur = e; return cur; };   // the last [t, ...] with t <= u
 const REEL = {solved: new Map(), blink: .14};
-function reelApply(st, u, lt, dur) {   // u = 0..1 in the view; lt = seconds since the SHOT start (blink marks)
+// ---- reel v2 LIFE (YWA-FIX-1): every layer below is a pure function of t (shard seams stay equal) ----------------------------------------------------------------------------------------
+const wrapPi = a => Math.atan2(Math.sin(a), Math.cos(a));
+const SM = x => { const t = clamp01(x); return t * t * (3 - 2 * t); }, hash01 = s => { let h = 2166136261; for (const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return ((h >>> 0) % 10007) / 10007; };
+function lifeLayer(s, lt, id, a, pose) {   // idle sway on everyone: breathing, weight shift, a slow head turn + nod, arms hanging loose (a pose's own arms stay; this rides on top)
+  const ph = hash01(id) * 6.283, k = (a.sway ?? 1) * (pose === 'walk' ? .35 : 1);
+  s.root.roll += k * .024 * Math.sin(lt * 1.3 + ph); s.root.dy += k * .03 * Math.sin(lt * 2.1 + ph * .7); s.root.lean += k * .016 * Math.sin(lt * .9 + ph * 1.3);
+  s.pivots.head[1] += k * (a.look ? .12 : .3) * Math.sin(lt * .8 + ph * 1.9); s.pivots.head[0] += k * .06 * Math.sin(lt * 1.7 + ph);
+  s.pivots.leftShoulder[2] -= k * .04 * (1 + Math.sin(lt * 1.9 + ph)); s.pivots.rightShoulder[2] += k * .04 * (1 + Math.sin(lt * 1.9 + ph + 1)); }
+const ACTS = {nod: (s, w) => { s.pivots.head[0] += .4 * w; s.root.lean += .07 * w; }, hop: (s, w) => { s.root.dy += .9 * Math.sin(Math.PI * w); }, turnL: (s, w) => { s.pivots.head[1] += 1.05 * w; }, turnR: (s, w) => { s.pivots.head[1] -= 1.05 * w; },
+  lean: (s, w) => { s.root.lean += .2 * w; }, back: (s, w) => { s.root.lean -= .16 * w; s.pivots.head[0] -= .15 * w; }, shake: (s, w) => { s.pivots.head[1] += .6 * w * Math.sin(w * 18); }, tilt: (s, w) => { s.pivots.head[2] += .35 * w; }};
+ACTS.headYaw = (s, w, ac) => { s.pivots.head[1] += (ac.deg ?? 70) * D * w; }; ACTS.headUp = (s, w, ac) => { s.pivots.head[0] -= (ac.deg ?? 25) * D * w; };
+function actLayer(s, lt, acts) {   // acts: [{t (shot seconds, the stroke), pose, dur, lead}] landing ON the word: ramp in over `lead`, hold, ramp out; arms + head blended from the base pose
+  for (const ac of acts) { const dur = ac.dur ?? 1, x = lt - (ac.t - (ac.lead ?? .22)); if (x < 0 || x > dur + .6) continue;
+    const w = SM(x / (ac.lead ?? .22)) * (1 - SM((x - dur) / .3)); if (ACTS[ac.pose]) { ACTS[ac.pose](s, w, ac); continue; }
+    const t2 = samplePose(ac.pose, Math.max(0, x), ac.ground ? {ground: true} : {});
+    for (const q of ac.parts ?? ['leftShoulder', 'rightShoulder', 'head']) s.pivots[q] = s.pivots[q].map((v, i) => v + (t2.pivots[q][i] - v) * w);
+    if (ac.root !== false) for (const q of ['lean', 'roll', 'dy']) s.root[q] += (t2.root[q] - s.root[q]) * w; } }
+function crowdAnim(lt, ev = {}) {   // the theatre crowd: breathing bob + sway, every face to the stage, a head-turn wave toward ev.turn.to on ev.turn.t, a cheer bounce from ev.cheer.t, kids popping back in from ev.kids.t
+  if (!CROWD) return; const Mx = new T.Matrix4(), Hx = new T.Matrix4(), Qy = new T.Quaternion(), Qr = new T.Quaternion(), Y = new T.Vector3(0, 1, 0), Zv = new T.Vector3(0, 0, 1), P = new T.Vector3(), Sc = new T.Vector3(), Ry = new T.Matrix4(), Rx = new T.Matrix4();
+  const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+  for (const it of CROWD.items) { const {im, part, mine, s, b} = it; mine.forEach((m, i) => {
+    const ph = hash01(m.pos[0].toFixed(2) + ':' + m.pos[2].toFixed(2)) * 6.283, rank = hash01('r' + i + ':' + m.pos[0].toFixed(1));
+    let dy = .05 * Math.sin(lt * 1.9 + ph), roll = .03 * Math.sin(lt * 1.1 + ph * 1.7), hy = .18 * (m.headYaw ?? 0) + .2 * Math.sin(lt * .8 + ph * 1.3), nod = .04 * Math.sin(lt * 1.4 + ph), sk = 1;
+    if (ev.turn) { const k = SM((lt - ev.turn.t - rank * .4) / .35); if (k > 0) { const tg = Math.atan2(ev.turn.to[0] - m.pos[0], ev.turn.to[2] - m.pos[2]), d = Math.max(-1.25, Math.min(1.25, wrap(tg - m.yaw))); hy = hy + (d - hy) * k; } }
+    if (ev.cheer && lt > ev.cheer.t) { const k = SM((lt - ev.cheer.t - rank * .5) / .3); dy += k * .42 * Math.abs(Math.sin(lt * (5 + rank * 3) + ph)); roll += k * .1 * Math.sin(lt * 4 + ph); nod -= k * .12; }
+    if (ev.kids && s < 1) { const ta = ev.kids.t + rank * (ev.kids.dt ?? 1.4), k = (lt - ta) / .3; sk = k <= 0 ? .0001 : k < 1 ? SM(k) * 1.25 : k < 1.4 ? 1.25 - .25 * SM((k - 1) / .4) : 1; }
+    P.set(m.pos[0], m.pos[1] - 1.5 * s + dy, m.pos[2]); Qy.setFromAxisAngle(Y, m.yaw); Qr.setFromAxisAngle(Zv, roll); Qy.multiply(Qr); Sc.setScalar(s * sk); Mx.compose(P, Qy, Sc);
+    if (part === 'head') { Hx.makeTranslation(b.pivot.x, b.pivot.y, b.pivot.z); Ry.makeRotationY(hy); Rx.makeRotationX(nod); Hx.multiply(Ry).multiply(Rx); Mx.multiply(Hx); } im.setMatrixAt(i, Mx); }); im.instanceMatrix.needsUpdate = true; } }
+function reelApply(st, u, lt, dur, vdur = dur) {   // u = 0..1 in the view; lt = seconds since the SHOT start (blink marks, acts, crowd events)
   world.rotation.y = 0; world.updateMatrixWorld(true);
   const kit = (o, k) => (o ? lerp(o.from, o.to, u) : k), candleT = st.candle ? lerp(st.candle.from, st.candle.to, u) : 0;
   show(st.set, {night: !!st.night, t: candleT});
   const crowd = W.TH.children.find(c => c.name === 'crowd'); if (crowd) crowd.visible = !st.hideCrowd;
   if (S.chariot) { if (st.chariot) chariotSet(kit(st.chariot, 0)); else { S.chariot.visible = false; for (const m of S.dust ?? []) m.visible = false; } }
   if (st.dial && S.dial) setDial(kit(st.dial, 0));
-  if (st.plates && S.ho?.plates) S.ho.plates.forEach((p, i) => { p.visible = st.plates.includes(i); });
+  { const pl = st.platesAt ? at4(st.platesAt, u)[1] : st.plates; if (pl && S.ho?.plates) S.ho.plates.forEach((p, i) => { p.visible = pl.includes(i); }); }
   for (const o of Object.values(A)) { o.base ??= o.root.scale.x; o.root.scale.setScalar(o.base); }
   const where = {};
   for (const a of st.actors ?? []) { const o = A[a.id]; if (!o) throw Error('reel: no actor ' + a.id);
@@ -429,25 +460,31 @@ function reelApply(st, u, lt, dur) {   // u = 0..1 in the view; lt = seconds sin
     let yaw = a.yawDeg != null ? a.yawDeg * D : P0.yaw; if (a.bench != null && a.yawDeg == null) yaw = P0.yaw;
     if (a.look) { const tg = Array.isArray(a.look) ? a.look : where[a.look]?.pos ?? A[a.look]?.root.position.toArray(); if (tg) yaw = Math.atan2(tg[0] - pos[0], tg[2] - pos[2]); }
     else if (P1 && a.yawDeg == null && k > 0 && k < 1) yaw = Math.atan2(P1.pos[0] - P0.pos[0], P1.pos[2] - P0.pos[2]);
-    if (a.turn) yaw = lerp(yaw, a.turn[1] * D, ease((u - a.turn[0]) / .25));
-    const pe = a.poses ? at4(a.poses, u) : [0, a.pose ?? 'idle', false], moving = pe[1] === 'walk';
+    if (a.turn) { const tg = typeof a.turn[1] === 'string' ? (() => { const q = where[a.turn[1]]?.pos ?? A[a.turn[1]]?.root.position.toArray(); return q ? Math.atan2(q[0] - pos[0], q[2] - pos[2]) : yaw; })() : a.turn[1] * D; yaw = lerp(yaw, yaw + wrapPi(tg - yaw), ease((u - a.turn[0]) / (a.turn[2] ?? .25))); }
+    if (a.look === 'chariot' && S.chariot) { const q = S.chariot.position; yaw = Math.atan2(q.x - pos[0], q.z - pos[2]); }
+    const pe = a.poses ? at4(a.poses, u) : [0, a.pose ?? 'idle', false], pi = a.poses ? a.poses.indexOf(pe) : -1;
     if (o.root.parent !== W[curSet]) W[curSet].add(o.root); if (a.mult) o.root.scale.setScalar(o.base * a.mult);
-    applyPoseSample(o.a, samplePose(pe[1], lt, pe[2] ? {ground: true} : {}), {position: pos, yaw}); o.root.visible = true; o.root.updateMatrixWorld(true);
-    if (!LOCAL) { const f = a.faces ? at4(a.faces, u) : null, blink = a.blinkAt != null && lt >= a.blinkAt && lt < a.blinkAt + REEL.blink, key = (f?.[1] ?? '') + (blink ? '|b' : '');
-      if (f || blink) { if (o.faceKey !== key) { setFace6(o.a, f?.[1] ?? o.a.a?.face ?? 'neutral', {blink, blinkVector: true}); o.faceKey = key; } } else if (o.faceKey) { o.faceKey = null; } }
-    void moving; }
-  if (st.pet && S.pet) { const p = st.pet, P0 = refPos(p.at), P1 = p.to ? refPos(p.to) : null, k = P1 ? ease((u - (p.t0 ?? 0)) / Math.max(1e-6, (p.t1 ?? 1) - (p.t0 ?? 0))) : 0, h = S.pet.hold;
-    if (h.parent !== W[curSet]) W[curSet].add(h); h.position.set(...P0.pos.map((v, i) => v + (P1 ? (P1.pos[i] - v) * k : 0))); h.rotation.set(0, (p.yawDeg ?? 0) * D - S.pet.info.fwdYaw, 0); h.visible = true; S.pet.swap(at4(p.eyes ?? [[0, 'open']], u)[1]); h.updateMatrixWorld(true); }
+    let s = samplePose(pe[1], lt, pe[2] ? {ground: true} : {}); { const sec = (u - pe[0]) * vdur; if (pi > 0 && sec < .18) { const pv = a.poses[pi - 1]; s = blendPoses(samplePose(pv[1], lt, pv[2] ? {ground: true} : {}), s, SM(sec / .18)); } } if (a.sway !== 0) lifeLayer(s, lt, id, a, pe[1]); if (a.acts) actLayer(s, lt, a.acts);
+    applyPoseSample(o.a, s, {position: pos, yaw}); o.root.visible = true; o.root.updateMatrixWorld(true);
+    if (!LOCAL) { o.face0 ??= o.a.a?.face ?? 'neutral'; const f = a.faces ? at4(a.faces, u) : null, blink = a.blinkAt != null && lt >= a.blinkAt && lt < a.blinkAt + REEL.blink, key = (f?.[1] ?? o.face0) + (blink ? '|b' : '');
+      if (o.faceKey !== key) { setFace6(o.a, f?.[1] ?? o.face0, {blink, blinkVector: true}); o.faceKey = key; } } }
+  if (st.set === 'TH') { const cev = st.crowd ? {...st.crowd} : {}; if (cev.turn && typeof cev.turn.to === 'string') cev.turn = {...cev.turn, to: refPos(cev.turn.to).pos}; if (CROWD && !st.hideCrowd) crowdAnim(lt, cev);
+    if (S.statueRoots) { const g = st.statuesGone, n = S.statueRoots.length, cnt = !g || lt < g.t0 ? 0 : Math.min(n, 1 + Math.floor((lt - g.t0) / Math.max(.01, g.t1 - g.t0) * n)), ord = g?.order ?? S.statueRoots.map((_, i) => i); S.statueRoots.forEach((c, i) => { c.visible = !ord.slice(0, cnt).includes(i); }); } }
+  if (st.pet && S.pet) { const p = st.pet, P0 = refPos(p.at), P1 = p.to ? refPos(p.to) : null, k = P1 ? ease((u - (p.t0 ?? 0)) / Math.max(1e-6, (p.t1 ?? 1) - (p.t0 ?? 0))) : 0, h = S.pet.hold, moving = P1 && k > 0 && k < 1;
+    if (h.parent !== W[curSet]) W[curSet].add(h); h.position.set(...P0.pos.map((v, i) => v + (P1 ? (P1.pos[i] - v) * k : 0))); if (p.lift) h.position.y += p.lift * SM((lt - p.lift0) / .5);
+    if (p.on === 'medusa' && A.medusa) { const hp = A.medusa.a.pivots.head.getWorldPosition(new T.Vector3()), ms = A.medusa.root.scale.x; h.position.set(hp.x + (p.off?.[0] ?? 0), hp.y + (p.off?.[1] ?? 0) * ms, hp.z + (p.off?.[2] ?? 0)); h.parent !== W[curSet] && W[curSet].add(h); }
+    const wig = (moving ? .5 : .12) * Math.sin(lt * 5.5); h.rotation.set(0, (p.yawDeg ?? 0) * D - S.pet.info.fwdYaw + wig, 0); h.visible = true; S.pet.swap(at4(p.eyes ?? [[0, 'open']], u)[1]); h.updateMatrixWorld(true); }
   for (const p of st.props ?? []) { if (p.id === 'jar' && S.jar) { const j = S.jar; j.grp.visible = true; if (j.grp.parent !== W[curSet]) W[curSet].add(j.grp); j.ped.visible = !!p.stand; j.vessel.position.y = p.stand ? 2 : 0; j.vessel.scale.setScalar(1);
-      if (p.hold) { const h = A[p.hold], tips = ['leftShoulder', 'rightShoulder'].map(k2 => h.a.pivots[k2].localToWorld(new T.Vector3(0, -2, 0))), mid = tips[0].clone().add(tips[1]).multiplyScalar(.5), hs = h.root.scale.x; j.vessel.position.y = -1.25; j.grp.position.copy(mid); j.grp.position.y += .15 * hs; j.grp.rotation.set((p.tilt ?? 0) * D, 0, 0); }
+      if (p.hold) { const h = A[p.hold], tips = ['leftShoulder', 'rightShoulder'].map(k2 => h.a.pivots[k2].localToWorld(new T.Vector3(0, -2, 0))), mid = tips[0].clone().add(tips[1]).multiplyScalar(.5), hs = h.root.scale.x; j.vessel.position.y = -1.25; j.grp.position.copy(mid); j.grp.position.y += .15 * hs; j.grp.rotation.set((p.tilt ?? 0) * D + (p.shake ? .22 * Math.sin(lt * 17) : 0), 0, p.shake ? .22 * Math.sin(lt * 13) : 0); }
       else { j.grp.position.set(...p.at); j.grp.rotation.set(0, 0, (p.tilt ?? 0) * D); } j.grp.updateMatrixWorld(true); }
-    else if (p.id === 'mino' && S.mino) { const m = S.mino; m.visible = true; if (m.parent !== W[curSet]) W[curSet].add(m); m.position.set(...p.at); m.rotation.set(0, (p.yawDeg ?? 0) * D, 0); m.updateMatrixWorld(true); } }
+    else if (p.id === 'mino' && S.mino) { const m = S.mino; m.visible = true; if (m.parent !== W[curSet]) W[curSet].add(m); m.position.set(...p.at); m.rotation.set(0, (p.yawDeg ?? 0) * D + (p.sweep ? p.sweep[0] * D * Math.sin(lt * p.sweep[1]) : 0), 0); m.updateMatrixWorld(true); } }
   world.rotation.y = 0; world.updateMatrixWorld(true);
 }
 // HO is a three-wall set, the camera side open: every tall wall piece the camera stands beyond (outside the room) is hidden for the frame
 function hoWalls(camPos) { const hid = []; if (!S.ho || curSet !== 'HO') return hid; const b = new T.Box3(), c = new T.Vector3(), sz = new T.Vector3();
   S.ho.group.traverse(o => { if (!o.isMesh || !o.visible) return; b.setFromObject(o); b.getSize(sz); if (sz.y < 6.9) return; b.getCenter(c); const ax = Math.abs(c.x) > Math.abs(c.z) ? 'x' : 'z';
     if (Math.abs(c[ax]) < 3 || sz[ax] > 2) return; if (Math.sign(camPos[ax === 'x' ? 0 : 2] - c[ax]) === Math.sign(c[ax])) { o.visible = false; hid.push(o); } }); return hid; }
+function gainCam(sol, t, vdur, g) { const p0 = sol.sample(0), p = sol.sample(Math.min(t, vdur)); return {position: p0.position.map((v, i) => v + (p.position[i] - v) * g), target: p0.target.map((v, i) => v + (p.target[i] - v) * g), fov: p.fov}; }
 const AZ_ALT = [0, 25, -25, 55, -55, 90, -90, 135, -135, 180];
 function reelView(shot, vi, w, h) {
   const key = `${shot.id}:${vi}:${w}x${h}`; if (REEL.solved.has(key)) return REEL.solved.get(key);
@@ -457,21 +494,25 @@ function reelView(shot, vi, w, h) {
   const missing = names.filter(n => !subsAll.some(s => s.group === n)); if (missing.length) rec.fails.push('subjects not in the scene: ' + missing.join(', '));
   let subs = subsAll; if (!subs.length) { subs = subjectsFor(Object.values(A).filter(o => o.root.visible).map(o => o.cls === 'medusa' ? 'MEDUSA' : null).filter(Boolean)); if (!subs.length) { rec.hard.push('no subject visible'); const r0 = {rec, sol: null, cam: null, view, vdur, from, to, subs: []}; REEL.solved.set(key, r0); return r0; } }
   const sNames = subs.map(s => s.name), test = makeTest(subs), ty = SHOT_TYPES[view.type] ?? SHOT_TYPES.GROUP, y0 = view.angle?.yaw ?? ty.yaw, el = view.angle?.el ?? ty.el, kind = view.move ?? 'static';
-  if (view.cam) { const c0 = view.cam; REEL.solved.set(key, {rec, sol: {ok: true, slide: 0, sample: lt => ({position: c0.pos, target: c0.target, fov: c0.fov})}, view, vdur, from, to, subs, test}); return REEL.solved.get(key); }
+  if (view.cam) { const c0 = view.cam, e0 = c0.end, kk = lt => ease(lt / vdur), mx = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k); REEL.solved.set(key, {rec, gain: 1, sol: {ok: true, slide: 0, sample: lt => e0 ? ({position: mx(c0.pos, e0.pos, kk(lt)), target: mx(c0.target, e0.target, kk(lt)), fov: lerp(c0.fov, e0.fov ?? c0.fov, kk(lt))}) : ({position: c0.pos, target: c0.target, fov: c0.fov})}, view, vdur, from, to, subs, test}); return REEL.solved.get(key); }
   let best = null;
   for (const dy of AZ_ALT) { const yaw = y0 + dy, shot2 = {type: view.type, subjects: sNames, framing: view.framing ?? undefined, angle: {yaw, el}, move: {kind}, dur: vdur, anchor: undefined}, sol = solveShot(shot2, subs, {aspect, test, deocc: {clear: 2.0}});
     let clear = Infinity, blocked = 0; for (const uu of [0, .5, 1]) { const p = sol.sample(uu * vdur), tt = test({position: p.position, target: p.target}); clear = Math.min(clear, tt.clear); if (tt.blocked.includes(sNames[0])) blocked++; }
-    const hard = clear < .3 || blocked >= 2 || !(sol.base?.position ?? sol.sample(0).position); rec.tried.push({yaw, ok: sol.ok, clear: +clear.toFixed(2), blocked}); const sc = (hard ? 0 : 1000) + Math.min(clear, 6) * 10 - blocked * 50 + (sol.ok ? 100 : 0) - Math.abs(dy) * .05;
-    if (!best || sc > best.sc) best = {sc, sol, yaw, clear, blocked, hard}; if (!hard && sol.ok) break; }
+    const hard = clear < .3 || blocked >= 2 || !(sol.base?.position ?? sol.sample(0).position); rec.tried.push({yaw, ok: sol.ok, clear: +clear.toFixed(2), blocked});
+    const fcos = view.face && A[view.face] ? (() => { const ry = A[view.face].root.rotation.y, c0 = viewDir(yaw, 0); return c0[0] * Math.sin(ry) + c0[2] * Math.cos(ry); })() : 1, faceOk = fcos > .3; const sc = (hard ? 0 : 1000) + Math.min(clear, 6) * 10 - blocked * 50 + (sol.ok ? 100 : 0) - Math.abs(dy) * .05 + (faceOk ? 0 : -500);
+    if (!best || sc > best.sc) best = {sc, sol, yaw, clear, blocked, hard}; if (!hard && sol.ok && faceOk) break; }
   rec.yaw = best.yaw; rec.clear = +best.clear.toFixed(2); rec.blocked = best.blocked; if (best.hard) rec.hard.push(best.clear < .3 ? `camera inside geometry (clearance ${rec.clear} < 0.3)` : `camera behind geometry (subject ${sNames[0]} hidden at ${best.blocked}/3 samples)`);
-  const r = {rec, sol: best.sol, view, vdur, from, to, subs, test}; REEL.solved.set(key, r); return r;
+  // reel v2 camera: the kit's move is real but slow; the gain stretches it (a visible push / drift / orbit in every view) to the largest factor that keeps clearance >= .8 studs and the first subject unblocked
+  let gain = 1; for (const g of view.gain != null ? [view.gain] : [3.4, 2.6, 2, 1.5]) { let ok = true; for (const uu of [0, .25, .5, .75, 1]) { const q = gainCam(best.sol, uu * vdur, vdur, g), tt = test({position: q.position, target: q.target}); if (tt.clear < .8 || tt.blocked.includes(sNames[0])) { ok = false; break; } } if (ok) { gain = g; break; } }
+  rec.gain = gain; const r = {rec, sol: best.sol, gain, view, vdur, from, to, subs, test}; REEL.solved.set(key, r); return r;
 }
 function reelSolve(shot, w, h) { const out = []; for (let vi = 0; vi < shot.views.length; vi++) { const r = reelView(shot, vi, w, h); out.push(r.rec); } world.rotation.y = 0; return out; }
 function reelFrame(shot, lt, w, h, {gate = false} = {}) {
   let vi = 0; for (let k = 0; k < shot.views.length; k++) if (lt >= (shot.views[k].from ?? 0) * shot.dur - 1e-6) vi = k;
-  const r = reelView(shot, vi, w, h), u = clamp01((lt - r.from * shot.dur) / Math.max(1e-6, (r.to - r.from) * shot.dur)); reelApply(r.view.stage, u, lt, shot.dur);
+  const r = reelView(shot, vi, w, h), u = clamp01((lt - r.from * shot.dur) / Math.max(1e-6, (r.to - r.from) * shot.dur)); reelApply(r.view.stage, u, lt, shot.dur, r.vdur);
   if (!r.sol) throw Error('reel: no camera for ' + shot.id + ' view ' + vi + ': ' + r.rec.hard.join('; '));
-  const p = r.sol.sample(u * r.vdur), dist = Math.hypot(...p.position.map((v, i) => v - p.target[i])), cam = {pos: p.position, target: p.target, fov: p.fov, shadowR: Math.min(90, Math.max(16, dist * .9 + 10)), shadowMap: 2048, sunAngle: sunAngle(p.position, p.target)};
+  const pk = shot.punch?.length ? Math.max(...shot.punch.map(tp => { const x = lt - tp + .05; return x < 0 ? 0 : x < .1 ? x / .1 : Math.max(0, 1 - (x - .1) / .5) ** 1.5; })) : 0;
+  const p0 = r.view.cam ? r.sol.sample(u * r.vdur) : gainCam(r.sol, u * r.vdur, r.vdur, r.gain ?? 1); const p = {...p0, fov: p0.fov * (1 - .15 * pk)}, dist = Math.hypot(...p.position.map((v, i) => v - p.target[i])), cam = {pos: p.position, target: p.target, fov: p.fov, shadowR: Math.min(90, Math.max(16, dist * .9 + 10)), shadowMap: 2048, sunAngle: sunAngle(p.position, p.target)};
   const hid = hoWalls(p.position); let clear = null, blocked = null; if (gate) { const tt = r.test({position: p.position, target: p.target}); clear = +tt.clear.toFixed(2); blocked = tt.blocked; }
   const png = render(cam, w, h); for (const o of hid) o.visible = true; world.rotation.y = 0;
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g2 = cv.getContext('2d', {willReadFrequently: true}); g2.drawImage(renderer.domElement, 0, 0); const px = g2.getImageData(0, 0, w, h).data; let sm = 0, s2 = 0; const np = w * h;

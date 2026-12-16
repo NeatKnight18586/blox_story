@@ -15,12 +15,27 @@ const MOVE_OF = {push: 'push', drift: 'drift', rise: 'rise', orbit: 'orbit', sta
 export const syncWord = notes => { const s = /sync\s*:\s*([^·]*)/i.exec(notes ?? '')?.[1] ?? ''; return (s.match(/[A-Z][A-Z']{1,}/g) ?? [])[0]?.toLowerCase() ?? null; };
 export const locOf = notes => /(?:^|·)\s*loc\s*:\s*(\w+)/i.exec(notes ?? '')?.[1]?.toUpperCase() ?? null;
 
-function resolveMarks(stage, sync, dur) {   // '@' / '@+.9' (the SYNC word's time inside the shot) -> seconds
-  const T = v => (typeof v === 'string' && v.startsWith('@') ? +Math.max(0, sync + (v.length > 1 ? num(v.slice(1)) : 0)).toFixed(3) : v);
-  return {...stage, actors: (stage.actors ?? []).map(a => ({...a, ...(a.blinkAt ? {blinkAt: T(a.blinkAt)} : {})}))};
+// marks in a stage (reel v2): '@' = the SYNC word, '@+.3' / '@-.2' = offset seconds, '@s1' / '@s1+.2' = the 2nd *stressed* word of the shot (script.txt *word*); a list entry [mark, ...] becomes the view fraction u (faces / poses / pet eyes),
+// acts / blinkAt / crowd + statue events become shot-local SECONDS (the reel stage evaluates them at lt). Pure.
+const MARK = /^@(?:s(\d+))?([+-]\d*\.?\d+)?$/;
+function resolveMarks(stage, sync, dur, stress, from, to) {
+  const sec = v => { if (typeof v !== 'string') return v; const m = MARK.exec(v); if (!m) return v; const base = m[1] != null ? (stress[+m[1]] ?? sync) : sync; return +Math.max(0, base + (m[2] ? num(m[2]) : 0)).toFixed(3); };
+  const uOf = v => typeof v === 'string' ? +Math.min(1, Math.max(0, (sec(v) / dur - from) / Math.max(1e-6, to - from))).toFixed(4) : v, lst = l => l?.map(e => [uOf(e[0]), ...e.slice(1)]);
+  const ev = o => o && Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === 'to' || k === 'order' ? v : sec(v)]));
+  return {...stage, ...(stage.crowd ? {crowd: Object.fromEntries(Object.entries(stage.crowd).map(([k, v]) => [k, ev(v)]))} : {}), ...(stage.statuesGone ? {statuesGone: ev(stage.statuesGone)} : {}), ...(stage.platesAt ? {platesAt: lst(stage.platesAt)} : {}),
+    ...(stage.pet ? {pet: {...stage.pet, ...(stage.pet.eyes ? {eyes: lst(stage.pet.eyes)} : {}), ...(stage.pet.lift0 != null ? {lift0: sec(stage.pet.lift0)} : {})}} : {}),
+    actors: (stage.actors ?? []).map(a => ({...a, ...(a.blinkAt != null ? {blinkAt: sec(a.blinkAt)} : {}), ...(a.faces ? {faces: lst(a.faces)} : {}), ...(a.poses ? {poses: lst(a.poses)} : {}), ...(a.acts ? {acts: a.acts.map(c => ({...c, t: sec(c.t)}))} : {})}))};
 }
 
-export function ywaReelSpec(brief, cues, {slug, words, end = null}) {
+// the *stressed* words of script.txt (global shot-local times are taken per shot): [{t, w}] aligned line by line with cues.json lines
+export function stressTimes(script, cues) {
+  const out = [], lines = script.split('\n').filter(l => l.trim()), cl = cues.lines ?? [];
+  lines.forEach((line, i) => { let on = false; const ws = cl[i]?.words ?? []; line.trim().split(/\s+/).forEach((tk, j) => { const n = (tk.match(/\*/g) ?? []).length, was = on; if (n % 2 === 1) on = !on; if ((was || n > 0) && ws[j]) out.push({t: ws[j].start, w: norm(tk)}); }); });
+  return out;
+}
+
+export function ywaReelSpec(brief, cues, {slug, words, end = null, script = ''}) {
+  const stressAll = script ? stressTimes(script, cues) : [];
   const errors = [], soft = [], E = (w, m) => errors.push(`${w}: ${m}`), rows = brief.rows, shots = []; let lastAt = -1;
   const end0 = end ?? +(cues.duration + .85).toFixed(3);
   rows.forEach((r, i) => {
@@ -40,20 +55,28 @@ export function ywaReelSpec(brief, cues, {slug, words, end = null}) {
     const mv = MOVE_OF[r.move]; if (!mv || !CAM_MOVES[mv]) E(`${R} (move)`, `unknown move "${r.move}" (no shotkit move)`);
     const subs = (r.subject ?? '').split(',').map(x => x.trim()).filter(Boolean);
     for (const s of subs) { const k = s.toUpperCase().replace(/[^A-Z -]/g, '').trim(); if (!(k in SUBJECT) && !(k in ROLE) && !/STATUES?|CROWD|TOWNSFOLK|TABLE|BANNER|KIDS?|BUS|JAR|SNAKE|HAIR|FEET|HAND|CLASS|STUDENTS|PLATES?|MIRROR|PLINTH|SUNDIAL/.test(k)) soft.push(`${R}: subject "${s}" has no stage mapping (the staging preset decides what is shown)`); }
-    const dur = +(Math.min(c1 + .4, end0) - at).toFixed(3), syncT = +(hit.start - at).toFixed(3);
-    shots.push({id: 'S' + String(n).padStart(2, '0'), n, t0: at, c0, c1, vo: r.vo, mood: r.mood, size: r.size, move: mv, loc, night: !!P.night, sync: {word: sw, t: +hit.start.toFixed(3), local: syncT}, notes: (r.notes ?? '').slice(0, 400),
+    const dur = +(Math.min(c1 + .4, end0) - at).toFixed(3), syncT = +(hit.start - at).toFixed(3), stress = stressAll.filter(x => x.t >= c0 - .3 && x.t < c1 + .3).map(x => +(x.t - at).toFixed(3));
+    shots.push({id: 'S' + String(n).padStart(2, '0'), n, t0: at, c0, c1, vo: r.vo, mood: r.mood, size: r.size, move: mv, loc, night: !!P.night, sync: {word: sw, t: +hit.start.toFixed(3), local: syncT}, stress, punch: [...new Set([syncT, ...stress])].sort((a, b) => a - b), notes: (r.notes ?? '').slice(0, 400),
       views: P.views.map((v, k, all) => ({from: v.from ?? 0, type: v.type ?? TYPE_OF_SIZE[r.size], subjects: v.subjects, angle: v.angle ?? null, framing: v.framing ?? null, move: v.move ?? mv, cam: v.cam ?? null, stage: v.stage, ...(k === 0 ? {} : {})})),
       assume: P.assume ?? [], miss: P.miss ?? []});
   });
   if (!rows.length) E('BEATS', 'no table rows');
-  shots.forEach((s, k) => { s.t1 = shots[k + 1]?.t0 ?? end0; s.dur = +(s.t1 - s.t0).toFixed(3); s.views = s.views.map(v => ({...v, stage: resolveMarks(v.stage, s.sync.local, s.dur)})); });
+  shots.forEach((s, k) => { s.t1 = shots[k + 1]?.t0 ?? end0; s.dur = +(s.t1 - s.t0).toFixed(3); s.views = s.views.map((v, k, all) => ({...v, stage: resolveMarks(v.stage, s.sync.local, s.dur, s.stress, v.from ?? 0, all[k + 1]?.from ?? 1)})); });
   for (const s of shots) { if (s.dur > 6) soft.push(`${s.id}: ${s.dur} s hold is long (a new picture should land every ~3 s)`); }
   for (const s of shots) { for (const x of s.miss) soft.push(`${s.id} MISSING: ${x}`); for (const x of s.assume) soft.push(`${s.id} ASSUMPTION: ${x}`); }
+  // D6 sound (spec.sfxCues / sfxSilence, scripts/v2/sfx.py): the snake hiss under shot 1, a soft tick on every blink, the crowd murmur in the theatre, 0.7 s of silence before shot 29, the cheer on shot 43
+  const cues3 = [], sil = [], byN = n => shots.find(x => x.n === n);
+  if (byN(1)) cues3.push([0, 'hiss', +Math.min(byN(1).dur + .2, 4).toFixed(2)]);
+  for (const sh of shots) for (const v of sh.views) for (const a of v.stage.actors ?? []) if (typeof a.blinkAt === 'number') cues3.push([+(sh.t0 + a.blinkAt).toFixed(3), 'tick']);
+  for (const sh of shots) if (sh.loc === 'TH') { const last = cues3.findLast(c => c[1] === 'murmur'); if (last && last[0] + last[2] >= sh.t0 - .05 && last[0] + last[2] + sh.dur <= last[0] + 8) last[2] = +(last[2] + sh.dur).toFixed(2); else cues3.push([sh.t0, 'murmur', +sh.dur.toFixed(2)]); }
+  if (byN(29)) sil.push([+(byN(29).t0 - .7).toFixed(3), +byN(29).t0.toFixed(3)]);
+  if (byN(43)) cues3.push([byN(43).t0, 'cheer', 3]);
+  cues3.sort((a, b) => a[0] - b[0]);
   const PLAN_FROM = {position: [0, 70, 20], target: [0, 0, -300], fov: 60};
   const spec = {slug, fps: FPS_REEL, format: 8, lengthVariant: 'sea', labels: false, cues: `stories/${slug}/cues.json`, end: end0,
     note: `Written by scripts/v2/brief2spec.js (REEL mode, Greek locations) from stories/${slug}/BRIEF.md (${shots.length} shots). Edit the Brief, not this file.`,
     brief: {title: brief.meta.title, ruleLine: brief.premise['rule line'], palette: brief.world.palette, colourScript: brief.world['colour script']},
-    cast: {}, emphasis6: shots.map(s => ({word: s.sync.word, t: s.sync.t, shot: s.id})), effects: [],
+    sfxCues: cues3, sfxSilence: sil, cast: {}, emphasis6: shots.map(s => ({word: s.sync.word, t: s.sync.t, shot: s.id})), effects: [],
     shots: shots.map(s => ({id: s.id, at: s.t0, move: 'static-drift', duration: s.dur, size: s.size === 'detail' ? 'close' : s.size === 'topdown' ? 'wide' : s.size, ywa: true, mood: s.mood, see: [s.vo], vo: s.vo, cue: [s.c0, s.c1], loc: s.loc, why: `${s.id} ${s.loc} ${s.size} ${s.move}: ${s.vo}`.slice(0, 200), from: PLAN_FROM})),
     ywaReel: {fps: FPS_REEL, w: 270, h: 480, end: end0, shots}};
   return {spec, errors, soft};

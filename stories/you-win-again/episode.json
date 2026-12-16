@@ -11,6 +11,95 @@
   "title": "I Had a Staring Contest With MEDUSA 🐍 #shorts #roblox",
   "ruleLine": "\"In this world, lose to Medusa, and the whole town forgets you.\""
  },
+ "sfxCues": [
+  [
+   0,
+   "hiss",
+   3.9
+  ],
+  [
+   0,
+   "murmur",
+   7.96
+  ],
+  [
+   4.08,
+   "tick"
+  ],
+  [
+   7.955,
+   "murmur",
+   3.23
+  ],
+  [
+   37.24,
+   "tick"
+  ],
+  [
+   56.504,
+   "murmur",
+   7.87
+  ],
+  [
+   64.367,
+   "murmur",
+   6.4
+  ],
+  [
+   70.768,
+   "murmur",
+   5.88
+  ],
+  [
+   74.32,
+   "tick"
+  ],
+  [
+   76.649,
+   "murmur",
+   4.1
+  ],
+  [
+   82.79,
+   "murmur",
+   6.35
+  ],
+  [
+   89.141,
+   "murmur",
+   5.28
+  ],
+  [
+   94.416,
+   "murmur",
+   6.18
+  ],
+  [
+   100.598,
+   "murmur",
+   6
+  ],
+  [
+   106.6,
+   "murmur",
+   7.99
+  ],
+  [
+   110.44,
+   "cheer",
+   3
+  ],
+  [
+   116.9,
+   "tick"
+  ]
+ ],
+ "sfxSilence": [
+  [
+   70.068,
+   70.768
+  ]
+ ],
  "cast": {},
  "emphasis6": [
   {
@@ -502,7 +591,7 @@
    "at": 20.041,
    "move": "static-drift",
    "duration": 1.882,
-   "size": "wide",
+   "size": "medium",
    "ywa": true,
    "mood": "comedy",
    "see": [
@@ -514,7 +603,7 @@
     21.58
    ],
    "loc": "AG",
-   "why": "S09 AG wide push: The Minotaur never finds the stage.",
+   "why": "S09 AG medium push: The Minotaur never finds the stage.",
    "from": {
     "position": [
      0,
@@ -758,7 +847,7 @@
    "at": 39.959,
    "move": "static-drift",
    "duration": 2.209,
-   "size": "medium",
+   "size": "close",
    "ywa": true,
    "mood": "emotion",
    "see": [
@@ -770,7 +859,7 @@
     41.76
    ],
    "loc": "HO",
-   "why": "S17 HO medium drift: \"One day, I'll win,\" she jokes.",
+   "why": "S17 HO close drift: \"One day, I'll win,\" she jokes.",
    "from": {
     "position": [
      0,
@@ -1558,7 +1647,7 @@
    "at": 108.817,
    "move": "static-drift",
    "duration": 1.623,
-   "size": "medium",
+   "size": "close",
    "ywa": true,
    "mood": "payoff",
    "see": [
@@ -1570,7 +1659,7 @@
     110.44
    ],
    "loc": "TH",
-   "why": "S42 TH medium drift: Mom turns around. She sees me.",
+   "why": "S42 TH close drift: Mom turns around. She sees me.",
    "from": {
     "position": [
      0,
@@ -1654,7 +1743,7 @@
    "at": 118.702,
    "move": "static-drift",
    "duration": 2.242,
-   "size": "medium",
+   "size": "close",
    "ywa": true,
    "mood": "payoff",
    "see": [
@@ -1666,7 +1755,7 @@
     120.09
    ],
    "loc": "HO",
-   "why": "S45 HO medium drift: \"You win again,\" I tell her.",
+   "why": "S45 HO close drift: \"You win again,\" I tell her.",
    "from": {
     "position": [
      0,
@@ -1705,35 +1794,75 @@
      "t": 1.24,
      "local": 1.24
     },
+    "stress": [
+     1.24
+    ],
+    "punch": [
+     1.24
+    ],
     "notes": "lock rows 1 · loc: TH · sync: lose to MEDUSA… forgets you · markers: loopOpen · clue C1 (frame 0) · MUST SEE: r1: FRAME 0 = FLASHBACK BLINK DAY, already happening. PROFILE stare-off: camera perpendicular to the stare line at stage height; MEDUSA fills the left side top to bottom (unblinking wide stare face), HERO-KID bottom-right facing her (beanie readable, ≥ 1/6 frame height), the packed tiers c",
     "views": [
      {
       "from": 0,
       "type": "GROUP",
       "subjects": [
-       "MEDUSA",
        "HERO-KID"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 4
-      },
-      "framing": {
-       "fill": 0.8
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
-      "cam": null,
+      "cam": {
+       "pos": [
+        -23,
+        11.5,
+        -19.5
+       ],
+       "target": [
+        3.2,
+        8.2,
+        -15.2
+       ],
+       "fov": 62,
+       "end": {
+        "pos": [
+         -17,
+         9.5,
+         -17.8
+        ],
+        "target": [
+         3.6,
+         6.6,
+         -15.2
+        ],
+        "fov": 50
+       }
+      },
       "stage": {
        "set": "TH",
        "actors": [
         {
          "id": "medusa",
          "at": [
-          -3.5,
+          -4,
           3,
           -15.2
          ],
-         "yawDeg": 90
+         "mult": 1.6,
+         "yawDeg": 90,
+         "sway": 0.5,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 1.24,
+           "pose": "lean",
+           "dur": 1.5
+          }
+         ]
         },
         {
          "id": "heroKid",
@@ -1742,7 +1871,20 @@
           3,
           -15.2
          ],
-         "yawDeg": -90
+         "yawDeg": -90,
+         "faces": [
+          [
+           0,
+           "determined"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 1.44,
+           "pose": "nod",
+           "dur": 0.4
+          }
+         ]
         },
         {
          "id": "zeus",
@@ -1761,13 +1903,14 @@
          ],
          "stand": true
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "MEDUSA unblinking stare = the neutral face (no dedicated wide-stare face art)",
-     "ZEUS + jar small at the stage-left mark, not at the stage edge"
+     "MEDUSA unblinking stare = the neutral face; the snake hair is the wig as modelled (static)",
+     "ZEUS + jar small at the stage-left mark"
     ],
     "miss": [],
     "t1": 3.697,
@@ -1790,6 +1933,14 @@
      "t": 4.08,
      "local": 0.383
     },
+    "stress": [
+     0.383,
+     0.783
+    ],
+    "punch": [
+     0.383,
+     0.783
+    ],
     "notes": "lock rows 2 · loc: TH · sync: BLINKED out · MUST SEE: r2: HERO-KID blinks (eye-closed face, 1 frame hold) → hard cut",
     "views": [
      {
@@ -1799,7 +1950,7 @@
        "HERO-KID"
       ],
       "angle": {
-       "yaw": -40,
+       "yaw": -62,
        "el": 3
       },
       "framing": null,
@@ -1811,11 +1962,13 @@
         {
          "id": "medusa",
          "at": [
-          -3.5,
+          -4,
           3,
           -15.2
          ],
-         "yawDeg": 90
+         "mult": 1.6,
+         "yawDeg": 90,
+         "sway": 0.5
         },
         {
          "id": "heroKid",
@@ -1825,14 +1978,28 @@
           -15.2
          ],
          "yawDeg": -90,
-         "blinkAt": 0.383
+         "blinkAt": 0.383,
+         "faces": [
+          [
+           0,
+           "determined"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 0.433,
+           "pose": "nod",
+           "dur": 0.5
+          }
+         ]
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "blink = 2 frames of the vector closed-eye face (carry-in fix: setFace6 blinkVector)"
+     "blink = the vector closed-eye face for 0.14 s on the word"
     ],
     "miss": [],
     "t1": 5.073,
@@ -1855,6 +2022,10 @@
      "t": 5.76,
      "local": 0.687
     },
+    "stress": [],
+    "punch": [
+     0.687
+    ],
     "notes": "lock rows 3 · loc: TH · sync: never BLINKS · MUST SEE: r3: LOW ANGLE from the kid's eye height up at MEDUSA (waist up), her open unblinking eyes, snakes curling; the kid's beanie edge in the lower corner for scale",
     "views": [
      {
@@ -1879,11 +2050,25 @@
         {
          "id": "medusa",
          "at": [
-          -3.5,
+          -4,
           3,
           -15.2
          ],
-         "yawDeg": 90
+         "mult": 1.6,
+         "yawDeg": 90,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 0.687,
+           "pose": "lean",
+           "dur": 1
+          }
+         ]
         },
         {
          "id": "heroKid",
@@ -1894,12 +2079,13 @@
          ],
          "yawDeg": -90
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "low angle from beside the kid; the kid's beanie edge in the lower corner is not staged"
+     "low angle from beside the kid"
     ],
     "miss": [
      "the kid's beanie edge in the lower corner"
@@ -1924,6 +2110,12 @@
      "t": 7.2,
      "local": 0.716
     },
+    "stress": [
+     0.716
+    ],
+    "punch": [
+     0.716
+    ],
     "notes": "lock rows 4 · loc: TH · sync: EYELIDS · MUST SEE: r4: MACRO: 2–3 snake heads from her hair fill the frame, lidless eyes staring at the lens",
     "views": [
      {
@@ -1951,14 +2143,34 @@
           3,
           -15.2
          ],
-         "yawDeg": 0
+         "mult": 1.6,
+         "yawDeg": 0,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 0.716,
+           "pose": "tilt",
+           "dur": 1.2
+          },
+          {
+           "t": 0.716,
+           "pose": "nod",
+           "dur": 0.5
+          }
+         ]
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "2-3 snake heads = the wig's snakes as modelled (no separate lidless-eye art)"
+     "2-3 snake heads = the wig's snakes as modelled"
     ],
     "miss": [
      "lidless snake eyes staring at the lens (no snake-eye decals)"
@@ -1983,24 +2195,32 @@
      "t": 9.28,
      "local": 1.325
     },
+    "stress": [],
+    "punch": [
+     1.325
+    ],
     "notes": "lock rows 5,6 · loc: TH · sync: gives them all BACK; NOBODY ever has · markers: clue C3 (beanie statue) · MUST SEE: r5: WIDE on the statue row behind the stage: 10 marble kids on plinths in natural kid poses (never T-pose), slow drift; the beanie statue in frame (clue 1) / r6: Empty stage, the jar on its stand, long late-afternoon shadows",
     "views": [
      {
       "from": 0,
-      "type": "DRONE_WIDE",
+      "type": "GROUP",
       "subjects": [
-       "STATUES"
+       "STATUES-R"
       ],
       "angle": {
        "yaw": 15,
-       "el": 14
+       "el": 8
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.95,
+       "part": "all"
+      },
       "move": "push",
       "cam": null,
       "stage": {
        "set": "TH",
-       "actors": []
+       "actors": [],
+       "crowd": {}
       }
      },
      {
@@ -2038,7 +2258,7 @@
      }
     ],
     "assume": [
-     "10 marble kids in the pose-library poses (idle/shrug/thinker/point/sit)"
+     "10 marble kids in the pose-library poses; the camera drifts along the row"
     ],
     "miss": [],
     "t1": 11.189,
@@ -2061,20 +2281,27 @@
      "t": 11.72,
      "local": 0.531
     },
+    "stress": [],
+    "punch": [
+     0.531
+    ],
     "notes": "lock rows 7 · loc: AG · sync: BLINK DAY · MUST SEE: r7: Agora: Blink Day banner going up between columns, townsfolk busy",
     "views": [
      {
       "from": 0,
-      "type": "DRONE_WIDE",
+      "type": "GROUP",
       "subjects": [
        "BANNER",
        "FOLK"
       ],
       "angle": {
        "yaw": -20,
-       "el": 18
+       "el": 8
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.9,
+       "part": "all"
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -2088,12 +2315,10 @@
           3
          ],
          "to": [
-          -2,
+          0,
           0,
           3.5
          ],
-         "t0": 0,
-         "t1": 3,
          "poses": [
           [
            0,
@@ -2109,7 +2334,7 @@
           4.4
          ],
          "to": [
-          9,
+          12,
           0,
           4.4
          ],
@@ -2127,7 +2352,18 @@
           0,
           1.2
          ],
-         "yawDeg": 20
+         "yawDeg": 20,
+         "acts": [
+          {
+           "t": 0.531,
+           "pose": "raise",
+           "dur": 1.6,
+           "parts": [
+            "leftShoulder",
+            "rightShoulder"
+           ]
+          }
+         ]
         },
         {
          "id": "folk3",
@@ -2137,7 +2373,13 @@
           2.2
          ],
          "yawDeg": 180,
-         "pose": "idle"
+         "acts": [
+          {
+           "t": 0.531,
+           "pose": "cheer",
+           "dur": 1.4
+          }
+         ]
         }
        ],
        "chariot": null
@@ -2145,7 +2387,7 @@
      }
     ],
     "assume": [
-     "the banner is the built Blink Day banner (hung, not shown going up)"
+     "the banner is the built Blink Day banner (hung); townsfolk walk and raise their arms to it"
     ],
     "miss": [
      "banner being raised"
@@ -2170,6 +2412,10 @@
      "t": 13.84,
      "local": 1.76
     },
+    "stress": [],
+    "punch": [
+     1.76
+    ],
     "notes": "lock rows 8,9 · loc: AG · sync: the JAR; NOBODY loses · MUST SEE: r8: ZEUS shakes the name jar on the temple steps / r9: ZEUS beams, arms wide, crowd cheers",
     "views": [
      {
@@ -2197,7 +2443,13 @@
            "fistPump"
           ]
          ],
-         "yawDeg": 0
+         "yawDeg": 0,
+         "faces": [
+          [
+           0,
+           "grin"
+          ]
+         ]
         },
         {
          "id": "folk0",
@@ -2213,7 +2465,8 @@
         {
          "id": "jar",
          "hold": "zeus",
-         "tilt": 12
+         "tilt": 12,
+         "shake": true
         }
        ]
       }
@@ -2250,6 +2503,13 @@
            0,
            "grin"
           ]
+         ],
+         "acts": [
+          {
+           "t": 1.76,
+           "pose": "nod",
+           "dur": 0.5
+          }
          ]
         },
         {
@@ -2263,7 +2523,7 @@
          "poses": [
           [
            0,
-           "fistPump"
+           "cheer"
           ]
          ]
         },
@@ -2278,7 +2538,7 @@
          "poses": [
           [
            0,
-           "fistPump"
+           "cheer"
           ]
          ]
         },
@@ -2293,7 +2553,7 @@
          "poses": [
           [
            0,
-           "idle"
+           "cheer"
           ]
          ]
         }
@@ -2312,11 +2572,9 @@
      }
     ],
     "assume": [
-     "\"shakes the jar\" = fistPump while holding it"
+     "the jar is shaken while held (fistPump + wobble), then the crowd cheers"
     ],
-    "miss": [
-     "jar shaking motion (held at a tilt)"
-    ],
+    "miss": [],
     "t1": 16.76,
     "dur": 4.68
    },
@@ -2337,6 +2595,13 @@
      "t": 17.32,
      "local": 0.56
     },
+    "stress": [
+     2.16
+    ],
+    "punch": [
+     0.56,
+     2.16
+    ],
     "notes": "lock rows 10,11 · loc: AG · sync: best STARER; DARES look · MUST SEE: r10: HERO (present day, adult-sized) strikes a stare pose in the street — hero on screen (by ~0:13; frame 0 already holds HERO-KID) / r11: CLOSE on HERO's smug smirk; townsfolk walk past behind him mid-stride, eyes elsewhere (clue 2)",
     "views": [
      {
@@ -2364,7 +2629,24 @@
            "heroPose"
           ]
          ],
-         "yawDeg": 0
+         "yawDeg": 0,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.3414,
+           "smirk"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 0.56,
+           "pose": "armsCrossed",
+           "dur": 3
+          }
+         ]
         },
         {
          "id": "folk0",
@@ -2374,7 +2656,7 @@
           6.2
          ],
          "to": [
-          3,
+          -4,
           0,
           6.2
          ],
@@ -2388,12 +2670,12 @@
         {
          "id": "folk1",
          "at": [
-          -6,
+          -8,
           0,
           7
          ],
          "to": [
-          8,
+          14,
           0,
           7
          ],
@@ -2407,12 +2689,12 @@
         {
          "id": "folk2",
          "at": [
-          14,
+          18,
           0,
           8.4
          ],
          "to": [
-          4,
+          -2,
           0,
           8.4
          ],
@@ -2448,7 +2730,7 @@
          "poses": [
           [
            0,
-           "heroPose"
+           "armsCrossed"
           ]
          ],
          "yawDeg": 0,
@@ -2456,7 +2738,18 @@
           [
            0,
            "smirk"
+          ],
+          [
+           0.3167,
+           "grin"
           ]
+         ],
+         "acts": [
+          {
+           "t": 2.16,
+           "pose": "nod",
+           "dur": 0.5
+          }
          ]
         },
         {
@@ -2467,7 +2760,7 @@
           9
          ],
          "to": [
-          14,
+          -6,
           0,
           9
          ],
@@ -2481,12 +2774,12 @@
         {
          "id": "folk1",
          "at": [
-          14,
+          -6,
           0,
           10
          ],
          "to": [
-          8,
+          10,
           0,
           10
          ],
@@ -2502,7 +2795,7 @@
      }
     ],
     "assume": [
-     "stare pose = heroPose (no dedicated stare pose); townsfolk walk past with their R6 walk cycle"
+     "stare pose = heroPose then arms crossed; townsfolk walk past behind him with their R6 walk"
     ],
     "miss": [],
     "t1": 20.041,
@@ -2516,7 +2809,7 @@
     "c1": 21.58,
     "vo": "The Minotaur never finds the stage.",
     "mood": "comedy",
-    "size": "wide",
+    "size": "medium",
     "move": "push",
     "loc": "AG",
     "night": false,
@@ -2525,20 +2818,27 @@
      "t": 21.2,
      "local": 1.159
     },
+    "stress": [],
+    "punch": [
+     1.159
+    ],
     "notes": "lock rows 12 · loc: AG · sync: never finds the STAGE · MUST SEE: r12: MINO stands lost at a wrong street corner, scratching his head, theatre sign pointing the other way",
     "views": [
      {
       "from": 0,
-      "type": "DRONE_WIDE",
+      "type": "GROUP",
       "subjects": [
        "MINO",
        "SIGN"
       ],
       "angle": {
        "yaw": 25,
-       "el": 14
+       "el": 6
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.85,
+       "part": "all"
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -2552,17 +2852,21 @@
           0,
           3.4
          ],
-         "yawDeg": 160
+         "yawDeg": 160,
+         "sweep": [
+          42,
+          2.4
+         ]
         }
        ]
       }
      }
     ],
     "assume": [
-     "Minotaur is a static store prop, axe removed"
+     "Minotaur is a static store prop: its whole body turns left-right (lost) instead of just the head"
     ],
     "miss": [
-     "Minotaur scratching his head (a prop has no rig)"
+     "head-only turn / scratching (a prop has no rig)"
     ],
     "t1": 21.923,
     "dur": 1.882
@@ -2584,6 +2888,10 @@
      "t": 23.6,
      "local": 1.677
     },
+    "stress": [],
+    "punch": [
+     1.677
+    ],
     "notes": "lock rows 13,14 · loc: AG · sync: skips my NAME; EVERYONE'S here · MUST SEE: r13: Stoa school: TEACHER reading a scroll; HERO's hand up, ignored (clue 3) / r14: TEACHER rolls up the scroll, smiling; HERO's seat looks empty to the class",
     "views": [
      {
@@ -2591,12 +2899,11 @@
       "type": "GROUP",
       "subjects": [
        "TEACHER",
-       "HERO",
-       "KIDS"
+       "HERO"
       ],
       "angle": {
-       "yaw": 20,
-       "el": 8
+       "yaw": 85,
+       "el": 6
       },
       "framing": null,
       "move": "drift",
@@ -2608,7 +2915,26 @@
          "id": "teacher",
          "at": "AG:teacher",
          "pose": "idle",
-         "yawDeg": 0
+         "yawDeg": 0,
+         "look": "hero",
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.8587,
+           "smile"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 1.677,
+           "pose": "headYaw",
+           "deg": -35,
+           "dur": 1.2
+          }
+         ]
         },
         {
          "id": "hero",
@@ -2621,7 +2947,35 @@
           ]
          ],
          "yawDeg": 180,
-         "bench": 10
+         "faces": [
+          [
+           0,
+           "smile"
+          ],
+          [
+           0.8587,
+           "sad_soft"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 0,
+           "pose": "pointUp",
+           "lead": 0.35,
+           "dur": 99,
+           "parts": [
+            "rightShoulder"
+           ]
+          },
+          {
+           "t": 1.677,
+           "pose": "wave",
+           "dur": 1.6,
+           "parts": [
+            "rightShoulder"
+           ]
+          }
+         ]
         },
         {
          "id": "kid0",
@@ -2646,30 +3000,6 @@
            true
           ]
          ]
-        },
-        {
-         "id": "kid2",
-         "at": "AG:heroStoa",
-         "bench": 4,
-         "poses": [
-          [
-           0,
-           "sit",
-           true
-          ]
-         ]
-        },
-        {
-         "id": "kid3",
-         "at": "AG:heroStoa",
-         "bench": 5,
-         "poses": [
-          [
-           0,
-           "sit",
-           true
-          ]
-         ]
         }
        ]
       }
@@ -2682,7 +3012,7 @@
        "KIDS"
       ],
       "angle": {
-       "yaw": -15,
+       "yaw": 15,
        "el": 8
       },
       "framing": null,
@@ -2701,6 +3031,13 @@
            0,
            "smile"
           ]
+         ],
+         "acts": [
+          {
+           "t": 1.677,
+           "pose": "nod",
+           "dur": 0.6
+          }
          ]
         },
         {
@@ -2756,10 +3093,9 @@
      }
     ],
     "assume": [
-     "HERO's empty seat in view 2 = hero not on the bench"
+     "the teacher's face and the hero's raised, waving hand share one profile frame; the empty seat in view 2"
     ],
     "miss": [
-     "HERO's raised hand ignored (seated pose only)",
      "the scroll (the teacher holds nothing)"
     ],
     "t1": 25.829,
@@ -2782,6 +3118,10 @@
      "t": 26.44,
      "local": 0.611
     },
+    "stress": [],
+    "punch": [
+     0.611
+    ],
     "notes": "lock rows 15 · loc: AG · sync: hate CHAMPIONS · markers: lookIntoLens · MUST SEE: r15: HERO shrugs to camera (the ONE look-into-lens of the episode)",
     "views": [
      {
@@ -2806,15 +3146,26 @@
          "poses": [
           [
            0,
-           "shrug"
+           "idle"
           ]
          ],
          "yawDeg": 0,
          "faces": [
           [
            0,
+           "neutral"
+          ],
+          [
+           0.4101,
            "smirk"
           ]
+         ],
+         "acts": [
+          {
+           "t": 0.611,
+           "pose": "shrug",
+           "dur": 1.3
+          }
          ]
         }
        ]
@@ -2843,6 +3194,10 @@
      "t": 28.04,
      "local": 0.721
     },
+    "stress": [],
+    "punch": [
+     0.721
+    ],
     "notes": "lock rows 16 · loc: AG · sync: won't STOP · MUST SEE: r16: Chariot-bus rolls straight past HERO at the stop; dust",
     "views": [
      {
@@ -2871,26 +3226,31 @@
          ],
          "pose": "idle",
          "yawDeg": 0,
+         "look": "chariot",
          "faces": [
           [
            0,
+           "neutral"
+          ],
+          [
+           0.4429,
            "sad_soft"
           ]
          ]
         }
        ],
        "chariot": {
-        "from": 1.4,
-        "to": 3
+        "from": 0,
+        "to": 3.2
        }
       }
      }
     ],
     "assume": [
-     "the chariot-bus rolls at its kit speed along the street"
+     "the chariot-bus drives through the frame past the hero; his head follows it; dust = the kit's own dust"
     ],
     "miss": [
-     "dust cloud timed to the pass (kit dust follows the chariot only)"
+     "a separate dust puff timed to the pass"
     ],
     "t1": 28.947,
     "dur": 1.628
@@ -2912,6 +3272,12 @@
      "t": 30.48,
      "local": 1.533
     },
+    "stress": [
+     1.533
+    ],
+    "punch": [
+     1.533
+    ],
     "notes": "lock rows 17 · loc: AG · sync: EVERYWHERE · MUST SEE: r17: PET peeks from under the stoa bench by HERO's feet (bomb-under-the-table)",
     "views": [
      {
@@ -2937,11 +3303,32 @@
          "id": "hero",
          "at": "AG:heroStoa",
          "pose": "idle",
-         "yawDeg": 90
+         "yawDeg": 90,
+         "acts": [
+          {
+           "t": 1.533,
+           "pose": "doubleTake",
+           "dur": 0.9,
+           "parts": [
+            "head"
+           ]
+          }
+         ]
         }
        ],
        "pet": {
-        "at": "AG:petBench",
+        "at": [
+         -17.3,
+         0,
+         -3.7
+        ],
+        "to": [
+         -17,
+         0,
+         -3.1
+        ],
+        "t0": 0.2,
+        "t1": 0.7,
         "yawDeg": 90,
         "eyes": [
          [
@@ -2954,10 +3341,10 @@
      }
     ],
     "assume": [
-     "no bench-peek animation: the pet sits beside his feet"
+     "the pet slides out from beside the bench to his feet"
     ],
     "miss": [
-     "the pet peeking out from UNDER the bench"
+     "peeking out from UNDER the bench (no hiding geometry)"
     ],
     "t1": 31.271,
     "dur": 2.324
@@ -2979,6 +3366,12 @@
      "t": 31.52,
      "local": 0.249
     },
+    "stress": [
+     0.249
+    ],
+    "punch": [
+     0.249
+    ],
     "notes": "lock rows 18,19 · loc: HO · sync: PILLOW; WATCHING me · MUST SEE: r18: HO bedroom, night: PET coiled on HERO's pillow, blinks (decal swap) / r19: HERO in bed, sheet pulled up, eyes on the snake",
     "views": [
      {
@@ -3011,11 +3404,11 @@
           "open"
          ],
          [
-          0.7,
+          0.5126,
           "closed"
          ],
          [
-          0.85,
+          0.6527,
           "open"
          ]
         ]
@@ -3031,7 +3424,7 @@
        "PET"
       ],
       "angle": {
-       "yaw": 30,
+       "yaw": 300,
        "el": 12
       },
       "framing": null,
@@ -3051,7 +3444,29 @@
            true
           ]
          ],
-         "yawDeg": 270
+         "yawDeg": 270,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0,
+           "shock"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 0.249,
+           "pose": "gaspHands",
+           "dur": 1.6
+          },
+          {
+           "t": 0.249,
+           "pose": "back",
+           "dur": 1.2
+          }
+         ]
         }
        ],
        "pet": {
@@ -3072,7 +3487,7 @@
      }
     ],
     "assume": [
-     "hero sits up in bed (no lying pose); the pet's blink = eye decal swap"
+     "hero sits up in bed (no lying pose) and gasps hands to the face"
     ],
     "miss": [
      "the sheet pulled up; lying in bed"
@@ -3097,6 +3512,12 @@
      "t": 34.22,
      "local": 0.807
     },
+    "stress": [
+     0.807
+    ],
+    "punch": [
+     0.807
+    ],
     "notes": "lock rows 20 · loc: HO · sync: MAE · MUST SEE: r20: MAE enters, sits cross-legged on the floor facing him (introduce her warmly, sky blue)",
     "views": [
      {
@@ -3134,7 +3555,13 @@
            true
           ]
          ],
-         "look": "hero"
+         "look": "hero",
+         "faces": [
+          [
+           0,
+           "smile"
+          ]
+         ]
         },
         {
          "id": "hero",
@@ -3146,17 +3573,34 @@
            true
           ]
          ],
-         "yawDeg": 270
+         "yawDeg": 270,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.4031,
+           "smile"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 0.807,
+           "pose": "nod",
+           "dur": 0.5
+          }
+         ]
         }
        ]
       }
      }
     ],
     "assume": [
-     "cross-legged = the R6 sit pose"
+     "cross-legged = the R6 sit pose; profile two-shot, both faces"
     ],
     "miss": [
-     "cross-legged sitting (R6 sit only)"
+     "true cross-legged sitting"
     ],
     "t1": 35.415,
     "dur": 2.002
@@ -3178,21 +3622,23 @@
      "t": 37.64,
      "local": 2.225
     },
+    "stress": [],
+    "punch": [
+     2.225
+    ],
     "notes": "lock rows 21,22 · loc: HO · sync: Mae blinks FIRST; you win AGAIN · MUST SEE: r21: Two-shot profile stare-off; MAE blinks / r22: MAE smiling (call 1)",
     "views": [
      {
       "from": 0,
       "type": "CLOSE",
       "subjects": [
-       "MAE",
-       "HERO"
+       "MAE-FACE"
       ],
       "angle": {
-       "yaw": 0,
+       "yaw": 62,
        "el": 3
       },
       "framing": {
-       "part": "head",
        "fill": 0.8
       },
       "move": "push",
@@ -3212,16 +3658,108 @@
           ]
          ],
          "yawDeg": 90,
-         "blinkAt": 2.225,
+         "blinkAt": 1.825,
          "faces": [
           [
            0,
-           "neutral"
+           "determined"
           ],
           [
-           0.9,
+           0.4897,
            "smile"
           ]
+         ],
+         "acts": [
+          {
+           "t": 2.225,
+           "pose": "nod",
+           "dur": 0.6
+          }
+         ]
+        },
+        {
+         "id": "hero",
+         "at": "HO:heroBed",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 270
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "close on Mae: she blinks first, then smiles on \"again\""
+    ],
+    "miss": [],
+    "t1": 39.959,
+    "dur": 4.544
+   },
+   {
+    "id": "S17",
+    "n": 17,
+    "t0": 39.959,
+    "c0": 39.96,
+    "c1": 41.76,
+    "vo": "\"One day, I'll win,\" she jokes.",
+    "mood": "emotion",
+    "size": "close",
+    "move": "drift",
+    "loc": "HO",
+    "night": true,
+    "sync": {
+     "word": "jokes",
+     "t": 41.4,
+     "local": 1.441
+    },
+    "stress": [],
+    "punch": [
+     1.441
+    ],
+    "notes": "lock rows 23 · loc: HO · sync: she JOKES · MUST SEE: r23: MAE playfully pokes his beanie; he grins",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "HERO-FACE"
+      ],
+      "angle": {
+       "yaw": 250,
+       "el": 3
+      },
+      "framing": {
+       "fill": 0.8
+      },
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "mae",
+         "at": "HO:maeFloor",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 90,
+         "acts": [
+          {
+           "t": 1.441,
+           "pose": "point",
+           "dur": 1.4,
+           "root": false
+          }
          ]
         },
         {
@@ -3239,94 +3777,23 @@
           [
            0,
            "determined"
-          ]
-         ]
-        }
-       ]
-      }
-     }
-    ],
-    "assume": [],
-    "miss": [],
-    "t1": 39.959,
-    "dur": 4.544
-   },
-   {
-    "id": "S17",
-    "n": 17,
-    "t0": 39.959,
-    "c0": 39.96,
-    "c1": 41.76,
-    "vo": "\"One day, I'll win,\" she jokes.",
-    "mood": "emotion",
-    "size": "medium",
-    "move": "drift",
-    "loc": "HO",
-    "night": true,
-    "sync": {
-     "word": "jokes",
-     "t": 41.4,
-     "local": 1.441
-    },
-    "notes": "lock rows 23 · loc: HO · sync: she JOKES · MUST SEE: r23: MAE playfully pokes his beanie; he grins",
-    "views": [
-     {
-      "from": 0,
-      "type": "GROUP",
-      "subjects": [
-       "MAE",
-       "HERO"
-      ],
-      "angle": {
-       "yaw": 0,
-       "el": 8
-      },
-      "framing": null,
-      "move": "drift",
-      "cam": null,
-      "stage": {
-       "set": "HO",
-       "night": true,
-       "actors": [
-        {
-         "id": "mae",
-         "at": "HO:maeFloor",
-         "poses": [
-          [
-           0,
-           "sit",
-           true
           ],
           [
-           0.5,
-           "point",
-           true
-          ]
-         ],
-         "yawDeg": 90,
-         "faces": [
-          [
-           0,
-           "wink"
-          ]
-         ]
-        },
-        {
-         "id": "hero",
-         "at": "HO:heroBed",
-         "poses": [
-          [
-           0,
-           "sit",
-           true
-          ]
-         ],
-         "yawDeg": 270,
-         "faces": [
-          [
-           0,
+           0.6523,
            "grin"
           ]
+         ],
+         "acts": [
+          {
+           "t": 1.441,
+           "pose": "tilt",
+           "dur": 1
+          },
+          {
+           "t": 1.541,
+           "pose": "nod",
+           "dur": 0.5
+          }
          ]
         }
        ]
@@ -3334,7 +3801,7 @@
      }
     ],
     "assume": [
-     "the beanie poke = Mae's point pose toward him"
+     "close on the hero grinning at her joke; Mae's poking arm is out of frame"
     ],
     "miss": [
      "actual contact with the beanie"
@@ -3359,6 +3826,13 @@
      "t": 43.28,
      "local": 1.112
     },
+    "stress": [
+     3.112
+    ],
+    "punch": [
+     1.112,
+     3.112
+    ],
     "notes": "lock rows 24,25 · loc: HO · sync: THREE plates; FOURTH · markers: clue C2 (4th plate) · MUST SEE: r24: Dining table: MOM sets three plates / r25: MAE quietly sets a 4th plate at HERO's place; MOM doesn't look (clue 4, wide later)",
     "views": [
      {
@@ -3369,8 +3843,8 @@
        "TABLE"
       ],
       "angle": {
-       "yaw": 10,
-       "el": 18
+       "yaw": 100,
+       "el": 14
       },
       "framing": null,
       "move": "drift",
@@ -3382,30 +3856,61 @@
          "id": "mom",
          "at": "HO:mom",
          "pose": "idle",
-         "yawDeg": 90
+         "yawDeg": 90,
+         "acts": [
+          {
+           "t": 1.112,
+           "pose": "lift",
+           "dur": 1.2
+          }
+         ]
         }
        ],
-       "plates": [
-        0,
-        1,
-        2
+       "platesAt": [
+        [
+         0,
+         []
+        ],
+        [
+         0.2956,
+         [
+          0
+         ]
+        ],
+        [
+         0.5371,
+         [
+          0,
+          1
+         ]
+        ],
+        [
+         0.7304,
+         [
+          0,
+          1,
+          2
+         ]
+        ]
        ],
        "wallHide": true
       }
      },
      {
       "from": 0.55,
-      "type": "DRONE_WIDE",
+      "type": "GROUP",
       "subjects": [
-       "MOM",
-       "MAE",
+       "MAE-HAND",
        "TABLE"
       ],
       "angle": {
-       "yaw": 10,
-       "el": 26
+       "yaw": -135,
+       "el": 22
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.8,
+       "part": "all"
+      },
       "move": "drift",
       "cam": null,
       "stage": {
@@ -3415,29 +3920,49 @@
          "id": "mom",
          "at": "HO:mom",
          "pose": "idle",
-         "yawDeg": 90
+         "yawDeg": 20
         },
         {
          "id": "mae",
          "at": "HO:maeDining",
-         "pose": "idle"
+         "pose": "idle",
+         "acts": [
+          {
+           "t": 2.812,
+           "pose": "lift",
+           "dur": 1.2
+          }
+         ]
         }
        ],
-       "plates": [
-        0,
-        1,
-        2,
-        3
+       "platesAt": [
+        [
+         0,
+         [
+          0,
+          1,
+          2
+         ]
+        ],
+        [
+         0.6151,
+         [
+          0,
+          1,
+          2,
+          3
+         ]
+        ]
        ],
        "wallHide": true
       }
      }
     ],
     "assume": [
-     "\"sets plates\" = plates appear (3, then the 4th)"
+     "plates appear one by one (3), then Mae's hands set the 4th while Mom looks away"
     ],
     "miss": [
-     "the carrying / placing animation"
+     "a carrying animation (arms lift, plates pop in)"
     ],
     "t1": 45.932,
     "dur": 3.764
@@ -3459,13 +3984,17 @@
      "t": 47.56,
      "local": 1.628
     },
+    "stress": [],
+    "punch": [
+     1.628
+    ],
     "notes": "lock rows 26 · loc: HO · sync: always LOSE · MUST SEE: r26: HERO eating, puzzled look at MAE",
     "views": [
      {
       "from": 0,
       "type": "CLOSE",
       "subjects": [
-       "HERO"
+       "HERO-FACE"
       ],
       "angle": {
        "yaw": 150,
@@ -3491,7 +4020,23 @@
           [
            0,
            "thinking"
+          ],
+          [
+           0.68,
+           "sad_soft"
           ]
+         ],
+         "acts": [
+          {
+           "t": 1.628,
+           "pose": "thinker",
+           "dur": 2
+          },
+          {
+           "t": 1.628,
+           "pose": "turnL",
+           "dur": 1.2
+          }
          ]
         },
         {
@@ -3517,7 +4062,7 @@
      }
     ],
     "assume": [
-     "no eating animation; a puzzled face on the seated hero"
+     "no eating animation: a puzzled thinker pose and a glance toward Mae"
     ],
     "miss": [
      "eating"
@@ -3542,6 +4087,13 @@
      "t": 49.64,
      "local": 1.314
     },
+    "stress": [
+     2.074
+    ],
+    "punch": [
+     1.314,
+     2.074
+    ],
     "notes": "lock rows 27,28 · loc: HO · sync: MIRROR; ONE blink · MUST SEE: r27: HERO in the doorway; MAE in front of the bronze mirror / r28: MAE's reflection, eyes wide open; a candle beside her has burned low (time passed)",
     "views": [
      {
@@ -3565,7 +4117,27 @@
          "id": "hero",
          "at": "HO:heroDoor",
          "pose": "idle",
-         "yawDeg": 90
+         "yawDeg": 90,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.8516,
+           "shock"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 1.314,
+           "pose": "doubleTake",
+           "dur": 0.9,
+           "parts": [
+            "head"
+           ]
+          }
+         ]
         },
         {
          "id": "mae",
@@ -3626,7 +4198,7 @@
      }
     ],
     "assume": [
-     "the candle burns down over the shot (kit candleAt(t))"
+     "the candle burns down over the shot"
     ],
     "miss": [],
     "t1": 51.412,
@@ -3649,16 +4221,20 @@
      "t": 52.12,
      "local": 0.708
     },
+    "stress": [],
+    "punch": [
+     0.708
+    ],
     "notes": "lock rows 29,30 · loc: HO · sync: on PURPOSE; QUIT training · markers: taboo · MUST SEE: r29: HERO's face falls / r30: HERO turns his back on MAE's open door (taboo)",
     "views": [
      {
       "from": 0,
       "type": "CLOSE",
       "subjects": [
-       "HERO"
+       "HERO-FACE"
       ],
       "angle": {
-       "yaw": 10,
+       "yaw": 70,
        "el": 3
       },
       "framing": null,
@@ -3681,13 +4257,18 @@
           ]
          ],
          "yawDeg": 90,
+         "turn": [
+          0.55,
+          270,
+          0.3
+         ],
          "faces": [
           [
            0,
            "neutral"
           ],
           [
-           0.5,
+           0.28,
            "sad_soft"
           ]
          ]
@@ -3703,11 +4284,9 @@
      }
     ],
     "assume": [
-     "\"turns his back\" = he stays in the doorway (no turn animation)"
+     "his face falls, he slumps and turns his back"
     ],
-    "miss": [
-     "turning his back on the open door"
-    ],
+    "miss": [],
     "t1": 53.941,
     "dur": 2.529
    },
@@ -3728,6 +4307,10 @@
      "t": 54.96,
      "local": 1.019
     },
+    "stress": [],
+    "punch": [
+     1.019
+    ],
     "notes": "lock rows 31 · loc: HO · sync: nobody SAYS · MUST SEE: r31: Night: MAE alone sitting on the floor facing an empty bed spot",
     "views": [
      {
@@ -3737,7 +4320,7 @@
        "MAE"
       ],
       "angle": {
-       "yaw": 0,
+       "yaw": 55,
        "el": 8
       },
       "framing": {
@@ -3764,8 +4347,24 @@
          "faces": [
           [
            0,
+           "neutral"
+          ],
+          [
+           0.3976,
            "sad_soft"
           ]
+         ],
+         "acts": [
+          {
+           "t": 1.019,
+           "pose": "slump",
+           "dur": 2,
+           "parts": [
+            "head",
+            "leftShoulder",
+            "rightShoulder"
+           ]
+          }
          ]
         }
        ]
@@ -3796,44 +4395,126 @@
      "t": 57.72,
      "local": 1.216
     },
+    "stress": [
+     2.244
+    ],
+    "punch": [
+     1.216,
+     2.244
+    ],
     "notes": "lock rows 32,33 · loc: TH · sync: FILLS the theater; MAE · MUST SEE: r32: Present-day Blink Day: packed theatre, warm sun / r33: ZEUS pulls the scroll, reads; crowd turns to MAE in the tiers",
     "views": [
      {
       "from": 0,
-      "type": "DRONE_WIDE",
+      "type": "GROUP",
       "subjects": [
-       "CROWD",
-       "MEDUSA"
+       "CROWD"
       ],
       "angle": {
-       "yaw": 0,
-       "el": 22
+       "yaw": 180,
+       "el": 14
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.95,
+       "part": "all"
+      },
       "move": "push",
-      "cam": null,
+      "cam": {
+       "pos": [
+        3,
+        6.5,
+        -11.5
+       ],
+       "target": [
+        0,
+        17,
+        28
+       ],
+       "fov": 62,
+       "end": {
+        "pos": [
+         0,
+         8,
+         -12.5
+        ],
+        "target": [
+         0,
+         16,
+         28
+        ],
+        "fov": 56
+       }
+      },
       "stage": {
        "set": "TH",
        "actors": [
         {
          "id": "medusa",
-         "at": "TH:medusa",
-         "yawDeg": 0
+         "at": [
+          22,
+          3,
+          -18
+         ],
+         "mult": 1.6,
+         "yawDeg": -60
         },
         {
          "id": "zeus",
-         "at": "TH:zeus",
-         "pose": "idle"
+         "at": [
+          -5,
+          3,
+          -10.5
+         ],
+         "yawDeg": 180,
+         "pose": "idle",
+         "mult": 0.9,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.438,
+           "grin"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 1.216,
+           "pose": "pointUp",
+           "dur": 1.2,
+           "parts": [
+            "rightShoulder"
+           ]
+          }
+         ]
         }
-       ]
+       ],
+       "props": [
+        {
+         "id": "jar",
+         "at": [
+          -8,
+          3,
+          -10.5
+         ],
+         "stand": true
+        }
+       ],
+       "crowd": {
+        "turn": {
+         "t": 1.216,
+         "to": "AISLE:3:9"
+        }
+       }
       }
      }
     ],
     "assume": [
-     "Zeus reading the scroll = idle (no scroll prop)"
+     "the packed tiers seen from the stage; on \"Mae!\" every head turns to her seat in the aisle"
     ],
     "miss": [
-     "the crowd turning toward Mae"
+     "Zeus pulling the scroll (no scroll prop)"
     ],
     "t1": 59.28,
     "dur": 2.776
@@ -3855,20 +4536,26 @@
      "t": 60.4,
      "local": 1.12
     },
+    "stress": [],
+    "punch": [
+     1.12
+    ],
     "notes": "lock rows 34,35 · loc: TH · sync: down to MEDUSA; the LAST step · MUST SEE: r34: MAE walks down the aisle stairs toward the stage / r35: TOP-DOWN on the round marble sundial: shadow on line 2 → creeping (clock)",
     "views": [
      {
       "from": 0,
-      "type": "DRONE_WIDE",
+      "type": "GROUP",
       "subjects": [
-       "MAE",
-       "MEDUSA"
+       "MAE"
       ],
       "angle": {
-       "yaw": 0,
-       "el": 16
+       "yaw": 180,
+       "el": 12
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.55,
+       "part": "all"
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -3880,8 +4567,13 @@
        "actors": [
         {
          "id": "medusa",
-         "at": "TH:medusa",
-         "yawDeg": 0
+         "at": [
+          -10,
+          3,
+          -19
+         ],
+         "mult": 1.6,
+         "yawDeg": 20
         },
         {
          "id": "mae",
@@ -3894,9 +4586,21 @@
            0,
            "walk"
           ]
+         ],
+         "yawDeg": 180,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.6137,
+           "sad_soft"
+          ]
          ]
         }
-       ]
+       ],
+       "crowd": {}
       }
      },
      {
@@ -3924,7 +4628,7 @@
      }
     ],
     "assume": [
-     "Mae walks the aisle then the dial is shown top-down"
+     "Mae walks the aisle toward the stage seen from the stage; then the dial top-down"
     ],
     "miss": [],
     "t1": 62.93,
@@ -3947,19 +4651,25 @@
      "t": 63.88,
      "local": 0.95
     },
+    "stress": [],
+    "punch": [
+     0.95
+    ],
     "notes": "lock rows 36 · loc: TH · sync: WATER · MUST SEE: r36: MAE's eyes watering vs MEDUSA's huge eyes (shot/reverse)",
     "views": [
      {
       "from": 0,
       "type": "CLOSE",
       "subjects": [
-       "MAE"
+       "MAE-FACE"
       ],
       "angle": {
-       "yaw": 0,
+       "yaw": 190,
        "el": 3
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.8
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -3967,7 +4677,12 @@
        "actors": [
         {
          "id": "medusa",
-         "at": "TH:medusa",
+         "at": [
+          0,
+          3,
+          -20.5
+         ],
+         "mult": 1.6,
          "yawDeg": 0
         },
         {
@@ -3982,20 +4697,76 @@
          "faces": [
           [
            0,
+           "sad_soft"
+          ],
+          [
+           1,
            "cry"
           ]
+         ],
+         "acts": [
+          {
+           "t": 0.95,
+           "pose": "nod",
+           "dur": 0.4
+          }
          ]
         }
-       ]
+       ],
+       "crowd": {}
+      }
+     },
+     {
+      "from": 0.55,
+      "type": "CLOSE",
+      "subjects": [
+       "MEDUSA-FACE"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": -2
+      },
+      "framing": {
+       "fill": 0.8,
+       "part": "all"
+      },
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": [
+          0,
+          3,
+          -15.2
+         ],
+         "mult": 1.6,
+         "yawDeg": 0,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 0.95,
+           "pose": "lean",
+           "dur": 1
+          }
+         ]
+        }
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "Mae stands in the orchestra facing the stage; the reverse on Medusa's eyes is not cut"
+     "shot / reverse: Mae's watering eyes, then Medusa's huge eyes"
     ],
-    "miss": [
-     "reverse shot on Medusa's huge eyes"
-    ],
+    "miss": [],
     "t1": 64.367,
     "dur": 1.437
    },
@@ -4016,19 +4787,68 @@
      "t": 64.44,
      "local": 0.073
     },
+    "stress": [],
+    "punch": [
+     0.073
+    ],
     "notes": "lock rows 37,38 · loc: TH · sync: YELL; Nobody TURNS · MUST SEE: r37: HERO on his feet in the tiers, shouting / r38: Wide: the crowd all faces forward, nobody turns to him",
     "views": [
      {
       "from": 0,
       "type": "CLOSE",
       "subjects": [
-       "HERO"
+       "HERO-FACE"
       ],
       "angle": {
        "yaw": 150,
        "el": 3
       },
       "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "AISLE:3:9",
+         "yawDeg": 180,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "shock"
+          ],
+          [
+           0.0668,
+           "yell"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 0,
+           "pose": "fistPump",
+           "dur": 1.2
+          }
+         ]
+        }
+       ],
+       "crowd": {}
+      }
+     },
+     {
+      "from": 0.55,
+      "type": "DRONE_WIDE",
+      "subjects": [
+       "CROWD"
+      ],
+      "angle": {
+       "yaw": 180,
+       "el": 16
+      },
+      "framing": {
+       "fill": 0.95
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -4046,16 +4866,15 @@
           ]
          ]
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "shouting = fistPump + yell face; the crowd-wide second image (nobody turns) is merged into shot 27/28 staging"
+     "he yells on his feet; then the whole crowd faces forward, nobody turns"
     ],
-    "miss": [
-     "the wide of the crowd all facing forward (second lock row)"
-    ],
+    "miss": [],
     "t1": 66.353,
     "dur": 1.986
    },
@@ -4076,17 +4895,24 @@
      "t": 66.68,
      "local": 0.327
     },
+    "stress": [
+     1.727
+    ],
+    "punch": [
+     0.327,
+     1.727
+    ],
     "notes": "lock rows 39,40 · loc: TH · sync: MOM'S sleeve; THROUGH me · MUST SEE: r39: HERO grabs MOM's sleeve (hand on cloth, she doesn't move) / r40: MOM's eyes on the stage, looking straight past him",
     "views": [
      {
       "from": 0,
-      "type": "DETAIL",
+      "type": "GROUP",
       "subjects": [
-       "HERO-HAND",
-       "MOM"
+       "HERO",
+       "MOM-FACE"
       ],
       "angle": {
-       "yaw": 150,
+       "yaw": 165,
        "el": 4
       },
       "framing": {
@@ -4099,9 +4925,28 @@
        "actors": [
         {
          "id": "hero",
-         "at": "AISLE:3:9",
-         "yawDeg": 180,
-         "pose": "point"
+         "at": "AISLE:3:12",
+         "look": "mom",
+         "poses": [
+          [
+           0,
+           "idle"
+          ],
+          [
+           0.2,
+           "point"
+          ]
+         ],
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.1345,
+           "shock"
+          ]
+         ]
         },
         {
          "id": "mom",
@@ -4115,12 +4960,13 @@
          ],
          "yawDeg": 180
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "grabbing the sleeve = reaching toward her; Mom looks at the stage"
+     "his arm reaches for her sleeve; her eyes stay on the stage past him"
     ],
     "miss": [
      "hand on cloth contact"
@@ -4145,19 +4991,25 @@
      "t": 69.28,
      "local": 0.495
     },
+    "stress": [],
+    "punch": [
+     0.495
+    ],
     "notes": "lock rows 41,42 · loc: TH · sync: looks UP; ONLY at me · MUST SEE: r41: MAE on stage looks up at the tiers / r42: Over-MAE shot: HERO alone readable among the crowd",
     "views": [
      {
       "from": 0,
       "type": "CLOSE",
       "subjects": [
-       "MAE"
+       "MAE-FACE"
       ],
       "angle": {
-       "yaw": 0,
-       "el": 3
+       "yaw": 10,
+       "el": 6
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.8
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -4170,6 +5022,70 @@
           0,
           -10
          ],
+         "yawDeg": 0,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "sad_soft"
+          ],
+          [
+           0.4992,
+           "warm"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 0,
+           "pose": "headUp",
+           "deg": 22,
+           "dur": 1.8
+          }
+         ]
+        }
+       ],
+       "crowd": {}
+      }
+     },
+     {
+      "from": 0.5,
+      "type": "GROUP",
+      "subjects": [
+       "MAE",
+       "HERO"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 10
+      },
+      "framing": {
+       "fill": 0.8,
+       "part": "all"
+      },
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "mae",
+         "at": [
+          0,
+          0,
+          -10
+         ],
+         "yawDeg": 0,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "warm"
+          ]
+         ]
+        },
+        {
+         "id": "hero",
+         "at": "AISLE:3:2",
          "yawDeg": 180,
          "pose": "idle",
          "faces": [
@@ -4179,16 +5095,15 @@
           ]
          ]
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "Mae looks up toward the tiers (face + head level); over-the-shoulder on Hero not cut"
+     "Mae looks up (head up + warm face) at the tiers, then the hero readable on the aisle past her"
     ],
-    "miss": [
-     "over-Mae shot with HERO readable in the crowd"
-    ],
+    "miss": [],
     "t1": 70.768,
     "dur": 1.983
    },
@@ -4209,33 +5124,60 @@
      "t": 72.28,
      "local": 1.512
     },
+    "stress": [],
+    "punch": [
+     1.512
+    ],
     "notes": "lock rows 43,44 · loc: TH · sync: THIS stage; red BEANIE · markers: twist · silence 0.7 s before · MUST SEE: r43: SILENCE 0.7 s before. Flashback (frame 0 replayed WIDER, desaturated): same staging, years ago / r44: HERO-KID's beanie, close",
     "views": [
      {
       "from": 0,
       "type": "DRONE_WIDE",
       "subjects": [
-       "MEDUSA",
        "HERO-KID"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 16
-      },
+      "angle": null,
       "framing": null,
       "move": "push",
-      "cam": null,
+      "cam": {
+       "pos": [
+        -17,
+        24,
+        17
+       ],
+       "target": [
+        0,
+        8.5,
+        -15.4
+       ],
+       "fov": 56,
+       "end": {
+        "pos": [
+         -12,
+         20,
+         8
+        ],
+        "target": [
+         0,
+         8,
+         -15.4
+        ],
+        "fov": 50
+       }
+      },
       "stage": {
        "set": "TH",
        "actors": [
         {
          "id": "medusa",
          "at": [
-          -3.5,
+          -4,
           3,
-          -15.2
+          -17.5
          ],
-         "yawDeg": 90
+         "mult": 1.6,
+         "yawDeg": 90,
+         "sway": 0.5
         },
         {
          "id": "heroKid",
@@ -4244,18 +5186,24 @@
           3,
           -15.2
          ],
-         "yawDeg": -90
+         "yawDeg": -90,
+         "faces": [
+          [
+           0,
+           "determined"
+          ]
+         ]
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "flashback = the frame-0 staging wider; the desaturated grade is NOT applied (no per-shot grades)"
+     "flashback = frame 0 replayed wider; no per-shot desaturation (LESSONS 6); the 0.7 s silence is in the audio"
     ],
     "miss": [
-     "desaturated flashback grade",
-     "0.7 s silence is a picture hold, not audio"
+     "desaturated flashback grade"
     ],
     "t1": 74.289,
     "dur": 3.521
@@ -4277,6 +5225,12 @@
      "t": 74.32,
      "local": 0.031
     },
+    "stress": [
+     0.031
+    ],
+    "punch": [
+     0.031
+    ],
     "notes": "lock rows 45,46 · loc: TH · sync: BLINKED; FORGOT him · MUST SEE: r45: HERO-KID blinks (frame 2 shown again, now explained) / r46: The crowd's eyes slide off the kid; he stands alone on the stage",
     "views": [
      {
@@ -4286,7 +5240,7 @@
        "HERO-KID"
       ],
       "angle": {
-       "yaw": -40,
+       "yaw": -62,
        "el": 3
       },
       "framing": null,
@@ -4298,11 +5252,13 @@
         {
          "id": "medusa",
          "at": [
-          -3.5,
+          -4,
           3,
           -15.2
          ],
-         "yawDeg": 90
+         "mult": 1.6,
+         "yawDeg": 90,
+         "sway": 0.5
         },
         {
          "id": "heroKid",
@@ -4312,18 +5268,73 @@
           -15.2
          ],
          "yawDeg": -90,
-         "blinkAt": 0.031
+         "blinkAt": 0.031,
+         "faces": [
+          [
+           0,
+           "determined"
+          ],
+          [
+           0.1958,
+           "sad_soft"
+          ]
+         ]
         }
-       ]
+       ],
+       "crowd": {}
+      }
+     },
+     {
+      "from": 0.5,
+      "type": "DRONE_WIDE",
+      "subjects": [
+       "CROWD"
+      ],
+      "angle": {
+       "yaw": 180,
+       "el": 14
+      },
+      "framing": {
+       "fill": 0.95
+      },
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "heroKid",
+         "at": [
+          0,
+          3,
+          -14.8
+         ],
+         "yawDeg": 90,
+         "faces": [
+          [
+           0,
+           "sad_soft"
+          ]
+         ]
+        }
+       ],
+       "crowd": {
+        "turn": {
+         "t": 0.031,
+         "to": [
+          60,
+          0,
+          20
+         ]
+        }
+       }
       }
      }
     ],
     "assume": [
-     "the crowd looking away is not staged"
+     "he blinks; the crowd's heads turn away from him"
     ],
-    "miss": [
-     "crowd eyes sliding off the kid"
-    ],
+    "miss": [],
     "t1": 76.649,
     "dur": 2.36
    },
@@ -4344,6 +5355,10 @@
      "t": 77.88,
      "local": 1.231
     },
+    "stress": [],
+    "punch": [
+     1.231
+    ],
     "notes": "lock rows 47,48 · loc: TH · sync: HANDS over her eyes; you WON · markers: clue C1 paid wide · MUST SEE: r47: MAE-KID in the crowd with her hands over her eyes (clue 1 paid wide) / r48: MAE-KID hugs HERO-KID at the stage edge, smiling through tears",
     "views": [
      {
@@ -4351,11 +5366,11 @@
       "type": "GROUP",
       "subjects": [
        "MAE-KID",
-       "CROWD"
+       "HERO-KID"
       ],
       "angle": {
-       "yaw": 0,
-       "el": 8
+       "yaw": 160,
+       "el": 10
       },
       "framing": null,
       "move": "drift",
@@ -4365,19 +5380,44 @@
        "actors": [
         {
          "id": "maeKid",
-         "at": [
-          4,
-          0,
-          6
-         ],
+         "at": "SEAT:2:19",
          "yawDeg": 180,
-         "pose": "facepalm"
+         "poses": [
+          [
+           0,
+           "idle"
+          ],
+          [
+           0.4129,
+           "facepalm"
+          ]
+         ],
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.4129,
+           "sleepy"
+          ]
+         ]
+        },
+        {
+         "id": "heroKid",
+         "at": [
+          0,
+          3,
+          -14.8
+         ],
+         "yawDeg": 90
         }
-       ]
+       ],
+       "crowd": {}
       }
      },
      {
-      "from": 0.5,
+      "from": 0.55,
       "type": "GROUP",
       "subjects": [
        "MAE-KID",
@@ -4396,38 +5436,63 @@
         {
          "id": "maeKid",
          "at": [
-          -0.6,
+          -0.9,
           3,
           -14
          ],
-         "yawDeg": 0,
-         "pose": "idle",
+         "yawDeg": 90,
+         "poses": [
+          [
+           0,
+           "idle"
+          ]
+         ],
          "faces": [
           [
            0,
            "smile"
           ]
+         ],
+         "acts": [
+          {
+           "t": 1.231,
+           "pose": "lift",
+           "dur": 1.5
+          }
          ]
         },
         {
          "id": "heroKid",
          "at": [
-          0.6,
+          0.9,
           3,
           -14
          ],
-         "yawDeg": 180
+         "yawDeg": 270,
+         "faces": [
+          [
+           0,
+           "smile"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 1.231,
+           "pose": "lift",
+           "dur": 1.5
+          }
+         ]
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "hands over her eyes = facepalm pose; the hug = the two kids side by side"
+     "Mae-kid's hands over her eyes (facepalm), then the two kids reach for each other (arms forward)"
     ],
     "miss": [
-     "hands exactly over her eyes",
-     "the hug"
+     "a true two-body hug"
     ],
     "t1": 80.749,
     "dur": 4.1
@@ -4449,19 +5514,25 @@
      "t": 82.04,
      "local": 1.291
     },
+    "stress": [],
+    "punch": [
+     1.291
+    ],
     "notes": "lock rows 49 · loc: HO · sync: LOOK at me · MUST SEE: r49: Back to the bedroom stare-off montage (call 1 shot reused) — now we see MAE is the only one who looks at him",
     "views": [
      {
       "from": 0,
       "type": "CLOSE",
       "subjects": [
-       "MAE"
+       "MAE-FACE"
       ],
       "angle": {
-       "yaw": 0,
+       "yaw": 70,
        "el": 3
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.8
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -4483,7 +5554,18 @@
           [
            0,
            "smile"
+          ],
+          [
+           0.6325,
+           "warm"
           ]
+         ],
+         "acts": [
+          {
+           "t": 1.291,
+           "pose": "nod",
+           "dur": 0.6
+          }
          ]
         },
         {
@@ -4503,7 +5585,7 @@
      }
     ],
     "assume": [
-     "the stare-off montage = shot 16's staging reused (call 1)"
+     "call-back: close on Mae in the bedroom"
     ],
     "miss": [],
     "t1": 82.79,
@@ -4526,19 +5608,25 @@
      "t": 84.12,
      "local": 1.33
     },
+    "stress": [],
+    "punch": [
+     1.33
+    ],
     "notes": "lock rows 50,51 · loc: TH · sync: on PURPOSE; won't be ALONE · MUST SEE: r50: Present: MAE on stage closes her eyes deliberately / r51: MAE smiling sadly up at HERO",
     "views": [
      {
       "from": 0,
       "type": "CLOSE",
       "subjects": [
-       "MAE"
+       "MAE-FACE"
       ],
       "angle": {
-       "yaw": 0,
+       "yaw": 200,
        "el": 3
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.8
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -4546,7 +5634,12 @@
        "actors": [
         {
          "id": "medusa",
-         "at": "TH:medusa",
+         "at": [
+          0,
+          3,
+          -20.5
+         ],
+         "mult": 1.6,
          "yawDeg": 0
         },
         {
@@ -4561,20 +5654,32 @@
          "faces": [
           [
            0,
+           "warm"
+          ],
+          [
+           0.3427,
            "sleepy"
           ],
           [
-           0.55,
+           0.6777,
            "warm"
           ]
+         ],
+         "acts": [
+          {
+           "t": 1.33,
+           "pose": "nod",
+           "dur": 0.6
+          }
          ]
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "eyes closed on purpose = the sleepy face, then a smile"
+     "eyes closed on purpose = the sleepy face, then a warm smile"
     ],
     "miss": [],
     "t1": 86.671,
@@ -4597,6 +5702,13 @@
      "t": 87.32,
      "local": 0.649
     },
+    "stress": [
+     1.729
+    ],
+    "punch": [
+     0.649,
+     1.729
+    ],
     "notes": "lock rows 52,53 · loc: TH · sync: LOOKING at me; SEE me · MUST SEE: r52: MEDUSA's eyes have turned from MAE to the tiers — to HERO / r53: Eyeline match: HERO realizing",
     "views": [
      {
@@ -4621,24 +5733,82 @@
         {
          "id": "medusa",
          "at": "TH:medusa",
-         "yawDeg": 0
+         "mult": 1.6,
+         "yawDeg": -35,
+         "turn": [
+          0.1,
+          0,
+          0.25
+         ],
+         "faces": [
+          [
+           0,
+           "neutral"
+          ]
+         ]
         },
+        {
+         "id": "mae",
+         "at": [
+          0,
+          0,
+          -10
+         ],
+         "yawDeg": 180,
+         "pose": "idle"
+        }
+       ],
+       "crowd": {}
+      }
+     },
+     {
+      "from": 0.6,
+      "type": "CLOSE",
+      "subjects": [
+       "HERO-FACE"
+      ],
+      "angle": {
+       "yaw": 160,
+       "el": 3
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
         {
          "id": "hero",
          "at": "AISLE:3:9",
          "yawDeg": 180,
-         "pose": "idle"
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.25,
+           "shock"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 1.729,
+           "pose": "back",
+           "dur": 1
+          }
+         ]
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "Medusa faces the tiers (yaw 0); camera on her HEAD box, not her body"
+     "her eyes turn from Mae to the tiers (head turn), then the hero realising (eyeline cut)"
     ],
-    "miss": [
-     "the eye-turn from Mae to the tiers; the hero eyeline-match cut"
-    ],
+    "miss": [],
     "t1": 89.141,
     "dur": 2.47
    },
@@ -4659,6 +5829,13 @@
      "t": 89.84,
      "local": 0.699
     },
+    "stress": [
+     1.739
+    ],
+    "punch": [
+     0.699,
+     1.739
+    ],
     "notes": "lock rows 54,55,56 · loc: TH · sync: STONE kids; CARVED; REMEMBERS us · markers: clue C3 paid · MUST SEE: r54: Statue row again / r55: Beanie statue (slot 6) close: it's HIM (clue paid) / r56: MEDUSA in front of her statues, quiet",
     "views": [
      {
@@ -4706,7 +5883,7 @@
       "type": "GROUP",
       "subjects": [
        "MEDUSA",
-       "STATUES"
+       "STATUES-R"
       ],
       "angle": {
        "yaw": 0,
@@ -4721,11 +5898,18 @@
         {
          "id": "medusa",
          "at": [
-          8,
+          12,
           3,
-          -19
+          -18.5
          ],
-         "yawDeg": 20
+         "mult": 1.6,
+         "yawDeg": 20,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ]
+         ]
         }
        ]
       }
@@ -4755,6 +5939,13 @@
      "t": 95.4,
      "local": 0.984
     },
+    "stress": [
+     2.264
+    ],
+    "punch": [
+     0.984,
+     2.264
+    ],
     "notes": "lock rows 57,58 · loc: TH · sync: never SPYING; COMPANY · MUST SEE: r57: PET slithers up to HERO's feet in the tiers / r58: HERO picks up PET; PET blinks at him",
     "views": [
      {
@@ -4780,46 +5971,71 @@
          "id": "hero",
          "at": "AISLE:3:9",
          "yawDeg": 180,
-         "pose": "idle"
+         "pose": "idle",
+         "look": [
+          0.4,
+          1.6,
+          20.2
+         ],
+         "acts": [
+          {
+           "t": 2.264,
+           "pose": "lift",
+           "dur": 1.4
+          }
+         ],
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.7514,
+           "warm"
+          ]
+         ]
         }
        ],
        "pet": {
         "at": [
-         0.4,
+         2.4,
          1.6,
-         20.2
+         21
         ],
         "to": [
          0,
          1.6,
-         17.4
+         17.8
         ],
         "t0": 0,
-        "t1": 1,
-        "yawDeg": 180,
+        "t1": 0.8,
+        "yawDeg": 200,
+        "lift": 0.8,
+        "lift0": 2.264,
         "eyes": [
          [
           0,
           "open"
          ],
          [
-          0.85,
+          1,
           "closed"
          ],
          [
-          0.95,
+          1,
           "open"
          ]
         ]
-       }
+       },
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "the pet is placed on the aisle (no slither animation); blink at the end"
+     "the pet slithers (wiggling) to his feet and rides up as he lifts it"
     ],
     "miss": [
-     "the slither path up the stairs; the hero picking it up"
+     "a real pick-up with the hand on the snake"
     ],
     "t1": 97.429,
     "dur": 3.013
@@ -4841,6 +6057,13 @@
      "t": 98.2,
      "local": 0.771
     },
+    "stress": [
+     2.491
+    ],
+    "punch": [
+     0.771,
+     2.491
+    ],
     "notes": "lock rows 59,60 · loc: TH · sync: onto the STAGE; TWICE · MUST SEE: r59: HERO walks down the aisle (nobody makes room; he steps over feet) / r60: HERO steps between MAE and MEDUSA",
     "views": [
      {
@@ -4851,7 +6074,7 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 22
+       "el": 20
       },
       "framing": null,
       "move": "push",
@@ -4875,6 +6098,7 @@
         {
          "id": "medusa",
          "at": "TH:medusa",
+         "mult": 1.6,
          "yawDeg": 0
         },
         {
@@ -4883,15 +6107,94 @@
          "pose": "idle",
          "yawDeg": -90
         }
-       ]
+       ],
+       "crowd": {}
+      }
+     },
+     {
+      "from": 0.5,
+      "type": "GROUP",
+      "subjects": [
+       "HERO",
+       "MAE",
+       "MEDUSA"
+      ],
+      "angle": {
+       "yaw": 80,
+       "el": 6
+      },
+      "framing": {
+       "fill": 0.85,
+       "part": "all"
+      },
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "hero",
+         "at": [
+          0,
+          3,
+          -11.5
+         ],
+         "yawDeg": 0,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "determined"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 2.491,
+           "pose": "nod",
+           "dur": 0.5
+          }
+         ]
+        },
+        {
+         "id": "medusa",
+         "at": [
+          0,
+          3,
+          -20
+         ],
+         "mult": 1.6,
+         "yawDeg": 0
+        },
+        {
+         "id": "mae",
+         "at": [
+          -3.4,
+          3,
+          -11.5
+         ],
+         "yawDeg": 0,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "sad_soft"
+          ],
+          [
+           0.5721,
+           "shock"
+          ]
+         ]
+        }
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "he walks the aisle toward the stage; stepping over feet is not staged"
+     "he walks the aisle, then (cut) steps in beside Mae in front of Medusa"
     ],
     "miss": [
-     "stepping over feet; stepping between Mae and Medusa"
+     "stepping over feet"
     ],
     "t1": 100.598,
     "dur": 3.169
@@ -4913,6 +6216,10 @@
      "t": 100.618,
      "local": 0.02
     },
+    "stress": [],
+    "punch": [
+     0.02
+    ],
     "notes": "lock rows 61,62 · loc: TH · sync: LOOK at Medusa; not SCARED · MUST SEE: r61: Over-shoulder: tiny HERO vs giant MEDUSA (scale) / r62: HERO's calm, soft face",
     "views": [
      {
@@ -4922,12 +6229,85 @@
        "HERO",
        "MEDUSA"
       ],
+      "angle": null,
+      "framing": null,
+      "move": "drift",
+      "cam": {
+       "pos": [
+        -2.2,
+        6.4,
+        -7.4
+       ],
+       "target": [
+        0.6,
+        15,
+        -17
+       ],
+       "fov": 58,
+       "end": {
+        "pos": [
+         -1.2,
+         6.2,
+         -8.4
+        ],
+        "target": [
+         0.2,
+         13.5,
+         -17
+        ],
+        "fov": 52
+       }
+      },
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": [
+          0,
+          3,
+          -20
+         ],
+         "mult": 1.6,
+         "yawDeg": 0,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ]
+         ]
+        },
+        {
+         "id": "hero",
+         "at": [
+          0,
+          3,
+          -11.5
+         ],
+         "yawDeg": 0,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "neutral"
+          ]
+         ]
+        }
+       ],
+       "crowd": {}
+      }
+     },
+     {
+      "from": 0.52,
+      "type": "CLOSE",
+      "subjects": [
+       "HERO-FACE"
+      ],
       "angle": {
-       "yaw": 75,
-       "el": 4
+       "yaw": 15,
+       "el": 3
       },
       "framing": {
-       "part": "all",
        "fill": 0.8
       },
       "move": "drift",
@@ -4937,7 +6317,12 @@
        "actors": [
         {
          "id": "medusa",
-         "at": "TH:medusa",
+         "at": [
+          0,
+          3,
+          -20
+         ],
+         "mult": 1.6,
          "yawDeg": 0
         },
         {
@@ -4945,27 +6330,30 @@
          "at": [
           0,
           3,
-          -9
+          -11.5
          ],
          "yawDeg": 180,
          "pose": "idle",
          "faces": [
           [
            0,
-           "neutral"
+           "warm"
+          ],
+          [
+           0,
+           "determined"
           ]
          ]
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "tiny hero vs Medusa = group frame from the side (over-the-shoulder not cut)"
+     "over-the-shoulder: hero's shoulder low in frame, Medusa towering; then his calm face"
     ],
-    "miss": [
-     "true over-the-shoulder composition"
-    ],
+    "miss": [],
     "t1": 102.5,
     "dur": 1.902
    },
@@ -4986,6 +6374,10 @@
      "t": 103.76,
      "local": 1.26
     },
+    "stress": [],
+    "punch": [
+     1.26
+    ],
     "notes": "lock rows 63 · loc: TH · sync: CENTURIES · MUST SEE: r63: MEDUSA's eyes soften (face swap: calm → moved)",
     "views": [
      {
@@ -5010,6 +6402,7 @@
         {
          "id": "medusa",
          "at": "TH:medusa",
+         "mult": 1.6,
          "yawDeg": 0,
          "faces": [
           [
@@ -5017,17 +6410,30 @@
            "neutral"
           ],
           [
-           0.5,
+           0.6032,
            "sad_soft"
           ]
+         ],
+         "acts": [
+          {
+           "t": 1.26,
+           "pose": "tilt",
+           "dur": 1.5
+          },
+          {
+           "t": 1.26,
+           "pose": "nod",
+           "dur": 0.5
+          }
          ]
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "face swap calm (neutral) -> moved (sad_soft) at mid-shot"
+     "face swap calm -> moved on \"centuries\", with a soft head tilt"
     ],
     "miss": [],
     "t1": 104.589,
@@ -5050,6 +6456,12 @@
      "t": 105.32,
      "local": 0.731
     },
+    "stress": [
+     0.731
+    ],
+    "punch": [
+     0.731
+    ],
     "notes": "lock rows 64,65 · loc: TH · sync: looks AWAY; That COUNTS · markers: twist image (biggest change) · MUST SEE: r64: MEDUSA turns her head away (the twist image; brightest change) / r65: The sundial shadow stops before the last line",
     "views": [
      {
@@ -5078,6 +6490,7 @@
         {
          "id": "medusa",
          "at": "TH:medusa",
+         "mult": 1.6,
          "yawDeg": 0,
          "faces": [
           [
@@ -5085,20 +6498,26 @@
            "sad_soft"
           ]
          ],
-         "turn": [
-          0.4,
-          90
+         "acts": [
+          {
+           "t": 0.731,
+           "pose": "headYaw",
+           "deg": 70,
+           "lead": 0.6,
+           "dur": 3
+          }
          ]
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "looking away = she turns her body 90 deg; the sundial stop is not a second image"
+     "she turns her head ~70 deg over 0.6 s, eyes off the hero"
     ],
     "miss": [
-     "the sundial shadow stopping before the last line (only 2 s on the dial in this shot is not shown)"
+     "the sundial shadow stopping (a second image)"
     ],
     "t1": 106.6,
     "dur": 2.011
@@ -5120,37 +6539,86 @@
      "t": 107.88,
      "local": 1.28
     },
+    "stress": [],
+    "punch": [
+     1.28
+    ],
     "notes": "lock rows 66 · loc: TH · sync: REMEMBERS · MUST SEE: r66: The statues' plinths are empty one by one; blinked-out kids appear in the tiers among families, hugs",
     "views": [
      {
       "from": 0,
-      "type": "DRONE_WIDE",
+      "type": "GROUP",
       "subjects": [
-       "CROWD",
-       "STATUES"
+       "STATUES-R"
       ],
       "angle": {
-       "yaw": 0,
-       "el": 24
+       "yaw": 15,
+       "el": 8
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.95,
+       "part": "all"
+      },
       "move": "push",
       "cam": null,
       "stage": {
        "set": "TH",
-       "actors": [
-        {
-         "id": "medusa",
-         "at": "TH:medusa",
-         "yawDeg": 0
+       "actors": [],
+       "statuesGone": {
+        "t0": 0.88,
+        "t1": 2.68
+       },
+       "crowd": {
+        "kids": {
+         "t": 1.28,
+         "dt": 1.3
+        },
+        "cheer": {
+         "t": 1.98
         }
-       ]
+       }
+      }
+     },
+     {
+      "from": 0.42,
+      "type": "GROUP",
+      "subjects": [
+       "CROWD-FRONT"
+      ],
+      "angle": {
+       "yaw": 180,
+       "el": 8
+      },
+      "framing": {
+       "fill": 0.95,
+       "part": "all"
+      },
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [],
+       "statuesGone": {
+        "t0": 0.88,
+        "t1": 2.68
+       },
+       "crowd": {
+        "kids": {
+         "t": 1.28,
+         "dt": 1.3
+        },
+        "cheer": {
+         "t": 1.98
+        }
+       }
       }
      }
     ],
-    "assume": [],
+    "assume": [
+     "the plinths empty one by one; kids pop back in among the families, who bounce and cheer"
+    ],
     "miss": [
-     "plinths emptying one by one; kids re-appearing in the tiers"
+     "families standing up (seated bake: they bounce instead)"
     ],
     "t1": 108.817,
     "dur": 2.217
@@ -5163,7 +6631,7 @@
     "c1": 110.44,
     "vo": "Mom turns around. She sees me.",
     "mood": "payoff",
-    "size": "medium",
+    "size": "close",
     "move": "drift",
     "loc": "TH",
     "night": false,
@@ -5172,19 +6640,28 @@
      "t": 109.04,
      "local": 0.223
     },
+    "stress": [
+     1.303
+    ],
+    "punch": [
+     0.223,
+     1.303
+    ],
     "notes": "lock rows 67,68 · loc: TH · sync: TURNS around; SEES me · markers: PAYOFF SHOT (brightest, held) · MUST SEE: r67: MOM turns in her seat / r68: MOM looks right at HERO, hand to mouth (PAYOFF: brightest, held)",
     "views": [
      {
       "from": 0,
-      "type": "GROUP",
+      "type": "CLOSE",
       "subjects": [
-       "MOM"
+       "MOM-FACE"
       ],
       "angle": {
-       "yaw": 150,
-       "el": 4
+       "yaw": 20,
+       "el": 3
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.8
+      },
       "move": "drift",
       "cam": null,
       "stage": {
@@ -5202,8 +6679,9 @@
          ],
          "yawDeg": 180,
          "turn": [
-          0.35,
-          0
+          0.15,
+          "hero",
+          0.3
          ],
          "faces": [
           [
@@ -5211,27 +6689,44 @@
            "neutral"
           ],
           [
-           0.5,
+           0.1374,
            "awe"
+          ],
+          [
+           0.8028,
+           "relief"
           ]
+         ],
+         "acts": [
+          {
+           "t": 1.303,
+           "pose": "gaspHands",
+           "dur": 99,
+           "lead": 0.3
+          }
          ]
         },
         {
          "id": "hero",
-         "at": "AISLE:3:9",
+         "at": "AISLE:3:17",
          "yawDeg": 180,
-         "pose": "idle"
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "warm"
+          ]
+         ]
         }
-       ]
+       ],
+       "crowd": {}
       }
      }
     ],
     "assume": [
-     "Mom turns around in her seat to face the aisle where the hero stands"
+     "Mom turns in her seat, looks straight at the hero, hands to her mouth (held)"
     ],
-    "miss": [
-     "hand to mouth"
-    ],
+    "miss": [],
     "t1": 110.44,
     "dur": 1.623
    },
@@ -5252,6 +6747,10 @@
      "t": 111.36,
      "local": 0.92
     },
+    "stress": [],
+    "punch": [
+     0.92
+    ],
     "notes": "lock rows 69,70 · loc: TH · sync: NOBODY loses; he's RIGHT · MUST SEE: r69: ZEUS, arms wide, triumphant / r70: MEDUSA, tiny smile, PET back in her hair (last laugh)",
     "views": [
      {
@@ -5261,7 +6760,7 @@
        "ZEUS"
       ],
       "angle": {
-       "yaw": 0,
+       "yaw": 20,
        "el": 6
       },
       "framing": null,
@@ -5276,26 +6775,44 @@
          "poses": [
           [
            0,
+           "idle"
+          ],
+          [
+           0.3471,
            "heroPose"
           ]
          ],
+         "yawDeg": 0,
          "faces": [
           [
            0,
            "grin"
           ]
+         ],
+         "acts": [
+          {
+           "t": 0.92,
+           "pose": "hop",
+           "dur": 0.5
+          }
          ]
         },
         {
          "id": "medusa",
          "at": [
-          4,
+          8,
           3,
-          -17
+          -19
          ],
-         "yawDeg": 0
+         "mult": 1.6,
+         "yawDeg": -20
         }
-       ]
+       ],
+       "crowd": {
+        "cheer": {
+         "t": 0
+        }
+       }
       }
      },
      {
@@ -5318,24 +6835,60 @@
         {
          "id": "medusa",
          "at": "TH:medusa",
+         "mult": 1.6,
          "yawDeg": 0,
          "faces": [
           [
            0,
            "smile"
+          ],
+          [
+           0,
+           "grin"
           ]
          ]
         }
-       ]
+       ],
+       "pet": {
+        "on": "medusa",
+        "off": [
+         0,
+         1.2,
+         0
+        ],
+        "at": [
+         0,
+         0,
+         0
+        ],
+        "yawDeg": 0,
+        "eyes": [
+         [
+          0,
+          "open"
+         ],
+         [
+          0,
+          "closed"
+         ],
+         [
+          0,
+          "open"
+         ]
+        ]
+       },
+       "crowd": {
+        "cheer": {
+         "t": 0
+        }
+       }
       }
      }
     ],
     "assume": [
-     "the pet in her hair = not staged (it stays a ground prop elsewhere)"
+     "Zeus arms wide, facing us; Medusa's tiny smile with the pet back on her head"
     ],
-    "miss": [
-     "the pet back in Medusa's hair"
-    ],
+    "miss": [],
     "t1": 114.589,
     "dur": 4.149
    },
@@ -5356,6 +6909,10 @@
      "t": 116,
      "local": 1.411
     },
+    "stress": [],
+    "punch": [
+     1.411
+    ],
     "notes": "lock rows 71,72 · loc: HO · sync: stares at ME; blink FIRST · MUST SEE: r71: HO bedroom night: stare-off two-shot, MOM's warm light in the doorway / r72: HERO blinks on purpose",
     "views": [
      {
@@ -5405,7 +6962,20 @@
           ]
          ],
          "yawDeg": 270,
-         "blinkAt": 2.311
+         "blinkAt": 2.311,
+         "faces": [
+          [
+           0,
+           "determined"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 2.311,
+           "pose": "nod",
+           "dur": 0.6
+          }
+         ]
         },
         {
          "id": "mom",
@@ -5423,7 +6993,7 @@
      }
     ],
     "assume": [
-     "Mom's warm light in the doorway = Mom standing there (no extra light)"
+     "profile two-shot; Mom stands in the doorway"
     ],
     "miss": [
      "a warm doorway light"
@@ -5439,7 +7009,7 @@
     "c1": 120.09,
     "vo": "\"You win again,\" I tell her.",
     "mood": "payoff",
-    "size": "medium",
+    "size": "close",
     "move": "drift",
     "loc": "HO",
     "night": true,
@@ -5448,22 +7018,24 @@
      "t": 119.04,
      "local": 0.338
     },
+    "stress": [],
+    "punch": [
+     0.338
+    ],
     "notes": "lock rows 73 · loc: HO · sync: you win AGAIN · markers: loopClose · final two-shot · MUST SEE: r73: FINAL: two-shot MAE + HERO, MAE's surprised laugh (close two-shot, never a pull-back); video ends 0.85 s after \"again\"",
     "views": [
      {
       "from": 0,
       "type": "CLOSE",
       "subjects": [
-       "MAE",
-       "HERO"
+       "MAE-FACE"
       ],
       "angle": {
-       "yaw": 0,
+       "yaw": 62,
        "el": 3
       },
       "framing": {
-       "part": "head",
-       "fill": 0.85
+       "fill": 0.8
       },
       "move": "drift",
       "cam": null,
@@ -5488,10 +7060,63 @@
            "neutral"
           ],
           [
-           0.65,
+           0.0339,
            "laugh"
           ]
+         ],
+         "acts": [
+          {
+           "t": 0.038,
+           "pose": "tilt",
+           "dur": 1
+          }
          ]
+        },
+        {
+         "id": "hero",
+         "at": "HO:heroBed",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 270
+        }
+       ]
+      }
+     },
+     {
+      "from": 0.5,
+      "type": "CLOSE",
+      "subjects": [
+       "HERO-FACE"
+      ],
+      "angle": {
+       "yaw": 250,
+       "el": 3
+      },
+      "framing": {
+       "fill": 0.8
+      },
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "mae",
+         "at": "HO:maeFloor",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 90
         },
         {
          "id": "hero",
@@ -5508,7 +7133,18 @@
           [
            0,
            "smile"
+          ],
+          [
+           0,
+           "grin"
           ]
+         ],
+         "acts": [
+          {
+           "t": 0.338,
+           "pose": "nod",
+           "dur": 0.6
+          }
          ]
         }
        ]
@@ -5516,7 +7152,7 @@
      }
     ],
     "assume": [
-     "final close two-shot; Mae's laugh = the laugh face"
+     "close on Mae's laugh, then close on the hero saying it (never a pull-back)"
     ],
     "miss": [],
     "t1": 120.944,

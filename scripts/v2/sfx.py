@@ -16,7 +16,8 @@ import argparse, json, os, subprocess, sys, wave
 import numpy as np
 
 SR = 48000
-NAMES = ['whoosh', 'pop', 'thud', 'rumble', 'riser', 'sparkle', 'crack', 'bell', 'splash', 'zap', 'squeak']   # tuft 4C: + squeak (a small toy squeak)
+NAMES = ['whoosh', 'pop', 'thud', 'rumble', 'riser', 'sparkle', 'crack', 'bell', 'splash', 'zap', 'squeak', 'hiss', 'tick', 'murmur', 'cheer']   # tuft 4C: + squeak; YWA-FIX-1: + hiss (snake), tick (blink), murmur (crowd bed), cheer (crowd)
+GAIN_DB = {'hiss': 4, 'tick': 6, 'murmur': 5, 'cheer': 4}   # reel ambience sits a little above the -30 dB default (still >= 10 dB under the voice)
 UNDER_VOICE_DB, VOICE_LUFS, PEAK_CAP_DB = 16, -14, -6
 POP_DELAY_CARD, RISER_LEAD, SILENCE_FRAMES = .55, 1.0, 8
 
@@ -71,6 +72,17 @@ def synth(name, seed=7, dur=None):
     if name == 'squeak':   # tuft 4C: a rubber-toy squeak: a fast up-down pitch chirp (1.1 → 2.3 → 1.6 kHz) with a nasal 2nd/3rd harmonic
         t = _t(.22); u = t / t[-1]; f = 1100 + 1200 * np.sin(np.pi * np.minimum(1, u * 1.4)) ** 2 + 500 * u; ph = 2 * np.pi * np.cumsum(f) / SR
         return _norm((np.sin(ph) + .45 * np.sin(2 * ph) + .2 * np.sin(3 * ph)) * _env(len(t), .04, .35) + .02 * _hp(r.standard_normal(len(t)), 3000) * np.exp(-t * 40))
+    if name == 'hiss':   # YWA-FIX-1: a snake hiss, band-limited noise with a slow swell and a fast flutter
+        t = _t(dur or 3.0); n = r.standard_normal(len(t)); x = _hp(_lp(n, 7500), 2400) * (.55 + .45 * np.sin(2 * np.pi * .7 * t + 1)) * (1 + .35 * np.sin(2 * np.pi * 11 * t)); return _norm(x * _env(len(t), .15, .3))
+    if name == 'tick':   # a soft wooden tick (the blink)
+        t = _t(.05); return _norm(np.sin(2 * np.pi * 1700 * t) * np.exp(-t * 160) + .4 * _hp(r.standard_normal(len(t)), 2500) * np.exp(-t * 300))
+    if name == 'murmur':   # a crowd murmur bed: low-passed noise, syllabic modulation
+        t = _t(dur or 6.0); n = r.standard_normal(len(t)); x = _lp(_hp(n, 180), 1400) * (.6 + .4 * np.sin(2 * np.pi * 3.7 * t) * np.sin(2 * np.pi * .9 * t + 2)); return _norm(x * _env(len(t), .2, .25))
+    if name == 'cheer':   # a crowd cheer: a swelling noise wash with a few high shouts
+        t = _t(dur or 2.6); n = r.standard_normal(len(t)); x = _lp(_hp(n, 300), 3200) * np.sin(np.pi * np.minimum(1, t / t[-1] * 1.15)) ** 1.2
+        for k in range(14):
+            s0 = int(r.uniform(0, .6 * len(t))); f = r.uniform(500, 1100); tt = t[:len(t) - s0][:int(.35 * SR)]; x[s0:s0 + len(tt)] += .5 * np.sin(2 * np.pi * f * tt * (1 + .3 * tt)) * np.exp(-tt * 9)
+        return _norm(x * _env(len(t), .08, .35))
     raise ValueError(f'unknown sfx {name}')
 
 
@@ -136,7 +148,8 @@ def place(spec, shots, fps=30):
         rev = shot_start(shots, beats['B7'][0], fps)
         if rev is not None:
             gap = SILENCE_FRAMES / fps; hits.append([max(0.0, rev - RISER_LEAD), 'riser', f'reversal {beats["B7"][0]}', RISER_LEAD - gap]); silence.append([round(rev - gap, 4), round(rev, 4)])
-    for k in spec.get('sfxCues') or []: hits.append([float(k[0]), k[1], 'sfxCues'])
+    for k in spec.get('sfxCues') or []: hits.append([float(k[0]), k[1], 'sfxCues', *([float(k[2])] if len(k) > 2 else [])])
+    for w in spec.get('sfxSilence') or []: silence.append([float(w[0]), float(w[1])])
     hits = [[round(h[0], 4), *h[1:]] for h in sorted(hits, key=lambda h: h[0])]
     for h in hits:
         if h[1] not in NAMES: raise ValueError(f'unknown sfx {h[1]} at {h[0]}')
@@ -155,7 +168,7 @@ def render_track(placed, duration, fps=30, assets='assets/sfx'):
     for h in placed['hits']:
         t, name = h[0], h[1]; dur = h[3] if len(h) > 3 else None
         k = (name, dur)
-        if k not in cache: cache[k] = level(load(name, assets, dur))
+        if k not in cache: cache[k] = level(load(name, assets, dur), VOICE_LUFS - UNDER_VOICE_DB + GAIN_DB.get(name, 0))
         x = cache[k]; s = int(t * SR); e = min(len(out), s + len(x))
         if s < len(out): out[s:e] += x[:e - s]
     for t0, t1 in placed['silence']: out[int(t0 * SR):int(t1 * SR)] = 0
