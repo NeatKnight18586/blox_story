@@ -17,7 +17,8 @@ docs/CAMERA.md: the Gneef camera standard (pace mixed by beat, every cut moves, 
 ## Process (owner decision 2026-12-16, LESSONS 0)
 ONE production line for every episode: script → voice → BRIEF.md → brief2spec (new kits are opt-in presets inside it) → v2:plan → WHOLE low-res reel → owner writes ONE fix list → ONE fix round → final. Owner approves twice (reel, final). No new kit or test sheet before the reel exists. ≤ 45 shots. Farm 20 shards; the session opens its own sheet before reporting.
 
-## Where we are (2026-12-16)
-- FIX ROUND DONE (run 49686376817, branch claude/gallant-ptolemy-j8rs30, not merged): rope line, hand props, acting verbs, troupe rows, low deck cameras, real-t ocean, exposure trim, seam fix. HARD GATES PASS (6830/6830, black 0, clearance min 0.48, joint gap 0, seams max 1.86). Soft flags 103 -> 35 (28/45 shots).
-- Seen on sheet+mp4, still weak: HANDS #22 #36 #45 frame cloth/torso, no knot or rope end visible; LA #16 #19 #28 #34 #41 show a mast figurehead, no crew, luma 0.24-0.30; luma still <0.38 on 14 shots (trim capped); arms-out hero poses #3 #11 #20 #37; faces unseen on #3 #12 #37 (SISTER 0.00); #24 #25 #40 no preset.
-- Owner: watch review/sea-rope/animatic.mp4, sheet reel-sheet.png, notes reel.txt. No more fix rounds without a new owner list.
+## Where we are (2026-12-16, CAMERA.md round)
+- Branch claude/gallant-ptolemy-j8rs30 (not merged), main merged in (CAMERA.md present). Kit (opt-in `camera: gneef`): engine/camrecipe.js (cuts on stressed words, punch-ins, push-in/out, dutch, tilt/pan cap), fg layer, light pass, low face SETCAMS (HOOK SIS HR HC RAILX FOG3 RT DECKW HANDF). BRIEF = 45 setups / 101 cuts / avg 1.13 s.
+- Farm run 49719358763: HARD GATE FAIL (cut S29c3, RT punch 32 %, clearance 0.22 < 0.3); black 0, joint gap 0, seams max 2.30. Faces measured in 46/82 people-cuts (56 %; the metric reads "y" on #21/#45, which show no face). 14 cuts below luma .38.
+- SEEN: the foreground rope / lantern renders as a huge sharp tan stick / block over ~40 % of the cuts (the DOF does not blur near layers): turn `fg` off or make it small + blurred. HANDF #21 (inside the coat), #35 and #45 (torso) still miss the face. SIS works (sister's face reads in 3/11/13/31/37). Hook shows hero + rope, but no tentacle/arm and the fleet is barely visible.
+- Next: owner fix list on review/sea-rope/reel-sheet.png + animatic.mp4 + reel.txt (per cut). No second run without the owner.

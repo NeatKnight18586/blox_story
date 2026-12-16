@@ -101,3 +101,10 @@ Reel run 49595208676: PASS, 45 shots, s/frame 4.66, exposure 1.26 (luma .488), s
 
 ## 2026-12-16 fix round notes
 See NEXT.md Where we are; presets in parts/sealine.js, engine/seapresets.js, scripts/v2/reel2spec.js.
+
+
+## 2026-12-16 CAMERA.md round (sea-rope reel re-shoot)
+- Merged origin/main (CAMERA.md, LESSONS 0); conflicts: LESSONS = main; LIBRARY/roblox.json/log = union; NEXT = main + branch "Where we are".
+- Kit: engine/camrecipe.js + tests/v2/camrecipe.test.js; world.js CAMMOD (opt-in lens push / roll / bloomK); seawire SEA.camMod; reel2spec gneef cuts; searope-reel per-cut poses, fg layer, light pass, per-cut stats; join per-cut reel.txt.
+- BRIEF 45 setups / 101 cuts (calm 33 @1.61 s, story 48 @1.02 s, action 20 @0.59 s). Run 49719358763: hard FAIL S29c3 clearance 0.22; fg layer unusable as rendered (sharp, huge); HANDF framing misses faces on 21/35/45.
+- Could not preview locally: the deck needs the Roblox cast cache + renders/cache/ships|ocean (farm only).
