@@ -3,7 +3,8 @@
   python3 scripts/v2/reel-collect.py --frames <dir> --spec <episode.json> --every 2 --sheet <sheet.png> --report <gaps.json> [--long 1600] [--cols 9]
 1. every frame index k the shards did not deliver is filled with a flat mid-grey card (so ffmpeg sees one unbroken sequence) and LISTED
    (per shot) in the report: a grey stretch in the reel = a shard / page failure, never hidden;
-2. the contact sheet: ONE frame per shot (the shot's middle frame), in shot order, long side <= --long px, no labels."""
+2. the contact sheet: ONE frame per shot (the shot's middle frame), in shot order, long side <= --long px, no labels.
+   --split N (opt-in, REEL 2): the shots spread over N sheets in order (<sheet>.png, <sheet>-2.png, ...), each <= --long px."""
 import argparse, json, math, os, shutil
 from PIL import Image
 
@@ -15,7 +16,7 @@ def layout(spec, fps):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('--frames', required=True); p.add_argument('--spec', required=True); p.add_argument('--every', type=int, default=1)
-    p.add_argument('--sheet', required=True); p.add_argument('--report', required=True); p.add_argument('--long', type=int, default=1600); p.add_argument('--cols', type=int, default=9); o = p.parse_args()
+    p.add_argument('--sheet', required=True); p.add_argument('--report', required=True); p.add_argument('--long', type=int, default=1600); p.add_argument('--cols', type=int, default=9); p.add_argument('--split', type=int, default=1); o = p.parse_args()
     spec = json.load(open(o.spec)); fps = spec.get('fps', 30); shots = layout(spec, fps); total = shots[-1][1] + shots[-1][2]
     n = math.ceil(total / o.every); name = lambda k: os.path.join(o.frames, f'frame-{k:05d}.png')
     have = [k for k in range(n) if os.path.exists(name(k))]
@@ -26,13 +27,17 @@ if __name__ == '__main__':
         if not os.path.exists(name(k)):
             f = k * o.every; sid = next(s for s, a, d in shots if a <= f < a + d) if f < total else shots[-1][0]
             missing.setdefault(sid, []).append(f); shutil.copyfile(grey, name(k))
-    cols = o.cols; rows = math.ceil(len(shots) / cols); cw = o.long // cols; ch = round(cw * H / W)
+    cols = o.cols; per = math.ceil(len(shots) / o.split); rows = math.ceil(per / cols); cw = o.long // cols; ch = round(cw * H / W)
     if ch * rows > o.long: ch = o.long // rows; cw = round(ch * W / H)
-    sheet = Image.new('RGB', (cw * cols, ch * rows), (20, 20, 20)); cells = []
-    for i, (sid, a, d) in enumerate(shots):
-        k = (a + d // 2) // o.every; im = Image.open(name(k)).convert('RGB').resize((cw, ch), Image.LANCZOS)
-        sheet.paste(im, ((i % cols) * cw, (i // cols) * ch)); cells.append({'shot': sid, 'frame': k * o.every, 'grey': sid in missing})
-    sheet.save(o.sheet)
+    cells = []; sheets = []
+    for j in range(o.split):
+        part = list(enumerate(shots))[j * per:(j + 1) * per]
+        if not part: break
+        sheet = Image.new('RGB', (cw * cols, ch * math.ceil(len(part) / cols)), (20, 20, 20)); fn = o.sheet if j == 0 else o.sheet[:-4] + f'-{j + 1}.png'
+        for q, (i, (sid, a, d)) in enumerate(part):
+            k = (a + d // 2) // o.every; im = Image.open(name(k)).convert('RGB').resize((cw, ch), Image.LANCZOS)
+            sheet.paste(im, ((q % cols) * cw, (q // cols) * ch)); cells.append({'shot': sid, 'frame': k * o.every, 'grey': sid in missing, 'sheet': j + 1})
+        sheet.save(fn); sheets.append({'file': fn, 'size': sheet.size})
     rep = {'frames': n, 'delivered': len(have), 'filledGrey': n - len(have), 'missingByShot': {s: {'frames': len(v), 'first': v[0], 'last': v[-1]} for s, v in missing.items()},
-           'sheet': {'file': o.sheet, 'size': sheet.size, 'cells': cells}}
+           'sheet': {'file': o.sheet, 'size': sheets[0]['size'], 'cells': cells, 'sheets': sheets}}
     json.dump(rep, open(o.report, 'w'), indent=1); print(json.dumps({k: rep[k] for k in ('frames', 'delivered', 'filledGrey')}), 'grey shots:', ' '.join(missing) or 'none')

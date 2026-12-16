@@ -105,7 +105,8 @@ export function framingTarget(cam, eyes, face, headH, aspect, place = null) {
 
 // ---- foreground layer (shot `fg`): one element near the lens on the non-subject third, fixed in the world at the shot's first
 //      camera (so it parallaxes as the camera moves). → {kind, position (world), scale, cameraSpace: [x, y, z]}
-export const FG = {lantern: {z: 2.8, yn: .55, xn: .95, s: .32}, post: {z: 2.1, yn: 0, xn: .7, s: 1}, leaves: {z: 1.3, yn: .68, xn: .6, s: .8}, crowd: {z: 2.3, yn: -.6, xn: .58, s: 1}};
+export const FG = {lantern: {z: 2.8, yn: .55, xn: .95, s: .32}, post: {z: 2.1, yn: 0, xn: .7, s: 1}, leaves: {z: 1.3, yn: .68, xn: .6, s: .8}, crowd: {z: 2.3, yn: -.6, xn: .58, s: 1},
+  rope: {z: 1.7, yn: -.62, xn: .2, s: 1}, rail: {z: 1.9, yn: -.7, xn: .15, s: 1}};   // REEL 2 (opt-in kinds): across the bottom of the frame
 export function fgPlace(kind, cam, subjectNdcX = 0, aspect = 9 / 16) {
   const g = FG[kind]; if (!g) throw Error('unknown fg ' + kind);
   const sx = subjectNdcX > .02 ? -1 : 1, ty = Math.tan(cam.fov * D / 2), tx = ty * aspect, x = sx * g.xn * tx * g.z, y = g.yn * ty * g.z;

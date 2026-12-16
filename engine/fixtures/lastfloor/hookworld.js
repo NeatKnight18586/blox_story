@@ -849,6 +849,12 @@ window.__hookworld = {ready: true, errors, info, renderStrip, hp: HP ? HPV : nul
 // REEL 1 (opt-in &ep=<segment spec>): the episode driver over these tiles (engine/fixtures/lastfloor/ep.js): window.__episode for render.js / plan.js
 if (Q.has('ep')) { try { const {installEpisode} = await import('./ep.js'); await installEpisode({T, renderer, camera, scene, TILES, have, errors, defaultU: id => HPV[id]?.syncU,
   prep: (w, h) => { renderer.setSize(w, h, false); camera.aspect = w / h; hero.root.visible = true; if (stalk) stalk.group.visible = true; },
-  draw: (w, h, r) => { cloudPrepass(w, h); post.render(scene, camera, {w, h, exposure: EXPO, dofK: 0, focus: r.focus ?? 50, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true}); },
-  clearance, kcloud, visibility, boxOf, actors: () => ({hero, kids: SETSR?.kids ?? {}})}); } catch (e) { errors.push('ep: ' + e.message); document.title = 'error'; } }
+  draw: (w, h, r, p = null) => { cloudPrepass(w, h); post.render(scene, camera, {w, h, exposure: EXPO * (p?.trim ?? 1), ...(p?.cc ? {cc: p.cc} : {}), dofK: p?.dofK ?? 0, focus: p?.focus ?? r.focus ?? 50, bloom: p?.bloom ?? .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true}); },   // p (REEL 2 post 'cine', opt-in): the same lookv3 post with the episode's DOF by size + focus + bloom
+  clearance, kcloud, visibility, boxOf, actors: () => ({hero, kids: SETSR?.kids ?? {}}),
+  // REEL 2 (opt-in, spec.camera 'gneef'): the locked cast built here by the same strict path as the cast sheet (engine/cast5.js), the Roots town's centre, the camera-collision occluders
+  castActor: async role => { const {buildCastActor} = await import('../../cast5.js'), {mapsReady} = await import('./sets.js'), castF = await fetchJson('cast/lastfloor.json'), R = {crest: 'CREST', mom: 'MOM', dad: 'DAD', goldkid: 'GOLDKID', new13: 'NEW13'}[role];
+    const e0 = castF.roles[R]?.variants?.a; if (!e0) throw new Error('cast role missing: ' + role); const r = await buildCastActor(T, base, e0, {name: 'cast-' + role, loadItem, strict: !DEV, pack: FPK});
+    r.a.root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); r.a.root.visible = false; scene.add(r.a.root); const errs = []; await mapsReady([r.a], errs); if (errs.length) throw new Error(errs.join('; ')); return r.a; },
+  townCenter: () => { const t = towns.find(q => q?.prop?.visible) ?? towns[0]; return t ? boxOf(t.prop).getCenter(new T.Vector3()) : null; },
+  occluders: () => rayObjs().filter(o => !/^fg-|^prop-|^fx-/.test(o.name) && !/^fg-|^prop-/.test(o.parent?.name ?? ''))}); } catch (e) { errors.push('ep: ' + e.message); document.title = 'error'; } }
 if (DEV) window.__hwdbg = {T, scene, stalk, meadow, mud, towns, camera, SUN, probe: src => eval(src)};   // ?dev only: probe = the page's own functions for staging searches (never on the farm)

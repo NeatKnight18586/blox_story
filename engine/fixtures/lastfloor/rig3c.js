@@ -56,7 +56,9 @@ const sunAz = () => Math.atan2(SUN.dir.x, SUN.dir.z) / D;   // the sun's compass
 
 
 // ---- the meadow ground (CC0 slot lastfloor_meadow + grass clumps + wildflowers) + the house stand-ins at the Roots + the v3 TANGLE stalk (soft cloud tiers)
-const ground = await mapsOf('lastfloor_meadow'), bark = await mapsOf(STALK.bark.slot), leatherM = await mapsOf('giant_leather');
+const DEVSTAND = new URLSearchParams(location.search).has('dev');   // local smoke only: flat stand-in maps when the CC0 slots are absent (never on the farm)
+const flatMaps = hex => { const c = document.createElement('canvas'); c.width = c.height = 4; const x = c.getContext('2d'); x.fillStyle = hex; x.fillRect(0, 0, 4, 4); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return {albedo: t, ao: null, normal: null, rough: null}; };
+const ground = await mapsOf('lastfloor_meadow'), bark = (await mapsOf(STALK.bark.slot)) ?? (DEVSTAND ? flatMaps('#6b5a3a') : null), leatherM = (await mapsOf('giant_leather')) ?? (DEVSTAND ? flatMaps('#6a4426') : null);
 let meadow = null; if (ground) { meadow = createMeadow(T, {maps: ground}); scene.add(meadow.group); info.meadow = meadow.report; }
 const arm = await fetchJson('parts/kraken-arm.json');
 const barkT = bark ? {map: bark.albedo, normalMap: bark.normal, roughnessMap: bark.rough} : null;
@@ -132,7 +134,12 @@ const TILES = {};
 const dirAz = deg => new T.Vector3(Math.sin(deg * D), 0, Math.cos(deg * D));
 const still = () => ({yaw: 0, pitch: 0});   // no head motion: the springs show only breath + wind
 const TAKE = (new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('take')) || 'B';   // the locked body (RIG-3 decision: B; RIG-3b's tiles still used A). dev only: ?take=A
-const giantOpen = (turnT = null, motion = still) => { const yaw = sunAz() + 35; placeGiant(giantRoot().add(dirAz(sunAz() - 60).multiplyScalar(900)), yaw, 'rest', 'faceA', TAKE);
+// REEL 2 (opt-in &world=1): the giant IN HIS WORLD, the rig3 T11 staging on the top cloud (the Last Floor): hugging the stalk (hugWide), his lower body inside the
+// cloud, the camera never behind him; every head / strip tile below then frames him there (same bones, same cameras). Default (no &world): unchanged.
+const WORLD = new URLSearchParams(location.search).has('world'), WPOSE = {name: 'hugWide'};
+function worldSpot() { const tier = pose.tiers[pose.tiers.length - 1], gc = new T.Vector3(...tier.c), top = gc.y + STALK.softCloud.thick, Rt = radiusAt(stalk.spec, tier.s) * 1.12, H = GIANT.height;
+  return {gc, top, Rt, H, root: new T.Vector3(gc.x, top - .4 * H, gc.z - (Rt + .085 * H))}; }
+const giantOpen = (turnT = null, motion = still) => { const yaw = WORLD ? 0 : sunAz() + 35; if (WORLD) { const w = worldSpot(); info.worldIk = placeGiant(w.root, 0, WPOSE.name, 'faceA', TAKE); } else placeGiant(giantRoot().add(dirAz(sunAz() - 60).multiplyScalar(900)), yaw, 'rest', 'faceA', TAKE);
   const t = turnT ?? 2, m = motion(t); giant.turnHead(m.yaw); const sp = giant.springs ? giant.springs.at(t, motion) : null; giant.group.updateMatrixWorld(true); return {yaw, sp: sp ? {t, headYaw: +m.yaw.toFixed(2), tipSideDeg: sp.tipSideDeg, tipForeDeg: sp.tipForeDeg} : null}; };
 const eyeOf = () => W(giant.bone('eye.L')).add(W(giant.bone('eye.R'))).multiplyScalar(.5);
 const solidInfo = () => ({solid: giant.report?.v2?.solid ?? null, scar: giant.report?.v2?.scar ?? null});
@@ -177,6 +184,25 @@ const SWEEP = {before: -.75, mid: 0, after: .75}, KIDUP = -.55;   // her head ti
 const DEVQ = new URLSearchParams(location.search);
 if (DEVQ.has('dev')) TILES.X1 = {title: 'dev: giant front, lit', need: ['giant', 'stalk'], f: () => { setStalk(stalkStill({lean: 0})); setSun(); hero.root.visible = false; stalk.group.visible = false; const at = new T.Vector3(3000, 0, 0); placeGiant(at, +(DEVQ.get('yaw') ?? 0), DEVQ.get('pose') ?? 'rest', 'faceA', DEVQ.get('take') ?? 'A');
   const H = GIANT.height; look(at.clone().add(new T.Vector3(0, .5 * H, 1.8 * H)), at.clone().add(new T.Vector3(0, .5 * H, 0)), 42); return {subjects: [giant.group], min: .01, extra: {}, focus: 1.8 * H, after: () => { hero.root.visible = true; stalk.group.visible = true; }}; }};
+// REEL 2 world tiles (opt-in &world=1; ids G*): the face / 3/4 / profile / chest-up / head-turn on the hug, the reveal wide with the hero tiny on the deck,
+// the hand out of the cloud (openHand), the hands round the stalk. The sun beside / behind the lens as ever; never from behind (|angle| ≤ 90° from his front).
+if (WORLD) { const sideOf = () => (dirAz(sunAz()).x >= 0 ? 1 : -1), hide = () => { hero.root.visible = false; kid.root.visible = false; };
+  const wt = (title, fn, o = {}) => ({title, need: ['giant', 'stalk'].concat(o.hero ? ['hero'] : []), f: (u = 0) => { setStalk(stalkStill({lean: 0})); setSun(); hide(); WPOSE.name = o.pose ?? 'hugWide'; const g = giantOpen(o.t ?? null, o.motion ?? still); const r = fn(g, u); WPOSE.name = 'hugWide'; return r; }});
+  const headW = (ang, o = {}) => wt(`world: head ${ang}°`, () => { const {sp, cam, eye} = headCam(ang * sideOf(), o); return {subjects: [giant.group], min: .1, dressed: !!o.dressed, extra: {springs: sp, world: true}, focus: cam.distanceTo(eye)}; });
+  TILES.G1 = headW(55, {dist: 3.4, lift: -.2, aim: -.55, fov: 46, dressed: true}); TILES.G2 = headW(35, {dist: 3.8, lift: -.3, aim: -.7, fov: 46}); TILES.G4 = headW(85, {dist: 3.6, lift: -.2, aim: -.6, fov: 46});
+  TILES.G7 = wt('world: chest-up on the hug', () => { const w = worldSpot(), H = w.H, chest = W(giant.bone('spine03')), sd = sideOf(), cam = new T.Vector3(chest.x + sd * .62 * H, chest.y - .06 * H, chest.z + .18 * H), at = chest.clone().add(new T.Vector3(sd * .04 * H, .1 * H, .06 * H));
+    look(cam, at, 50); fitShadow(chest, H * .6); return {subjects: [giant.group], min: .1, dressed: true, fogGate: ['wrist.R', 'wrist.L'], extra: {world: true}, focus: cam.distanceTo(at)}; });
+  TILES.G37 = wt('world: the reveal, the hug on the stalk above the top cloud, the hero tiny on the deck', () => { const w = worldSpot(), H = w.H, chest = W(giant.bone('spine03')), sd = sideOf();
+    const cam = new T.Vector3(chest.x + sd * .95 * H, w.top + .3 * H, chest.z + .08 * H), at = new T.Vector3(chest.x + sd * .05 * H, w.top + .24 * H, chest.z + .08 * H), hp = cam.clone().lerp(at, .68);
+    hero.root.visible = true; heroAt(new T.Vector3(hp.x, w.top + .3, hp.z), Math.atan2(cam.x - hp.x, cam.z - hp.z) / D); look(cam, at, 55); fitShadow(chest, H * .8);
+    return {subjects: [giant.group], min: .08, clipBelow: w.top, whole: hero.root, fogGate: ['wrist.R', 'wrist.L'], dressed: true, extra: {world: true}, focus: cam.distanceTo(chest)}; }, {hero: true});
+  TILES.G20 = wt('world: a hand the size of a barn out of the cloud (openHand)', () => { const w = worldSpot(), H = w.H, hand = W(giant.bone('wrist.R')), sd = sideOf(), cam = new T.Vector3(hand.x + sd * .42 * H, w.top + .02 * H, hand.z + .3 * H), at = hand.clone().add(new T.Vector3(0, .04 * H, 0));
+    look(cam, at, 52); fitShadow(hand, H * .5); return {subjects: [giant.group], min: .06, fogGate: ['wrist.R'], extra: {world: true, pose: 'openHand'}, focus: cam.distanceTo(at)}; }, {pose: 'openHand'});
+  TILES.G39 = wt('world: the fingers round the stalk (the hug, close)', () => { const H = GIANT.height, wr = W(giant.bone('wrist.L')), sd = sideOf(), cam = wr.clone().add(new T.Vector3(sd * .2 * H, .05 * H, .12 * H)), at = wr.clone();
+    look(cam, at, 45); fitShadow(wr, H * .3); return {subjects: [giant.group], min: .06, fogGate: ['wrist.L'], extra: {world: true}, focus: cam.distanceTo(at)}; });
+  H6T.forEach((t, k) => { const id = 'G6' + 'abcdef'[k]; TILES[id] = wt(`world: head turn t=${t}s`, () => { const yaw = 0, F = giant.F, H = GIANT.height, fwd = dirAz(yaw), side = new T.Vector3(fwd.z, 0, -fwd.x), sd = sideOf();
+    const eye0 = W(giant.bone('neck01')).add(new T.Vector3(0, 2.2 * F, 0)), at = eye0.clone().add(new T.Vector3(0, -1.6 * F, 0)), d = fwd.clone().multiplyScalar(Math.cos(50 * D)).addScaledVector(side, sd * Math.sin(50 * D));
+    const cam = at.clone().addScaledVector(d, 9.5 * F).add(new T.Vector3(0, .4 * F, 0)); look(cam, at, 45); fitShadow(at, H * .3); return {subjects: [giant.group], min: .1, extra: {world: true}, focus: cam.distanceTo(at)}; }, {t, motion: TURN}); }); }
 // measures for the hook wide: the stalk's share of the frame width (widest row of its mask), the hero's height share
 function stalkWidthShare() { maskCount([stalk.stalk], false); let best = 0; for (let y = 0; y < MH; y++) { let x0 = -1, x1 = -1; for (let x = 0; x < MW; x++) if (lastMask[(y * MW + x) * 4] > 127) { if (x0 < 0) x0 = x; x1 = x; } if (x0 >= 0 && y > MH * .35 && y < MH * .75) best = Math.max(best, (x1 - x0 + 1) / MW); } return +best.toFixed(3); }
 function heroScreenH() { const b = heroBox(), a = new T.Vector3(b.min.x, b.min.y, b.min.z).project(camera), c = new T.Vector3(b.max.x, b.max.y, b.max.z).project(camera); return Math.abs(c.y - a.y) / 2; }
@@ -241,7 +267,7 @@ window.__rig3c = {ready: true, errors, info, tiles: Object.keys(TILES), titles: 
 // REEL 1 (opt-in &ep=<segment spec>): the episode driver over these tiles (engine/fixtures/lastfloor/ep.js): window.__episode for render.js / plan.js
 if (DEVQ.has('ep')) { try { const {installEpisode} = await import('./ep.js'); await installEpisode({T, renderer, camera, scene, TILES, have, errors, defaultU: () => undefined,
   prep: (w, h) => { renderer.setSize(w, h, false); camera.aspect = w / h; hero.root.visible = true; kid.root.visible = false; if (giant) { giant.group.visible = true; giant.shadowOnly(false); } if (stalk) stalk.group.visible = true; if (meadow) meadow.group.visible = true; },
-  draw: (w, h, r) => { if (stalk?.updateClouds) stalk.updateClouds(camera, SUN.dir); if (giant?.fog && giant.group.visible && !r.sil) fogPrepass(w, h); if (giant?.fog) giant.fog.mesh.visible = !!r.fogGate && !r.sil;
-    post.render(scene, camera, {w, h, exposure: EXPO, dofK: 0, focus: r.focus ?? 50, bloom: r.sil ? 0 : .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: r.sil ? 0 : LOOK5.vignette, fxaa: true}); },
+  draw: (w, h, r, p = null) => { if (stalk?.updateClouds) stalk.updateClouds(camera, SUN.dir); if (giant?.fog && giant.group.visible && !r.sil) fogPrepass(w, h); if (giant?.fog) giant.fog.mesh.visible = !!r.fogGate && !r.sil;
+    post.render(scene, camera, {w, h, exposure: EXPO * (p?.trim ?? 1), ...(p?.cc ? {cc: p.cc} : {}), dofK: p?.dofK ?? 0, focus: p?.focus ?? r.focus ?? 50, bloom: r.sil ? 0 : p?.bloom ?? .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: r.sil ? 0 : LOOK5.vignette, fxaa: true}); },   // p: REEL 2 post 'cine' (opt-in)
   clearance, kcloud: null, visibility, boxOf: o => new T.Box3().setFromObject(o), actors: () => ({hero, kids: {}})}); } catch (e) { errors.push('ep: ' + e.message); document.title = 'error'; } }
 if (DEVQ.has('dev')) window.__rig3cdbg = {giant, T, scene, stalk, meadow, kid, kidHead, camera, visibility, maskCount, setClip: y => { maskClip = y == null ? null : new T.Plane(new T.Vector3(0, 1, 0), -y); }};

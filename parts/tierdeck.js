@@ -89,12 +89,31 @@ function padGeometry(T, pad, lift, o) { const {rings, segs} = o, P = [], UV = []
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(UV, 2));
   g.setAttribute('rim', new T.Float32BufferAttribute(A, 1)); g.setIndex(I); g.computeVertexNormals(); return g; }
 // rim alpha × (shell: the noise map > threshold) through alphaHash (dithered, order-free, casts a matching soft shadow)
-function cloudMat(T, tint, {map = null, thr = 0} = {}) { const m = new T.MeshStandardMaterial({color: tint, roughness: 1, metalness: 0, alphaHash: true, side: T.DoubleSide});
+// grad (opt-in, REEL 2 CLOUDTONE): a vertical tone in the deck's own frame: `under` below y0 → the tint above y1 (a darker belly + a lit top read as
+// CLOUD, not snow), plus an optional emissive glow (the Gold tier's warm light). Without grad the material is exactly as before.
+function cloudMat(T, tint, {map = null, thr = 0, grad = null, rimAttr = true} = {}) { const m = new T.MeshStandardMaterial({color: tint, roughness: 1, metalness: 0, alphaHash: true, side: T.DoubleSide});
+  if (grad?.emissive) { m.emissive = new T.Color(grad.emissive); m.emissiveIntensity = grad.glow ?? .15; }
   m.onBeforeCompile = sh => { sh.uniforms.uNoise = {value: map}; sh.uniforms.uThr = {value: thr};
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float rim; varying float vRim; varying vec2 vPadUv;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvRim = rim; vPadUv = uv;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vRim; varying vec2 vPadUv; uniform sampler2D uNoise; uniform float uThr;')
-      .replace('#include <alphahash_fragment>', `diffuseColor.a *= vRim;\n${map ? 'diffuseColor.a *= smoothstep(uThr, uThr + 0.08, texture2D(uNoise, vPadUv).r);' : ''}\n#include <alphahash_fragment>`); };
-  m.customProgramCacheKey = () => 'tierdeck' + (map ? 'shell' : 'base'); return m; }
+    if (grad) { sh.uniforms.uUnder = {value: new T.Color(grad.under)}; sh.uniforms.uGy = {value: new T.Vector2(grad.y0, grad.y1)}; }
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\n${rimAttr ? 'attribute float rim;' : ''} varying float vRim; varying vec2 vPadUv;${grad ? ' varying float vGy;' : ''}`).replace('#include <uv_vertex>', `#include <uv_vertex>\nvRim = ${rimAttr ? 'rim' : '1.0'}; vPadUv = uv;`);
+    if (grad) sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvec4 gyP = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\ngyP = instanceMatrix * gyP;\n#endif\nvGy = gyP.y;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying float vRim; varying vec2 vPadUv; uniform sampler2D uNoise; uniform float uThr;${grad ? ' varying float vGy; uniform vec3 uUnder; uniform vec2 uGy;' : ''}`)
+      .replace('#include <alphahash_fragment>', `diffuseColor.a *= vRim;\n${map ? 'diffuseColor.a *= smoothstep(uThr, uThr + 0.08, texture2D(uNoise, vPadUv).r);' : ''}\n${grad ? 'diffuseColor.rgb = mix(uUnder, diffuseColor.rgb, smoothstep(uGy.x, uGy.y, vGy));' : ''}\n#include <alphahash_fragment>`); };
+  m.customProgramCacheKey = () => 'tierdeck' + (map ? 'shell' : 'base') + (grad ? 'grad' + (rimAttr ? '' : 'norim') : ''); return m; }
+
+// CLOUDTONE (REEL 2, opt-in; fix list 6 "the tiers read as CLOUD, not snow; light rises with rank"): per tier the lit top colour, the belly colour
+// (cool, darker: the underside in its own shade), the gradient band in the deck's frame (studs) and the Gold tier's warm glow. Off-white tops (never #fff),
+// a low value range on Mist, warm cream on Gold (docs/FIXROUND_RESEARCH.md: soft edges, darker underside, silver lining, low value range).
+export const CLOUDTONE = {
+  mist:  {top: '#c9d0d8', under: '#7d8796', y0: -22, y1: 1.5},
+  rain:  {top: '#d6dce2', under: '#8a93a0', y0: -22, y1: 1.5},
+  white: {top: '#f1efe9', under: '#a7adba', y0: -22, y1: 1.5},
+  gold:  {top: '#f7e6c4', under: '#b89a78', y0: -22, y1: 1.5, emissive: '#ffcf86', glow: .12},
+  last:  {top: '#fbe9c8', under: '#bfa07c', y0: -14, y1: 1.5, emissive: '#ffd59a', glow: .1},
+};
+// retone a built island in place (opt-in): every deckpad-* mesh of group g gets the CLOUDTONE material of its tier. Returns the number of meshes changed.
+export function toneDeck(T, g, tone) { let n = 0; g.traverse(o => { if (!o.isMesh || !/^deckpad-/.test(o.name)) return; const hasRim = !!o.geometry.getAttribute('rim');
+  const old = o.material; o.material = cloudMat(T, new T.Color(tone.top), {grad: tone, rimAttr: hasRim}); old?.dispose?.(); n++; }); return n; }
 export function createDeckPad(T, pad, {tint = '#ffffff', o = TIERDECK} = {}) { NOISE ??= fuzzNoise(T, o); const g = new T.Group(); g.name = 'deckpad-' + (pad.name ?? 'pad');
   const col = new T.Color(tint).lerp(new T.Color('#ffffff'), .75), base = new T.Mesh(padGeometry(T, pad, 0, o), cloudMat(T, col)); base.name = 'deckpad-cushion'; base.castShadow = true; base.receiveShadow = true; g.add(base);
   for (let k = 0; k < o.shells; k++) { const sh = new T.Mesh(padGeometry(T, pad, o.fuzz * (k + 1) / o.shells, o), cloudMat(T, col, {map: NOISE, thr: o.alpha[k]})); sh.name = 'deckpad-fuzz' + k; sh.castShadow = false; sh.receiveShadow = true; g.add(sh); }

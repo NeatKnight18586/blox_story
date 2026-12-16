@@ -191,13 +191,7 @@ export function createCineLook({renderer, scene, spec, aa = false}) {
   const fgMeshes = {}; let fgShot = null;
   function fgBuild(kind) {
     if (fgMeshes[kind]) return fgMeshes[kind];
-    const g = new T.Group(), dark = new T.MeshStandardMaterial({color: '#15171c', roughness: .8}), add = (geo, m, p) => { const x = new T.Mesh(geo, m); x.position.set(...p); g.add(x); return x; };
-    if (kind === 'lantern') { const sp = new T.Sprite(new T.SpriteMaterial({map: glowTex(), color: new T.Color(...FGGLOW.color).multiplyScalar(FGGLOW.i), transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, fog: false, toneMapped: false}));
-      sp.scale.set(FGGLOW.size, FGGLOW.size, 1); sp.name = 'fgGlow'; sp.renderOrder = 10; g.add(sp); }   // 1B fix: out-of-focus lantern = a pre-blurred soft glow (no hard edges, no bloom)
-    else if (kind === 'post') add(new T.BoxGeometry(.38, 9, .38), dark, [0, 0, 0]);
-    else if (kind === 'leaves') { const lm = new T.MeshStandardMaterial({color: '#1d2a1a', roughness: .9, side: T.DoubleSide}); for (let i = 0; i < 9; i++) { const l = add(new T.CircleGeometry(.32, 5), lm, [Math.sin(i * 2.4) * .7, Math.cos(i * 1.7) * .5, (i % 3) * .08]); l.rotation.set(i * .7, i * 1.3, i * .4); l.scale.set(1, 1.7, 1); } }
-    else if (kind === 'crowd') for (const [x, s] of [[-.6, 1], [.9, .92]]) { add(new T.BoxGeometry(2 * s, 2 * s, 1 * s), dark, [x, 0, 0]); add(new T.BoxGeometry(1.2 * s, 1.2 * s, 1.2 * s), dark, [x, 1.65 * s, 0]); add(new T.BoxGeometry(.9 * s, 2 * s, .9 * s), dark, [x - 1.5 * s, 0, 0]); }
-    g.traverse(o => { o.userData.live = true; o.castShadow = false; }); g.visible = false; scene.add(g); fgMeshes[kind] = g; return g; }
+    const g = buildFgElement(kind, glowTex); g.visible = false; scene.add(g); fgMeshes[kind] = g; return g; }
   function fg(shot, cam0, subjectNdcX) {
     for (const g of Object.values(fgMeshes)) g.visible = false;
     if (!shot.fg) return null; const g = fgBuild(shot.fg), p = fgPlace(shot.fg, cam0, subjectNdcX); g.visible = true; g.position.set(...p.position); g.scale.setScalar(p.scale); g.lookAt(...cam0.position); fgShot = {kind: shot.fg, ...p}; return fgShot; }
@@ -256,3 +250,19 @@ ${rb ? `  { vec3 hC = normalize(kdC + vC); outgoingLight += vec3(${ROBLOX.actor.
   }
   return {render, markGlow, blobsFor, fg, state, setGlow, glowCount: () => glowMats.size, project, moodEV, lightActors, aimActorLight, setActorLight, FOG: FG0, clear, roblox: rb, glowDebug: rb ? on => { U.uGlowDbg.value = on ? 1 : 0; } : null, clearFog: c => { if (rb && c) c.lerp(new T.Color().setRGB(...(moon ? ROBLOX.night.horizon : ROBLOX.sky.horizon)), ROBLOX.fogTint); else if (clear && c) c.lerp(new T.Color().setRGB(...CLEAR.sky), CLEAR.fogTint); }};
 }
+
+// the near-lens foreground element (shot.fg), shared by post 'cine' and the lastfloor REEL 2 driver (engine/fixtures/lastfloor/ep.js): one builder, one look.
+// rope / rail (REEL 2, opt-in kinds): a sagging rope / a plank rail across the bottom of the frame (camera space x = across, y = up, z toward the lens).
+export function buildFgElement(kind, glowTex = null) {
+  const g = new T.Group(), dark = new T.MeshStandardMaterial({color: '#15171c', roughness: .8}), add = (geo, m, p) => { const x = new T.Mesh(geo, m); x.position.set(...p); g.add(x); return x; };
+  if (kind === 'lantern') { const sp = new T.Sprite(new T.SpriteMaterial({map: glowTex?.(), color: new T.Color(...FGGLOW.color).multiplyScalar(FGGLOW.i), transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, fog: false, toneMapped: false}));
+    sp.scale.set(FGGLOW.size, FGGLOW.size, 1); sp.name = 'fgGlow'; sp.renderOrder = 10; g.add(sp); }   // 1B fix: out-of-focus lantern = a pre-blurred soft glow (no hard edges, no bloom)
+  else if (kind === 'post') add(new T.BoxGeometry(.38, 9, .38), dark, [0, 0, 0]);
+  else if (kind === 'leaves') { const lm = new T.MeshStandardMaterial({color: '#1d2a1a', roughness: .9, side: T.DoubleSide}); for (let i = 0; i < 9; i++) { const l = add(new T.CircleGeometry(.32, 5), lm, [Math.sin(i * 2.4) * .7, Math.cos(i * 1.7) * .5, (i % 3) * .08]); l.rotation.set(i * .7, i * 1.3, i * .4); l.scale.set(1, 1.7, 1); } }
+  else if (kind === 'crowd') for (const [x, s] of [[-.6, 1], [.9, .92]]) { add(new T.BoxGeometry(2 * s, 2 * s, 1 * s), dark, [x, 0, 0]); add(new T.BoxGeometry(1.2 * s, 1.2 * s, 1.2 * s), dark, [x, 1.65 * s, 0]); add(new T.BoxGeometry(.9 * s, 2 * s, .9 * s), dark, [x - 1.5 * s, 0, 0]); }
+  else if (kind === 'rope') { const rm = new T.MeshStandardMaterial({color: '#6b5636', roughness: .95}); const pts = []; for (let k = 0; k <= 12; k++) { const u = k / 12 - .5; pts.push(new T.Vector3(u * 4.2, -.35 * (1 - 4 * u * u), 0)); }
+    add(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 24, .07, 6), rm, [0, 0, 0]); add(new T.CylinderGeometry(.09, .09, 2.4, 6), rm, [-1.9, -1.1, 0]); }
+  else if (kind === 'rail') { const wm = new T.MeshStandardMaterial({color: '#5a4630', roughness: .9}); add(new T.BoxGeometry(4.4, .16, .14), wm, [0, 0, 0]); add(new T.BoxGeometry(.18, 2.2, .18), wm, [-1.4, -1.1, 0]); add(new T.BoxGeometry(.18, 2.2, .18), wm, [1.2, -1.1, 0]); }
+  g.traverse(o => { o.userData.live = true; o.castShadow = false; }); g.name = 'fg-' + kind; return g;
+}
+

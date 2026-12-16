@@ -7,7 +7,9 @@
  "labels": false,
  "hero": "hero",
  "synthetic": true,
- "note": "Written by scripts/v2/brief2spec.js (preset lastfloor, engine/presets/lastfloor.js) from stories/last-floor/BRIEF.md (45 shots). Edit the Brief, not this file.",
+ "camera": "gneef",
+ "post": "cine",
+ "note": "Written by scripts/v2/brief2spec.js (preset lastfloor, engine/presets/lastfloor.js) from stories/last-floor/BRIEF.md (109 shots). Edit the Brief, not this file.",
  "brief": {
   "title": "Beanstalk World… but I'm Scared of Heights 🌱 #shorts #roblox",
   "ruleLine": "\"In this town, how high you climb is who you are.\"",
@@ -17,7 +19,7 @@
   "lfBase",
   "lfHigh",
   "lfTiers",
-  "lfGiant"
+  "lfSky"
  ],
  "cast": {
   "hero": {
@@ -349,16 +351,52 @@
  ],
  "shots": [
   {
-   "id": "S01",
+   "id": "S01a",
+   "beat": "S01",
    "at": 0,
    "loc": "lfBase",
    "place": "ROOTS",
    "setup": "R1a",
-   "move": "static",
+   "setupKey": "R1a",
+   "move": "push",
    "mood": "awe",
    "size": "wide",
    "code": "DW",
    "subject": "hero",
+   "light": "roots",
+   "rows": [
+    1
+   ],
+   "syncs": [],
+   "vo": "In this town, how high you climb is who you are.",
+   "see": [
+    "row 1: WORM'S-EYE LADDER WIDE (v3): camera low at the grass near the stalk base, tilted steeply UP past the hero (big, lower foreground, looking up, face side readable), the stalk close, wide at the bottom and narrowing as it climbs out of the top of the frame, the cloud tiers overhead seen from BELOW as broken ceilings with sky gaps, the near stalk solid (no haze), haze only high up, W1 village small at the base"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0,
+    "roll": 11,
+    "fg": "leaves",
+    "height": "tile",
+    "size": "wide"
+   }
+  },
+  {
+   "id": "S01b",
+   "beat": "S01",
+   "at": 1.38,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a",
+   "move": "push",
+   "mood": "awe",
+   "size": "wide",
+   "code": "DW",
+   "subject": "hero",
+   "light": "roots",
    "rows": [
     1
    ],
@@ -371,19 +409,65 @@
    "vo": "In this town, how high you climb is who you are.",
    "see": [
     "row 1: WORM'S-EYE LADDER WIDE (v3): camera low at the grass near the stalk base, tilted steeply UP past the hero (big, lower foreground, looking up, face side readable), the stalk close, wide at the bottom and narrowing as it climbs out of the top of the frame, the cloud tiers overhead seen from BELOW as broken ceilings with sky gaps, the near stalk solid (no haze), haze only high up, W1 village small at the base"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0.15,
+    "roll": -9,
+    "fg": "leaves",
+    "height": "tile",
+    "size": "wide"
+   }
   },
   {
-   "id": "S02",
+   "id": "S02a",
+   "beat": "S02",
    "at": 2.985,
    "loc": "lfBase",
    "place": "STALK",
    "setup": "R2b",
-   "move": "tile",
+   "setupKey": "R2b",
+   "move": "push",
    "mood": "tension",
    "size": "close",
    "code": "CU",
    "subject": "hero",
+   "light": "roots",
+   "rows": [
+    2
+   ],
+   "syncs": [],
+   "vo": "I've never made it past the first leaf.",
+   "see": [
+    "row 2: the hero hugging the stalk on the first leaf, barely off the ground, eyes squeezed shut"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 13,
+    "fg": "leaves",
+    "height": "tile",
+    "size": "close"
+   }
+  },
+  {
+   "id": "S02b",
+   "beat": "S02",
+   "at": 4.27,
+   "loc": "lfBase",
+   "place": "STALK",
+   "setup": "R2b",
+   "setupKey": "R2b",
+   "move": "push",
+   "mood": "tension",
+   "size": "close",
+   "code": "CU",
+   "subject": "hero",
+   "light": "roots",
    "rows": [
     2
    ],
@@ -396,19 +480,32 @@
    "vo": "I've never made it past the first leaf.",
    "see": [
     "row 2: the hero hugging the stalk on the first leaf, barely off the ground, eyes squeezed shut"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": -10,
+    "fg": "leaves",
+    "height": "tile",
+    "size": "close"
+   }
   },
   {
    "id": "S03",
+   "beat": "S03",
    "at": 5.529,
    "loc": "lfHigh",
    "place": "STALK",
    "setup": "R3b",
-   "move": "tile",
+   "setupKey": "R3b",
+   "move": "push",
    "mood": "awe",
    "size": "wide",
    "code": "DW",
    "subject": "stalk",
+   "light": "roots",
    "rows": [
     3
    ],
@@ -421,21 +518,150 @@
    "vo": "Our beanstalk goes up through five clouds.",
    "see": [
     "row 3: HIGH VIEW ACROSS (v3, the owner's reference mood): the camera has risen to Rain-tier height beside the stalk and looks across/slightly down, the stalk massive in the foreground, the cloud decks around it, the landscape and the W1 village tiny and hazy far below (aerial perspective)"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "tilt",
+    "amt": 6,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "tile",
+    "size": "wide"
+   }
   },
   {
-   "id": "S04",
+   "id": "S04a",
+   "beat": "S04",
    "at": 7.493,
    "loc": "lfBase",
    "place": "ROOTS",
    "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town",
    "move": "push",
    "mood": "fun",
    "size": "medium",
    "code": "GR",
    "subject": "new13",
    "swap": "new13",
+   "with": [
+    {
+     "role": "mom",
+     "side": "left"
+    },
+    {
+     "role": "dad",
+     "side": "right"
+    }
+   ],
    "pose": "cheer",
+   "light": "roots",
+   "rows": [
+    4,
+    5
+   ],
+   "syncs": [],
+   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
+   "standin": "birthday kid at the base in the ladder wide: no balloons, no town ring watching, no hand-on-leaf / wrist-scarf insert (merged 4+5)",
+   "see": [
+    "row 4: a birthday kid at the stalk's base with balloons, the whole town in a ring watching",
+    "row 5: a kid's hand stops on a leaf, a scarf in that cloud's colour is tied round the wrist"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 0,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S04b",
+   "beat": "S04",
+   "at": 8.876,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town",
+   "move": "push",
+   "mood": "fun",
+   "size": "medium",
+   "code": "GR",
+   "subject": "new13",
+   "swap": "new13",
+   "with": [
+    {
+     "role": "mom",
+     "side": "left"
+    },
+    {
+     "role": "dad",
+     "side": "right"
+    }
+   ],
+   "pose": "raise",
+   "light": "roots",
+   "rows": [
+    4,
+    5
+   ],
+   "syncs": [],
+   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
+   "standin": "birthday kid at the base in the ladder wide: no balloons, no town ring watching, no hand-on-leaf / wrist-scarf insert (merged 4+5)",
+   "see": [
+    "row 4: a birthday kid at the stalk's base with balloons, the whole town in a ring watching",
+    "row 5: a kid's hand stops on a leaf, a scarf in that cloud's colour is tied round the wrist"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 0,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S04c",
+   "beat": "S04",
+   "at": 10.53,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town",
+   "move": "push",
+   "mood": "fun",
+   "size": "medium",
+   "code": "GR",
+   "subject": "new13",
+   "swap": "new13",
+   "with": [
+    {
+     "role": "mom",
+     "side": "left"
+    },
+    {
+     "role": "dad",
+     "side": "right"
+    }
+   ],
+   "pose": "point",
+   "light": "roots",
    "rows": [
     4,
     5
@@ -444,7 +670,61 @@
     {
      "word": "everyone",
      "t": 10.63
+    }
+   ],
+   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
+   "standin": "birthday kid at the base in the ladder wide: no balloons, no town ring watching, no hand-on-leaf / wrist-scarf insert (merged 4+5)",
+   "see": [
+    "row 4: a birthday kid at the stalk's base with balloons, the whole town in a ring watching",
+    "row 5: a kid's hand stops on a leaf, a scarf in that cloud's colour is tied round the wrist"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 0,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.2,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S04d",
+   "beat": "S04",
+   "at": 11.57,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town",
+   "move": "push",
+   "mood": "fun",
+   "size": "medium",
+   "code": "GR",
+   "subject": "new13",
+   "swap": "new13",
+   "with": [
+    {
+     "role": "mom",
+     "side": "left"
     },
+    {
+     "role": "dad",
+     "side": "right"
+    }
+   ],
+   "pose": "cheer",
+   "light": "roots",
+   "rows": [
+    4,
+    5
+   ],
+   "syncs": [
     {
      "word": "stop",
      "t": 11.67
@@ -455,19 +735,131 @@
    "see": [
     "row 4: a birthday kid at the stalk's base with balloons, the whole town in a ring watching",
     "row 5: a kid's hand stops on a leaf, a scarf in that cloud's colour is tied round the wrist"
-   ]
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 0,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
   },
   {
-   "id": "S05",
+   "id": "S04e",
+   "beat": "S04",
+   "at": 12.611,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town",
+   "move": "push",
+   "mood": "fun",
+   "size": "medium",
+   "code": "GR",
+   "subject": "new13",
+   "swap": "new13",
+   "with": [
+    {
+     "role": "mom",
+     "side": "left"
+    },
+    {
+     "role": "dad",
+     "side": "right"
+    }
+   ],
+   "pose": "raise",
+   "light": "roots",
+   "rows": [
+    4,
+    5
+   ],
+   "syncs": [],
+   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
+   "standin": "birthday kid at the base in the ladder wide: no balloons, no town ring watching, no hand-on-leaf / wrist-scarf insert (merged 4+5)",
+   "see": [
+    "row 4: a birthday kid at the stalk's base with balloons, the whole town in a ring watching",
+    "row 5: a kid's hand stops on a leaf, a scarf in that cloud's colour is tied round the wrist"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 0,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S05a",
+   "beat": "S05",
    "at": 13.522,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "MIST_W1",
-   "move": "drift",
+   "setupKey": "MIST_W1/chest/ms/az20",
+   "move": "push",
    "mood": "fun",
    "size": "wide",
    "code": "DW",
    "subject": "new13",
+   "pose": "wave",
+   "light": "mist",
+   "rows": [
+    6
+   ],
+   "syncs": [],
+   "vo": "Mist kids live in shacks on the leaves.",
+   "standin": "no rope-bridge kids (one Mist kid only)",
+   "see": [
+    "row 6: the Mist tier: leaf-top shacks in grey mist, kids on rope bridges, one Mist kid in the foreground"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": 20,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": "rope",
+    "height": "chest",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S05b",
+   "beat": "S05",
+   "at": 14.34,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "MIST_W1",
+   "setupKey": "MIST_W1/chest/ms/az20",
+   "move": "push",
+   "mood": "fun",
+   "size": "wide",
+   "code": "DW",
+   "subject": "new13",
+   "pose": "point",
+   "light": "mist",
    "rows": [
     6
    ],
@@ -481,20 +873,78 @@
    "standin": "no rope-bridge kids (one Mist kid only)",
    "see": [
     "row 6: the Mist tier: leaf-top shacks in grey mist, kids on rope bridges, one Mist kid in the foreground"
-   ]
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": 20,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "rope",
+    "height": "chest",
+    "size": "ms"
+   }
   },
   {
-   "id": "S06",
+   "id": "S06a",
+   "beat": "S06",
    "at": 15.716,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "RAIN_G",
+   "setupKey": "RAIN_G/chest/mcu/az-25",
    "move": "push",
    "mood": "comedy",
    "size": "insert",
    "code": "DE",
    "subject": "new13",
    "pose": "lift",
+   "light": "rain",
+   "rows": [
+    7
+   ],
+   "syncs": [],
+   "vo": "Rain kids have wet socks forever.",
+   "standin": "no sock wringing (arms-up lift pose), no dripping balcony (Rain has no balconies)",
+   "see": [
+    "row 7: a Rain kid wringing out a sock on a dripping balcony"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "mcu",
+    "az": -25,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "chest",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S06b",
+   "beat": "S06",
+   "at": 16.54,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "RAIN_G",
+   "setupKey": "RAIN_G/chest/mcu/az-25",
+   "move": "push",
+   "mood": "comedy",
+   "size": "insert",
+   "code": "DE",
+   "subject": "new13",
+   "pose": "shrug",
+   "light": "rain",
    "rows": [
     7
    ],
@@ -508,21 +958,38 @@
    "standin": "no sock wringing (arms-up lift pose), no dripping balcony (Rain has no balconies)",
    "see": [
     "row 7: a Rain kid wringing out a sock on a dripping balcony"
-   ]
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "mcu",
+    "az": -25,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": null,
+    "height": "chest",
+    "size": "mcu"
+   }
   },
   {
-   "id": "S07",
+   "id": "S07a",
+   "beat": "S07",
    "at": 17.449,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "WHITE_W1",
-   "then": "GOLD_W1",
-   "thenAt": 19.77,
-   "move": "drift",
+   "setupKey": "WHITE_W1/chest/ms/az15",
+   "move": "push",
    "mood": "awe",
    "size": "medium",
    "code": "GR",
    "subject": "new13",
+   "pose": "wave",
+   "light": "white",
    "rows": [
     8,
     9
@@ -531,7 +998,53 @@
     {
      "word": "houses",
      "t": 18.37
-    },
+    }
+   ],
+   "vo": "White cloud gets real houses. Gold cloud gets the sun.",
+   "standin": "tilt White→Gold = a cut between the two tier wides at \"Gold\", no family on a porch (one kid)",
+   "see": [
+    "row 8: a family on a clean porch on the White tier",
+    "row 9: the Gold tier in full sun above the cloud sea: sunlit palaces, a Gold kid in the foreground"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": 15,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0,
+    "roll": 0,
+    "fg": "rope",
+    "height": "chest",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S07b",
+   "beat": "S07",
+   "at": 18.982,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "GOLD_W1",
+   "setupKey": "GOLD_W1/chest/ms/az-20",
+   "move": "push",
+   "mood": "awe",
+   "size": "medium",
+   "code": "GR",
+   "subject": "new13",
+   "pose": "cheer",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
+   "rows": [
+    8,
+    9
+   ],
+   "syncs": [
     {
      "word": "sun",
      "t": 19.77
@@ -543,19 +1056,36 @@
     "row 8: a family on a clean porch on the White tier",
     "row 9: the Gold tier in full sun above the cloud sea: sunlit palaces, a Gold kid in the foreground"
    ],
-   "thenU": 0.799
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": -20,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0,
+    "roll": 0,
+    "fg": "rope",
+    "height": "chest",
+    "size": "ms"
+   }
   },
   {
    "id": "S08",
+   "beat": "S08",
    "at": 20.354,
    "loc": "lfHigh",
    "place": "STALK",
-   "setup": "R3b",
+   "setup": "R3a",
+   "setupKey": "R3a",
    "move": "push",
    "mood": "fun",
    "size": "wide",
    "code": "TD",
    "subject": "stalk",
+   "light": "roots",
    "rows": [
     10
    ],
@@ -569,20 +1099,33 @@
    "standin": "TOP-DOWN from Gold to the muddy Roots: the approved high view across (not straight down)",
    "see": [
     "row 10: straight down the stalk from Gold: the muddy Roots far below"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "wide"
+   }
   },
   {
    "id": "S09",
+   "beat": "S09",
    "at": 21.856,
    "loc": "lfBase",
    "place": "ROOTS",
    "setup": "FREF",
-   "move": "static",
+   "setupKey": "FREF/knee/mcu/town/az-20",
+   "move": "push",
    "mood": "fun",
    "size": "close",
    "code": "CU",
    "subject": "hero",
    "pose": "wave",
+   "light": "roots",
    "rows": [
     11
    ],
@@ -596,19 +1139,76 @@
    "standin": "hero CU on the meadow (no mud at his feet in frame)",
    "see": [
     "row 11: the hero in the mud, red beanie, a small wave"
-   ]
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": -20,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "mcu"
+   }
   },
   {
-   "id": "S10",
+   "id": "S10a",
+   "beat": "S10",
    "at": 23.017,
    "loc": "lfBase",
    "place": "STALK",
    "setup": "R2a",
+   "setupKey": "R2a/eye/ms/town/az20",
    "move": "push",
    "mood": "emotion",
    "size": "medium",
    "code": "GR",
    "subject": "hero",
+   "light": "roots",
+   "rows": [
+    12
+   ],
+   "syncs": [],
+   "vo": "On my birthday, I climbed one leaf. Then I looked down.",
+   "standin": "first leaf from the hook set: no birthday crowd below, no look-down move",
+   "see": [
+    "row 12: the hero on the first leaf at his own birthday, the crowd below him, as he looks down"
+   ],
+   "frame": {
+    "height": "eye",
+    "size": "ms",
+    "az": 20,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "eye",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S10b",
+   "beat": "S10",
+   "at": 25.34,
+   "loc": "lfBase",
+   "place": "STALK",
+   "setup": "R2a",
+   "setupKey": "R2a/eye/ms/town/az20",
+   "move": "push",
+   "mood": "emotion",
+   "size": "medium",
+   "code": "GR",
+   "subject": "hero",
+   "light": "roots",
    "rows": [
     12
    ],
@@ -622,21 +1222,139 @@
    "standin": "first leaf from the hook set: no birthday crowd below, no look-down move",
    "see": [
     "row 12: the hero on the first leaf at his own birthday, the crowd below him, as he looks down"
-   ]
+   ],
+   "frame": {
+    "height": "eye",
+    "size": "ms",
+    "az": 20,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "eye",
+    "size": "ms"
+   }
   },
   {
-   "id": "S11",
+   "id": "S11a",
+   "beat": "S11",
    "at": 26.252,
    "loc": "lfBase",
    "place": "ROOTS",
    "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town/az-40",
    "move": "push",
    "mood": "comedy",
    "size": "wide",
    "code": "DW",
    "subject": "mom",
    "swap": "mom",
+   "with": [
+    {
+     "role": "hero",
+     "side": "right"
+    }
+   ],
    "pose": "raise",
+   "light": "roots",
+   "rows": [
+    13
+   ],
+   "syncs": [],
+   "vo": "My mom had to come get me. With a ladder.",
+   "standin": "Mom in the ladder wide: no stepladder, the hero not up on the stalk, no town watching",
+   "see": [
+    "row 13: comedy wide: Mom on a short stepladder reaching the hero only a few studs up, the giant stalk towering above, the town watching"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": -40,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S11b",
+   "beat": "S11",
+   "at": 27.305,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town/az-40",
+   "move": "push",
+   "mood": "comedy",
+   "size": "wide",
+   "code": "DW",
+   "subject": "mom",
+   "swap": "mom",
+   "with": [
+    {
+     "role": "hero",
+     "side": "right"
+    }
+   ],
+   "pose": "point",
+   "light": "roots",
+   "rows": [
+    13
+   ],
+   "syncs": [],
+   "vo": "My mom had to come get me. With a ladder.",
+   "standin": "Mom in the ladder wide: no stepladder, the hero not up on the stalk, no town watching",
+   "see": [
+    "row 13: comedy wide: Mom on a short stepladder reaching the hero only a few studs up, the giant stalk towering above, the town watching"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": -40,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S11c",
+   "beat": "S11",
+   "at": 28.48,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town/az-40",
+   "move": "push",
+   "mood": "comedy",
+   "size": "wide",
+   "code": "DW",
+   "subject": "mom",
+   "swap": "mom",
+   "with": [
+    {
+     "role": "hero",
+     "side": "right"
+    }
+   ],
+   "pose": "raise",
+   "light": "roots",
    "rows": [
     13
    ],
@@ -650,20 +1368,38 @@
    "standin": "Mom in the ladder wide: no stepladder, the hero not up on the stalk, no town watching",
    "see": [
     "row 13: comedy wide: Mom on a short stepladder reaching the hero only a few studs up, the giant stalk towering above, the town watching"
-   ]
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": -40,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.2,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
   },
   {
    "id": "S12",
+   "beat": "S12",
    "at": 29.507,
    "loc": "lfBase",
    "place": "ROOTS",
    "setup": "FREF",
-   "move": "push",
+   "setupKey": "FREF/knee/ms/town/az40",
+   "move": "pull",
    "mood": "emotion",
    "size": "close",
    "code": "CU",
    "subject": "hero",
    "pose": "lookUp",
+   "light": "roots",
    "rows": [
     14
    ],
@@ -676,19 +1412,71 @@
    "vo": "But down here, you notice things.",
    "see": [
     "row 14: the hero at the Roots, looking up the stalk, thoughtful"
-   ]
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 40,
+    "town": true
+   },
+   "cam": {
+    "move": "pull",
+    "amt": 0.05,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
   },
   {
-   "id": "S13",
+   "id": "S13a",
+   "beat": "S13",
    "at": 31.34,
    "loc": "lfBase",
    "place": "STALK",
    "setup": "R2c",
+   "setupKey": "R2c",
    "move": "push",
    "mood": "tension",
    "size": "insert",
    "code": "DE",
    "subject": "hero",
+   "light": "roots",
+   "rows": [
+    15
+   ],
+   "syncs": [],
+   "vo": "The stalk hums when you touch it.",
+   "standin": "palm flat on the bark DETAIL: the first-leaf hug CU (no palm insert, no tremble)",
+   "see": [
+    "row 15: (C3) the hero's palm flat on the bark, fine bark detail, a faint tremble"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "insert"
+   }
+  },
+  {
+   "id": "S13b",
+   "beat": "S13",
+   "at": 32.39,
+   "loc": "lfBase",
+   "place": "STALK",
+   "setup": "R2c",
+   "setupKey": "R2c",
+   "move": "push",
+   "mood": "tension",
+   "size": "insert",
+   "code": "DE",
+   "subject": "hero",
+   "light": "roots",
    "rows": [
     15
    ],
@@ -702,20 +1490,36 @@
    "standin": "palm flat on the bark DETAIL: the first-leaf hug CU (no palm insert, no tremble)",
    "see": [
     "row 15: (C3) the hero's palm flat on the bark, fine bark detail, a faint tremble"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "insert"
+   }
   },
   {
-   "id": "S14",
+   "id": "S14a",
+   "beat": "S14",
    "at": 33.303,
    "loc": "lfBase",
    "place": "ROOTS",
    "setup": "R1a",
+   "setupKey": "R1a/knee/mcu/town/az60",
    "move": "push",
    "mood": "tension",
    "size": "medium",
    "code": "GR",
    "subject": "hero",
    "pose": "kneel",
+   "props": [
+    "puddles"
+   ],
+   "light": "roots",
    "rows": [
     16
    ],
@@ -729,21 +1533,165 @@
    "standin": "no puddle, no rings, no climber on the stalk behind",
    "see": [
     "row 16: (C3) the hero crouched by a puddle with rings spreading, a climber small on the stalk behind"
-   ]
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": 60,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "mcu"
+   }
   },
   {
-   "id": "S15",
+   "id": "S14b",
+   "beat": "S14",
+   "at": 34.356,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/mcu/town/az60",
+   "move": "push",
+   "mood": "tension",
+   "size": "medium",
+   "code": "GR",
+   "subject": "hero",
+   "pose": "kneel",
+   "props": [
+    "puddles"
+   ],
+   "light": "roots",
+   "rows": [
+    16
+   ],
+   "syncs": [],
+   "vo": "The puddles shake every time someone climbs.",
+   "standin": "no puddle, no rings, no climber on the stalk behind",
+   "see": [
+    "row 16: (C3) the hero crouched by a puddle with rings spreading, a climber small on the stalk behind"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": 60,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S15a",
+   "beat": "S15",
    "at": 35.267,
-   "loc": "lfTiers",
-   "place": "TIERS",
-   "setup": "TILT_0",
-   "then": "TILT_8",
-   "thenAt": 37.394,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "FREF",
+   "setupKey": "FREF/chest/ms/town/az-30",
    "move": "push",
    "mood": "tension",
    "size": "insert",
    "code": "DE",
    "subject": "stalk",
+   "pose": "point",
+   "props": [
+    "frames"
+   ],
+   "light": "roots",
+   "rows": [
+    17
+   ],
+   "syncs": [],
+   "vo": "And in every birthday photo on the town wall, the stalk leans a little more.",
+   "standin": "photo wall: no wall / frames, the lean shown on the Gold deck (lean 0 → 8°) instead",
+   "see": [
+    "row 17: (C1) slow push along a row of framed photos (no text): in each one the stalk leans a little more"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": -30,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "chest",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S15b",
+   "beat": "S15",
+   "at": 36.55,
+   "loc": "lfTiers",
+   "place": "ROOTS",
+   "setup": "TILT_8",
+   "setupKey": "TILT_8",
+   "move": "push",
+   "mood": "tension",
+   "size": "insert",
+   "code": "DE",
+   "subject": "stalk",
+   "pose": "lookUp",
+   "props": [
+    "frames"
+   ],
+   "light": "gold",
+   "rows": [
+    17
+   ],
+   "syncs": [],
+   "vo": "And in every birthday photo on the town wall, the stalk leans a little more.",
+   "standin": "photo wall: no wall / frames, the lean shown on the Gold deck (lean 0 → 8°) instead",
+   "see": [
+    "row 17: (C1) slow push along a row of framed photos (no text): in each one the stalk leans a little more"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "insert"
+   }
+  },
+  {
+   "id": "S15c",
+   "beat": "S15",
+   "at": 37.8,
+   "loc": "lfTiers",
+   "place": "ROOTS",
+   "setup": "TILT_8",
+   "setupKey": "TILT_8",
+   "move": "push",
+   "mood": "tension",
+   "size": "insert",
+   "code": "DE",
+   "subject": "stalk",
+   "pose": "point",
+   "props": [
+    "frames"
+   ],
+   "light": "gold",
    "rows": [
     17
    ],
@@ -758,19 +1706,73 @@
    "see": [
     "row 17: (C1) slow push along a row of framed photos (no text): in each one the stalk leans a little more"
    ],
-   "thenU": 0.4996
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "insert"
+   }
+  },
+  {
+   "id": "S15d",
+   "beat": "S15",
+   "at": 38.494,
+   "loc": "lfTiers",
+   "place": "ROOTS",
+   "setup": "TILT_8",
+   "setupKey": "TILT_8",
+   "move": "push",
+   "mood": "tension",
+   "size": "insert",
+   "code": "DE",
+   "subject": "stalk",
+   "pose": "lookUp",
+   "props": [
+    "frames"
+   ],
+   "light": "gold",
+   "rows": [
+    17
+   ],
+   "syncs": [],
+   "vo": "And in every birthday photo on the town wall, the stalk leans a little more.",
+   "standin": "photo wall: no wall / frames, the lean shown on the Gold deck (lean 0 → 8°) instead",
+   "see": [
+    "row 17: (C1) slow push along a row of framed photos (no text): in each one the stalk leans a little more"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.2,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "insert"
+   }
   },
   {
    "id": "S16",
+   "beat": "S16",
    "at": 39.524,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "GOLD_W1",
-   "move": "drift",
+   "setupKey": "GOLD_W1/chest/ms/az30",
+   "move": "push",
    "mood": "awe",
    "size": "wide",
    "code": "DW",
    "subject": "goldkid",
+   "pose": "lookUp",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
    "rows": [
     18
    ],
@@ -784,20 +1786,127 @@
    "standin": "one Gold kid at the rope line (not kids), the stalk into the ceiling above not framed",
    "see": [
     "row 18: the edge of the Gold tier: kids at a rope line, the stalk vanishing into the cloud ceiling above"
-   ]
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": 30,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0,
+    "roll": 0,
+    "fg": "rope",
+    "height": "chest",
+    "size": "ms"
+   }
   },
   {
-   "id": "S17",
+   "id": "S17a",
+   "beat": "S17",
    "at": 40.796,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "GOLD_G",
+   "setupKey": "GOLD_G/knee/mcu",
    "move": "push",
    "mood": "tension",
    "size": "close",
    "code": "CU",
    "subject": "goldkid",
    "pose": "lookUp",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
+   "rows": [
+    19
+   ],
+   "syncs": [],
+   "vo": "Above Gold is the Last Floor. And above that, the giant.",
+   "standin": "no giant shadow sweep across her face / the ceiling",
+   "see": [
+    "row 19: a Gold kid looking up, a huge shadow sweeps across her face and the cloud ceiling"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": 0,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": "rope",
+    "height": "knee",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S17b",
+   "beat": "S17",
+   "at": 41.849,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "GOLD_G",
+   "setupKey": "GOLD_G/knee/mcu",
+   "move": "push",
+   "mood": "tension",
+   "size": "close",
+   "code": "CU",
+   "subject": "goldkid",
+   "pose": "gaspHands",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
+   "rows": [
+    19
+   ],
+   "syncs": [],
+   "vo": "Above Gold is the Last Floor. And above that, the giant.",
+   "standin": "no giant shadow sweep across her face / the ceiling",
+   "see": [
+    "row 19: a Gold kid looking up, a huge shadow sweeps across her face and the cloud ceiling"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": 0,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "rope",
+    "height": "knee",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S17c",
+   "beat": "S17",
+   "at": 43.35,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "GOLD_G",
+   "setupKey": "GOLD_G/knee/mcu",
+   "move": "push",
+   "mood": "tension",
+   "size": "close",
+   "code": "CU",
+   "subject": "goldkid",
+   "pose": "lookUp",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
    "rows": [
     19
    ],
@@ -811,19 +1920,71 @@
    "standin": "no giant shadow sweep across her face / the ceiling",
    "see": [
     "row 19: a Gold kid looking up, a huge shadow sweeps across her face and the cloud ceiling"
-   ]
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": 0,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.2,
+    "roll": 0,
+    "fg": "rope",
+    "height": "knee",
+    "size": "mcu"
+   }
   },
   {
-   "id": "S18",
+   "id": "S18a",
+   "beat": "S18",
    "at": 44.031,
-   "loc": "lfGiant",
+   "loc": "lfSky",
    "place": "LAST FLOOR",
-   "setup": "H7",
+   "setup": "G20",
+   "setupKey": "G20",
    "move": "push",
    "mood": "tension",
    "size": "wide",
    "code": "DW",
    "subject": "giant",
+   "light": "sky",
+   "rows": [
+    20
+   ],
+   "syncs": [],
+   "vo": "Climb too high, and a hand the size of a barn reaches out of the clouds.",
+   "standin": "the giant chest-up: no hand the size of a barn out of the clouds, no kid above Gold, no other hand on the stalk",
+   "see": [
+    "row 20: (C2, C4) a kid just above Gold, a colossal open hand emerging from the cloud beside them, the giant's OTHER hand visible gripping the stalk behind"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "wide"
+   }
+  },
+  {
+   "id": "S18b",
+   "beat": "S18",
+   "at": 45.18,
+   "loc": "lfSky",
+   "place": "LAST FLOOR",
+   "setup": "G20",
+   "setupKey": "G20",
+   "move": "push",
+   "mood": "tension",
+   "size": "wide",
+   "code": "DW",
+   "subject": "giant",
+   "light": "sky",
    "rows": [
     20
    ],
@@ -837,21 +1998,206 @@
    "standin": "the giant chest-up: no hand the size of a barn out of the clouds, no kid above Gold, no other hand on the stalk",
    "see": [
     "row 20: (C2, C4) a kid just above Gold, a colossal open hand emerging from the cloud beside them, the giant's OTHER hand visible gripping the stalk behind"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "wide"
+   }
   },
   {
-   "id": "S19",
+   "id": "S18c",
+   "beat": "S18",
+   "at": 46.567,
+   "loc": "lfSky",
+   "place": "LAST FLOOR",
+   "setup": "G20",
+   "setupKey": "G20",
+   "move": "push",
+   "mood": "tension",
+   "size": "wide",
+   "code": "DW",
+   "subject": "giant",
+   "light": "sky",
+   "rows": [
+    20
+   ],
+   "syncs": [],
+   "vo": "Climb too high, and a hand the size of a barn reaches out of the clouds.",
+   "standin": "the giant chest-up: no hand the size of a barn out of the clouds, no kid above Gold, no other hand on the stalk",
+   "see": [
+    "row 20: (C2, C4) a kid just above Gold, a colossal open hand emerging from the cloud beside them, the giant's OTHER hand visible gripping the stalk behind"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.2,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "wide"
+   }
+  },
+  {
+   "id": "S18d",
+   "beat": "S18",
+   "at": 47.258,
+   "loc": "lfSky",
+   "place": "LAST FLOOR",
+   "setup": "G20",
+   "setupKey": "G20",
+   "move": "push",
+   "mood": "tension",
+   "size": "wide",
+   "code": "DW",
+   "subject": "giant",
+   "light": "sky",
+   "rows": [
+    20
+   ],
+   "syncs": [],
+   "vo": "Climb too high, and a hand the size of a barn reaches out of the clouds.",
+   "standin": "the giant chest-up: no hand the size of a barn out of the clouds, no kid above Gold, no other hand on the stalk",
+   "see": [
+    "row 20: (C2, C4) a kid just above Gold, a colossal open hand emerging from the cloud beside them, the giant's OTHER hand visible gripping the stalk behind"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "wide"
+   }
+  },
+  {
+   "id": "S19a",
+   "beat": "S19",
    "at": 48.169,
    "loc": "lfBase",
    "place": "ROOTS",
    "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town/az20",
    "move": "push",
    "mood": "comedy",
    "size": "medium",
    "code": "GR",
    "subject": "goldkid",
    "swap": "goldkid",
+   "with": [
+    {
+     "role": "hero",
+     "side": "right"
+    }
+   ],
    "pose": "sit",
+   "light": "roots",
+   "rows": [
+    21,
+    22
+   ],
+   "syncs": [],
+   "vo": "It plucks you off and sets you down in the hay. With me. They call it getting thrown down. Nothing is worse.",
+   "standin": "the kid set down at the base: no hay pile, no fingers lifting away, no town gathered round (merged 21+22)",
+   "see": [
+    "row 21: at the Roots: the kid set gently down in a hay pile, leaves in hair, the hero beside the pile, the fingers lifting away out of frame",
+    "row 22: the town gathered round the hay pile, pointing and murmuring, the kid red-faced in the middle"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 20,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S19b",
+   "beat": "S19",
+   "at": 49.222,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town/az20",
+   "move": "push",
+   "mood": "comedy",
+   "size": "medium",
+   "code": "GR",
+   "subject": "goldkid",
+   "swap": "goldkid",
+   "with": [
+    {
+     "role": "hero",
+     "side": "right"
+    }
+   ],
+   "pose": "shrug",
+   "light": "roots",
+   "rows": [
+    21,
+    22
+   ],
+   "syncs": [],
+   "vo": "It plucks you off and sets you down in the hay. With me. They call it getting thrown down. Nothing is worse.",
+   "standin": "the kid set down at the base: no hay pile, no fingers lifting away, no town gathered round (merged 21+22)",
+   "see": [
+    "row 21: at the Roots: the kid set gently down in a hay pile, leaves in hair, the hero beside the pile, the fingers lifting away out of frame",
+    "row 22: the town gathered round the hay pile, pointing and murmuring, the kid red-faced in the middle"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 20,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S19c",
+   "beat": "S19",
+   "at": 50.37,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town/az20",
+   "move": "push",
+   "mood": "comedy",
+   "size": "medium",
+   "code": "GR",
+   "subject": "goldkid",
+   "swap": "goldkid",
+   "with": [
+    {
+     "role": "hero",
+     "side": "right"
+    }
+   ],
+   "pose": "sit",
+   "light": "roots",
    "rows": [
     21,
     22
@@ -860,7 +2206,106 @@
     {
      "word": "hay",
      "t": 50.47
-    },
+    }
+   ],
+   "vo": "It plucks you off and sets you down in the hay. With me. They call it getting thrown down. Nothing is worse.",
+   "standin": "the kid set down at the base: no hay pile, no fingers lifting away, no town gathered round (merged 21+22)",
+   "see": [
+    "row 21: at the Roots: the kid set gently down in a hay pile, leaves in hair, the hero beside the pile, the fingers lifting away out of frame",
+    "row 22: the town gathered round the hay pile, pointing and murmuring, the kid red-faced in the middle"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 20,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.2,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S19d",
+   "beat": "S19",
+   "at": 51.666,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town/az20",
+   "move": "push",
+   "mood": "comedy",
+   "size": "medium",
+   "code": "GR",
+   "subject": "goldkid",
+   "swap": "goldkid",
+   "with": [
+    {
+     "role": "hero",
+     "side": "right"
+    }
+   ],
+   "pose": "shrug",
+   "light": "roots",
+   "rows": [
+    21,
+    22
+   ],
+   "syncs": [],
+   "vo": "It plucks you off and sets you down in the hay. With me. They call it getting thrown down. Nothing is worse.",
+   "standin": "the kid set down at the base: no hay pile, no fingers lifting away, no town gathered round (merged 21+22)",
+   "see": [
+    "row 21: at the Roots: the kid set gently down in a hay pile, leaves in hair, the hero beside the pile, the fingers lifting away out of frame",
+    "row 22: the town gathered round the hay pile, pointing and murmuring, the kid red-faced in the middle"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 20,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S19e",
+   "beat": "S19",
+   "at": 52.59,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town/az20",
+   "move": "push",
+   "mood": "comedy",
+   "size": "medium",
+   "code": "GR",
+   "subject": "goldkid",
+   "swap": "goldkid",
+   "with": [
+    {
+     "role": "hero",
+     "side": "right"
+    }
+   ],
+   "pose": "sit",
+   "light": "roots",
+   "rows": [
+    21,
+    22
+   ],
+   "syncs": [
     {
      "word": "thrown down",
      "t": 52.69
@@ -871,14 +2316,80 @@
    "see": [
     "row 21: at the Roots: the kid set gently down in a hay pile, leaves in hair, the hero beside the pile, the fingers lifting away out of frame",
     "row 22: the town gathered round the hay pile, pointing and murmuring, the kid red-faced in the middle"
-   ]
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 20,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S19f",
+   "beat": "S19",
+   "at": 53.759,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/ms/town/az20",
+   "move": "push",
+   "mood": "comedy",
+   "size": "medium",
+   "code": "GR",
+   "subject": "goldkid",
+   "swap": "goldkid",
+   "with": [
+    {
+     "role": "hero",
+     "side": "right"
+    }
+   ],
+   "pose": "shrug",
+   "light": "roots",
+   "rows": [
+    21,
+    22
+   ],
+   "syncs": [],
+   "vo": "It plucks you off and sets you down in the hay. With me. They call it getting thrown down. Nothing is worse.",
+   "standin": "the kid set down at the base: no hay pile, no fingers lifting away, no town gathered round (merged 21+22)",
+   "see": [
+    "row 21: at the Roots: the kid set gently down in a hay pile, leaves in hair, the hero beside the pile, the fingers lifting away out of frame",
+    "row 22: the town gathered round the hay pile, pointing and murmuring, the kid red-faced in the middle"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 20,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.2,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
   },
   {
    "id": "S20",
+   "beat": "S20",
    "at": 54.79,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "GOLD_G",
+   "setupKey": "GOLD_G/chest/mcu/az-30",
    "move": "push",
    "mood": "comedy",
    "size": "close",
@@ -886,6 +2397,10 @@
    "subject": "crest",
    "swap": "crest",
    "pose": "armsCrossed",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
    "rows": [
     23
    ],
@@ -899,19 +2414,76 @@
    "standin": "Crest on the Gold deck (no balcony)",
    "see": [
     "row 23: Crest on his Gold balcony in the sun, gold scarf, arms crossed, smug (unique look, no red)"
-   ]
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "mcu",
+    "az": -30,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": "rope",
+    "height": "chest",
+    "size": "mcu"
+   }
   },
   {
-   "id": "S21",
+   "id": "S21a",
+   "beat": "S21",
    "at": 55.831,
    "loc": "lfBase",
    "place": "STALK",
    "setup": "R2c",
-   "move": "drift",
+   "setupKey": "R2c/eye/cu/az90",
+   "move": "push",
    "mood": "fun",
    "size": "insert",
    "code": "DE",
    "subject": "hero",
+   "light": "roots",
+   "rows": [
+    24
+   ],
+   "syncs": [],
+   "vo": "Crest reached Gold. Highest climb in a hundred years.",
+   "standin": "no climbing notches in the bark (bark close shot of the first-leaf set)",
+   "see": [
+    "row 24: the climbing notches cut in the bark (no numbers), Crest's notch far above every other"
+   ],
+   "frame": {
+    "height": "eye",
+    "size": "cu",
+    "az": 90,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "eye",
+    "size": "cu"
+   }
+  },
+  {
+   "id": "S21b",
+   "beat": "S21",
+   "at": 57.6,
+   "loc": "lfBase",
+   "place": "STALK",
+   "setup": "R2c",
+   "setupKey": "R2c/eye/cu/az90",
+   "move": "push",
+   "mood": "fun",
+   "size": "insert",
+   "code": "DE",
+   "subject": "hero",
+   "light": "roots",
    "rows": [
     24
    ],
@@ -925,19 +2497,71 @@
    "standin": "no climbing notches in the bark (bark close shot of the first-leaf set)",
    "see": [
     "row 24: the climbing notches cut in the bark (no numbers), Crest's notch far above every other"
-   ]
+   ],
+   "frame": {
+    "height": "eye",
+    "size": "cu",
+    "az": 90,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": null,
+    "height": "eye",
+    "size": "cu"
+   }
   },
   {
-   "id": "S22",
+   "id": "S22a",
+   "beat": "S22",
    "at": 58.506,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "TILT_0",
-   "move": "drift",
+   "setupKey": "TILT_0",
+   "move": "push",
    "mood": "awe",
    "size": "wide",
    "code": "DW",
    "subject": "stalk",
+   "light": "gold",
+   "rows": [
+    25
+   ],
+   "syncs": [],
+   "vo": "He built a palace up there. Then a pool.",
+   "standin": "grey castle (not a golden palace), the roof tub too small to read, no servant kid in the foreground",
+   "see": [
+    "row 25: Crest's palace on the Gold cloud, a pool glinting on its roof, a servant kid in the foreground"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0,
+    "roll": 0,
+    "fg": "rope",
+    "height": "tile",
+    "size": "wide"
+   }
+  },
+  {
+   "id": "S22b",
+   "beat": "S22",
+   "at": 60.039,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "TILT_0",
+   "setupKey": "TILT_0",
+   "move": "push",
+   "mood": "awe",
+   "size": "wide",
+   "code": "DW",
+   "subject": "stalk",
+   "light": "gold",
    "rows": [
     25
    ],
@@ -951,14 +2575,26 @@
    "standin": "grey castle (not a golden palace), the roof tub too small to read, no servant kid in the foreground",
    "see": [
     "row 25: Crest's palace on the Gold cloud, a pool glinting on its roof, a servant kid in the foreground"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "rope",
+    "height": "tile",
+    "size": "wide"
+   }
   },
   {
-   "id": "S23",
+   "id": "S23a",
+   "beat": "S23",
    "at": 61.18,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "GOLD_G",
+   "setupKey": "GOLD_G/knee/mcu/az35",
    "move": "push",
    "mood": "comedy",
    "size": "close",
@@ -966,6 +2602,96 @@
    "subject": "crest",
    "swap": "crest",
    "pose": "pointUp",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
+   "rows": [
+    26
+   ],
+   "syncs": [],
+   "vo": "Next, he says, the Last Floor. Then the sky.",
+   "see": [
+    "row 26: Crest pointing straight up at the cloud ceiling"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": 35,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": "rope",
+    "height": "knee",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S23b",
+   "beat": "S23",
+   "at": 62.202,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "GOLD_G",
+   "setupKey": "GOLD_G/knee/mcu/az35",
+   "move": "push",
+   "mood": "comedy",
+   "size": "close",
+   "code": "CU",
+   "subject": "crest",
+   "swap": "crest",
+   "pose": "pointUp",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
+   "rows": [
+    26
+   ],
+   "syncs": [],
+   "vo": "Next, he says, the Last Floor. Then the sky.",
+   "see": [
+    "row 26: Crest pointing straight up at the cloud ceiling"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": 35,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "rope",
+    "height": "knee",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S23c",
+   "beat": "S23",
+   "at": 63.37,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "GOLD_G",
+   "setupKey": "GOLD_G/knee/mcu/az35",
+   "move": "push",
+   "mood": "comedy",
+   "size": "close",
+   "code": "CU",
+   "subject": "crest",
+   "swap": "crest",
+   "pose": "pointUp",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
    "rows": [
     26
    ],
@@ -978,20 +2704,148 @@
    "vo": "Next, he says, the Last Floor. Then the sky.",
    "see": [
     "row 26: Crest pointing straight up at the cloud ceiling"
-   ]
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": 35,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.2,
+    "roll": 0,
+    "fg": "rope",
+    "height": "knee",
+    "size": "mcu"
+   }
   },
   {
-   "id": "S24",
+   "id": "S24a",
+   "beat": "S24",
    "at": 64.055,
    "loc": "lfBase",
    "place": "ROOTS",
    "setup": "FREF",
+   "setupKey": "FREF/knee/ms/town/az-60",
    "move": "push",
    "mood": "tension",
    "size": "medium",
    "code": "GR",
    "subject": "hero",
+   "with": [
+    {
+     "role": "new13",
+     "side": "left"
+    },
+    {
+     "role": "goldkid",
+     "side": "right"
+    }
+   ],
    "pose": "thinker",
+   "light": "roots",
+   "rows": [
+    27
+   ],
+   "syncs": [],
+   "vo": "Kids say the giant always looks at me. Maybe I'm its son.",
+   "standin": "no two whispering kids beside him, no soft shadow from above",
+   "see": [
+    "row 27: (decoy) two kids whispering beside the hero at the Roots, a soft shadow over the hero from above"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": -60,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S24b",
+   "beat": "S24",
+   "at": 65.337,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "FREF",
+   "setupKey": "FREF/knee/ms/town/az-60",
+   "move": "push",
+   "mood": "tension",
+   "size": "medium",
+   "code": "GR",
+   "subject": "hero",
+   "with": [
+    {
+     "role": "new13",
+     "side": "left"
+    },
+    {
+     "role": "goldkid",
+     "side": "right"
+    }
+   ],
+   "pose": "thinker",
+   "light": "roots",
+   "rows": [
+    27
+   ],
+   "syncs": [],
+   "vo": "Kids say the giant always looks at me. Maybe I'm its son.",
+   "standin": "no two whispering kids beside him, no soft shadow from above",
+   "see": [
+    "row 27: (decoy) two kids whispering beside the hero at the Roots, a soft shadow over the hero from above"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": -60,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S24c",
+   "beat": "S24",
+   "at": 66.74,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "FREF",
+   "setupKey": "FREF/knee/ms/town/az-60",
+   "move": "push",
+   "mood": "tension",
+   "size": "medium",
+   "code": "GR",
+   "subject": "hero",
+   "with": [
+    {
+     "role": "new13",
+     "side": "left"
+    },
+    {
+     "role": "goldkid",
+     "side": "right"
+    }
+   ],
+   "pose": "thinker",
+   "light": "roots",
    "rows": [
     27
    ],
@@ -1005,21 +2859,86 @@
    "standin": "no two whispering kids beside him, no soft shadow from above",
    "see": [
     "row 27: (decoy) two kids whispering beside the hero at the Roots, a soft shadow over the hero from above"
-   ]
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": -60,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.2,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
   },
   {
-   "id": "S25",
+   "id": "S25a",
+   "beat": "S25",
    "at": 67.42,
    "loc": "lfBase",
    "place": "ROOTS",
-   "setup": "FREF",
-   "move": "static",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/mcu/town/az-30",
+   "move": "push",
    "mood": "comedy",
    "size": "close",
    "code": "CU",
    "subject": "dad",
    "swap": "dad",
    "pose": "lift",
+   "props": [
+    "crate"
+   ],
+   "light": "roots",
+   "rows": [
+    28
+   ],
+   "syncs": [],
+   "vo": "I'm not. My dad sells turnips.",
+   "standin": "Dad CU on the meadow: no turnip cart, no turnip in his hand",
+   "see": [
+    "row 28: Dad at his turnip cart proudly holding up a turnip"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": -30,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S25b",
+   "beat": "S25",
+   "at": 68.72,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a/knee/mcu/town/az-30",
+   "move": "push",
+   "mood": "comedy",
+   "size": "close",
+   "code": "CU",
+   "subject": "dad",
+   "swap": "dad",
+   "pose": "lift",
+   "props": [
+    "crate"
+   ],
+   "light": "roots",
    "rows": [
     28
    ],
@@ -1033,19 +2952,108 @@
    "standin": "Dad CU on the meadow: no turnip cart, no turnip in his hand",
    "see": [
     "row 28: Dad at his turnip cart proudly holding up a turnip"
-   ]
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": -30,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "mcu"
+   }
   },
   {
-   "id": "S26",
+   "id": "S26a",
+   "beat": "S26",
    "at": 69.753,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "LADDER_MIST",
-   "move": "rise",
+   "setupKey": "LADDER_MIST",
+   "move": "push",
    "mood": "tension",
    "size": "wide",
    "code": "DW",
    "subject": "stalk",
+   "pose": "climb",
+   "light": "mist",
+   "rows": [
+    29
+   ],
+   "syncs": [],
+   "vo": "On Crest's big day, everyone climbed up to watch.",
+   "standin": "crowds on the stem / every tier: none (empty tiers), no climbing kid in the foreground",
+   "see": [
+    "row 29: the whole town on the stalk and every tier, crowded, the stalk visibly loaded, a climbing kid in the foreground"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0,
+    "roll": 12,
+    "fg": "rope",
+    "height": "tile",
+    "size": "wide"
+   }
+  },
+  {
+   "id": "S26b",
+   "beat": "S26",
+   "at": 70.114,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "LADDER_MIST",
+   "setupKey": "LADDER_MIST",
+   "move": "push",
+   "mood": "tension",
+   "size": "wide",
+   "code": "DW",
+   "subject": "stalk",
+   "pose": "climb",
+   "light": "mist",
+   "rows": [
+    29
+   ],
+   "syncs": [],
+   "vo": "On Crest's big day, everyone climbed up to watch.",
+   "standin": "crowds on the stem / every tier: none (empty tiers), no climbing kid in the foreground",
+   "see": [
+    "row 29: the whole town on the stalk and every tier, crowded, the stalk visibly loaded, a climbing kid in the foreground"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.15,
+    "roll": -8,
+    "fg": "rope",
+    "height": "tile",
+    "size": "wide"
+   }
+  },
+  {
+   "id": "S26c",
+   "beat": "S26",
+   "at": 70.68,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "LADDER_MIST",
+   "setupKey": "LADDER_MIST",
+   "move": "push",
+   "mood": "tension",
+   "size": "wide",
+   "code": "DW",
+   "subject": "stalk",
+   "pose": "climb",
+   "light": "mist",
    "rows": [
     29
    ],
@@ -1059,19 +3067,184 @@
    "standin": "crowds on the stem / every tier: none (empty tiers), no climbing kid in the foreground",
    "see": [
     "row 29: the whole town on the stalk and every tier, crowded, the stalk visibly loaded, a climbing kid in the foreground"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.2,
+    "roll": 14,
+    "fg": "rope",
+    "height": "tile",
+    "size": "wide"
+   }
   },
   {
-   "id": "S27",
+   "id": "S26d",
+   "beat": "S26",
+   "at": 71.367,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "LADDER_MIST",
+   "setupKey": "LADDER_MIST",
+   "move": "push",
+   "mood": "tension",
+   "size": "wide",
+   "code": "DW",
+   "subject": "stalk",
+   "pose": "climb",
+   "light": "mist",
+   "rows": [
+    29
+   ],
+   "syncs": [],
+   "vo": "On Crest's big day, everyone climbed up to watch.",
+   "standin": "crowds on the stem / every tier: none (empty tiers), no climbing kid in the foreground",
+   "see": [
+    "row 29: the whole town on the stalk and every tier, crowded, the stalk visibly loaded, a climbing kid in the foreground"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0,
+    "roll": -12,
+    "fg": "rope",
+    "height": "tile",
+    "size": "wide"
+   }
+  },
+  {
+   "id": "S27a",
+   "beat": "S27",
    "at": 72.278,
    "loc": "lfBase",
    "place": "STALK",
    "setup": "R2a",
+   "setupKey": "R2a/knee/mcu/town/az-50",
    "move": "push",
    "mood": "tension",
    "size": "close",
    "code": "CU",
    "subject": "hero",
+   "light": "roots",
+   "rows": [
+    30
+   ],
+   "syncs": [],
+   "vo": "I stayed at the roots. And the roots were groaning.",
+   "standin": "hero pressed to the stem (first-leaf set): no empty Roots, no roots shifting in the mud",
+   "see": [
+    "row 30: the hero alone in the empty Roots, hand on the bark, roots shifting in the mud"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": -50,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0,
+    "roll": 11,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S27b",
+   "beat": "S27",
+   "at": 72.869,
+   "loc": "lfBase",
+   "place": "STALK",
+   "setup": "R2a",
+   "setupKey": "R2a/knee/mcu/town/az-50",
+   "move": "push",
+   "mood": "tension",
+   "size": "close",
+   "code": "CU",
+   "subject": "hero",
+   "light": "roots",
+   "rows": [
+    30
+   ],
+   "syncs": [],
+   "vo": "I stayed at the roots. And the roots were groaning.",
+   "standin": "hero pressed to the stem (first-leaf set): no empty Roots, no roots shifting in the mud",
+   "see": [
+    "row 30: the hero alone in the empty Roots, hand on the bark, roots shifting in the mud"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": -50,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.15,
+    "roll": -9,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S27c",
+   "beat": "S27",
+   "at": 73.58,
+   "loc": "lfBase",
+   "place": "STALK",
+   "setup": "R2a",
+   "setupKey": "R2a/knee/mcu/town/az-50",
+   "move": "push",
+   "mood": "tension",
+   "size": "close",
+   "code": "CU",
+   "subject": "hero",
+   "light": "roots",
+   "rows": [
+    30
+   ],
+   "syncs": [],
+   "vo": "I stayed at the roots. And the roots were groaning.",
+   "standin": "hero pressed to the stem (first-leaf set): no empty Roots, no roots shifting in the mud",
+   "see": [
+    "row 30: the hero alone in the empty Roots, hand on the bark, roots shifting in the mud"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": -50,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.2,
+    "roll": 13,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S27d",
+   "beat": "S27",
+   "at": 74.5,
+   "loc": "lfBase",
+   "place": "STALK",
+   "setup": "R2a",
+   "setupKey": "R2a/knee/mcu/town/az-50",
+   "move": "push",
+   "mood": "tension",
+   "size": "close",
+   "code": "CU",
+   "subject": "hero",
+   "light": "roots",
    "rows": [
     30
    ],
@@ -1085,21 +3258,198 @@
    "standin": "hero pressed to the stem (first-leaf set): no empty Roots, no roots shifting in the mud",
    "see": [
     "row 30: the hero alone in the empty Roots, hand on the bark, roots shifting in the mud"
-   ]
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "mcu",
+    "az": -50,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0,
+    "roll": -10,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "mcu"
+   }
   },
   {
-   "id": "S28",
+   "id": "S28a",
+   "beat": "S28",
    "at": 75.183,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "TILT_8",
-   "then": "TILT_B",
-   "thenAt": 76.762,
-   "move": "static",
+   "setupKey": "TILT_8/chest/ms/az-40",
+   "move": "push",
    "mood": "tension",
    "size": "wide",
    "code": "DW",
    "subject": "stalk",
+   "pose": "flail",
+   "light": "gold",
+   "rows": [
+    31
+   ],
+   "syncs": [],
+   "vo": "The stalk bent. The clouds tilted. Crest's pool slid off.",
+   "standin": "the stalk bend as a cut lean 8° → bend, Crest's pool tub doesn't slide off yet, no floaties / towel, no clinging kid",
+   "see": [
+    "row 31: the stalk bending, the cloud tiers tilting, the pool's water sheeting off the palace roof, a clinging kid in the foreground"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": -40,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0,
+    "roll": 12,
+    "fg": "rope",
+    "height": "chest",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S28b",
+   "beat": "S28",
+   "at": 75.544,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "TILT_8",
+   "setupKey": "TILT_8/chest/ms/az-40",
+   "move": "push",
+   "mood": "tension",
+   "size": "wide",
+   "code": "DW",
+   "subject": "stalk",
+   "pose": "flail",
+   "light": "gold",
+   "rows": [
+    31
+   ],
+   "syncs": [],
+   "vo": "The stalk bent. The clouds tilted. Crest's pool slid off.",
+   "standin": "the stalk bend as a cut lean 8° → bend, Crest's pool tub doesn't slide off yet, no floaties / towel, no clinging kid",
+   "see": [
+    "row 31: the stalk bending, the cloud tiers tilting, the pool's water sheeting off the palace roof, a clinging kid in the foreground"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": -40,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.15,
+    "roll": -8,
+    "fg": "rope",
+    "height": "chest",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S28c",
+   "beat": "S28",
+   "at": 76.254,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "TILT_8",
+   "setupKey": "TILT_8/chest/ms/az-40",
+   "move": "push",
+   "mood": "tension",
+   "size": "wide",
+   "code": "DW",
+   "subject": "stalk",
+   "pose": "flail",
+   "light": "gold",
+   "rows": [
+    31
+   ],
+   "syncs": [],
+   "vo": "The stalk bent. The clouds tilted. Crest's pool slid off.",
+   "standin": "the stalk bend as a cut lean 8° → bend, Crest's pool tub doesn't slide off yet, no floaties / towel, no clinging kid",
+   "see": [
+    "row 31: the stalk bending, the cloud tiers tilting, the pool's water sheeting off the palace roof, a clinging kid in the foreground"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": -40,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.2,
+    "roll": 14,
+    "fg": "rope",
+    "height": "chest",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S28d",
+   "beat": "S28",
+   "at": 76.965,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "TILT_8",
+   "setupKey": "TILT_8/chest/ms/az-40",
+   "move": "push",
+   "mood": "tension",
+   "size": "wide",
+   "code": "DW",
+   "subject": "stalk",
+   "pose": "flail",
+   "light": "gold",
+   "rows": [
+    31
+   ],
+   "syncs": [],
+   "vo": "The stalk bent. The clouds tilted. Crest's pool slid off.",
+   "standin": "the stalk bend as a cut lean 8° → bend, Crest's pool tub doesn't slide off yet, no floaties / towel, no clinging kid",
+   "see": [
+    "row 31: the stalk bending, the cloud tiers tilting, the pool's water sheeting off the palace roof, a clinging kid in the foreground"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": -40,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0,
+    "roll": -12,
+    "fg": "rope",
+    "height": "chest",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S28e",
+   "beat": "S28",
+   "at": 77.43,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "TILT_8",
+   "setupKey": "TILT_8/chest/ms/az-40",
+   "move": "push",
+   "mood": "tension",
+   "size": "wide",
+   "code": "DW",
+   "subject": "stalk",
+   "pose": "flail",
+   "light": "gold",
    "rows": [
     31
    ],
@@ -1114,20 +3464,117 @@
    "see": [
     "row 31: the stalk bending, the cloud tiers tilting, the pool's water sheeting off the palace roof, a clinging kid in the foreground"
    ],
-   "thenU": 0.5006
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": -40,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.15,
+    "roll": 11,
+    "fg": "rope",
+    "height": "chest",
+    "size": "ms"
+   }
   },
   {
-   "id": "S29",
+   "id": "S29a",
+   "beat": "S29",
    "at": 78.337,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "RAIN_G",
-   "move": "rise",
+   "setupKey": "RAIN_G/knee/ms/az40",
+   "move": "push",
    "mood": "tension",
    "size": "medium",
    "code": "GR",
    "subject": "new13",
    "pose": "climb",
+   "light": "rain",
+   "rows": [
+    32
+   ],
+   "syncs": [],
+   "vo": "Everybody panicked and climbed higher.",
+   "standin": "climbers scrambling up the stem: one kid in a climb pose on the deck (no climb cycle, no crowd on the stem)",
+   "see": [
+    "row 32: climbers scrambling UP past the camera"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 40,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0,
+    "roll": -9,
+    "fg": "rail",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S29b",
+   "beat": "S29",
+   "at": 78.698,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "RAIN_G",
+   "setupKey": "RAIN_G/knee/ms/az40",
+   "move": "push",
+   "mood": "tension",
+   "size": "medium",
+   "code": "GR",
+   "subject": "new13",
+   "pose": "climb",
+   "light": "rain",
+   "rows": [
+    32
+   ],
+   "syncs": [],
+   "vo": "Everybody panicked and climbed higher.",
+   "standin": "climbers scrambling up the stem: one kid in a climb pose on the deck (no climb cycle, no crowd on the stem)",
+   "see": [
+    "row 32: climbers scrambling UP past the camera"
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 40,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.15,
+    "roll": 13,
+    "fg": "rail",
+    "height": "knee",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S29c",
+   "beat": "S29",
+   "at": 79.16,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "RAIN_G",
+   "setupKey": "RAIN_G/knee/ms/az40",
+   "move": "push",
+   "mood": "tension",
+   "size": "medium",
+   "code": "GR",
+   "subject": "new13",
+   "pose": "climb",
+   "light": "rain",
    "rows": [
     32
    ],
@@ -1141,19 +3588,154 @@
    "standin": "climbers scrambling up the stem: one kid in a climb pose on the deck (no climb cycle, no crowd on the stem)",
    "see": [
     "row 32: climbers scrambling UP past the camera"
-   ]
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 40,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.2,
+    "roll": -10,
+    "fg": "rail",
+    "height": "knee",
+    "size": "ms"
+   }
   },
   {
-   "id": "S30",
+   "id": "S30a",
+   "beat": "S30",
    "at": 80.19,
    "loc": "lfBase",
    "place": "STALK",
    "setup": "R2b",
+   "setupKey": "R2b/eye/mcu/az-30",
    "move": "push",
    "mood": "emotion",
    "size": "close",
    "code": "CU",
    "subject": "hero",
+   "light": "roots",
+   "rows": [
+    33
+   ],
+   "syncs": [],
+   "vo": "So for the first time in my life, I climbed.",
+   "standin": "hero CU = the approved first-leaf hug (no determined grab, no climb cycle)",
+   "see": [
+    "row 33: the hero's face, determined, his hands grab the bark"
+   ],
+   "frame": {
+    "height": "eye",
+    "size": "mcu",
+    "az": -30,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0,
+    "roll": 12,
+    "fg": "leaves",
+    "height": "eye",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S30b",
+   "beat": "S30",
+   "at": 80.781,
+   "loc": "lfBase",
+   "place": "STALK",
+   "setup": "R2b",
+   "setupKey": "R2b/eye/mcu/az-30",
+   "move": "push",
+   "mood": "emotion",
+   "size": "close",
+   "code": "CU",
+   "subject": "hero",
+   "light": "roots",
+   "rows": [
+    33
+   ],
+   "syncs": [],
+   "vo": "So for the first time in my life, I climbed.",
+   "standin": "hero CU = the approved first-leaf hug (no determined grab, no climb cycle)",
+   "see": [
+    "row 33: the hero's face, determined, his hands grab the bark"
+   ],
+   "frame": {
+    "height": "eye",
+    "size": "mcu",
+    "az": -30,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.15,
+    "roll": -8,
+    "fg": "leaves",
+    "height": "eye",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S30c",
+   "beat": "S30",
+   "at": 81.242,
+   "loc": "lfBase",
+   "place": "STALK",
+   "setup": "R2b",
+   "setupKey": "R2b/eye/mcu/az-30",
+   "move": "push",
+   "mood": "emotion",
+   "size": "close",
+   "code": "CU",
+   "subject": "hero",
+   "light": "roots",
+   "rows": [
+    33
+   ],
+   "syncs": [],
+   "vo": "So for the first time in my life, I climbed.",
+   "standin": "hero CU = the approved first-leaf hug (no determined grab, no climb cycle)",
+   "see": [
+    "row 33: the hero's face, determined, his hands grab the bark"
+   ],
+   "frame": {
+    "height": "eye",
+    "size": "mcu",
+    "az": -30,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.2,
+    "roll": 14,
+    "fg": "leaves",
+    "height": "eye",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S30d",
+   "beat": "S30",
+   "at": 82.26,
+   "loc": "lfBase",
+   "place": "STALK",
+   "setup": "R2b",
+   "setupKey": "R2b/eye/mcu/az-30",
+   "move": "push",
+   "mood": "emotion",
+   "size": "close",
+   "code": "CU",
+   "subject": "hero",
+   "light": "roots",
    "rows": [
     33
    ],
@@ -1167,21 +3749,37 @@
    "standin": "hero CU = the approved first-leaf hug (no determined grab, no climb cycle)",
    "see": [
     "row 33: the hero's face, determined, his hands grab the bark"
-   ]
+   ],
+   "frame": {
+    "height": "eye",
+    "size": "mcu",
+    "az": -30,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0,
+    "roll": -12,
+    "fg": "leaves",
+    "height": "eye",
+    "size": "mcu"
+   }
   },
   {
-   "id": "S31",
+   "id": "S31a",
+   "beat": "S31",
    "at": 82.945,
    "loc": "lfTiers",
    "place": "TIERS",
-   "setup": "LADDER_MIST",
-   "then": "LADDER_RAIN",
-   "thenAt": 84.407,
-   "move": "rise",
+   "setup": "LADDER_RAIN",
+   "setupKey": "LADDER_RAIN",
+   "move": "push",
    "mood": "awe",
    "size": "wide",
    "code": "DW",
    "subject": "stalk",
+   "light": "rain",
    "rows": [
     34
    ],
@@ -1196,19 +3794,65 @@
    "see": [
     "row 34: rise WITH the hero through the Mist, then the Rain tier (motion = rise)"
    ],
-   "thenU": 0.5
+   "frame": null,
+   "cam": {
+    "move": "tilt",
+    "amt": 6,
+    "punch": 0,
+    "roll": 0,
+    "fg": "rope",
+    "height": "tile",
+    "size": "wide"
+   }
+  },
+  {
+   "id": "S31b",
+   "beat": "S31",
+   "at": 84.497,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "LADDER_RAIN",
+   "setupKey": "LADDER_RAIN",
+   "move": "push",
+   "mood": "awe",
+   "size": "wide",
+   "code": "DW",
+   "subject": "stalk",
+   "light": "rain",
+   "rows": [
+    34
+   ],
+   "syncs": [],
+   "vo": "Past Mist. Past Rain. I didn't look down once.",
+   "standin": "rise with the hero through Mist → Rain: a cut between the two ladder frames, the hero not on the stem (no climb cycle)",
+   "see": [
+    "row 34: rise WITH the hero through the Mist, then the Rain tier (motion = rise)"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "rope",
+    "height": "tile",
+    "size": "wide"
+   }
   },
   {
    "id": "S32",
+   "beat": "S32",
    "at": 85.869,
    "loc": "lfHigh",
    "place": "STALK",
    "setup": "R3c",
+   "setupKey": "R3c",
    "move": "push",
    "mood": "comedy",
    "size": "wide",
    "code": "TD",
    "subject": "stalk",
+   "light": "roots",
    "rows": [
     35
    ],
@@ -1222,21 +3866,34 @@
    "standin": "TOP-DOWN past his sneakers: the high view across (no sneakers, not straight down)",
    "see": [
     "row 35: straight down past his sneakers: the town tiny far below"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "wide"
+   }
   },
   {
    "id": "S33",
+   "beat": "S33",
    "at": 86.78,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "WHITE_G",
-   "move": "rise",
+   "setupKey": "WHITE_G/chest/mcu/az20",
+   "move": "pull",
    "mood": "awe",
    "size": "close",
    "code": "CU",
    "subject": "hero",
    "swap": "hero",
    "pose": "lookUp",
+   "light": "white",
    "rows": [
     36
    ],
@@ -1250,19 +3907,71 @@
    "standin": "the hero on a deck (White tier set), not rising out of the top cloud",
    "see": [
     "row 36: the hero's head rising out of the top cloud, eyes widening"
-   ]
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "mcu",
+    "az": 20,
+    "town": false
+   },
+   "cam": {
+    "move": "pull",
+    "amt": 0.05,
+    "punch": 0,
+    "roll": 0,
+    "fg": "rope",
+    "height": "chest",
+    "size": "mcu"
+   }
   },
   {
-   "id": "S34",
+   "id": "S34a",
+   "beat": "S34",
    "at": 89.074,
-   "loc": "lfGiant",
+   "loc": "lfSky",
    "place": "LAST FLOOR",
-   "setup": "H2",
-   "move": "push",
+   "setup": "G37",
+   "setupKey": "G37",
+   "move": "pull",
    "mood": "awe",
    "size": "wide",
    "code": "DW",
    "subject": "giant",
+   "light": "sky",
+   "rows": [
+    37
+   ],
+   "syncs": [],
+   "vo": "An old giant. Both arms around the stalk. Shaking.",
+   "standin": "the giant 3/4 head + shoulders: no both-arms hug of the stalk, no straining, no hero tiny in the foreground",
+   "see": [
+    "row 37: REVEAL: the giant from the chest up in the clouds, both arms hugging the stalk, straining, the hero tiny in the foreground"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "pull",
+    "amt": 0.05,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "wide"
+   }
+  },
+  {
+   "id": "S34b",
+   "beat": "S34",
+   "at": 90.15,
+   "loc": "lfSky",
+   "place": "LAST FLOOR",
+   "setup": "G37",
+   "setupKey": "G37",
+   "move": "pull",
+   "mood": "awe",
+   "size": "wide",
+   "code": "DW",
+   "subject": "giant",
+   "light": "sky",
    "rows": [
     37
    ],
@@ -1276,19 +3985,32 @@
    "standin": "the giant 3/4 head + shoulders: no both-arms hug of the stalk, no straining, no hero tiny in the foreground",
    "see": [
     "row 37: REVEAL: the giant from the chest up in the clouds, both arms hugging the stalk, straining, the hero tiny in the foreground"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "pull",
+    "amt": 0.05,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "wide"
+   }
   },
   {
    "id": "S35",
+   "beat": "S35",
    "at": 91.998,
-   "loc": "lfGiant",
+   "loc": "lfSky",
    "place": "LAST FLOOR",
-   "setup": "H1",
-   "move": "push",
+   "setup": "G1",
+   "setupKey": "G1",
+   "move": "pull",
    "mood": "emotion",
    "size": "close",
    "code": "CU",
    "subject": "giant",
+   "light": "sky",
    "rows": [
     38
    ],
@@ -1301,19 +4023,32 @@
    "vo": "He wasn't throwing kids down.",
    "see": [
     "row 38: THE ONE FACE REVEAL: the old giant's face, tired, patient eyes, soft grey beard (our design, no film look-alike)"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "pull",
+    "amt": 0.05,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "close"
+   }
   },
   {
    "id": "S36",
+   "beat": "S36",
    "at": 93.501,
-   "loc": "lfGiant",
+   "loc": "lfSky",
    "place": "LAST FLOOR",
-   "setup": "H4",
+   "setup": "G39",
+   "setupKey": "G39",
    "move": "push",
    "mood": "emotion",
    "size": "insert",
    "code": "DE",
    "subject": "giant",
+   "light": "sky",
    "rows": [
     39
    ],
@@ -1327,19 +4062,73 @@
    "standin": "fingers trembling round the stalk: the giant profile instead (no hand insert, no tremble)",
    "see": [
     "row 39: the giant's fingers trembling around the stalk, bark creaking"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "insert"
+   }
   },
   {
-   "id": "S37",
+   "id": "S37a",
+   "beat": "S37",
    "at": 95.003,
-   "loc": "lfHigh",
-   "place": "STALK",
-   "setup": "R3b",
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "TILT_B",
+   "setupKey": "TILT_B/eye/ms/az70",
    "move": "push",
    "mood": "tension",
    "size": "wide",
    "code": "TD",
    "subject": "stalk",
+   "pose": "lookUp",
+   "light": "gold",
+   "rows": [
+    40
+   ],
+   "syncs": [],
+   "vo": "And every climber made it heavier.",
+   "standin": "straight down the BENT stalk with crowds on every tier: the straight stalk high view, no crowds",
+   "see": [
+    "row 40: straight down the bent stalk: crowds packed on every tier"
+   ],
+   "frame": {
+    "height": "eye",
+    "size": "ms",
+    "az": 70,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "eye",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S37b",
+   "beat": "S37",
+   "at": 96.06,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "TILT_B",
+   "setupKey": "TILT_B/eye/ms/az70",
+   "move": "push",
+   "mood": "tension",
+   "size": "wide",
+   "code": "TD",
+   "subject": "stalk",
+   "pose": "lookUp",
+   "light": "gold",
    "rows": [
     40
    ],
@@ -1353,14 +4142,75 @@
    "standin": "straight down the BENT stalk with crowds on every tier: the straight stalk high view, no crowds",
    "see": [
     "row 40: straight down the bent stalk: crowds packed on every tier"
-   ]
+   ],
+   "frame": {
+    "height": "eye",
+    "size": "ms",
+    "az": 70,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.06,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": null,
+    "height": "eye",
+    "size": "ms"
+   }
   },
   {
-   "id": "S38",
+   "id": "S38a",
+   "beat": "S38",
    "at": 97.086,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "GOLD_G",
+   "setupKey": "GOLD_G/chest/mcu/az60",
+   "move": "push",
+   "mood": "emotion",
+   "size": "close",
+   "code": "CU",
+   "subject": "hero",
+   "swap": "hero",
+   "pose": "raise",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
+   "rows": [
+    41
+   ],
+   "syncs": [],
+   "vo": "So I did what root kids do best. I listened. Then I yelled.",
+   "standin": "palm on the stalk / eyes closed → eyes open: one pose (cheer) on the Gold deck",
+   "see": [
+    "row 41: the hero, palm on the stalk, eyes closed… then eyes open, mouth open"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "mcu",
+    "az": 60,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0,
+    "roll": 11,
+    "fg": "rope",
+    "height": "chest",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S38b",
+   "beat": "S38",
+   "at": 97.908,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "GOLD_G",
+   "setupKey": "GOLD_G/chest/mcu/az60",
    "move": "push",
    "mood": "emotion",
    "size": "close",
@@ -1368,6 +4218,142 @@
    "subject": "hero",
    "swap": "hero",
    "pose": "cheer",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
+   "rows": [
+    41
+   ],
+   "syncs": [],
+   "vo": "So I did what root kids do best. I listened. Then I yelled.",
+   "standin": "palm on the stalk / eyes closed → eyes open: one pose (cheer) on the Gold deck",
+   "see": [
+    "row 41: the hero, palm on the stalk, eyes closed… then eyes open, mouth open"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "mcu",
+    "az": 60,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.15,
+    "roll": -9,
+    "fg": "rope",
+    "height": "chest",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S38c",
+   "beat": "S38",
+   "at": 98.599,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "GOLD_G",
+   "setupKey": "GOLD_G/chest/mcu/az60",
+   "move": "push",
+   "mood": "emotion",
+   "size": "close",
+   "code": "CU",
+   "subject": "hero",
+   "swap": "hero",
+   "pose": "raise",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
+   "rows": [
+    41
+   ],
+   "syncs": [],
+   "vo": "So I did what root kids do best. I listened. Then I yelled.",
+   "standin": "palm on the stalk / eyes closed → eyes open: one pose (cheer) on the Gold deck",
+   "see": [
+    "row 41: the hero, palm on the stalk, eyes closed… then eyes open, mouth open"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "mcu",
+    "az": 60,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.2,
+    "roll": 13,
+    "fg": "rope",
+    "height": "chest",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S38d",
+   "beat": "S38",
+   "at": 99.31,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "GOLD_G",
+   "setupKey": "GOLD_G/chest/mcu/az60",
+   "move": "push",
+   "mood": "emotion",
+   "size": "close",
+   "code": "CU",
+   "subject": "hero",
+   "swap": "hero",
+   "pose": "cheer",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
+   "rows": [
+    41
+   ],
+   "syncs": [],
+   "vo": "So I did what root kids do best. I listened. Then I yelled.",
+   "standin": "palm on the stalk / eyes closed → eyes open: one pose (cheer) on the Gold deck",
+   "see": [
+    "row 41: the hero, palm on the stalk, eyes closed… then eyes open, mouth open"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "mcu",
+    "az": 60,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0,
+    "roll": -10,
+    "fg": "rope",
+    "height": "chest",
+    "size": "mcu"
+   }
+  },
+  {
+   "id": "S38e",
+   "beat": "S38",
+   "at": 100.25,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "GOLD_G",
+   "setupKey": "GOLD_G/chest/mcu/az60",
+   "move": "push",
+   "mood": "emotion",
+   "size": "close",
+   "code": "CU",
+   "subject": "hero",
+   "swap": "hero",
+   "pose": "raise",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
    "rows": [
     41
    ],
@@ -1381,22 +4367,38 @@
    "standin": "palm on the stalk / eyes closed → eyes open: one pose (cheer) on the Gold deck",
    "see": [
     "row 41: the hero, palm on the stalk, eyes closed… then eyes open, mouth open"
-   ]
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "mcu",
+    "az": 60,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.15,
+    "roll": 12,
+    "fg": "rope",
+    "height": "chest",
+    "size": "mcu"
+   }
   },
   {
-   "id": "S39",
+   "id": "S39a",
+   "beat": "S39",
    "at": 100.932,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "LADDER_GOLD",
-   "then": "GOLD_G",
-   "thenAt": 103.71,
+   "setupKey": "LADDER_GOLD",
    "move": "push",
    "mood": "payoff",
    "size": "medium",
    "code": "GR",
    "subject": "stalk",
-   "pose": "wave",
+   "pose": "lookUp",
+   "light": "gold",
    "rows": [
     42,
     43
@@ -1405,7 +4407,156 @@
     {
      "word": "down",
      "t": 101.26
-    },
+    }
+   ],
+   "vo": "Everybody, down! A root kid at the top? They believed me.",
+   "standin": "from behind the hero at the top: the Gold ladder frame (no hero, no faces on the tiers turning up), the Gold kid waves (no nod, no starting down) (merged 42+43)",
+   "see": [
+    "row 42: from behind the hero at the top: faces on the tiers below turning up toward him",
+    "row 43: a Gold kid looking up at him, then nodding and starting down"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0,
+    "roll": -8,
+    "fg": "rope",
+    "height": "tile",
+    "size": "medium"
+   }
+  },
+  {
+   "id": "S39b",
+   "beat": "S39",
+   "at": 101.743,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "LADDER_GOLD",
+   "setupKey": "LADDER_GOLD",
+   "move": "push",
+   "mood": "payoff",
+   "size": "medium",
+   "code": "GR",
+   "subject": "stalk",
+   "pose": "wave",
+   "light": "gold",
+   "rows": [
+    42,
+    43
+   ],
+   "syncs": [],
+   "vo": "Everybody, down! A root kid at the top? They believed me.",
+   "standin": "from behind the hero at the top: the Gold ladder frame (no hero, no faces on the tiers turning up), the Gold kid waves (no nod, no starting down) (merged 42+43)",
+   "see": [
+    "row 42: from behind the hero at the top: faces on the tiers below turning up toward him",
+    "row 43: a Gold kid looking up at him, then nodding and starting down"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.15,
+    "roll": 14,
+    "fg": "rope",
+    "height": "tile",
+    "size": "medium"
+   }
+  },
+  {
+   "id": "S39c",
+   "beat": "S39",
+   "at": 102.204,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "LADDER_GOLD",
+   "setupKey": "LADDER_GOLD",
+   "move": "push",
+   "mood": "payoff",
+   "size": "medium",
+   "code": "GR",
+   "subject": "stalk",
+   "pose": "lookUp",
+   "light": "gold",
+   "rows": [
+    42,
+    43
+   ],
+   "syncs": [],
+   "vo": "Everybody, down! A root kid at the top? They believed me.",
+   "standin": "from behind the hero at the top: the Gold ladder frame (no hero, no faces on the tiers turning up), the Gold kid waves (no nod, no starting down) (merged 42+43)",
+   "see": [
+    "row 42: from behind the hero at the top: faces on the tiers below turning up toward him",
+    "row 43: a Gold kid looking up at him, then nodding and starting down"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.2,
+    "roll": -12,
+    "fg": "rope",
+    "height": "tile",
+    "size": "medium"
+   }
+  },
+  {
+   "id": "S39d",
+   "beat": "S39",
+   "at": 102.896,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "LADDER_GOLD",
+   "setupKey": "LADDER_GOLD",
+   "move": "push",
+   "mood": "payoff",
+   "size": "medium",
+   "code": "GR",
+   "subject": "stalk",
+   "pose": "wave",
+   "light": "gold",
+   "rows": [
+    42,
+    43
+   ],
+   "syncs": [],
+   "vo": "Everybody, down! A root kid at the top? They believed me.",
+   "standin": "from behind the hero at the top: the Gold ladder frame (no hero, no faces on the tiers turning up), the Gold kid waves (no nod, no starting down) (merged 42+43)",
+   "see": [
+    "row 42: from behind the hero at the top: faces on the tiers below turning up toward him",
+    "row 43: a Gold kid looking up at him, then nodding and starting down"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0,
+    "roll": 11,
+    "fg": "rope",
+    "height": "tile",
+    "size": "medium"
+   }
+  },
+  {
+   "id": "S39e",
+   "beat": "S39",
+   "at": 103.61,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "LADDER_GOLD",
+   "setupKey": "LADDER_GOLD",
+   "move": "push",
+   "mood": "payoff",
+   "size": "medium",
+   "code": "GR",
+   "subject": "stalk",
+   "pose": "lookUp",
+   "light": "gold",
+   "rows": [
+    42,
+    43
+   ],
+   "syncs": [
     {
      "word": "believed",
      "t": 103.71
@@ -1417,19 +4568,31 @@
     "row 42: from behind the hero at the top: faces on the tiers below turning up toward him",
     "row 43: a Gold kid looking up at him, then nodding and starting down"
    ],
-   "thenU": 0.7747
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.08,
+    "punch": 0.15,
+    "roll": -9,
+    "fg": "rope",
+    "height": "tile",
+    "size": "medium"
+   }
   },
   {
    "id": "S40",
+   "beat": "S40",
    "at": 104.518,
    "loc": "lfBase",
    "place": "ROOTS",
    "setup": "R1a",
-   "move": "static",
+   "setupKey": "R1a",
+   "move": "push",
    "mood": "awe",
    "size": "wide",
    "code": "DW",
    "subject": "hero",
+   "light": "roots",
    "rows": [
     44
    ],
@@ -1443,21 +4606,43 @@
    "standin": "THE LADDER WIDE reversed: no town streaming down the stalk, no Crest on a balcony",
    "see": [
     "row 44: THE LADDER WIDE reversed: the whole town streaming DOWN the stalk, Crest alone on his balcony at Gold"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "tile",
+    "size": "wide"
+   }
   },
   {
-   "id": "S41",
+   "id": "S41a",
+   "beat": "S41",
    "at": 106.962,
    "loc": "lfTiers",
    "place": "TIERS",
    "setup": "GOLD_G",
+   "setupKey": "GOLD_G/chest/ms/az-70",
    "move": "push",
    "mood": "emotion",
    "size": "medium",
    "code": "GR",
    "subject": "crest",
    "swap": "crest",
+   "with": [
+    {
+     "role": "hero",
+     "side": "left"
+    }
+   ],
    "pose": "holdHands",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
    "rows": [
     45,
     46
@@ -1466,7 +4651,112 @@
     {
      "word": "hand",
      "t": 107.88
-    },
+    }
+   ],
+   "vo": "I held out my hand. You can be first on the way down. He took it.",
+   "standin": "Crest alone holding a hand out: the hero not in frame, no two hands clasping (merged 45+46)",
+   "see": [
+    "row 45: the hero and Crest at the Gold edge, the hero's hand held out",
+    "row 46: the two hands clasping"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": -70,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0,
+    "roll": 0,
+    "fg": "rope",
+    "height": "chest",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S41b",
+   "beat": "S41",
+   "at": 108.725,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "GOLD_G",
+   "setupKey": "GOLD_G/chest/ms/az-70",
+   "move": "push",
+   "mood": "emotion",
+   "size": "medium",
+   "code": "GR",
+   "subject": "crest",
+   "swap": "crest",
+   "with": [
+    {
+     "role": "hero",
+     "side": "left"
+    }
+   ],
+   "pose": "holdHands",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
+   "rows": [
+    45,
+    46
+   ],
+   "syncs": [],
+   "vo": "I held out my hand. You can be first on the way down. He took it.",
+   "standin": "Crest alone holding a hand out: the hero not in frame, no two hands clasping (merged 45+46)",
+   "see": [
+    "row 45: the hero and Crest at the Gold edge, the hero's hand held out",
+    "row 46: the two hands clasping"
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": -70,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "rope",
+    "height": "chest",
+    "size": "ms"
+   }
+  },
+  {
+   "id": "S41c",
+   "beat": "S41",
+   "at": 110.69,
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "GOLD_G",
+   "setupKey": "GOLD_G/chest/ms/az-70",
+   "move": "push",
+   "mood": "emotion",
+   "size": "medium",
+   "code": "GR",
+   "subject": "crest",
+   "swap": "crest",
+   "with": [
+    {
+     "role": "hero",
+     "side": "left"
+    }
+   ],
+   "pose": "holdHands",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
+   "rows": [
+    45,
+    46
+   ],
+   "syncs": [
     {
      "word": "took",
      "t": 110.79
@@ -1477,21 +4767,37 @@
    "see": [
     "row 45: the hero and Crest at the Gold edge, the hero's hand held out",
     "row 46: the two hands clasping"
-   ]
+   ],
+   "frame": {
+    "height": "chest",
+    "size": "ms",
+    "az": -70,
+    "town": false
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0.2,
+    "roll": 0,
+    "fg": "rope",
+    "height": "chest",
+    "size": "ms"
+   }
   },
   {
    "id": "S42",
+   "beat": "S42",
    "at": 111.949,
-   "loc": "lfTiers",
-   "place": "TIERS",
-   "setup": "TILT_B",
-   "then": "TILT_0",
-   "thenAt": 112.469,
-   "move": "static",
+   "loc": "lfSky",
+   "place": "LAST FLOOR",
+   "setup": "G4",
+   "setupKey": "G4",
+   "move": "push",
    "mood": "payoff",
    "size": "wide",
    "code": "DW",
    "subject": "stalk",
+   "light": "sky",
    "rows": [
     47
    ],
@@ -1502,23 +4808,69 @@
     }
    ],
    "vo": "The stalk straightened.",
-   "standin": "the straightening = a cut bend → lean 0 (no continuous straighten), no people on the tier in the foreground",
+   "standin": "the giant hugging the straight stalk above the top cloud (G4): no continuous straighten, no tiers levelling, no people on a tier in the foreground",
    "see": [
     "row 47: the stalk slowly straightening, the cloud tiers levelling, people on a tier in the foreground"
    ],
-   "thenU": 0.499
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "wide"
+   }
   },
   {
-   "id": "S43",
+   "id": "S43a",
+   "beat": "S43",
    "at": 112.991,
-   "loc": "lfGiant",
+   "loc": "lfSky",
    "place": "LAST FLOOR",
-   "setup": "H6",
-   "move": "tile",
+   "setup": "G6",
+   "setupKey": "G6",
+   "move": "push",
    "mood": "payoff",
    "size": "close",
    "code": "CU",
    "subject": "giant",
+   "light": "sky",
+   "rows": [
+    48
+   ],
+   "syncs": [],
+   "vo": "The giant let go with one hand. And waved.",
+   "standin": "the giant's head turn strip: no wave of one hand, no small smile (approved as an expression, not built)",
+   "see": [
+    "row 48: the giant's face, a small smile, one huge hand lifts and waves slowly"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "close"
+   }
+  },
+  {
+   "id": "S43b",
+   "beat": "S43",
+   "at": 114.98,
+   "loc": "lfSky",
+   "place": "LAST FLOOR",
+   "setup": "G6",
+   "setupKey": "G6",
+   "move": "push",
+   "mood": "payoff",
+   "size": "close",
+   "code": "CU",
+   "subject": "giant",
+   "light": "sky",
    "rows": [
     48
    ],
@@ -1532,21 +4884,40 @@
    "standin": "the giant's head turn strip: no wave of one hand, no small smile (approved as an expression, not built)",
    "see": [
     "row 48: the giant's face, a small smile, one huge hand lifts and waves slowly"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": null,
+    "height": "tile",
+    "size": "close"
+   }
   },
   {
    "id": "S44",
+   "beat": "S44",
    "at": 116.015,
    "loc": "lfBase",
    "place": "ROOTS",
    "setup": "FREF",
+   "setupKey": "FREF/knee/ms/town/az100",
    "move": "push",
    "mood": "emotion",
    "size": "medium",
    "code": "GR",
    "subject": "new13",
    "swap": "new13",
+   "with": [
+    {
+     "role": "hero",
+     "side": "right"
+    }
+   ],
    "pose": "raise",
+   "light": "roots",
    "rows": [
     49
    ],
@@ -1560,19 +4931,71 @@
    "standin": "the new 13-year-old CU on the meadow: no palm on the bark, no hero beside her, no other kids",
    "see": [
     "row 49: a new 13-year-old with her palm on the bark at the Roots, the hero beside her, other kids around"
-   ]
+   ],
+   "frame": {
+    "height": "knee",
+    "size": "ms",
+    "az": 100,
+    "town": true
+   },
+   "cam": {
+    "move": "push",
+    "amt": 0.04,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "knee",
+    "size": "ms"
+   }
   },
   {
-   "id": "S45",
+   "id": "S45a",
+   "beat": "S45",
    "at": 117.979,
    "loc": "lfBase",
    "place": "ROOTS",
    "setup": "R1a",
-   "move": "static",
+   "setupKey": "R1a",
+   "move": "pull",
    "mood": "payoff",
    "size": "wide",
    "code": "DW",
    "subject": "hero",
+   "light": "roots",
+   "rows": [
+    50
+   ],
+   "syncs": [],
+   "vo": "Someone has to listen to what's holding us up.",
+   "standin": "the bookend: the ladder wide held (no rise up the straight stalk to the giant's calm silhouette)",
+   "see": [
+    "row 50: THE LADDER WIDE bookend: rise from the Roots up the straight stalk to the giant's calm silhouette holding it, the hero in the foreground"
+   ],
+   "frame": null,
+   "cam": {
+    "move": "pull",
+    "amt": 0.05,
+    "punch": 0,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "tile",
+    "size": "wide"
+   }
+  },
+  {
+   "id": "S45b",
+   "beat": "S45",
+   "at": 119.26,
+   "loc": "lfBase",
+   "place": "ROOTS",
+   "setup": "R1a",
+   "setupKey": "R1a",
+   "move": "pull",
+   "mood": "payoff",
+   "size": "wide",
+   "code": "DW",
+   "subject": "hero",
+   "light": "roots",
    "rows": [
     50
    ],
@@ -1586,7 +5009,17 @@
    "standin": "the bookend: the ladder wide held (no rise up the straight stalk to the giant's calm silhouette)",
    "see": [
     "row 50: THE LADDER WIDE bookend: rise from the Roots up the straight stalk to the giant's calm silhouette holding it, the hero in the foreground"
-   ]
+   ],
+   "frame": null,
+   "cam": {
+    "move": "pull",
+    "amt": 0.05,
+    "punch": 0.15,
+    "roll": 0,
+    "fg": "leaves",
+    "height": "tile",
+    "size": "wide"
+   }
   }
  ]
 }
