@@ -1,3 +1,2 @@
-reel force
-# STORYBOARD ROUND (2026-12-16): the sea-rope reel rendered by COPYING stories/sea-rope/board/layout.json (BRIEF camera: layout): board cast marks + cameras (pos/look/vfov/roll) on the real hero ship + fleet,
-# listed punch-ins on the CAPS words, listed inserts; 5 rough panels (23 24 26 27 43) on the closest real view. One run, 20 shards; outputs review/sea-rope/animatic.mp4, vs-board-*.png, reel.txt, reel-sheet.png, gates-reel.json.
+world force
+# WORLD EXPORT (2026-12-16): the real sea-rope sets in board studs -> stories/sea-rope/board/world.json + review/sea-rope/world-sheet.png (1 job, needs castprep). No render shards.

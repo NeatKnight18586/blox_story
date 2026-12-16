@@ -54,6 +54,7 @@ jobs:
       run_deckset: ${{ steps.p.outputs.run_deckset }}
       run_anim: ${{ steps.p.outputs.run_anim }}
       run_reel: ${{ steps.p.outputs.run_reel }}
+      run_world: ${{ steps.p.outputs.run_world }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -591,7 +592,7 @@ jobs:
   # saves the cache under the exact farm key; 20 shards render the lineup frames on the REAL hero deck + every numbered candidate on an R6 + the character audits; the join builds review/cast/*.
   castprep:
     needs: [plan, gates]
-    if: needs.plan.outputs.run_cast == 'true' || needs.plan.outputs.run_anim == 'true' || needs.plan.outputs.run_reel == 'true'
+    if: needs.plan.outputs.run_cast == 'true' || needs.plan.outputs.run_anim == 'true' || needs.plan.outputs.run_reel == 'true' || needs.plan.outputs.run_world == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -1225,6 +1226,41 @@ jobs:
         if: always()
         with: {name: reel-out, path: out, retention-days: 3}
 
+  # SEA-ROPE WORLD EXPORT (keyword `world`, ONE job, needs castprep; docs/STORYBOARD.md "Draw the board ON THE REAL WORLD"): scripts/v2/searope-world.js reads the REAL hero ship + sister + fleet + kraken + whirlpool + cast from the live
+  # layout page (same code as the reel), searope-world-build.js converts to BOARD studs -> stories/sea-rope/board/world.json, searope-world-sheet.py -> review/sea-rope/world-sheet.png (<= 1600 px) with 3 engine frames beside world.json drawings.
+  world:
+    needs: [plan, castprep]
+    if: always() && !cancelled() && needs.plan.outputs.run_world == 'true' && needs.castprep.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: Restore EXACTLY the castprep cache of this run (hard fail on a miss)
+        uses: actions/cache/restore@v4
+        with:
+          path: assets/roblox
+          key: roblox-cast-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with: {name: castprep-out, path: art-cp}
+      - name: Export the real world, build world.json, draw the sheet
+        run: |
+          cp -a art-cp/cast/. cast/ ; mkdir -p renders/world review/sea-rope stories/sea-rope/board
+          node scripts/v2/ship-real-prep.js --json renders/world/ships-real.json > renders/world/ships-real.txt
+          python3 scripts/v2/ocean-bake.py
+          node scripts/v2/searope-world.js --out renders/world | tee renders/world/export.txt
+          node scripts/v2/searope-world-build.js renders/world/raw.json stories/sea-rope/board/world.json | tee review/sea-rope/world.txt
+          python3 scripts/v2/searope-world-sheet.py stories/sea-rope/board/world.json renders/world review/sea-rope/world-sheet.png | tee -a review/sea-rope/world.txt
+          cp renders/world/eng-*.png review/sea-rope/ ; node scripts/v2/farminputs.js stamp world || true
+      - name: Stage the results (artifact root = the repo root)
+        if: always()
+        run: mkdir -p out && cp --parents stories/sea-rope/board/world.json review/sea-rope/world-sheet.png review/sea-rope/world.txt review/sea-rope/eng-C*.png review/sea-rope/.inputs-world renders/world/export.txt out/ 2>/dev/null || true; ls -R out | head
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: world-out, path: out, retention-days: 3}
+
   # SHIP-1c PLAN A (owner): `shipcache` uploads ONLY our processed ship cache (the digested item JSON + the per-ship frame <id>.ship.json we render from;
   # no original Roblox files, no textures) as a 1-day artifact, so a kit session can render the real models locally. The session downloads it into the
   # gitignored assets/roblox/items and deletes the artifact via the API right away; it is never committed (D6) and never staged by collect.
@@ -1256,7 +1292,7 @@ jobs:
         with: {name: shipcache, path: shipcache, retention-days: 1}
 
   collect:
-    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2, searope, searopeanim, cast, hookprevis, stagemarks, deckset, anim, reel]
+    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2, searope, searopeanim, cast, hookprevis, stagemarks, deckset, anim, reel, world]
     if: always() && !cancelled() && needs.plan.outputs.collect == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -1303,9 +1339,9 @@ jobs:
       - name: ONE commit (never the Roblox files, D6)
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
-          git add review/golden review/move review/farm-time.txt; [ -d review/sea ] && git add review/sea; [ -d review/sea-rope ] && git add -f review/sea-rope; [ -d review/cast ] && git add -f review/cast; git add cast/searope.json 2>/dev/null || true
+          git add review/golden review/move review/farm-time.txt; git add -f stories/sea-rope/board/world.json 2>/dev/null || true; [ -d review/sea ] && git add review/sea; [ -d review/sea-rope ] && git add -f review/sea-rope; [ -d review/cast ] && git add -f review/cast; git add cast/searope.json 2>/dev/null || true
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "farm: review results (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git stash -u -q || true; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); [ $i -lt 4 ] || exit 1; done; }   # P1: the branch may have moved during the run (a push while the farm renders): stash the artifact copies, rebase onto it, retry the push
       - name: Red when any job failed
-        if: needs.reel.result == 'failure' || needs.anim.result == 'failure' || needs.deckset.result == 'failure' || needs.stagemarks.result == 'failure' || needs.hookprevis.result == 'failure' || needs.cast.result == 'failure' || needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure' || needs.sea2.result == 'failure' || needs.searope.result == 'failure' || needs.searopeanim.result == 'failure'
+        if: needs.world.result == 'failure' || needs.reel.result == 'failure' || needs.anim.result == 'failure' || needs.deckset.result == 'failure' || needs.stagemarks.result == 'failure' || needs.hookprevis.result == 'failure' || needs.cast.result == 'failure' || needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure' || needs.sea2.result == 'failure' || needs.searope.result == 'failure' || needs.searopeanim.result == 'failure'
         run: echo "a farm job failed - see its log and the committed review files" && exit 1
