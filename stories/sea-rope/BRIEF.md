@@ -1,4 +1,4 @@
-# BRIEF — sea-rope "The Sea Takes One Rope" (REEL in the CAMERA.md standard: 45 setups, cuts on the stressed words; 72 lock rows; no narration edits)
+# BRIEF — sea-rope "The Sea Takes One Rope" (REEL copied from the owner-approved storyboard stories/sea-rope/board/layout.json: 45 setups; docs/STORYBOARD.md; 72 lock rows; no narration edits)
 
 Process (owner 2026-12-16): BRIEF → brief2spec → v2:plan → reel → ONE fix list → one fix round → final. A ROW = a SETUP (camera position); brief2spec cuts it on the stressed words
 (docs/CAMERA.md, engine/camrecipe.js: calm 1.7 s / story 1.0 s / action 0.3–0.9 s, punch-ins 0 → 15 → 32 %, push-in default, push-out on `out`, dutch on `hook` + tension, `fg:` foreground layer, light pass).
@@ -14,7 +14,7 @@ A row the presets cannot show exactly keeps the closest cut and is flagged (`fla
 - feeling: awe, then a held breath, then relief
 - twist line: The sea never took a ship. It only ever took the rope.
 
-SPEC FLAGS: `sea: reel` · `camera: gneef`
+SPEC FLAGS: `sea: reel` · `camera: layout`
 
 ## WORLD
 - setting: the open sea, a spiral fleet; the deck set (stories/sea-rope/sets.json DECKSET) with the golden cameras

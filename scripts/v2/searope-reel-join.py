@@ -109,6 +109,41 @@ if allc:
     withp = [c for c in allc if cutInfo.get(c['id'], {}).get('face') is not None]; yes = [c for c in withp if cutInfo[c['id']]['face']]
     fgc = [c for c in allc if cutInfo.get(c['id'], {}).get('fg')]; low = [c for c in allc if (cutInfo.get(c['id'], {}).get('luma') or 1) < .38]
     lines.insert(3, f'CAMERA.md: {len(shots)} setups, {len(allc)} cuts, average cut {sum(c["dur"] for c in allc) / len(allc):.2f} s; faces in {len(yes)}/{len(withp)} cuts with people ({100 * len(yes) / max(1, len(withp)):.0f} %); foreground {len(fgc)}/{len(allc)}; cuts below luma .38: {len(low)}; moves ' + ', '.join(f'{m} {sum(1 for c in allc if c["move"] == m)}' for m in ('push-in', 'push-out', 'tilt', 'pan')) + f'; dutch {sum(1 for c in allc if c["roll"])}')
+# ---- STORYBOARD (layout mode): vs-board pages (the board panel next to the rendered frame at its sync word), the layout numbers (setups matched, deviations, rough panels) -> reel.txt
+LAY = [s for s in shots if s.get('layout')]; ROUGH = [s for s in shots if s.get('rough')]
+if LAY or ROUGH:
+    bd = os.path.join(os.path.dirname(a.spec), 'board'); PG = {}
+    def board_crop(n):
+        pg = (n - 1) // 12 + 1; i = (n - 1) % 12; f = os.path.join(bd, 'layout-p%d.png' % pg)
+        if not os.path.exists(f): return None
+        if pg not in PG: PG[pg] = Image.open(f).convert('RGB')
+        ox, oy = 12 + (i % 3) * 420, 40 + (i // 3) * 411; return PG[pg].crop((ox, oy, ox + 220, oy + 391))
+    PER = 6; FW2, FH2 = 220, 391; CELL = 2 * FW2 + 30; npages = (len(shots) + PER - 1) // PER
+    for pg in range(npages):
+        part = shots[pg * PER:(pg + 1) * PER]; im = Image.new('RGB', (3 * CELL + 10, 2 * (FH2 + 48) + 28), (22, 24, 30)); d = ImageDraw.Draw(im)
+        d.text((8, 6), f'VS-BOARD {pg + 1}/{npages}: left = the owner-approved board panel, right = the render at the sync word (+0.15 s)', fill=(235, 235, 240), font=FH)
+        for j, s in enumerate(part):
+            x = 6 + (j % 3) * CELL; y = 26 + (j // 3) * (FH2 + 48); bc = board_crop(s['n']); p2 = os.path.join(seq, 'F%05d.png' % frame_of(s))
+            if bc is not None: im.paste(bc, (x, y + 16))
+            if os.path.exists(p2): im.paste(Image.open(p2).convert('RGB').resize((FW2, FH2)), (x + FW2 + 8, y + 16))
+            tag = 'ROUGH (closest real view)' if s.get('rough') else (s.get('camera') or '')
+            d.text((x, y), f'#{s["n"]} {tag} · {s["t0"]:.1f}s · {textwrap.shorten(s["vo"], 40, placeholder="…")}', fill=(255, 210, 120), font=FB)
+            li = (shotInfo.get(s['id'], {}) or {}).get('layout'); nm = ', '.join(f'{k}:{v["kind"]}' for k, v in (li or {}).get('placed', {}).items())
+            d.text((x, y + FH2 + 18), textwrap.shorten(nm or 'real asset view', 62, placeholder='…') + (' · NUDGED ' + str(li['nudges']) if li and li.get('nudges') else ''), fill=(150, 200, 255), font=F)
+        im.save(os.path.join(a.out, 'vs-board-%d.png' % (pg + 1)))
+    nudged = {}; miss = []
+    for s in LAY:
+        li = (shotInfo.get(s['id'], {}) or {}).get('layout') or {}
+        if li.get('nudges'): nudged[s['n']] = li['nudges']
+        if li.get('miss'): miss.append((s['n'], li['miss']))
+        if s['id'] not in shotInfo: miss.append((s['n'], ['no render info']))
+    matched = [s['n'] for s in LAY if s['n'] not in nudged and not any(m[0] == s['n'] for m in miss)]
+    lines.insert(3, f'STORYBOARD (docs/STORYBOARD.md): setups matched {len(matched)}/{len(shots)} (camera + cast exactly the board\'s); nudged on a HARD gate (<= 1.5 studs, logged): {sorted(nudged)}; rough panels on the closest real view: {[s["n"] for s in ROUGH]}; insert cameras missing: {miss}')
+    for n, nd in sorted(nudged.items()): lines.append(f'NUDGE #{n}: ' + json.dumps(nd))
+    for s in LAY:
+        li = (shotInfo.get(s['id'], {}) or {}).get('layout')
+        if li: lines.append(f'LAYOUT #{s["n"]}: flip {li.get("flip")} fade {li.get("fade")} placed ' + '; '.join(f'{k}={v["kind"]}@{v["host"]} dy {v.get("dy")}' for k, v in li.get('placed', {}).items()))
+    for s in ROUGH: lines.append(f'ROUGH #{s["n"]}: {s["rough"]}')
 if g['seams']['over2']: lines += ['', 'SEAMS over 2/255 (soft): ' + json.dumps(g['seams']['over2'][:10])]
 if errs: lines += ['', 'PAGE ERRORS:'] + ['  ' + e for e in errs[:12]]
 if a.plan and os.path.exists(a.plan): lines += ['', 'v2:plan (every check, reported):'] + ['  ' + l.rstrip() for l in open(a.plan).read().splitlines()[:80]]

@@ -5,15 +5,17 @@
 // Row grammar (the standard BEATS columns):  # | cue start–end | VO with one or more *words* (the first = the SYNC word) | mood | size | move (-) | subject | verb | expression (-) | effect (-) | notes
 //   subject  hero · sister · captain · crew, `a+b` for a pair, `-` for a spectacle shot        verb  `[actor:]verb [@ word]` separated by `;` (default actor = the subject, default word = the SYNC word)
 //   notes    `preset: DS-B` · `light: dusk|night` · `rows: 11-12` (the lock rows this shot covers) · `place: SISTER R` | `place: CREW01 -10.5 0 turn 15` · `flag: text` (soft) · free text
+import {VERB, NO_POSE} from '../../engine/sealayout.js';
 import {GOLDEN_IDS, SPECTACLE, SETCAMS, KIDS, DECK, clipOf, actingOf, ACTOR_SEED, NO_CLIP, presetOf, marksFor, trackFor, goldenTemplates, SETUP_SUBJECTS} from '../../engine/seapresets.js';
 import {MOOD_NAMES} from '../../engine/mood6.js';
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
+import {layoutSpec, SCALES} from '../../engine/sealayout.js';   // opt-in `camera: layout` (docs/STORYBOARD.md): the reel is COPIED from stories/<slug>/board/layout.json
 import {splitCuts, recipeFor, capRotMoves, stressedWords, beatOf} from '../../engine/camrecipe.js';
 
 const SIZES = ['wide', 'medium', 'close', 'insert', 'ecu'], LIGHTS = ['dusk', 'night'], norm = w => String(w).toLowerCase().replace(/[^a-z0-9']/g, ''), num = x => Number(String(x).replace(',', '.'));
 const PLAN_FROM = {position: [0, 70, 20], target: [0, 0, -300], fov: 60};   // plan stub only (the reel renderer draws the presets, never this camera)
 
-export function reelSpec(brief, cues, {slug, root = '.', words, golden, setFrames, staging}) {
+export function reelSpec(brief, cues, {slug, root = '.', words, golden, setFrames, staging, layout = null}) {
   const errors = [], soft = [], E = (w, m) => errors.push(`${w}: ${m}`), tpl = goldenTemplates(golden, setFrames), rows = brief.rows, shots = [];
   let lastAt = -1, seen = new Set();
   rows.forEach((r, i) => {
@@ -98,6 +100,30 @@ export function reelSpec(brief, cues, {slug, root = '.', words, golden, setFrame
   if (!rows.length) E('BEATS', 'no table rows');
   const end0 = +(cues.duration + .85).toFixed(3);
   shots.forEach((s, k) => { s.t1 = shots[k + 1]?.t0 ?? end0; s.dur = +(s.t1 - s.t0).toFixed(3); });
+  // ---- STORYBOARD (opt-in SPEC FLAGS `camera: layout`, engine/sealayout.js): every setup = its board panel EXACTLY (cast marks, poses, props, camera pos / look / vfov / roll), the listed move, the punch-ins on the CAPS words'
+  // cue times and the listed inserts / reverses. Rough panels (23 24 26 27 43: the eye, the dive, the whirlpool seen from above / the fleet from above) keep the closest real asset view (a spectacle preset) and are listed.
+  if (brief.flags?.camera === 'layout') {
+    const LY = layout?.shots ?? []; if (!LY.length) E('camera: layout', 'stories/' + slug + '/board/layout.json is missing');
+    const KEEP_VIEW = new Set([23, 24, 26, 27, 43]), SIZE = {WS: 'wide', MS: 'medium', MCU: 'medium', CU: 'close', ECU: 'ecu', INSERT: 'insert'}, ALL = [...DECK.actors, ...KIDS];
+    shots.forEach(s => { const L = LY.find(x => x.shot === s.n); if (!L) { E(`shot ${s.n} (layout)`, 'no panel in layout.json'); return; }
+      const word = tok => { const f = words.find(w => w.start >= s.t0 - .05 && w.start < s.t1 && w.n === tok); return f ? +f.start.toFixed(3) : null; };
+      s.size = SIZE[L.size.split(' ')[0]] ?? 'wide'; s.camera2 = 'layout';
+      if (KEEP_VIEW.has(s.n)) {   // rough panel: the preset's real view, the board's listed punch-ins as lens cuts
+        const ps = [...(L.cuts ?? '').matchAll(/punch (\d+)% on "([^"]+)"/g)].map(m => ({t: word(norm(m[2].split(/\s+/)[0])), pct: +m[1] / 100})).filter(x => x.t != null && x.t > s.t0 + .1 && x.t < s.t1 - .15), edges = [s.t0, ...ps.map(x => x.t), s.t1];
+        s.cuts = edges.slice(0, -1).map((t0, k) => ({k, t0: +t0.toFixed(3), t1: +edges[k + 1].toFixed(3), dur: +(edges[k + 1] - t0).toFixed(3), punch: k ? ps[k - 1].pct : 0, stressed: k > 0, id: `${s.id}c${k + 1}`, beat: 'calm', move: /push out/.test(L.move) ? 'push-out' : 'push-in', amount: /push out/.test(L.move) ? .07 : .05, roll: 0, rollTo: 0, ease: 'in-out', lens: true}));
+        s.rough = `panel ${s.n}: ${s.camera} (closest real asset view; the board's camera is not copied)`; s.flags.push(s.rough); return; }
+      const sp = layoutSpec(L, {t0: s.t0, t1: s.t1}, word, s.extras ?? {}); for (const c of sp.seq) if (c.ins?.reverse) (sp.refCams ??= {})[c.ins.reverse] = LY.find(x => x.shot === c.ins.reverse)?.camera ?? null; const ids = sp.cast.map(c => c.id).filter(Boolean), old = s;
+      s.kind = 'deck'; delete s.view; delete s.clip; delete s.world; delete s.what; s.layout = sp; s.subjects = ids.slice(0, 1); s.here = ids; s.hide = ALL.filter(id => !ids.includes(id)); s.extras = sp.extras; s.fg = null; s.cam = null;
+      s.tpl = s.tpl ?? {id: 'DS-Ad', setup: 'ONE', yaw: -10, params: {head: .12, eyeTop: .48, x: .5, el: -6}, turn: 0, dress: null, flatH: 2.2, nbDeck: null, noLine: true, clip: null, golden: null, custom: 'LAYOUT'};
+      const acts = {}, eng = {}, trk = {};
+      sp.cast.forEach(c => { if (!c.id) return; const v = VERB[c.pose]; if (v) (acts[c.id] ??= []).push({t: .1, verb: v, ...actingOf(v)}); else if (NO_POSE.includes(c.pose)) soft.push(`shot ${s.n}: pose ${c.pose} (${c.who}) = idle life (no ${c.pose} clip)`); });
+      for (const [id, list] of Object.entries(old.acts ?? {})) if (ids.includes(id)) for (const x of list) if (!x.auto) (acts[id] ??= []).push(x);
+      for (const id of ids) { if (!acts[id]) acts[id] = [{t: +((s.words[0].t) - s.t0 + .12 * (ACTOR_SEED[id] ?? 1) % .5).toFixed(3), verb: 'head_nod', src: 'acting6', auto: true}]; if (old.engine?.[id] === 'animlib') { eng[id] = 'animlib'; trk[id] = old.tracks[id]; } else eng[id] = 'acting6'; }
+      s.acts = acts; s.engine = eng; s.tracks = trk; s.marks = Object.fromEntries(ALL.map(id => [id, {a: -30, b: 0, turn: 0}]));
+      s.cuts = sp.seq.map(c => ({k: c.k, t0: c.t0, t1: c.t1, dur: +(c.t1 - c.t0).toFixed(3), punch: c.pct, stressed: c.kind === 'punch', id: c.id, beat: 'story', move: c.dolly > 0 ? 'push-in' : c.dolly < 0 ? 'push-out' : 'static', amount: Math.abs(c.dolly), roll: L.camera.roll ?? 0, rollTo: L.camera.roll ?? 0, ease: 'in-out', lens: c.kind === 'punch', kind: c.kind, word: c.word ?? null, ins: c.ins ?? null}));
+      s.camera = 'LAYOUT ' + L.size; });
+    soft.push(`camera: layout — ${shots.filter(s => s.layout).length} setups copied from the board, ${shots.filter(s => s.rough).length} rough panels on the closest real view`);
+  }
   // ---- CAMERA.md recipe (opt-in SPEC FLAGS `camera: gneef`, engine/camrecipe.js): every SETUP (row) → CUTS on the stressed words (cues.json *marks* + the row's *words*), punch-ins inside the setup,
   // a start + end pose recipe per cut (push-in default, push-out / tilt / pan from the move column or `moves:`, dutch on the hook + tension), a foreground layer (`fg:`), the light pass (`light pass` in the renderer)
   if (brief.flags?.camera === 'gneef') {
@@ -126,5 +152,5 @@ export function reelSpec(brief, cues, {slug, root = '.', words, golden, setFrame
   return {spec, errors, soft, covered: [...seen].sort((a, b) => a - b)};
 }
 export const loadReelInputs = (root, slug, words) => ({slug, root, words, golden: JSON.parse(readFileSync(`${root}/tests/v2/golden-shots.json`, 'utf8')), setFrames: JSON.parse(readFileSync(`${root}/stories/${slug}/sets.json`, 'utf8')).sets[0].frames,
-  staging: JSON.parse(readFileSync(`${root}/stories/${slug}/staging.json`, 'utf8'))});
+  staging: JSON.parse(readFileSync(`${root}/stories/${slug}/staging.json`, 'utf8')), layout: existsSync(`${root}/stories/${slug}/board/layout.json`) ? JSON.parse(readFileSync(`${root}/stories/${slug}/board/layout.json`, 'utf8')) : null});
 void SETUP_SUBJECTS;

@@ -358,6 +358,38 @@ export async function mountStages(T, FX, SEA, spec, base) {
   const clearAt = (position, ids = []) => { C.scene.updateMatrixWorld(true); const R = resolveSubjects(T, SEA, FX, C.scene, ids), huge = [];
     C.scene.traverse(o => { if (o.isMesh && o.visible && (o.geometry.boundingSphere?.radius ?? 0) * Math.max(o.scale.x, o.scale.y, o.scale.z) > 1500) huge.push(o); }); huge.forEach(o => { o.visible = false; });
     try { return +makeTest(T, C.scene, C.camera, R.roots)({position}).clear.toFixed(2); } finally { huge.forEach(o => { o.visible = true; }); } };
-  SEA.stage = {data: file, sets, enter, last: () => lastG, measureView, clearAt, setCams, measureSet, setRig, setExposure, camShot: (sid, cid) => { const s = stageById(sid); return camShot(s, s.cams.find(c => c.id === cid)); }, rig: {...rig, materials: rigged.size, skipped: skipped.slice(0, 8), fails: () => rigFails}, raiseTo, reports, errors};
+  // ================================================================ LAYOUT (opt-in; docs/STORYBOARD.md, engine/sealayout.js) ================================================================
+  // The reel's LAYOUT camera mode: the REAL hero ship + the REAL fleet (no story set), the cast on the board's marks. enterLayout(t, cast) places the cast (board scene studs -> the hero hull frame by ONE anchor
+  // transform: x = keel toward the bow, z = across the gap, y = up from the deck), parents each actor to the real ship whose deck is under its mark (the sister on HER ship, the mothers on the next ship) and
+  // returns the frame F; layoutDress(poses) then hides what blocks the lens (the same occlusion-fade dressing the sets use, no head-height clip), so the camera stays EXACTLY on the board's numbers.
+  async function enterLayout(t, cast) {
+    const L = await import('../engine/sealayout.js');
+    restore(); const rep = {id: 'LAYOUT', marks: {}, fails: [], fade: {parts: 0, dressing: 0, list: []}, light: {raiseTo, rig}, hidden: [], placed: {}};
+    C.placeShips(t, {shadows: false}); SEA.frame?.(t, null); C.scene.updateMatrixWorld(true);
+    const S = C.hero, side = sideOf(S), zs = [S.md.xz(-1, 0)[1], S.md.xz(1, 0)[1]], F = {...L.frameOf({side, B: S.B, zA: (zs[0] + zs[1]) / 2, bowSign: 1}), deckY: S.md.deckY};   // hull frame: z = bow (md.xz: u > 0 = the bow)
+    const inCast = new Set(cast.map(c => c.id));
+    for (const [aid, a] of Object.entries(actors)) { const was = {vis: a.root.visible, parent: a.root.parent, pos: a.root.position.clone(), ry: a.root.rotation.y}; undo.push(() => { was.parent?.add(a.root); a.root.position.copy(was.pos); a.root.rotation.y = was.ry; a.root.visible = was.vis; });
+      if (!inCast.has(aid)) { a.root.visible = false; rep.hidden.push(aid); } }
+    const others = C.ships.filter(x => x !== S);
+    for (const c of cast) { const a = actors[c.id]; if (!a) { rep.fails.push(`layout: actor ${c.id} not built`); continue; }
+      const h = L.toHull(F, c.pos), hp = new T.Vector3(h[0], F.deckY + h[1], h[2]), w = S.group.localToWorld(hp.clone());
+      let host = S, local = hp.clone(), ground = null, kind = 'floating';
+      const cand = [S, ...others.slice().sort((p, q) => p.group.position.distanceTo(w) - q.group.position.distanceTo(w)).slice(0, 6)];
+      for (const sh of cand) { const l = sh === S ? hp.clone() : sh.group.worldToLocal(w.clone()), g = C.walk(sh.md, l.x, l.z); if (g && Math.abs(g.y - l.y) < 7) { host = sh; ground = g; local = new T.Vector3(l.x, c.pos[1] > .5 ? l.y : g.y, l.z); kind = sh === S ? 'hero deck' : sh === C.nb ? 'nb deck' : 'ship ' + sh.i + ' deck'; break; } }
+      const yh = L.yawHull(F, c.yaw) * D, dw = new T.Vector3(Math.sin(yh), 0, Math.cos(yh)).transformDirection(S.group.matrixWorld), dl = dw.clone().transformDirection(host.group.matrixWorld.clone().invert());
+      host.group.add(a.root); a.root.position.copy(local); a.root.rotation.set(0, Math.atan2(dl.x, dl.z), 0); a.root.visible = true; if (c.face) a.root.userData.layoutFace = c.face;
+      rep.placed[c.id] = {kind, host: host === S ? 'hero' : host === C.nb ? 'nb' : 'ship' + host.i, local: local.toArray().map(v => +v.toFixed(2)), hull: [h[0], F.deckY + h[1], h[2]].map(v => +v.toFixed(2)), dy: ground ? +(local.y - hp.y).toFixed(2) : null}; }
+    C.scene.updateMatrixWorld(true);
+    // the story's frame for parts/sealine.js (board x = a, board z = b): P([a, b, y]) = (X(b), deck + y, Z(a)) in the hero hull frame
+    lastG = {S, grp: S.group, side, F: F.deckY, xc: 0, z0: F.zA, X: b => side * (F.B / 2 + b), Z: a => F.zA + F.bowSign * a, lantern: () => new T.Group(), put: () => {}, nbm: [], rnd: () => .5, LA: 1e3, LB: 1e3, rb: 1e3, layout: F};
+    reports.LAYOUT = rep; return {rep, F};
+  }
+  // poses = [{p: [x, y, z] in the hero hull frame, ids: [actor ids it must see]}]; dresses the stage for every pose (a free sight line to each actor + 2.2 studs of air around the camera)
+  function layoutDress(poses, rep = reports.LAYOUT) {
+    const P = poses.map(q => ({P: C.hero.group.localToWorld(new T.Vector3(...q.p)), boxes: q.ids.map(id => actors[id]).filter(a => a?.root.visible).map(a => { const b = new T.Box3().setFromObject(a.root); return {min: b.min.toArray(), max: b.max.toArray()}; })}));
+    for (const [id, m] of Object.entries(rep.placed)) if (m.host === 'hero' || m.host === 'nb') rep.marks[id] = {actor: id, ship: m.host, x: m.local[0], y: m.local[1], z: m.local[2]};
+    dress({ship: 'hero'}, P, rep, null); C.scene.updateMatrixWorld(true); return rep.fade;
+  }
+  SEA.stage = {data: file, sets, enter, enterLayout, layoutDress, last: () => lastG, measureView, clearAt, setCams, measureSet, setRig, setExposure, camShot: (sid, cid) => { const s = stageById(sid); return camShot(s, s.cams.find(c => c.id === cid)); }, rig: {...rig, materials: rigged.size, skipped: skipped.slice(0, 8), fails: () => rigFails}, raiseTo, reports, errors};
   return SEA.stage;
 }

@@ -26,7 +26,7 @@ const deckN = mine.filter(n => shotOf(n)?.kind === 'deck'), viewN = mine.filter(
 const STUB = [{id: 'S1', at: 0, move: 'static-drift', duration: EP.end, from: {position: [0, 70, 20], target: [0, 0, -300], fov: 70}, size: 'wide', see: []}];
 mkdirSync(out, {recursive: true}); mkdirSync('stories/sea-rope/smoke', {recursive: true});
 const server = await startServer(process.cwd()), browser = await launch(), res = {cuts: {}, frames: {}, shots: {}, gates: {black: [], gaps: 0, clearMin: null, clearFails: [], assets: []}}, errors = [];
-const png = p => async () => Buffer.from((await p.evaluate(() => document.querySelector('canvas').toDataURL('image/png'))).split(',')[1], 'base64');
+const png = p => async () => Buffer.from((await p.evaluate(() => { const c = document.querySelector('canvas'); if (!window.__flipX) return c.toDataURL('image/png'); const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const x = o.getContext('2d'); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(c, 0, 0); return o.toDataURL('image/png'); })).split(',')[1], 'base64');   // window.__flipX: the layout mode's mirrored world (engine/sealayout.js frameOf.flip) is flipped back to the board's picture
 const statsOf = b => { const im = decodePng(b); let s = 0, s2 = 0; const n = im.w * im.h; for (let k = 0; k < n; k++) { const y = (.299 * im.rgb[k * 3] + .587 * im.rgb[k * 3 + 1] + .114 * im.rgb[k * 3 + 2]) / 255; s += y; s2 += y * y; } const m = s / n; return {luma: +m.toFixed(4), std: +Math.sqrt(Math.max(0, s2 / n - m * m)).toFixed(4)}; };
 const nameOf = n => n === seamN ? `SEAM${String(n).padStart(5, '0')}` : `F${String(n).padStart(5, '0')}`;   // the seam frame (the one before this shard's range) never overwrites the previous shard's last frame
 const keep = (n, img, extra = {}) => { writeFileSync(`${out}/${nameOf(n)}.png`, img); const st = statsOf(img); res.frames[n] = {shot: shotOf(n).id, ...st, bytes: img.length, ...extra};
@@ -101,7 +101,7 @@ async function deckPart() {
       const seed = SEEDS_[id] ?? 1; let sample, clip;
       if (Q.eng[id] === 'animlib') { const cl = L.playSample(reg, Q.anim[id] ?? [[0, 'rbx_idle']], tRel, {seed, build: r.build}); sample = cl.clip === 'rbx_idle' ? lifeAdd(cl.sample, tAbs, seed) : cl.sample; clip = cl.clip; }
       else { const tr = Q.tr6[id] ?? {items: [], gestures: [], faces: [], props: [], cycles: [], memo: new Map()}; sample = R6.sampleActingR6J(tr, tAbs, {seed, build: r.build}).sample; clip = 'acting6'; }
-      Q.last[id] = sample; const dr = Q.sj?.extras?.drift, pos = dr?.riders?.includes(id) ? [r.pos[0] + SL.nbOffset(dr, tRel) * (Q.G?.side ?? 1), r.pos[1], r.pos[2]] : r.pos; AC.driveActor(a, tAbs, {keys: [[0, 'idle']], acting: () => sample, origin: {position: pos, yaw: r.yaw}, fps: 60}); a.root.updateMatrixWorld(true);
+      Q.last[id] = sample; const dr = Q.sj?.extras?.drift, pos = dr?.riders?.includes(id) ? [r.pos[0] + SL.nbOffset(dr, tRel) * (Q.G?.side ?? 1), r.pos[1], r.pos[2]] : r.pos; AC.driveActor(a, tAbs, {keys: [[0, 'idle']], acting: () => sample, origin: {position: pos, yaw: r.yaw}, fps: 60, ...(Q.faceOf?.[id] ? {faces: Q.faceOf[id]} : {})}); a.root.updateMatrixWorld(true);
       const g = Math.max(...Object.values(R6.jointGaps(sample, r.build))); Q.gaps[id] = Math.max(Q.gaps[id] ?? 0, g); return {clip, gap: g}; };
     const SEEDS_ = {HERO: 1, SISTER: 2, KNOTMASTER: 3, CREW01: 4, TODDLER: 5, KID01: 6, KID02: 7, KID03: 8};
     // the hand of an actor in the set group's frame (r6Hand on the posed sample, root frame → world → group)
@@ -136,7 +136,7 @@ async function deckPart() {
       o.traverse(m => { m.frustumCulled = false; m.castShadow = false; m.userData.fg = true; }); o.userData.fg = true; Q.fgObj = o; return f; };
     Q.fgVisible = v => { if (Q.fgObj) Q.fgObj.visible = v; };
     // the per-cut numbers of the frame just drawn: camera height above the deck, pitch, the main subject's size (% of frame height), foreground in frame
-    Q.cutStats = (c, n) => { const sj = Q.sj, u = Math.min(1, Math.max(0, (n - c.f0) / Math.max(1, c.f1 - 1 - c.f0))), P = CR.poseAt(Q.cam, c, u), G = Q.G, cam = S.FX?.core?.camera ?? window.__episode.sea.FX.core.camera;
+    Q.cutStats = (c, n) => { const sj = Q.sj, u = Math.min(1, Math.max(0, (n - c.f0) / Math.max(1, c.f1 - 1 - c.f0))), P = sj.layout ? Q.lastPose : CR.poseAt(Q.cam, c, u), G = Q.G, cam = S.FX?.core?.camera ?? window.__episode.sea.FX.core.camera;
       const id = sj.subjects?.[0] ?? (sj.here ?? []).find(x => x === 'HERO') ?? sj.here?.[0], a = id ? S.cast.actors[id] : null; let size = null;
       if (a && a.root.visible) { const b = new T3.Box3().setFromObject(a.root), ys = []; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { const v = new T3.Vector3(x, y, z).project(cam); if (v.z < 1) ys.push(v.y); }
         if (ys.length) size = +(Math.min(1, (Math.max(...ys) - Math.min(...ys)) / 2) * 100).toFixed(1); }
@@ -151,6 +151,52 @@ async function deckPart() {
       S.viewOverride = {t0: 0, cam: {id: sj.id, light, azOff: 55, on: 'hero', p: cam.p, t: cam.t, fov: cam.fov, roll: roll + (c ? CR.poseAt(Q.cam, c, Math.min(1, Math.max(0, (n - c.f0) / Math.max(1, c.f1 - 1 - c.f0)))).roll : 0), ...extra}};
       Q.G.S.group.updateMatrixWorld(true); Q.camW.copy(Q.G.S.group.localToWorld(new T3.Vector3(...cam.p))); Q.X?.anim(tr); };
     Q.end = () => { Q.X?.dispose(); Q.X = null; Q.fgDrop?.(); Q.fgCut = null; };
+    // ================== LAYOUT camera mode (opt-in: shots with `layout`; engine/sealayout.js, docs/STORYBOARD.md): the board's cast marks + cameras, EXACTLY ==================
+    const SLA = await import('/engine/sealayout.js'), nrm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+    Q.stepOf = (n, light) => (Q.sj.layout ? Q.layStep(n, light) : Q.step(n, light));
+    // the camera of every cut in the hero hull frame: the board camera (base / punch cuts) or the insert's (resolved from the live actors), + the focus point of the cut
+    Q.layPre = (sj, F) => { const G = Q.G = S.stage.last(), g = G.S.group; g.updateMatrixWorld(true); Q.sj = sj; Q.F = F;
+      const L = sj.layout, deck = F.deckY, hull = pt => { const h = SLA.toHull(F, pt); return [h[0], deck + h[1], h[2]]; }, ids = sj.here ?? [];
+      const base = {p: hull(L.camera.pos), t: hull(L.camera.look), fov: L.camera.vfov, roll: SLA.rollOf(F, L.camera.roll ?? 0)};
+      const live = id => { const a = id ? S.cast.actors[id] : null; if (!a) return null; a.root.updateMatrixWorld(true); const w = a.root.getWorldPosition(new T3.Vector3()), q = a.root.getWorldQuaternion(new T3.Quaternion()), f = new T3.Vector3(0, 0, 1).applyQuaternion(q);
+        const inv = g.matrixWorld.clone().invert(), fl = f.transformDirection(inv), pl = g.worldToLocal(w.clone()); return {pos: pl.toArray(), front: nrm([fl.x, 0, fl.z]), k: a.root.scale.y}; };
+      const idOf = who => L.cast.find(c => c.who === who)?.id ?? null, A0 = live(ids[0]), head0 = A0 ? [A0.pos[0], A0.pos[1] + 4.35 * A0.k, A0.pos[2]] : base.t;
+      const camOf = c => { const I = c.ins; if (!I) return {...base, ft: head0};
+        if (I.rel) { const a = live(idOf(I.rel.who)); if (!a) return {...base, ft: head0, miss: 'insert actor ' + I.rel.who}; const k = Math.max(.6, a.k), fr = a.front, rt = [fr[2], 0, -fr[0]];
+          const tg = I.rel.at === 'hands' ? [a.pos[0] + fr[0] * .7, a.pos[1] + 3.2 * a.k, a.pos[2] + fr[2] * .7] : [a.pos[0], a.pos[1] + 4.35 * a.k, a.pos[2]], d = I.rel.dist * k, sd = I.rel.side ?? 0;
+          return {p: [tg[0] + fr[0] * d + rt[0] * sd, tg[1] + (I.rel.up ?? 0), tg[2] + fr[2] * d + rt[2] * sd], t: [tg[0], tg[1] + (I.rel.ldy ?? 0), tg[2]], fov: I.rel.fov, roll: 0, ft: tg}; }
+        if (I.reverse) { const r = L.refCams?.[I.reverse]; if (!r) return {...base, ft: head0, miss: 'reverse camera ' + I.reverse}; return {p: hull(r.pos), t: hull(r.look), fov: r.vfov * (I.fovK ?? 1), roll: 0, ft: head0}; }
+        if (I.sky) { const d = nrm([base.t[0] - base.p[0], 0, base.t[2] - base.p[2]]); return {p: base.p.slice(), t: [base.p[0] + d[0] * 100, base.p[1] + 9, base.p[2] + d[2] * 100], fov: 46, roll: 0, ft: [base.p[0] + d[0] * 100, base.p[1] + 9, base.p[2] + d[2] * 100]}; }
+        if (I.cleat) { const c0 = I.cleat === 'S' ? SLA.CLEAT_S : SLA.CLEAT_H, tg = hull([c0[0], c0[2], c0[1]]), d = nrm(base.p.map((v, i) => v - tg[i])); return {p: [tg[0] + d[0] * I.dist, tg[1] + d[1] * I.dist + .6, tg[2] + d[2] * I.dist], t: tg, fov: I.fov, roll: 0, ft: tg}; }
+        if (I.wide) return {p: base.p.map((v, i) => v + (v - base.t[i]) * .7 + (i === 1 ? 1.5 : 0)), t: base.t.slice(), fov: Math.min(76, base.fov * 1.15), roll: base.roll, ft: head0};
+        return {...base, ft: head0}; };
+      const dl = c => (c.move === 'push-in' ? c.amount : c.move === 'push-out' ? -c.amount : 0);
+      Q.layCam = sj.cuts.map(c => ({...camOf(c), dolly: dl(c), pct: c.punch ?? 0}));
+      Q.layNudge = []; const poses = [];
+      sj.cuts.forEach((c, k) => { const cm = Q.layCam[k]; for (const u of [0, 1]) poses.push({p: SLA.poseAt(cm, cm, u).p, ids, cut: c.id}); });
+      return {poses, miss: Q.layCam.map(c => c.miss).filter(Boolean)}; };
+    // after the dressing: every cut start / end must clear the geometry by .3 studs; a camera that does not is moved <= 1.5 studs along its view ray or sideways (logged), nothing else is touched
+    Q.layClear = () => { const sj = Q.sj, g = Q.G.S.group, st = S.stage, log = [], out = []; g.updateMatrixWorld(true);
+      sj.cuts.forEach((c, k) => { const cm = Q.layCam[k]; let worst = 9;
+        const test = () => { let w = 9; for (const u of [0, 1]) { const P = SLA.poseAt(cm, cm, u); w = Math.min(w, st.clearAt(g.localToWorld(new T3.Vector3(...P.p)).toArray())); } return w; };
+        let cl = test(); if (cl < .3) { const d = nrm(cm.t.map((v, i) => v - cm.p[i])), rt = nrm([d[2], 0, -d[0]]), p0 = cm.p.slice(); let done = false;
+          for (const m of [.5, 1, 1.5]) { for (const dir of [d, d.map(x => -x), rt, rt.map(x => -x)]) { cm.p = p0.map((v, i) => v + dir[i] * m); const c2 = test(); if (c2 >= .3) { cl = c2; done = true; log.push({cut: c.id, move: m, to: dir === d ? 'along' : dir === rt ? 'right' : 'other', clear: +c2.toFixed(2)}); break; } } if (done) break; }
+          if (!done) { cm.p = p0; log.push({cut: c.id, move: 0, to: 'none', clear: +cl.toFixed(2), fail: true}); } }
+        worst = cl; out.push({cut: c.id, clear: +worst.toFixed(2)}); });
+      Q.layNudge = log; return {clear: out, nudges: log}; };
+    Q.layBegin = (sj, F) => { const G = Q.G = S.stage.last(), g = G.S.group; g.updateMatrixWorld(true); Q.sj = sj; Q.t0 = sj.t0;
+      for (const id of sj.hide ?? []) { const a = S.cast.actors[id]; if (a) a.root.visible = false; }
+      for (const id of ids()) Q.capture(id);
+      Q.act(sj, sj.t0); Q.camW = new T3.Vector3(); Q.faceOf = Object.fromEntries(sj.layout.cast.filter(c => c.id && c.face).map(c => [c.id, [[0, SLA.FACE[c.face] ?? 'neutral']]]));
+      Q.X?.dispose(); Q.X = null; const ex = sj.extras ?? {};
+      if (Object.keys(ex).length) Q.X = SL.buildExtras({G, patch: m => window.__episode.ocean.patch(m), sp: SP, hand: Q.hand, actor: id => S.cast.actors[id]?.root ?? null, blindfold: o => EXS.ACCESSORIES_SEA.blindfold(o), cam: Q.camW}, ex);
+      Q.fgDrop(); Q.fgCut = null; const w = p => g.localToWorld(new T3.Vector3(...p)).toArray();
+      return {cam: Q.layCam[0], camWorld: w(Q.layCam[0].p), cutWorld: Q.layCam.map(cm => [0, 1].map(u => w(SLA.poseAt(cm, cm, u).p))), hands: false}; };
+    Q.layStep = (n, light) => { const sj = Q.sj, t = n / 60, tr = t - sj.t0; for (const id of sj.here ?? []) Q.pose(id, tr, t);
+      const c = sj.cuts.findLast(q => n >= q.f0) ?? sj.cuts[0], cm = Q.layCam[c.k], u = Math.min(1, Math.max(0, (n - c.f0) / Math.max(1, c.f1 - 1 - c.f0))), P = SLA.poseAt(cm, cm, u); Q.lastPose = P;
+      const focus = +Math.hypot(P.p[0] - cm.ft[0], P.p[1] - cm.ft[1], P.p[2] - cm.ft[2]).toFixed(2);
+      S.viewOverride = {t0: 0, cam: {id: sj.id, light, azOff: 55, on: 'hero', p: P.p, t: P.t, fov: P.fov, roll: P.roll, size: sj.dof ?? null, focus}};
+      Q.G.S.group.updateMatrixWorld(true); Q.camW.copy(Q.G.S.group.localToWorld(new T3.Vector3(...P.p))); Q.X?.anim(tr); };
     window.__A = Q; return rep;
   };
   const enter = async fr => { await warm('dusk'); const rep = await p.evaluate(([id, t, f]) => window.__episode.sea.stage.enter(id, t, f).then(r => JSON.parse(JSON.stringify(r))), [SET.id, BASE.t, fr]); await p.evaluate(() => window.__A.reset()); await warm('dusk');
@@ -171,24 +217,34 @@ async function deckPart() {
     const ex = grid(best.k); res.exposure = {base: +expo.toFixed(4), k: best.k, value: +ex.toFixed(4), luma: +best.L.toFixed(3), trims: {}};
     let cur = null, trimOf = {};
     for (const n of deckN) { const s = shotOf(n), fr = SET.frames.find(f => f.id === s.id); try {
-      if (cur !== s.id) { await p.evaluate(() => window.__A?.end?.()); await enter(fr); const c = await camFor(fr, s.light); await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex);
+      if (cur !== s.id) { await p.evaluate(() => window.__A?.end?.()); let c = null, LF = null, lrep = null;
+        if (s.layout) {   // LAYOUT: the real hero ship + fleet, the cast on the board's marks (parts/seastage.js enterLayout); the camera is the board's (Q.layPre)
+          await warm('dusk'); const E = await p.evaluate(([t, cast]) => window.__episode.sea.stage.enterLayout(t, cast).then(r => JSON.parse(JSON.stringify(r))), [BASE.t, s.layout.cast.filter(q => q.id).map(q => ({id: q.id, pos: q.pos, yaw: q.yaw, face: q.face}))]);
+          LF = E.F; lrep = E.rep; if (lrep.fails?.length) throw Error('layout: ' + lrep.fails.join(' | ').slice(0, 300)); await p.evaluate(() => window.__A.reset()); await p.evaluate(r => window.__episode.sea.stage.setRig(r), rigOf(s.light)); await p.evaluate(f => { window.__flipX = !!f; }, LF.flip); }
+        else { await p.evaluate(() => { window.__flipX = false; }); await enter(fr); c = await camFor(fr, s.light); }
+        await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex);
         const sj = {id: s.id, t0: s.t0, wordT: s.wordT, hide: s.hide ?? [], here: s.here ?? s.subjects ?? [], subjects: s.subjects ?? [], acts: s.acts ?? {}, tracks: s.tracks ?? {}, engine: s.engine ?? {}, extras: s.extras ?? {}, cam: s.cam ?? null,
-          cuts: s.cuts ?? null, fg: s.fg ?? null, dof: s.cuts ? ({wide: 'two', medium: 'mcu', close: 'close', ecu: 'ecu', insert: 'ecu'}[s.size] ?? 'mcu') : null};
+          layout: s.layout ?? null, cuts: s.cuts ?? null, fg: s.fg ?? null, dof: s.cuts ? ({wide: 'two', medium: 'mcu', close: 'close', ecu: 'ecu', insert: 'ecu'}[s.size] ?? 'mcu') : null};
         if (GNEEF) await p.evaluate(o => window.__episode.sea.camMod(o), {bloomK: LP.bloomK});
-        const bg = await p.evaluate(([sj, wc]) => window.__A.begin(sj, wc), [sj, c.cam]); cur = s.id;
+        let bg, layInfo = null;
+        if (s.layout) { const pre = await p.evaluate(([sj, F]) => window.__A.layPre(sj, F), [sj, LF]); const fade = await p.evaluate(poses => window.__episode.sea.stage.layoutDress(poses), pre.poses);
+          const lc = await p.evaluate(() => window.__A.layClear()); bg = await p.evaluate(([sj, F]) => window.__A.layBegin(sj, F), [sj, LF]);
+          layInfo = {F: LF, placed: lrep.placed, fade: {parts: fade.parts, dressing: fade.dressing}, nudges: lc.nudges, miss: pre.miss, flip: LF.flip}; }
+        else bg = await p.evaluate(([sj, wc]) => window.__A.begin(sj, wc), [sj, c.cam]);
+        cur = s.id;
         // the allowed exposure trim: probe the SYNC frame; a shot below the luma floor gets up to +0.5 stop (a factor 2^0.5), the same number in every shard
         const nProbe = Math.round((s.wordT + .15) * FPS); let f = trimOf[s.id] ?? null;
-        if (f == null) { f = 1; for (let it = 0; it < 3; it++) { await p.evaluate(([n, l, v]) => { window.__A.step(n, l); window.__episode.sea.stage.setExposure(v); }, [nProbe, s.light, ex * f]); await render(nProbe); const L = lumaOf(await shoot()); if (L >= LUMA_FLOOR || f >= TRIM_MAX - 1e-6) break; f = Math.min(TRIM_MAX, f * Math.pow(LUMA_AIM / Math.max(.02, L), .8)); } trimOf[s.id] = f; res.exposure.trims[s.id] = +f.toFixed(3); }
+        if (f == null) { f = 1; for (let it = 0; it < 3; it++) { await p.evaluate(([n, l, v]) => { window.__A.stepOf(n, l); window.__episode.sea.stage.setExposure(v); }, [nProbe, s.light, ex * f]); await render(nProbe); const L = lumaOf(await shoot()); if (L >= LUMA_FLOOR || f >= TRIM_MAX - 1e-6) break; f = Math.min(TRIM_MAX, f * Math.pow(LUMA_AIM / Math.max(.02, L), .8)); } trimOf[s.id] = f; res.exposure.trims[s.id] = +f.toFixed(3); }
         await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex * f);
-        let rigK = 1; if (GNEEF) { for (const k of [s.rigK0 ?? 1, 1.35, 1.75, LP.rigMax].filter((k, i, a) => i === 0 || k > a[0])) { rigK = k; await p.evaluate(r => window.__episode.sea.stage.setRig(r), rigOf(s.light, k)); await p.evaluate(([n, l]) => window.__A.step(n, l), [nProbe, s.light]); await render(nProbe); if (lumaOf(await shoot()) >= LUMA_FLOOR) break; } }
+        let rigK = 1; if (GNEEF) { for (const k of [s.rigK0 ?? 1, 1.35, 1.75, LP.rigMax].filter((k, i, a) => i === 0 || k > a[0])) { rigK = k; await p.evaluate(r => window.__episode.sea.stage.setRig(r), rigOf(s.light, k)); await p.evaluate(([n, l]) => window.__A.stepOf(n, l), [nProbe, s.light]); await render(nProbe); if (lumaOf(await shoot()) >= LUMA_FLOOR) break; } }
         const cutClear = []; if (s.cuts) { await p.evaluate(() => window.__A.fgVisible(false)); for (const [k, pair] of bg.cutWorld.entries()) for (const q of pair) { const cl = await p.evaluate(p0 => window.__episode.sea.stage.clearAt(p0), q).catch(() => null); if (cl != null) cutClear.push({cut: s.cuts[k].id, clear: cl}); } await p.evaluate(() => window.__A.fgVisible(true)); }
         const wc = bg.camWorld, clear = await p.evaluate(p0 => window.__episode.sea.stage.clearAt(p0), wc).catch(() => null);
-        await p.evaluate(([n, l]) => window.__A.step(n, l), [nProbe, s.light]); await render(nProbe);
+        await p.evaluate(([n, l]) => window.__A.stepOf(n, l), [nProbe, s.light]); await render(nProbe);
         const mids = (s.here ?? s.subjects ?? []).filter(id => ACTORS.includes(id)), m = mids.length ? await p.evaluate(([ids, w, h]) => window.__episode.sea.stage.measureView(ids, w, h), [mids, W, H]).catch(e => ({error: String(e.message).slice(0, 200)})) : [];
-        res.shots[s.id] = {kind: 'deck', camera: s.camera, subjects: s.subjects, light: s.light, clear, rigK, cutClear, trim: +f.toFixed(3), measured: Array.isArray(m) ? Object.fromEntries(m.map(e => [e.id, {face: e.face, body: e.body, features: e.features ?? null}])) : null, cam: bg.cam, setup: fr.setup, extras: Object.keys(s.extras ?? {})};
+        res.shots[s.id] = {kind: 'deck', camera: s.camera, subjects: s.subjects, light: s.light, clear, rigK, cutClear, trim: +f.toFixed(3), measured: Array.isArray(m) ? Object.fromEntries(m.map(e => [e.id, {face: e.face, body: e.body, features: e.features ?? null}])) : null, cam: bg.cam, setup: fr?.setup, extras: Object.keys(s.extras ?? {}), ...(layInfo ? {layout: layInfo} : {})};
         if (clear != null) { res.gates.clearMin = res.gates.clearMin == null ? clear : Math.min(res.gates.clearMin, clear); if (clear < .3) res.gates.clearFails.push({shot: s.id, clear}); }
         for (const q of cutClear) { res.gates.clearMin = res.gates.clearMin == null ? q.clear : Math.min(res.gates.clearMin, q.clear); if (q.clear < .3) res.gates.clearFails.push({shot: q.cut, clear: q.clear}); } }
-      const ps = await p.evaluate(([n, l]) => { window.__A.step(n, l); return Object.values(window.__A.gaps).reduce((a, b) => Math.max(a, b), 0); }, [n, s.light]); if (ps > .01) res.gates.gaps = Math.max(res.gates.gaps, ps);
+      const ps = await p.evaluate(([n, l]) => { window.__A.stepOf(n, l); return Object.values(window.__A.gaps).reduce((a, b) => Math.max(a, b), 0); }, [n, s.light]); if (ps > .01) res.gates.gaps = Math.max(res.gates.gaps, ps);
       const ms = Date.now(); await render(n); const img = await shoot(); const st = keep(n, img, {ms: Date.now() - ms}); nRendered++;
       const dc = cutOf(s, n); if (dc && n === midOf(dc)) {   // CAMERA.md per-cut numbers at the cut's middle frame (face: both eyes + mouth of anyone on the deck, size, height, pitch, fg)
         const ids = (s.here ?? s.subjects ?? []).filter(id => ACTORS.includes(id)), mv = ids.length ? await p.evaluate(([ids, w, h]) => window.__episode.sea.stage.measureView(ids, w, h), [ids, W, H]).catch(e => ({error: String(e.message).slice(0, 160)})) : [];
