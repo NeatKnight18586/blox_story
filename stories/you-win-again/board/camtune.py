@@ -113,3 +113,24 @@ for p in PANELS:
 CAMOV.update({16: ((-7.0, 4.4, -0.3), (1.8, 3.0, -3), 28, 0), 44: ((-7.0, 4.4, -0.3), (1.8, 3.0, -3), 28, 0)})
 CAMOV.update({16: ((-6.5, 5.4, -1.0), (1.8, 3.1, -3), 34, 0), 44: ((-6.5, 5.4, -1.0), (1.8, 3.1, -3), 34, 0)})
 CAMOV.update({16: ((-5.6, 3.3, 0.4), (1.8, 2.7, -3), 32, 0), 44: ((-5.6, 3.3, 0.4), (1.8, 2.7, -3), 32, 0)})
+# pass 5 (owner 2026-12-16): Roblox faces are flat boxes -> act with poses = medium close-ups; true close-ups only on 8 key beats; ~90 cuts via punch-ins
+KEY_CU = {2, 25, 27, 33, 39, 40, 42, 45}
+import re as _re
+def _post():
+    for p in PANELS:
+        c = p['cam']
+        if p['size'] == 'CU' and p['n'] not in KEY_CU:
+            pos, look = c['pos'], c['look']; k = 1.55
+            p['cam'] = dict(pos=tuple(round(look[i] + (pos[i] - look[i]) * k, 2) for i in range(3)), look=look, fov=c['fov'])
+            p['size'] = 'MCU'
+        caps = [w for w in _re.findall(r"[A-Z][A-Z'!]{2,}", p['vo']) if w not in ('MAE!',)]
+        if p['size'] not in ('WS',) and caps:
+            have = p['cuts'] or ''
+            new = [w for w in caps if w.strip("!") not in have]
+            if new: p['cuts'] = (have + ('; ' if have else '') + '; '.join(f'punch 15% on "{w}"' for w in new[:2])).strip()
+_orig_apply = apply_overrides
+def apply_overrides():
+    _orig_apply(); _post()
+CAMOV.update({20: aim((2.0, 3.6, -3.4), 6.2, 115, 4, 50)})
+for p in PANELS:
+    if p['n'] == 20: p['note'] = 'From beside the mirror: Mae in the foreground staring into it (face to camera), the hero small in the doorway behind her, catching her. Depth stack, no backs.'

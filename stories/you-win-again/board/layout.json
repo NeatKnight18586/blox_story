@@ -119,7 +119,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"BLINKED\"",
    "grade": "",
    "note": "Reverse: over Medusa's side, the kid's face full, the tiers soft behind him. Eyes close ON \"blinked\"."
   },
@@ -171,7 +171,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"BLINKS\"",
    "grade": "",
    "note": "Low angle up at her face from the kid's eye-line (just left of his head): full face, eyes open, snakes."
   },
@@ -211,7 +211,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"EYELIDS\"",
    "grade": "",
    "note": "Extreme close-up on the snakes of her hair: lidless eyes into the lens (Leone-style ECU, no effects)."
   },
@@ -251,7 +251,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "cut on \"Nobody\": empty jar on its stand (insert)",
+   "cuts": "cut on \"Nobody\": empty jar on its stand (insert); punch 15% on \"BACK\"",
    "grade": "",
    "note": "The statue wing: marble kid statues on plinths, the beanie statue (x -9) sharp in the middle. Clue C3."
   },
@@ -423,7 +423,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "punch 20% on \"DARES\"",
+   "cuts": "punch 20% on \"DARES\"; punch 15% on \"STARER\"",
    "grade": "",
    "note": "Hero arms crossed, smug, face to camera; two townsfolk walk past behind him in profile, NOT looking at him (fair play)."
   },
@@ -465,7 +465,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"STAGE\"",
    "grade": "",
    "note": "Minotaur lost at a corner, head turned the wrong way; the signpost in the foreground points the other way."
   },
@@ -541,14 +541,14 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "punch 15% on \"EVERYONE'S\"",
+   "cuts": "punch 15% on \"EVERYONE'S\"; punch 15% on \"NAME\"",
    "grade": "",
    "note": "Stoa school: the teacher (near, screen-right) reads the scroll; behind her the hero on the bench, hand up, ignored."
   },
   {
    "shot": 11,
    "vo": "Teachers hate CHAMPIONS.",
-   "size": "CU",
+   "size": "MCU",
    "scene": "AG",
    "night": false,
    "cast": [
@@ -568,9 +568,9 @@
    "props": [],
    "camera": {
     "pos": [
-     -6.79,
+     -1.83,
      5.4,
-     7.28
+     9.08
     ],
     "look": [
      -15.8,
@@ -581,7 +581,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"CHAMPIONS\"",
    "grade": "",
    "note": "THE one look into the lens: deadpan."
   },
@@ -665,14 +665,14 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"EVERYWHERE\"",
    "grade": "",
    "note": "Floor level: the pet peeks out from under the bench, the hero's legs above it. The viewer sees it, he doesn't."
   },
   {
    "shot": 14,
    "vo": "On my PILLOW. She's WATCHING me.",
-   "size": "CU",
+   "size": "MCU",
    "scene": "HO-night",
    "night": true,
    "cast": [
@@ -694,9 +694,9 @@
    ],
    "camera": {
     "pos": [
-     -3.24,
-     4.12,
-     -8.64
+     -2.27,
+     4.52,
+     -11.3
     ],
     "look": [
      -5,
@@ -707,7 +707,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"PILLOW\"; punch 15% on \"WATCHING\"",
    "grade": "",
    "note": "Bed at night: the pet coiled on the pillow in front, the hero sitting up behind it, eyes on the snake."
   },
@@ -759,7 +759,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"MAE\"",
    "grade": "",
    "note": "Mae sitting on the floor, smiling up at him; his shoulder soft in the left foreground."
   },
@@ -811,7 +811,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "ECU Mae eyes (she blinks) \u2192 CU Mae smile on \"AGAIN\"",
+   "cuts": "ECU Mae eyes (she blinks) \u2192 CU Mae smile on \"AGAIN\"; punch 15% on \"FIRST\"",
    "grade": "",
    "note": "Over his shoulder (his beanie soft, lower-left) onto Mae's face. Then reverse OTS onto his face. Vertical frames stack depth: never a flat side-by-side profile."
   },
@@ -863,7 +863,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"WIN\"",
    "grade": "",
    "note": "Mae reaches to poke his beanie; he grins."
   },
@@ -925,7 +925,7 @@
   {
    "shot": 19,
    "vo": "So why does a champion's sister always LOSE?",
-   "size": "CU",
+   "size": "MCU",
    "scene": "HO",
    "night": false,
    "cast": [
@@ -948,9 +948,9 @@
    ],
    "camera": {
     "pos": [
-     6.53,
+     7.81,
      4.0,
-     8.49
+     13.27
     ],
     "look": [
      4.2,
@@ -961,7 +961,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"LOSE\"",
    "grade": "",
    "note": "Hero at the table, puzzled glance off-screen right (toward Mae)."
   },
@@ -1000,27 +1000,27 @@
    "props": [],
    "camera": {
     "pos": [
-     -4.4,
-     5.9,
-     5.4
+     8.01,
+     4.06,
+     -6.2
     ],
     "look": [
-     2.3,
+     2.0,
      3.6,
-     -4.2
+     -3.4
     ],
-    "vfov": 36,
+    "vfov": 50,
     "roll": 0
    },
    "move": "push in",
-   "cuts": "cut to CU the mirror: Mae's wide eyes, the candle burned low",
+   "cuts": "cut to CU the mirror: Mae's wide eyes, the candle burned low; punch 15% on \"MIRROR\"; punch 15% on \"ONE\"",
    "grade": "",
-   "note": "Over his shoulder from the doorway: Mae in front of the bronze mirror."
+   "note": "From beside the mirror: Mae in the foreground staring into it (face to camera), the hero small in the doorway behind her, catching her. Depth stack, no backs."
   },
   {
    "shot": 21,
    "vo": "She's been losing on PURPOSE. So I QUIT training.",
-   "size": "CU",
+   "size": "MCU",
    "scene": "HO",
    "night": false,
    "cast": [
@@ -1040,9 +1040,9 @@
    "props": [],
    "camera": {
     "pos": [
-     3.3,
+     5.94,
      4.2,
-     -5.81
+     -10.38
     ],
     "look": [
      -1.5,
@@ -1053,7 +1053,7 @@
     "roll": 0
    },
    "move": "push out",
-   "cuts": "",
+   "cuts": "punch 15% on \"PURPOSE\"; punch 15% on \"QUIT\"",
    "grade": "",
    "note": "His face falls; he turns away from her on \"QUIT\". Taboo."
   },
@@ -1093,7 +1093,7 @@
     "roll": 0
    },
    "move": "push out",
-   "cuts": "",
+   "cuts": "punch 15% on \"AGAIN\"",
    "grade": "",
    "note": "Mae alone on the floor facing the empty spot by the bed. Lonely."
   },
@@ -1249,7 +1249,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "reverse ECU: Medusa's eyes (staring) \u2014 cuts get faster (standoff rhythm)",
+   "cuts": "reverse ECU: Medusa's eyes (staring) \u2014 cuts get faster (standoff rhythm); punch 15% on \"WATER\"",
    "grade": "",
    "note": "ECU of Mae's eyes, wet. Leone standoff: eyes vs eyes."
   },
@@ -1301,7 +1301,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "cut on \"TURNS\": wider, every face in the tiers looks past him to the stage",
+   "cuts": "cut on \"TURNS\": wider, every face in the tiers looks past him to the stage; punch 15% on \"HELP\"",
    "grade": "",
    "note": "In the tiers: the hero on his feet shouting toward the stage; the crowd seated, facing the stage, nobody turns."
   },
@@ -1353,14 +1353,14 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "punch to CU Mom's face on \"THROUGH\" (eyes on the stage, past him)",
+   "cuts": "punch to CU Mom's face on \"THROUGH\" (eyes on the stage, past him); punch 15% on \"SLEEVE\"",
    "grade": "",
    "note": "His hand on her sleeve (lower frame), her face above, looking straight at the stage."
   },
   {
    "shot": 28,
    "vo": "Mae looks UP. Only at ME.",
-   "size": "CU",
+   "size": "MCU",
    "scene": "TH",
    "night": false,
    "cast": [
@@ -1392,9 +1392,9 @@
    "props": [],
    "camera": {
     "pos": [
-     -4.83,
-     2.72,
-     -6.9
+     -7.49,
+     2.07,
+     -10.7
     ],
     "look": [
      0,
@@ -1464,7 +1464,7 @@
   {
    "shot": 30,
    "vo": "He BLINKED. The whole town FORGOT him.",
-   "size": "CU",
+   "size": "MCU",
    "scene": "TH-past",
    "night": false,
    "cast": [
@@ -1484,9 +1484,9 @@
    "props": [],
    "camera": {
     "pos": [
-     -4.86,
+     -7.53,
      3.0,
-     4.86
+     7.53
     ],
     "look": [
      0,
@@ -1497,7 +1497,7 @@
     "roll": 0
    },
    "move": "push out",
-   "cuts": "on \"FORGOT\": push out to the kid alone on the empty stage",
+   "cuts": "on \"FORGOT\": push out to the kid alone on the empty stage; punch 15% on \"BLINKED\"",
    "grade": "flashback grade",
    "note": "Same set-up as 2, now explained."
   },
@@ -1537,14 +1537,14 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "cut on \"WON\": little Mae hugs the kid at the stage edge",
+   "cuts": "cut on \"WON\": little Mae hugs the kid at the stage edge; punch 15% on \"EYES\"",
    "grade": "flashback grade",
    "note": "In the crowd, one little girl with both hands over her eyes. Clue C1 paid."
   },
   {
    "shot": 32,
    "vo": "Training was the only time she could LOOK at me.",
-   "size": "CU",
+   "size": "MCU",
    "scene": "HO-night",
    "night": true,
    "cast": [
@@ -1576,9 +1576,9 @@
    "props": [],
    "camera": {
     "pos": [
-     -6.05,
-     3.22,
-     1.53
+     -10.37,
+     3.4,
+     4.02
     ],
     "look": [
      1.8,
@@ -1589,7 +1589,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"LOOK\"",
    "grade": "",
    "note": "Call-back: Mae's face in the bedroom, warm lamp."
   },
@@ -1629,7 +1629,7 @@
     "roll": 0
    },
    "move": "push out",
-   "cuts": "on \"ALONE\": eyes open, sad smile up at him",
+   "cuts": "on \"ALONE\": eyes open, sad smile up at him; punch 15% on \"PURPOSE\"",
    "grade": "",
    "note": "On stage, she closes her eyes ON PURPOSE."
   },
@@ -1688,7 +1688,7 @@
   {
    "shot": 35,
    "vo": "Her statues aren't stone kids. She CARVED every kid she beat. She's the only one who REMEMBERS us.",
-   "size": "CU",
+   "size": "MCU",
    "scene": "TH",
    "night": false,
    "cast": [
@@ -1708,9 +1708,9 @@
    "props": [],
    "camera": {
     "pos": [
-     -10.17,
+     -10.81,
      3.5,
-     4.88
+     1.24
     ],
     "look": [
      -9,
@@ -1721,14 +1721,14 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "on \"REMEMBERS\": wide, Medusa beside her statues, quiet",
+   "cuts": "on \"REMEMBERS\": wide, Medusa beside her statues, quiet; punch 15% on \"CARVED\"",
    "grade": "",
    "note": "The beanie statue close: it's HIM. Clue C3 paid."
   },
   {
    "shot": 36,
    "vo": "Her little snake was never SPYING. It was keeping me COMPANY.",
-   "size": "CU",
+   "size": "MCU",
    "scene": "TH",
    "night": false,
    "cast": [
@@ -1750,9 +1750,9 @@
    ],
    "camera": {
     "pos": [
-     6.89,
+     8.2,
      7.0,
-     -17.88
+     -12.97
     ],
     "look": [
      4.5,
@@ -1763,7 +1763,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"SPYING\"; punch 15% on \"COMPANY\"",
    "grade": "",
    "note": "He lifts the pet up to his face; it blinks on \"COMPANY\"."
   },
@@ -1879,7 +1879,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "on \"SCARED\": CU his calm face",
+   "cuts": "on \"SCARED\": CU his calm face; punch 15% on \"MEDUSA\"",
    "grade": "",
    "note": "Over his shoulder, way up at her face: the scale. Then his face."
   },
@@ -1919,7 +1919,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"CENTURIES\"",
    "grade": "",
    "note": "Her face, eyes softening."
   },
@@ -1959,7 +1959,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "on \"COUNTS\": TOP-DOWN sundial, the shadow stops short of the last line",
+   "cuts": "on \"COUNTS\": TOP-DOWN sundial, the shadow stops short of the last line; punch 15% on \"AWAY\"",
    "grade": "",
    "note": "TWIST IMAGE: her head (whole body) turns away 70\u00b0. Biggest change in the film. No effects: the move is the impact."
   },
@@ -2011,7 +2011,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"REMEMBERS\"",
    "grade": "",
    "note": "A parent turns and hugs a kid who just reappeared; others behind."
   },
@@ -2063,7 +2063,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "hold on \"SEES\" (brightest frame)",
+   "cuts": "hold on \"SEES\" (brightest frame); punch 15% on \"AROUND\"",
    "grade": "",
    "note": "PAYOFF: Mom's face looking straight at him, hand to mouth. Brightest held frame."
   },
@@ -2103,7 +2103,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "on \"RIGHT\": CU Medusa, a tiny smile, the pet back in her hair",
+   "cuts": "on \"RIGHT\": CU Medusa, a tiny smile, the pet back in her hair; punch 15% on \"LOSES\"",
    "grade": "",
    "note": "Zeus arms wide, triumphant, front. Comedy button."
   },
@@ -2155,7 +2155,7 @@
     "roll": 0
    },
    "move": "push in",
-   "cuts": "ECU his eyes: he blinks on purpose",
+   "cuts": "ECU his eyes: he blinks on purpose; punch 15% on \"FIRST\"",
    "grade": "",
    "note": "Same OTS as 16 (rhyme), then ECU his eyes: he blinks on purpose."
   },
@@ -2207,7 +2207,7 @@
     "roll": 0
    },
    "move": "slow push in",
-   "cuts": "",
+   "cuts": "punch 15% on \"AGAIN\"",
    "grade": "",
    "note": "Final close two-shot in depth: Mae nearer screen-right laughing, the hero just behind screen-left smiling. Ends 0.85 s after \"again\"."
   }

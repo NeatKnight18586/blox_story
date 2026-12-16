@@ -413,20 +413,20 @@ def apply_overrides():
             v = CAMOV[p['n']]; p['cam'] = dict(pos=v[0], look=v[1], fov=v[2])
             if len(v) > 3: p['roll'] = v[3]
 def test(ns, out='test.png'):
-    apply_overrides(); sel = [p for p in PANELS if p['n'] in ns]
+    globals()['apply_overrides'](); sel = [p for p in PANELS if p['n'] in ns]
     CW = FW + MAPW + 24; s = cairo.ImageSurface(cairo.FORMAT_RGB24, CW * len(sel) + 12, FH + 40); cx = cairo.Context(s); cx.set_source_rgb(1, 1, 1); cx.paint()
     for i, p in enumerate(sel):
         Q, cam = render_frame(cx, p, 6 + i * CW, 30); render_map(cx, p, Q, cam, 6 + i * CW + FW + 8, 30)
         cx.set_source_rgb(0, 0, 0); cx.set_font_size(14); cx.move_to(6 + i * CW, 20); cx.show_text(str(p['n']))
     s.write_to_png(os.path.join(HERE, out))
 def main():
-    apply_overrides()
+    globals()['apply_overrides']()
     per = COLS * ROWS; CW = FW + MAPW + 24; CH = FH + 20
     for page in range(0, len(PANELS), per):
         PW, PH = COLS * CW + 16, ROWS * CH + 44
         s = cairo.ImageSurface(cairo.FORMAT_RGB24, PW, PH); cx = cairo.Context(s); cx.set_source_rgb(1, 1, 1); cx.paint()
         cx.set_source_rgb(0, 0, 0); cx.select_font_face('DejaVu Sans', 0, 1); cx.set_font_size(17); cx.move_to(14, 28)
-        cx.show_text(f"YOU WIN AGAIN — storyboard v2 (projected layout) · page {page // per + 1}/{math.ceil(len(PANELS)/per)} · map: dot = actor + facing, black = camera, red dashes = 180° line")
+        cx.show_text(f"YOU WIN AGAIN — storyboard v2.1 (projected layout) · page {page // per + 1}/{math.ceil(len(PANELS)/per)} · map: dot = actor + facing, black = camera, red dashes = 180° line")
         for i, p in enumerate(PANELS[page:page + per]):
             ox, oy = 12 + (i % COLS) * CW, 40 + (i // COLS) * CH
             Q, cam = render_frame(cx, p, ox, oy)
@@ -450,7 +450,7 @@ def main():
     print(len(PANELS), 'shots')
 
 import sys
-exec(open(os.path.join(HERE, 'camtune.py')).read()) if os.path.exists(os.path.join(HERE, 'camtune.py')) else None
+exec(open(os.path.join(HERE, 'camtune.py')).read())
 if __name__ == '__main__':
     if len(sys.argv) > 1: test([int(a) for a in sys.argv[1:]])
     else: main()
