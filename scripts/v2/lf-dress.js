@@ -2,22 +2,25 @@
 // (engine/presets/lastfloor.js PAGES, the same query strings the episode loads: one code path) and their tiles EST_* (engine/fixtures/lastfloor/dress.js on
 // hookworld.html, rig3c.html?world=1&dress=1 for the hug). Hard gates block (render error, missing asset named by id, black / empty frame, camera inside geometry);
 // soft gates are reported. Verification, not a candidate sheet.
-//   node scripts/v2/lf-dress.js [--out renders/lfdress] [--w 540 --h 960] [--only EST_ROOTS,EST_GIANT] [--dev]
+//   node scripts/v2/lf-dress.js [--out renders/lfdress] [--w 540 --h 960] [--only EST_ROOTS,EST_GIANT] [--dev] [--strip '&land=1'] (a DIAGNOSTIC variant: reported in dress.json `strip`)
 import {writeFileSync, mkdirSync} from 'node:fs';
-import {launch} from './browser.js';
+import {chromium} from 'playwright';
+import {resolveBrowser, ARGS} from './browser.js';
 import {startServer} from './server.js';
 import {PAGES, ESTABLISH} from '../../engine/presets/lastfloor.js';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const OUT = arg('--out', 'renders/lfdress'), W = +arg('--w', 540), H = +arg('--h', 960), DEV = process.argv.includes('--dev') || !!process.env.HW_DEV, ONLY = arg('--only', null)?.split(',');
+const OUT = arg('--out', 'renders/lfdress'), W = +arg('--w', 540), H = +arg('--h', 960), DEV = process.argv.includes('--dev') || !!process.env.HW_DEV, ONLY = arg('--only', null)?.split(','), STRIP = arg('--strip', null)?.split(',') ?? [];
+// the browser.js launch + a bigger renderer heap (the dressed Tiers page is the heaviest page of the episode)
+const launch = () => chromium.launch({executablePath: resolveBrowser().executablePath, args: [...ARGS, '--js-flags=--max-old-space-size=8192', '--disable-dev-shm-usage']});
 mkdirSync(OUT, {recursive: true});
 const list = ESTABLISH.filter(e => !ONLY || ONLY.includes(e.id)), byPage = {}; for (const e of list) (byPage[e.page] ??= []).push(e);
 const server = await startServer(process.cwd()), rep = {tiles: [], pages: {}, errors: []};
 // one page = one fresh browser (a crashed renderer never takes the other places down); a crash / lost context is retried once, then reported per tile
-async function runPage(pg, ests) { const url = PAGES[pg].page + (DEV ? '&dev=1' : ''), isRig = /rig3c/.test(url), G = isRig ? '__rig3c' : '__hookworld', browser = await launch(), out = [], perr = [];
+async function runPage(pg, ests) { const url = STRIP.reduce((u, x) => u.replace(x, ''), PAGES[pg].page) + (DEV ? '&dev=1' : ''), isRig = /rig3c/.test(url), G = isRig ? '__rig3c' : '__hookworld', browser = await launch(), out = [], perr = [];
   try { const page = await browser.newPage({viewport: {width: 360, height: 640}}); page.on('pageerror', e => perr.push(e.message)); page.on('console', m => { if (m.type() === 'error') perr.push(m.text()); });
     page.on('crash', () => perr.push('renderer crashed')); page.on('response', r => r.status() >= 400 && perr.push(`${r.status()} ${r.url().replace(server.url, '')}`)); const t0 = Date.now();
     await page.goto(`${server.url}/${url}`); await page.waitForFunction(g => window[g]?.ready || null, G, {timeout: 1800000});
-    const pi = await page.evaluate(g => ({errors: window[g].errors, tiles: window[g].tiles, dress: window[g].info?.dress ?? null}), G); rep.pages[pg] = {url, load: (Date.now() - t0) / 1000, ...pi};
+    const pi = await page.evaluate(g => ({errors: window[g].errors, tiles: window[g].tiles, dress: JSON.parse(JSON.stringify(window[g].info?.dress ?? null, (k, v) => v?.isObject3D || v?.isMaterial || v?.isBufferGeometry ? undefined : v))}), G); rep.pages[pg] = {url, load: (Date.now() - t0) / 1000, ...pi};
     for (const e of pi.errors) console.log('FAIL asset / page error:', pg, e);
     for (const e of ests) { const ts = Date.now(), r = await page.evaluate(([g, id, w, h]) => { try { return window[g].tiles.includes(id) ? window[g].render(id, w, h) : {id, error: 'no such tile on the page'}; } catch (x) { return {id, error: x.message + ' ' + (x.stack ?? '').split('\n').slice(0, 3).join(' | ')}; } }, [G, e.tile, W, H]);
       r.est = e.id; r.place = e.place; r.seconds = (Date.now() - ts) / 1000; r.pageErrors = pi.errors;
@@ -36,6 +39,6 @@ async function runPage(pg, ests) { const url = PAGES[pg].page + (DEV ? '&dev=1' 
 try { for (const [pg, ests] of Object.entries(byPage)) { let got = await runPage(pg, ests); if (!got) { console.log('retry', pg); got = await runPage(pg, ests); }
     rep.tiles.push(...(got ?? ests.map(e => ({id: e.tile, est: e.id, place: e.place, error: 'page failed twice: ' + pg, hard: ['render: page ' + pg + ' failed twice (see errors)'], soft: []})))); } }
 finally { await server.close(); }
-rep.hardPass = rep.tiles.every(t => !t.hard.length) && rep.tiles.length === list.length; writeFileSync(`${OUT}/dress.json`, JSON.stringify(rep, null, 1));
+rep.strip = STRIP; rep.hardPass = !STRIP.length && rep.tiles.every(t => !t.hard.length) && rep.tiles.length === list.length; writeFileSync(`${OUT}/dress.json`, JSON.stringify(rep, null, 1));
 console.log('rendered', rep.tiles.filter(t => !t.error).length, 'of', list.length, 'hard gates', rep.hardPass ? 'PASS' : 'FAIL');
 process.exit(rep.tiles.some(t => !t.error) ? 0 : 1);

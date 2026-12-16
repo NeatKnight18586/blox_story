@@ -70,7 +70,9 @@ export async function installDress(c) {
   const items = new Map(); async function storeProp(id, why) { if (!items.has(id)) { const it = await loadItem(base, id).catch(() => null); items.set(id, it?.meshes?.length ? {it, m: measureTown(it)} : null); }
     const e = items.get(id); if (!e) { if (DEV) { const g = new T.Group(), b = new T.Mesh(new T.BoxGeometry(12, 9, 10).translate(0, 4.5, 0), new T.MeshStandardMaterial({color: '#9a7b5a'})); g.add(b); g.userData.size = [12, 9, 10]; g.userData.lift = 0; return g; }
       errors.push(`dress: Creator Store model ${id} missing (${why}; assets/roblox/items/${id}.json)`); return null; }
-    const p = robloxProp(T, base, e.it); p.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); p.userData.lift = (e.m.ground - e.m.min[1]) || 0; p.userData.size = p.userData.size ?? e.m.size; p.userData.m = e.m; return p; }
+    if (e.proto) return e.proto.clone(true);   // every further copy shares the first copy's geometry + materials (the Tiers page carries 4 house sets + the land)
+    const p = robloxProp(T, base, e.it); p.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); p.userData.lift = (e.m.ground - e.m.min[1]) || 0; p.userData.size = p.userData.size ?? e.m.size; p.userData.m = e.m;
+    e.proto = p; return p.clone(true); }
   // ---- stems: a ray from outside toward the axis at (azimuth deg, world y) → the bark surface point + its outward horizontal normal
   function stemAt(az, y, far = 700) { const d = [Math.sin(az * D), Math.cos(az * D)]; rc.set(new T.Vector3(d[0] * far, y, d[1] * far), new T.Vector3(-d[0], 0, -d[1])); rc.far = far; const x = rc.intersectObjects(bark, false)[0]; if (!x) return null;
     let n = x.face ? x.face.normal.clone().transformDirection(x.object.matrixWorld).setY(0) : new T.Vector3(d[0], 0, d[1]); if (n.lengthSq() < 1e-6 || n.dot(new T.Vector3(d[0], 0, d[1])) < .2) n = new T.Vector3(d[0], 0, d[1]); n.normalize(); return {p: x.point, n, r: Math.hypot(x.point.x, x.point.z)}; }

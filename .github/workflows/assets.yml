@@ -1537,6 +1537,9 @@ jobs:
           for i in 1 2 3 4; do python3 scripts/v2/fetch-assets.py && break; echo "fetch-assets retry $i"; sleep $((i * 20)); done
           npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
           node scripts/v2/lf-dress.js --out renders/lfdress/frames --w 540 --h 960 2>&1 | grep -v "Failed to load resource" | tail -80 | tee renders/lfdress/render-log.txt; git status --short | head -20
+          # DIAGNOSTIC (reported, never a silent fallback): when the Tiers page failed, the same tiles once more WITHOUT the far land (yellow border on the sheet)
+          if [ ! -f renders/lfdress/frames/EST_TIERS.png ]; then node scripts/v2/lf-dress.js --out renders/lfdress/noland --w 540 --h 960 --only EST_TIERS,EST_GOLD --strip '&land=1' 2>&1 | grep -v "Failed to load resource" | tail -30 | tee renders/lfdress/render-log-noland.txt; fi
+          free -m | tee -a renders/lfdress/render-log.txt
       - name: WORLD DRESSING commit (always) - sheet, dress.json, logs, even on failure
         if: always()
         run: |
@@ -1550,11 +1553,13 @@ jobs:
           sheet = Image.new('RGB', (W * len(ids), H), (60, 60, 60)); d = ImageDraw.Draw(sheet)
           for k, i in enumerate(ids):
               p = f'renders/lfdress/frames/{i}.png'
+              q = f'renders/lfdress/noland/{i}.png'
               if os.path.exists(p): sheet.paste(Image.open(p).convert('RGB').resize((W, H)), (k * W, 0))
+              elif os.path.exists(q): sheet.paste(Image.open(q).convert('RGB').resize((W, H)), (k * W, 0)); d.rectangle([k * W + 2, 2, k * W + W - 3, H - 3], outline=(240, 200, 0), width=5)
               else: d.rectangle([k * W + 4, 4, k * W + W - 5, H - 5], outline=(120, 120, 120), width=3)
           sheet.save('review/last-floor/dress-establish.png'); print('sheet', sheet.size)
           PY
-          cp renders/lfdress/frames/dress.json review/last-floor/dress/dress.json 2>/dev/null || true
+          cp renders/lfdress/frames/dress.json review/last-floor/dress/dress.json 2>/dev/null || true; cp renders/lfdress/noland/dress.json review/last-floor/dress/dress-noland.json 2>/dev/null || true
           cp renders/lfdress/*.txt review/last-floor/dress/ 2>/dev/null || true; cp renders/lfdress/dressMarket.json review/last-floor/dress/ 2>/dev/null || true
           git add review/last-floor/dress-establish.png review/last-floor/dress
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
