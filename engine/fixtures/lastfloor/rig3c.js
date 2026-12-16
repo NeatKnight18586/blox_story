@@ -57,7 +57,7 @@ const sunAz = () => Math.atan2(SUN.dir.x, SUN.dir.z) / D;   // the sun's compass
 
 // ---- the meadow ground (CC0 slot lastfloor_meadow + grass clumps + wildflowers) + the house stand-ins at the Roots + the v3 TANGLE stalk (soft cloud tiers)
 const DEVSTAND = new URLSearchParams(location.search).has('dev');   // local smoke only: flat stand-in maps when the CC0 slots are absent (never on the farm)
-const flatMaps = hex => { const c = document.createElement('canvas'); c.width = c.height = 4; const x = c.getContext('2d'); x.fillStyle = hex; x.fillRect(0, 0, 4, 4); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return {albedo: t, ao: null, normal: null, rough: null}; };
+const flatMaps = hex => { const c = document.createElement('canvas'); c.width = c.height = 4; const x = c.getContext('2d'); x.fillStyle = hex; x.fillRect(0, 0, 4, 4); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const nc = document.createElement('canvas'); nc.width = nc.height = 4; const nx = nc.getContext('2d'); nx.fillStyle = '#8080ff'; nx.fillRect(0, 0, 4, 4); return {albedo: t, ao: null, normal: new T.CanvasTexture(nc), rough: null}; };
 const ground = await mapsOf('lastfloor_meadow'), bark = (await mapsOf(STALK.bark.slot)) ?? (DEVSTAND ? flatMaps('#6b5a3a') : null), leatherM = (await mapsOf('giant_leather')) ?? (DEVSTAND ? flatMaps('#6a4426') : null);
 let meadow = null; if (ground) { meadow = createMeadow(T, {maps: ground}); scene.add(meadow.group); info.meadow = meadow.report; }
 const arm = await fetchJson('parts/kraken-arm.json');
