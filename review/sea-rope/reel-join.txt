@@ -1,7 +1,7 @@
 REEL sea-rope: 45 shots, 6830 frames at 60 fps, end 113.838 s; lock rows covered 72
-HARD GATES: PASS
-SOFT FLAGS: 35 (shots with a flag: 28/45)
-frames 6830/6830; black 0; clearance min 0.48; joint gap max 0.00000; seams 19 (max mean abs 1.862); s/frame 5.05; exposure {'base': 1.1064, 'k': 2, 'value': 1.2599, 'luma': 0.488, 'trims': {'S01': 1.414, 'S02': 1.174, 'S03': 1.346}}
-
-# 1    0.00 + 2.5s rows 1-1 RS      deck light dusk  verbs - | Every night, the sea takes one rope. | luma 0.3483 | extras ropes,tentacle | trim x1.414
-{"pass": true, "frames": 6830, "expected": 6830, "black": 0, "clearMin": 0.48, "gap": 0.0}
+HARD GATES: FAIL
+SOFT FLAGS: 122 (shots with a flag: 34/45)
+CAMERA.md: 45 setups, 101 cuts, average cut 1.13 s; faces in 46/82 cuts with people (56 %); foreground 66/101; cuts below luma .38: 14; moves push-in 91, push-out 9, tilt 1, pan 0; dutch 46
+  HARD camera inside geometry: S29c3 0.22, S29c3 0.22, S29c3 0.22
+frames 6830/6830; black 0; clearance min 0.22; joint gap max 0.00000; seams 19 (max mean abs 2.299); s/frame 4.22; exposure {'base': 1.1187, 'k': 2, 'value': 1.2599, 'luma': 0.486, 'trims': {'S01': 1, 'S02': 1, 'S03': 1}}
+{"pass": false, "frames": 6830, "expected": 6830, "black": 0, "clearMin": 0.22, "gap": 0.0}

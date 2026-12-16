@@ -1,28 +1,48 @@
 {
- "pass": true,
- "hard": [],
+ "pass": false,
+ "hard": [
+  "camera inside geometry: S29c3 0.22, S29c3 0.22, S29c3 0.22"
+ ],
  "frames": 6830,
  "expected": 6830,
  "black": 0,
- "clearMin": 0.48,
- "clearFails": [],
+ "clearMin": 0.22,
+ "clearFails": [
+  {
+   "shot": "S29c3",
+   "clear": 0.22
+  },
+  {
+   "shot": "S29c3",
+   "clear": 0.22
+  },
+  {
+   "shot": "S29c3",
+   "clear": 0.22
+  }
+ ],
  "gap": 0.0,
  "assets": [],
  "seams": {
   "n": 19,
-  "maxMeanAbs": 1.862,
-  "over2": []
+  "maxMeanAbs": 2.299,
+  "over2": [
+   {
+    "frame": 1365,
+    "meanAbs": 2.299
+   }
+  ]
  },
- "spfMean": 5.05,
+ "spfMean": 4.22,
  "exposure": {
-  "base": 1.1064,
+  "base": 1.1187,
   "k": 2,
   "value": 1.2599,
-  "luma": 0.488,
+  "luma": 0.486,
   "trims": {
-   "S01": 1.414,
-   "S02": 1.174,
-   "S03": 1.346
+   "S01": 1,
+   "S02": 1,
+   "S03": 1
   }
  },
  "errors": []
