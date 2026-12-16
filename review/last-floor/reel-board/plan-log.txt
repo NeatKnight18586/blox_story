@@ -1,0 +1,184 @@
+
+> v2:plan
+> node scripts/v2/plan.js --story last-floor
+
+┌─────────┬────────┬────────┬──────┬────────────┬─────────────┬────────────┬──────┬──────┐
+│ (index) │ id     │ t      │ dur  │ loc        │ setup       │ move       │ hard │ soft │
+├─────────┼────────┼────────┼──────┼────────────┼─────────────┼────────────┼──────┼──────┤
+│ 0       │ 'S01a' │ 0      │ 1.37 │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 1       │ 'S01b' │ 1.37   │ 1.57 │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 2       │ 'S02'  │ 2.93   │ 2    │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 3       │ 'S03a' │ 4.93   │ 1.53 │ 'lfbHigh'  │ 'undefined' │ 'drift'    │ 0    │ 0    │
+│ 4       │ 'S03b' │ 6.47   │ 0.77 │ 'lfbHigh'  │ 'undefined' │ 'drift'    │ 0    │ 0    │
+│ 5       │ 'S04a' │ 7.23   │ 4.13 │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 3    │
+│ 6       │ 'S04b' │ 11.37  │ 2.4  │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 3    │
+│ 7       │ 'S05'  │ 13.77  │ 1.93 │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 8       │ 'S06'  │ 15.7   │ 1.9  │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 9       │ 'S07'  │ 17.6   │ 3.13 │ 'lfbTiers' │ 'undefined' │ 'tilt up'  │ 0    │ 0    │
+│ 10      │ 'S08'  │ 20.73  │ 1.73 │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 11      │ 'S09'  │ 22.47  │ 0.8  │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 12      │ 'S10'  │ 23.27  │ 3.07 │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 3    │
+│ 13      │ 'S11a' │ 26.33  │ 1.43 │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 3    │
+│ 14      │ 'S11b' │ 27.77  │ 0.83 │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 3    │
+│ 15      │ 'S12'  │ 28.6   │ 1.93 │ 'lfbBase'  │ 'undefined' │ 'push out' │ 0    │ 3    │
+│ 16      │ 'S13'  │ 30.53  │ 1.6  │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 17      │ 'S14'  │ 32.13  │ 2.3  │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 3    │
+│ 18      │ 'S15'  │ 34.43  │ 4.3  │ 'lfbBase'  │ 'undefined' │ 'pan'      │ 0    │ 3    │
+│ 19      │ 'S16'  │ 38.73  │ 1.5  │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 20      │ 'S17'  │ 40.23  │ 3.53 │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 21      │ 'S18'  │ 43.77  │ 3.43 │ 'lfbSky'   │ 'undefined' │ 'push in'  │ 0    │ 1    │
+│ 22      │ 'S19a' │ 47.2   │ 1.17 │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 3    │
+│ 23      │ 'S19b' │ 48.37  │ 4.43 │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 3    │
+│ 24      │ 'S20'  │ 52.8   │ 1.4  │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 25      │ 'S21'  │ 54.2   │ 3.1  │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 3    │
+│ 26      │ 'S22'  │ 57.3   │ 2.03 │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 27      │ 'S23'  │ 59.33  │ 3.53 │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 28      │ 'S24'  │ 62.87  │ 2.97 │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 3    │
+│ 29      │ 'S25a' │ 65.83  │ 1.23 │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 5    │
+│ 30      │ 'S25b' │ 67.07  │ 0.9  │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 3    │
+│ 31      │ 'S26'  │ 67.97  │ 2.63 │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 32      │ 'S27'  │ 70.6   │ 2.4  │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 2    │
+│ 33      │ 'S28a' │ 73     │ 1.4  │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 34      │ 'S28b' │ 74.4   │ 1.73 │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 35      │ 'S28c' │ 76.13  │ 0.47 │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 36      │ 'S29'  │ 76.6   │ 1.73 │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 3    │
+│ 37      │ 'S30'  │ 78.33  │ 2.23 │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 38      │ 'S31'  │ 80.57  │ 3    │ 'lfbTiers' │ 'undefined' │ 'rise'     │ 0    │ 2    │
+│ 39      │ 'S32'  │ 83.57  │ 1.27 │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 2    │ 2    │
+│ 40      │ 'S33'  │ 84.83  │ 2.07 │ 'lfbSky'   │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 41      │ 'S34'  │ 86.9   │ 3.3  │ 'lfbSky'   │ 'undefined' │ 'push out' │ 0    │ 0    │
+│ 42      │ 'S35'  │ 90.2   │ 1.37 │ 'lfbSky'   │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 43      │ 'S36a' │ 91.57  │ 2.17 │ 'lfbSky'   │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 44      │ 'S36b' │ 93.73  │ 0.63 │ 'lfbSky'   │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 45      │ 'S37'  │ 94.37  │ 3.43 │ 'lfbSky'   │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 46      │ 'S38a' │ 97.8   │ 2.77 │ 'lfbSky'   │ 'undefined' │ 'push in'  │ 0    │ 1    │
+│ 47      │ 'S38b' │ 100.57 │ 0.8  │ 'lfbSky'   │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 48      │ 'S39a' │ 101.37 │ 2.07 │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 1    │
+│ 49      │ 'S39b' │ 103.43 │ 0.63 │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 50      │ 'S40a' │ 104.07 │ 2.8  │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 51      │ 'S40b' │ 106.87 │ 0.63 │ 'lfbTiers' │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 52      │ 'S41'  │ 107.5  │ 1.07 │ 'lfbTiers' │ 'undefined' │ 'push out' │ 0    │ 0    │
+│ 53      │ 'S42'  │ 108.57 │ 2.57 │ 'lfbSky'   │ 'undefined' │ 'push in'  │ 0    │ 1    │
+│ 54      │ 'S43'  │ 111.13 │ 1.8  │ 'lfbBase'  │ 'undefined' │ 'push in'  │ 0    │ 0    │
+│ 55      │ 'S44'  │ 112.93 │ 2.4  │ 'lfbBase'  │ 'undefined' │ 'rise'     │ 0    │ 1    │
+└─────────┴────────┴────────┴──────┴────────────┴─────────────┴────────────┴──────┴──────┘
+SOFT  S04a: luma 0.263 < .38 at 217
+SOFT  S04a: luma 0.263 < .38 at 279
+SOFT  S04a: luma 0.267 < .38 at 340
+SOFT  S04b: luma 0.211 < .38 at 341
+SOFT  S04b: luma 0.21 < .38 at 377
+SOFT  S04b: luma 0.21 < .38 at 412
+SOFT  S10: luma 0.271 < .38 at 698
+SOFT  S10: luma 0.274 < .38 at 744
+SOFT  S10: luma 0.278 < .38 at 789
+SOFT  S11a: luma 0.261 < .38 at 790
+SOFT  S11a: luma 0.26 < .38 at 811
+SOFT  S11a: luma 0.286 < .38 at 832
+SOFT  S11b: luma 0.247 < .38 at 833
+SOFT  S11b: luma 0.266 < .38 at 845
+SOFT  S11b: luma 0.245 < .38 at 857
+SOFT  S12: luma 0.346 < .38 at 858
+SOFT  S12: luma 0.337 < .38 at 887
+SOFT  S12: luma 0.327 < .38 at 915
+SOFT  S14: luma 0.263 < .38 at 964
+SOFT  S14: luma 0.268 < .38 at 998
+SOFT  S14: luma 0.263 < .38 at 1032
+SOFT  S15: camera clearance 1.49 < 2 studs at 1033
+SOFT  S15: camera clearance 1.49 < 2 studs at 1097
+SOFT  S15: camera clearance 1.49 < 2 studs at 1161
+SOFT  S19a: luma 0.346 < .38 at 1416
+SOFT  S19a: luma 0.346 < .38 at 1433
+SOFT  S19a: luma 0.346 < .38 at 1450
+SOFT  S19b: luma 0.34 < .38 at 1451
+SOFT  S19b: luma 0.337 < .38 at 1517
+SOFT  S19b: luma 0.337 < .38 at 1583
+SOFT  S24: luma 0.307 < .38 at 1886
+SOFT  S24: luma 0.305 < .38 at 1930
+SOFT  S24: luma 0.306 < .38 at 1974
+SOFT  S25a: camera clearance 0.74 < 2 studs at 1975
+SOFT  S25a: luma 0.29 < .38 at 1975
+SOFT  S25a: camera clearance 0.92 < 2 studs at 1993
+SOFT  S25a: luma 0.291 < .38 at 1993
+SOFT  S25a: luma 0.294 < .38 at 2011
+SOFT  S25b: luma 0.315 < .38 at 2012
+SOFT  S25b: luma 0.319 < .38 at 2025
+SOFT  S25b: luma 0.321 < .38 at 2038
+SOFT  S27: luma 0.37 < .38 at 2154
+SOFT  S27: luma 0.372 < .38 at 2189
+SOFT  S39a: camera clearance 1.23 < 2 studs at 3041
+SOFT  S44: camera clearance 1.13 < 2 studs at 3388
+SOFT  S21: luma 0.205 < .38 at 1626
+SOFT  S21: luma 0.21 < .38 at 1672
+SOFT  S21: luma 0.216 < .38 at 1718
+SOFT  S29: luma 0.272 < .38 at 2298
+SOFT  S29: luma 0.272 < .38 at 2324
+SOFT  S29: luma 0.273 < .38 at 2349
+SOFT  S31: luma 0.376 < .38 at 2462
+SOFT  S31: luma 0.359 < .38 at 2506
+SOFT  S32: camera clearance 1.45 < 2 studs at 2526
+SOFT  S32: camera clearance 0.59 < 2 studs at 2544
+SOFT  S18: luma 0.374 < .38 at 1415
+SOFT  S38a: camera clearance 1.36 < 2 studs at 2975
+SOFT  S42: luma 0.373 < .38 at 3333
+KIDS  last frame ends at 115.33 s, want voice + 0.85 = 115.58 s (format 6)
+KIDS  format 6: no hero named (spec.hero or a cast entry with troupe HERO)
+KIDS  S01a: unknown size "WS"
+KIDS  S01b: unknown size "WS"
+KIDS  S02: unknown size "CU"
+KIDS  S03a: unknown size "WS"
+KIDS  S03b: unknown size "WS"
+KIDS  S04a: unknown size "WS"
+KIDS  S04b: unknown size "WS"
+KIDS  S05: unknown size "WS"
+KIDS  S06: unknown size "MS"
+KIDS  S07: unknown size "WS"
+KIDS  S08: unknown size "TOP"
+KIDS  S09: unknown size "CU"
+KIDS  S10: unknown size "MS"
+KIDS  S11a: unknown size "WS"
+KIDS  S11b: unknown size "WS"
+KIDS  S12: unknown size "MCU"
+KIDS  S13: unknown size "INSERT"
+KIDS  S14: unknown size "MS"
+KIDS  S15: unknown size "MS"
+KIDS  S16: unknown size "WS"
+KIDS  S17: unknown size "MCU"
+KIDS  S18: unknown size "WS"
+KIDS  S19a: unknown size "WS"
+KIDS  S19b: unknown size "WS"
+KIDS  S20: unknown size "MCU"
+KIDS  S21: unknown size "INSERT"
+KIDS  S22: unknown size "WS"
+KIDS  S23: unknown size "MS"
+KIDS  S24: unknown size "MS"
+KIDS  S25a: unknown size "MCU"
+KIDS  S25b: unknown size "MCU"
+KIDS  S26: unknown size "WS"
+KIDS  S27: unknown size "MS"
+KIDS  S28a: unknown size "WS"
+KIDS  S28b: unknown size "WS"
+KIDS  S28c: unknown size "WS"
+KIDS  S29: unknown size "MS"
+KIDS  S30: unknown size "CU"
+KIDS  S31: unknown size "WS"
+KIDS  S32: unknown size "TOP"
+KIDS  S33: unknown size "MCU"
+KIDS  S34: unknown size "WS"
+KIDS  S35: unknown size "CU"
+KIDS  S36a: unknown size "INSERT"
+KIDS  S36b: unknown size "INSERT"
+KIDS  S37: unknown size "CU"
+KIDS  S38a: unknown size "OTS"
+KIDS  S38b: unknown size "OTS"
+KIDS  S39a: unknown size "WS"
+KIDS  S39b: unknown size "WS"
+KIDS  S40a: unknown size "OTS"
+KIDS  S40b: unknown size "OTS"
+KIDS  S41: unknown size "WS"
+KIDS  S42: unknown size "CU"
+KIDS  S43: unknown size "MS"
+KIDS  S44: unknown size "WS"
+KIDS  no wide shot in the first 6 s
+HARD  S32: black / empty frame at 2526 (luma mean 0.762, std 0.002)
+HARD  S32: black / empty frame at 2544 (luma mean 0.768, std 0)
+{"preset":"lastfloor","shots":56,"hard":2,"soft":58,"kidsRules":59,"result":"FAIL"}

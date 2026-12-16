@@ -1,0 +1,44 @@
+{
+ "frames": 1730,
+ "missing": {},
+ "sheets": [
+  {
+   "file": "review/last-floor/vs-board-1.png",
+   "size": [
+    1242,
+    1592
+   ]
+  },
+  {
+   "file": "review/last-floor/vs-board-2.png",
+   "size": [
+    1242,
+    1592
+   ]
+  },
+  {
+   "file": "review/last-floor/vs-board-3.png",
+   "size": [
+    1242,
+    1592
+   ]
+  },
+  {
+   "file": "review/last-floor/vs-board-4.png",
+   "size": [
+    1242,
+    1592
+   ]
+  },
+  {
+   "file": "review/last-floor/vs-board-5.png",
+   "size": [
+    1242,
+    1197
+   ]
+  }
+ ],
+ "mp4": "review/last-floor/reel-board.mp4",
+ "mb": 10.49,
+ "crf": 23
+}

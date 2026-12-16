@@ -1,0 +1,32 @@
+{
+ "spec": "stories/last-floor/episode.json",
+ "width": 270,
+ "height": 480,
+ "frames": 3460,
+ "range": [
+  1474,
+  1953
+ ],
+ "every": 2,
+ "todo": 89,
+ "done": 89,
+ "cached": 151,
+ "status": "done",
+ "started": "2026-12-16T10:41:06.328Z",
+ "msPerFrame": 176,
+ "perShot": {
+  "S19b": {
+   "frames": 55,
+   "maxTriangles": 2,
+   "maxCalls": 1
+  },
+  "S24": {
+   "frames": 34,
+   "maxTriangles": 2,
+   "maxCalls": 1
+  }
+ },
+ "linked": 89,
+ "wallSeconds": 229.9,
+ "secondsPerFrameWall": 2.583
+}
