@@ -2,41 +2,31 @@ WARN  S03: 1 MISSING (closest shot rendered)
 WARN  S04: 1 MISSING (closest shot rendered)
 WARN  S06: 0.891 s is very short
 WARN  S06: 1 MISSING (closest shot rendered)
-WARN  S07: 1 MISSING (closest shot rendered)
 WARN  S08: same size (medium) and set twice in a row
+WARN  S09: same size (medium) and set twice in a row
 WARN  S09: 1 MISSING (closest shot rendered)
-WARN  S10: 2 MISSING (closest shot rendered)
+WARN  S10: same size (medium) and set twice in a row
+WARN  S10: 1 MISSING (closest shot rendered)
 WARN  S12: 1 MISSING (closest shot rendered)
 WARN  S13: 1 MISSING (closest shot rendered)
 WARN  S14: 1 MISSING (closest shot rendered)
 WARN  S15: 1 MISSING (closest shot rendered)
+WARN  S17: same size (close) and set twice in a row
 WARN  S17: 1 MISSING (closest shot rendered)
-WARN  S18: same size (medium) and set twice in a row
 WARN  S18: 1 MISSING (closest shot rendered)
 WARN  S19: 1 MISSING (closest shot rendered)
-WARN  S21: 1 MISSING (closest shot rendered)
 WARN  S23: 1 MISSING (closest shot rendered)
 WARN  S24: same size (wide) and set twice in a row
-WARN  S25: 1 MISSING (closest shot rendered)
 WARN  S26: same size (close) and set twice in a row
-WARN  S26: 1 MISSING (closest shot rendered)
 WARN  S27: 1 MISSING (closest shot rendered)
-WARN  S28: 1 MISSING (closest shot rendered)
-WARN  S29: 2 MISSING (closest shot rendered)
-WARN  S30: 1 MISSING (closest shot rendered)
-WARN  S31: 2 MISSING (closest shot rendered)
+WARN  S29: 1 MISSING (closest shot rendered)
+WARN  S31: 1 MISSING (closest shot rendered)
 WARN  S34: same size (close) and set twice in a row
-WARN  S34: 1 MISSING (closest shot rendered)
 WARN  S36: same size (detail) and set twice in a row
 WARN  S36: 1 MISSING (closest shot rendered)
 WARN  S37: 1 MISSING (closest shot rendered)
-WARN  S38: 1 MISSING (closest shot rendered)
 WARN  S40: same size (close) and set twice in a row
 WARN  S40: 1 MISSING (closest shot rendered)
 WARN  S41: 1 MISSING (closest shot rendered)
-WARN  S42: 1 MISSING (closest shot rendered)
-WARN  S43: same size (medium) and set twice in a row
-WARN  S43: 1 MISSING (closest shot rendered)
 WARN  S44: 1 MISSING (closest shot rendered)
-WARN  S45: same size (medium) and set twice in a row
-{"shots":45,"locations":["TH","AG","HO"],"end":120.944,"cutsPer10s":[5,3,5,4,3,4,4,3,4,2,5,3],"errors":0,"warnings":41,"result":"PASS"}
+{"shots":45,"locations":["TH","AG","HO"],"end":120.944,"cutsPer10s":[5,3,5,4,3,4,4,3,4,2,5,3],"errors":0,"warnings":31,"result":"PASS"}

@@ -17,7 +17,7 @@ greek2 #13 81006639697888 FAIL Set G343 Colosseum | - parts - | - | scripts stri
 greek2 #14 2858677739 OK  Set G346 Athenian Temple | none parts 1879 | roblox prop digest AS-IS | scripts stripped {"Script":6}
 greek2 #H 11453532 OK  Winged Helmet (G118) | - parts - | catalog accessory digest | scripts stripped {}
 FAIL asset_loaded greek2, missing: set 81006639697888 (not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE))
-items 85 / 85 ok; routes {"key":92,"none":3,"undefined":1}
+items 85 / 85 ok; routes {"key":92,"none":2,"undefined":1}
 greek3 #1 1058144111 OK  Townsfolk G206 (Medusa + Mom body, dress templates) | R6 parts 7 | store6 (r6genuine) | scripts stripped {"Script":1,"Fire":6}
 greek3 #2 77566837 OK  Townsfolk G245 | R6 parts 6 | store6 (r6genuine) | scripts stripped {"Script":3}
 greek3 #3 823024702 OK  Townsfolk G247 (long hair + headband) | R6 parts 10 | store6 (r6genuine) | scripts stripped {"Script":3,"LocalScript":2,"StringValue":8,"Animation":9,"NumberValue":2,"Sound":9,"Animator":1}

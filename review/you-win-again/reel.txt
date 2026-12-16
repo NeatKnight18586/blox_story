@@ -1,82 +1,186 @@
-reel: review/you-win-again/reel-v1.mp4 4.7 MB, 120.94 s, 1814 frames @ 15 fps, 1814 rendered, voice yes
-HARD gates: PASS (black 0, missing frames 0, assets 0, camera-in/behind-geometry 0, limbs 0, shard errors 0)
-SOFT: shots 45, luma in V1 band 38/45, mean luma 0.47, durations 0.9-5.3 s (mean 2.7), cuts/10 s [5, 3, 5, 4, 3, 4, 4, 3, 4, 2, 5, 3, 0]
+reel: review/you-win-again/reel-v2.mp4 4.8 MB, 120.94 s, 1814 frames @ 15 fps, 1814 rendered, voice yes
+HARD gates: FAIL (black 0, missing frames 0, assets 0, camera-in/behind-geometry 2, limbs 0, shard errors 0)
+  camera: {"shot": "S31", "view": 0, "why": "camera behind geometry (subject MAE-KID hidden at 3/3 samples)"}
+  camera: {"shot": "S31", "view": 0, "why": "camera behind geometry (subject MAE-KID hidden at 3/3 samples)"}
+SFX: hiss@0.0, murmur@0.0, tick@4.1, murmur@8.0, tick@37.2, murmur@56.5, murmur@64.4, murmur@70.8, tick@74.3, murmur@76.6, murmur@82.8, murmur@89.1, murmur@94.4, murmur@100.6, murmur@106.6, cheer@110.4, tick@116.9 | silence [[70.068, 70.768]]
+SOFT: shots 45, luma in V1 band 39/45, mean luma 0.52, durations 0.9-5.3 s (mean 2.7), cuts/10 s [5, 3, 5, 4, 3, 4, 4, 3, 4, 2, 5, 3, 0]
+CUTS TOTAL 110 (owner band 80-110)
+CUTS (C7, soft): shot.cut len s | move | cam height | roll | subject size h/w % | fg
+  1.1 1.20 | push-in 6% + cam move | h 11.3 | roll 0 | 14/17 HERO-KID | fg no
+  1.2 2.50 | push-in 6% + cam move | h 10.1 | roll 0 | 19/22 HERO-KID | fg no
+  2.1 0.74 | push-in 6% + cam move | h 7.0 | roll 0 | 79/100 HERO-KID | fg no
+  2.2 0.63 | push-in 6% + cam move | h 6.9 | roll 0 | 100/100 HERO-KID | fg no
+  3.1 0.65 | push-in 6% + cam move | h 13.3 | roll 0 | 48/83 MEDUSA-UP | fg no
+  3.2 0.76 | push-in 6% + cam move | h 13.3 | roll 0 | 56/79 MEDUSA-UP | fg no
+  4.1 0.68 | push-in 6% + cam move | h 24.2 | roll 0 | 21/63 MEDUSA-HAIR | fg no
+  4.2 0.80 | push-in 6% + cam move | h 24.2 | roll 0 | 29/50 MEDUSA-HAIR | fg no
+  5.1 1.28 | push-in 6% + cam move | h 5.9 | roll 0 | 31/95 STATUES-R | fg no
+  5.2 0.72 | push-in 6% + cam move | h 5.8 | roll 0 | 54/100 STATUES-R | fg no
+  5.3 1.23 | push-in 6% + cam move | h 6.3 | roll 0 | 60/60 JAR | fg no
+  6.1 0.89 | push-in 6% + cam move | h 5.1 | roll 0 | 4/12 BANNER | fg no
+  7.1 1.72 | push-in 6% + cam move | h 5.3 | roll 0 | 39/70 ZEUS | fg no
+  7.2 0.85 | push-in 6% + cam move | h 5.3 | roll 0 | 48/50 ZEUS | fg no
+  7.3 1.05 | push-in 6% + cam move | h 4.1 | roll 0 | 17/35 ZEUS | fg no
+  7.4 1.05 | push-in 6% + cam move | h 4.1 | roll 0 | 22/43 ZEUS | fg no
+  8.1 0.52 | push-in 6% + cam move | h 4.6 | roll 0 | 64/72 HERO | fg no
+  8.2 1.12 | push-in 6% + cam move | h 4.6 | roll 0 | 72/85 HERO | fg no
+  8.3 1.64 | push-in 6% + cam move | h 5.8 | roll 0 | 61/99 HERO | fg no
+  9.1 1.12 | push-in 6% + cam move | h 5.6 | roll 0 | 14/24 MINO | fg no
+  9.2 0.76 | push-in 6% + cam move | h 5.3 | roll 0 | 19/24 MINO | fg no
+  10.1 0.98 | push-in 6% + cam move | h 3.2 | roll 0 | 36/49 TEACHER | fg no
+  10.2 0.98 | push-in 6% + cam move | h 3.2 | roll 0 | 50/65 TEACHER | fg no
+  10.3 0.98 | push-in 6% + cam move | h 3.6 | roll 0 | 16/21 TEACHER | fg no
+  10.4 0.98 | push-in 6% + cam move | h 3.6 | roll 0 | 21/29 TEACHER | fg no
+  11.1 0.57 | push-in 6% + cam move | h 5.7 | roll 0 | 65/100 HERO | fg no
+  11.2 0.92 | push-in 6% + cam move | h 5.6 | roll 0 | 70/100 HERO | fg no
+  12.1 0.68 | push-in 6% + cam move | h 3.9 | roll 0 | 20/16 HERO | fg no
+  12.2 0.95 | push-in 6% + cam move | h 3.9 | roll 0 | 26/11 HERO | fg no
+  13.1 1.49 | push-in 6% + cam move | h 1.7 | roll 0 | 10/23 PET | fg no
+  13.2 0.83 | push-in 6% + cam move | h 1.7 | roll 0 | 11/28 PET | fg no
+  14.1 1.07 | push-in 6% + cam move | h 4.4 | roll 0 | 32/55 PET | fg no
+  14.2 1.07 | push-in 6% + cam move | h 6.1 | roll 0 | 53/90 HERO | fg no
+  15.1 0.77 | push-in 6% + cam move | h 4.5 | roll 0 | 41/32 MAE | fg no
+  15.2 1.23 | push-in 6% + cam move | h 4.5 | roll 0 | 55/28 MAE | fg no
+  16.1 2.19 | push-in 6% + cam move | h 4.4 | roll 0 | 20/80 MAE-FACE | fg no
+  16.2 2.36 | push-in 6% + cam move | h 4.2 | roll 0 | 27/100 MAE-FACE | fg no
+  17.1 1.40 | push-in 6% + cam move | h 6.4 | roll 0 | 15/38 HERO-FACE | fg no
+  17.2 0.81 | push-in 6% + cam move | h 6.4 | roll 0 | 18/28 HERO-FACE | fg no
+  18.1 1.07 | push-in 6% + cam move | h 4.4 | roll 0 | 37/37 MOM | fg no
+  18.2 1.00 | push-in 6% + cam move | h 4.4 | roll 0 | 49/25 MOM | fg no
+  18.3 1.00 | push-in 6% + cam move | h 3.0 | roll 0 | 11/25 MAE-HAND | fg no
+  18.4 0.69 | push-in 6% + cam move | h 3.0 | roll 0 | 15/30 MAE-HAND | fg no
+  19.1 1.59 | push-in 6% + cam move | h 4.4 | roll 0 | 22/54 HERO-FACE | fg no
+  19.2 0.81 | push-in 6% + cam move | h 4.1 | roll 0 | 38/97 HERO-FACE | fg no
+  20.1 1.54 | push-in 6% + cam move | h 4.2 | roll 0 | 49/48 HERO | fg no
+  20.2 1.54 | push-in 6% + cam move | h 5.2 | roll 0 | 42/62 MAE | fg no
+  21.1 0.67 | push-in 6% + cam move | h 6.1 | roll 0 | 21/56 HERO-FACE | fg no
+  21.2 0.93 | push-in 6% + cam move | h 5.9 | roll 0 | 26/69 HERO-FACE | fg no
+  21.3 0.93 | push-in 6% + cam move | h 5.7 | roll 0 | 37/96 HERO-FACE | fg no
+  22.1 0.98 | push-out 7% + cam move | h 4.8 | roll 0 | 31/56 MAE | fg no
+  22.2 1.58 | push-out 7% + cam move | h 4.8 | roll 0 | 41/74 MAE | fg no
+  23.1 1.18 | push-in 6% + cam move | h 4.9 | roll 0 | 100/100 CROWD | fg no
+  23.2 1.03 | push-in 6% + cam move | h 5.3 | roll 0 | 100/100 CROWD | fg no
+  23.3 0.57 | push-in 6% + cam move | h 5.6 | roll 0 | 100/100 CROWD | fg no
+  24.1 1.08 | push-in 6% + cam move | h 5.7 | roll 0 | 42/55 MAE | fg no
+  24.2 0.74 | push-in 6% + cam move | h 5.6 | roll 0 | 65/85 MAE | fg no
+  24.3 1.82 | push-in 6% + cam move | h 11.9 | roll 0 | 78/89 SUNDIAL | fg no
+  25.1 0.79 | push-in 6% + cam move | h 4.6 | roll 0 | 26/55 MAE-FACE | fg no
+  25.2 0.65 | push-in 6% + cam move | h 15.6 | roll 0 | 31/65 MEDUSA-FACE | fg no
+  26.1 1.09 | push-in 6% + cam move | h 10.6 | roll 0 | 20/58 HERO-FACE | fg no
+  26.2 0.89 | push-in 6% + cam move | h 4.4 | roll 0 | 13/98 CROWD-FRONT | fg no
+  27.1 1.69 | push-in 6% + cam move | h 11.5 | roll 0 | 44/52 HERO | fg no
+  27.2 0.74 | push-in 6% + cam move | h 11.5 | roll 0 | 54/24 HERO | fg no
+  28.1 0.99 | push-in 6% + cam move | h 4.8 | roll 0 | 27/57 MAE-FACE | fg no
+  28.2 0.99 | push-in 6% + cam move | h 5.6 | roll 0 | 69/87 HERO | fg no
+  29.1 1.47 | push-out 7% + cam move | h 23.5 | roll 0 | 12/11 HERO-KID | fg no
+  29.2 2.05 | push-out 7% + cam move | h 21.0 | roll 0 | 16/16 HERO-KID | fg no
+  30.1 1.18 | push-out 7% + cam move | h 6.9 | roll 0 | 59/100 HERO-KID | fg no
+  30.2 1.18 | push-out 7% + cam move | h 4.4 | roll 0 | 12/96 CROWD-FRONT | fg no
+  31.1 1.19 | push-in 6% + cam move | h 6.8 | roll 0 | 4/8 MAE-KID | fg no
+  31.2 1.06 | push-in 6% + cam move | h 6.8 | roll 0 | 6/10 MAE-KID | fg no
+  31.3 1.84 | push-in 6% + cam move | h 5.3 | roll 0 | 42/26 MAE-KID | fg no
+  32.1 1.25 | push-in 6% + cam move | h 4.1 | roll 0 | 20/56 MAE-FACE | fg no
+  32.2 0.79 | push-in 6% + cam move | h 3.8 | roll 0 | 27/76 MAE-FACE | fg no
+  33.1 1.29 | push-out 7% + cam move | h 4.7 | roll 0 | 27/55 MAE-FACE | fg no
+  33.2 2.59 | push-out 7% + cam move | h 4.6 | roll 0 | 34/69 MAE-FACE | fg no
+  34.1 0.61 | push-in 6% + cam move | h 15.1 | roll 0 | 27/59 MEDUSA-FACE | fg no
+  34.2 0.87 | push-in 6% + cam move | h 15.5 | roll 0 | 33/73 MEDUSA-FACE | fg no
+  34.3 0.99 | push-in 6% + cam move | h 10.4 | roll 0 | 25/56 HERO-FACE | fg no
+  35.1 0.66 | push-in 6% + cam move | h 5.8 | roll 0 | 30/92 STATUES | fg no
+  35.2 1.04 | push-in 6% + cam move | h 5.8 | roll 0 | 35/95 STATUES | fg no
+  35.3 0.68 | push-in 6% + cam move | h 5.8 | roll 0 | 40/92 STATUES | fg no
+  35.4 1.58 | push-in 6% + cam move | h 5.8 | roll 0 | 54/65 BEANIE | fg no
+  35.5 1.32 | push-in 6% + cam move | h 14.6 | roll 0 | 48/60 MEDUSA | fg no
+  36.1 0.94 | push-in 6% + cam move | h 3.9 | roll 0 | 30/57 PET | fg no
+  36.2 1.28 | push-in 6% + cam move | h 3.9 | roll 0 | 39/57 PET | fg no
+  36.3 0.79 | push-in 6% + cam move | h 3.9 | roll 0 | 38/10 PET | fg no
+  37.1 0.73 | push-in 6% + cam move | h 9.5 | roll 0 | 74/90 HERO | fg no
+  37.2 0.85 | push-in 6% + cam move | h 9.4 | roll 0 | 100/100 HERO | fg no
+  37.3 0.87 | push-in 6% + cam move | h 13.5 | roll 0 | 22/22 HERO | fg no
+  37.4 0.72 | push-in 6% + cam move | h 13.3 | roll 0 | 33/16 HERO | fg no
+  38.1 0.99 | push-in 6% + cam move | h 6.3 | roll 0 | 48/100 HERO | fg no
+  38.2 0.91 | push-in 6% + cam move | h 8.2 | roll 0 | 19/39 HERO-FACE | fg no
+  39.1 1.22 | push-in 6% + cam move | h 15.5 | roll 0 | 37/81 MEDUSA-FACE | fg no
+  39.2 0.87 | push-in 6% + cam move | h 15.7 | roll 0 | 57/100 MEDUSA-FACE | fg no
+  40.1 0.69 | push-in 6% + cam move | h 15.4 | roll 0 | 36/80 MEDUSA-FACE | fg no
+  40.2 0.76 | push-in 6% + cam move | h 15.7 | roll 0 | 49/100 MEDUSA-FACE | fg no
+  40.3 0.56 | push-in 6% + cam move | h 12.0 | roll 0 | 94/100 SUNDIAL | fg no
+  41.1 0.93 | push-in 6% + cam move | h 6.1 | roll 0 | 10/94 STATUES-R | fg no
+  41.2 1.29 | push-in 6% + cam move | h 4.4 | roll 0 | 12/96 CROWD-FRONT | fg no
+  42.1 1.62 | push-in 6% + cam move | h 10.4 | roll 0 | 16/68 MOM-FACE | fg no
+  43.1 0.88 | push-in 6% + cam move | h 8.2 | roll 0 | 37/71 ZEUS | fg no
+  43.2 1.20 | push-in 6% + cam move | h 8.2 | roll 0 | 49/80 ZEUS | fg no
+  43.3 2.07 | push-in 6% + cam move | h 17.9 | roll 0 | 87/100 MEDUSA | fg no
+  44.1 1.37 | push-in 6% + cam move | h 4.5 | roll 0 | 27/38 MAE | fg no
+  44.2 0.69 | push-in 6% + cam move | h 4.5 | roll 0 | 35/19 MAE | fg no
+  44.3 2.06 | push-in 6% + cam move | h 4.0 | roll 0 | 29/66 MAE-FACE | fg no
+  45.1 1.12 | push-in 6% + cam move | h 4.8 | roll 0 | 12/44 MAE-FACE | fg no
+  45.2 1.12 | push-in 6% + cam move | h 6.4 | roll 0 | 16/40 HERO-FACE | fg no
 MISSING / ASSUMPTION:
   shot 3 MISSING: the kid's beanie edge in the lower corner
   shot 4 MISSING: lidless snake eyes staring at the lens (no snake-eye decals)
   shot 6 MISSING: banner being raised
-  shot 7 MISSING: jar shaking motion (held at a tilt)
-  shot 9 MISSING: Minotaur scratching his head (a prop has no rig)
-  shot 10 MISSING: HERO's raised hand ignored (seated pose only)
+  shot 9 MISSING: head-only turn / scratching (a prop has no rig)
   shot 10 MISSING: the scroll (the teacher holds nothing)
-  shot 12 MISSING: dust cloud timed to the pass (kit dust follows the chariot only)
-  shot 13 MISSING: the pet peeking out from UNDER the bench
+  shot 12 MISSING: a separate dust puff timed to the pass
+  shot 13 MISSING: peeking out from UNDER the bench (no hiding geometry)
   shot 14 MISSING: the sheet pulled up; lying in bed
-  shot 15 MISSING: cross-legged sitting (R6 sit only)
+  shot 15 MISSING: true cross-legged sitting
   shot 17 MISSING: actual contact with the beanie
-  shot 18 MISSING: the carrying / placing animation
+  shot 18 MISSING: a carrying animation (arms lift, plates pop in)
   shot 19 MISSING: eating
-  shot 21 MISSING: turning his back on the open door
-  shot 23 MISSING: the crowd turning toward Mae
-  shot 25 MISSING: reverse shot on Medusa's huge eyes
-  shot 26 MISSING: the wide of the crowd all facing forward (second lock row)
+  shot 23 MISSING: Zeus pulling the scroll (no scroll prop)
   shot 27 MISSING: hand on cloth contact
-  shot 28 MISSING: over-Mae shot with HERO readable in the crowd
   shot 29 MISSING: desaturated flashback grade
-  shot 29 MISSING: 0.7 s silence is a picture hold, not audio
-  shot 30 MISSING: crowd eyes sliding off the kid
-  shot 31 MISSING: hands exactly over her eyes
-  shot 31 MISSING: the hug
-  shot 34 MISSING: the eye-turn from Mae to the tiers; the hero eyeline-match cut
-  shot 36 MISSING: the slither path up the stairs; the hero picking it up
-  shot 37 MISSING: stepping over feet; stepping between Mae and Medusa
-  shot 38 MISSING: true over-the-shoulder composition
-  shot 40 MISSING: the sundial shadow stopping before the last line (only 2 s on the dial in this shot is not shown)
-  shot 41 MISSING: plinths emptying one by one; kids re-appearing in the tiers
-  shot 42 MISSING: hand to mouth
-  shot 43 MISSING: the pet back in Medusa's hair
+  shot 31 MISSING: a true two-body hug
+  shot 36 MISSING: a real pick-up with the hand on the snake
+  shot 37 MISSING: stepping over feet
+  shot 40 MISSING: the sundial shadow stopping (a second image)
+  shot 41 MISSING: families standing up (seated bake: they bounce instead)
   shot 44 MISSING: a warm doorway light
-  shot 1 ASSUMPTION: MEDUSA unblinking stare = the neutral face (no dedicated wide-stare face art)
-  shot 1 ASSUMPTION: ZEUS + jar small at the stage-left mark, not at the stage edge
-  shot 2 ASSUMPTION: blink = 2 frames of the vector closed-eye face (carry-in fix: setFace6 blinkVector)
-  shot 3 ASSUMPTION: low angle from beside the kid; the kid's beanie edge in the lower corner is not staged
-  shot 4 ASSUMPTION: 2-3 snake heads = the wig's snakes as modelled (no separate lidless-eye art)
-  shot 5 ASSUMPTION: 10 marble kids in the pose-library poses (idle/shrug/thinker/point/sit)
-  shot 6 ASSUMPTION: the banner is the built Blink Day banner (hung, not shown going up)
-  shot 7 ASSUMPTION: "shakes the jar" = fistPump while holding it
-  shot 8 ASSUMPTION: stare pose = heroPose (no dedicated stare pose); townsfolk walk past with their R6 walk cycle
-  shot 9 ASSUMPTION: Minotaur is a static store prop, axe removed
-  shot 10 ASSUMPTION: HERO's empty seat in view 2 = hero not on the bench
-  shot 12 ASSUMPTION: the chariot-bus rolls at its kit speed along the street
-  shot 13 ASSUMPTION: no bench-peek animation: the pet sits beside his feet
-  shot 14 ASSUMPTION: hero sits up in bed (no lying pose); the pet's blink = eye decal swap
-  shot 15 ASSUMPTION: cross-legged = the R6 sit pose
-  shot 17 ASSUMPTION: the beanie poke = Mae's point pose toward him
-  shot 18 ASSUMPTION: "sets plates" = plates appear (3, then the 4th)
-  shot 19 ASSUMPTION: no eating animation; a puzzled face on the seated hero
-  shot 20 ASSUMPTION: the candle burns down over the shot (kit candleAt(t))
-  shot 21 ASSUMPTION: "turns his back" = he stays in the doorway (no turn animation)
+  shot 1 ASSUMPTION: MEDUSA unblinking stare = the neutral face; the snake hair is the wig as modelled (static)
+  shot 1 ASSUMPTION: ZEUS + jar small at the stage-left mark
+  shot 2 ASSUMPTION: blink = the vector closed-eye face for 0.14 s on the word
+  shot 3 ASSUMPTION: low angle from beside the kid
+  shot 4 ASSUMPTION: 2-3 snake heads = the wig's snakes as modelled
+  shot 5 ASSUMPTION: 10 marble kids in the pose-library poses; the camera drifts along the row
+  shot 6 ASSUMPTION: the banner is the built Blink Day banner (hung); townsfolk walk and raise their arms to it
+  shot 7 ASSUMPTION: the jar is shaken while held (fistPump + wobble), then the crowd cheers
+  shot 8 ASSUMPTION: stare pose = heroPose then arms crossed; townsfolk walk past behind him with their R6 walk
+  shot 9 ASSUMPTION: Minotaur is a static store prop: its whole body turns left-right (lost) instead of just the head
+  shot 10 ASSUMPTION: the teacher's face and the hero's raised, waving hand share one profile frame; the empty seat in view 2
+  shot 12 ASSUMPTION: the chariot-bus drives through the frame past the hero; his head follows it; dust = the kit's own dust
+  shot 13 ASSUMPTION: the pet slides out from beside the bench to his feet
+  shot 14 ASSUMPTION: hero sits up in bed (no lying pose) and gasps hands to the face
+  shot 15 ASSUMPTION: cross-legged = the R6 sit pose; profile two-shot, both faces
+  shot 16 ASSUMPTION: close on Mae: she blinks first, then smiles on "again"
+  shot 17 ASSUMPTION: close on the hero grinning at her joke; Mae's poking arm is out of frame
+  shot 18 ASSUMPTION: plates appear one by one (3), then Mae's hands set the 4th while Mom looks away
+  shot 19 ASSUMPTION: no eating animation: a puzzled thinker pose and a glance toward Mae
+  shot 20 ASSUMPTION: the candle burns down over the shot
+  shot 21 ASSUMPTION: his face falls, he slumps and turns his back
   shot 22 ASSUMPTION: the empty bed spot = no hero on the bed
-  shot 23 ASSUMPTION: Zeus reading the scroll = idle (no scroll prop)
-  shot 24 ASSUMPTION: Mae walks the aisle then the dial is shown top-down
-  shot 25 ASSUMPTION: Mae stands in the orchestra facing the stage; the reverse on Medusa's eyes is not cut
-  shot 26 ASSUMPTION: shouting = fistPump + yell face; the crowd-wide second image (nobody turns) is merged into shot 27/28 staging
-  shot 27 ASSUMPTION: grabbing the sleeve = reaching toward her; Mom looks at the stage
-  shot 28 ASSUMPTION: Mae looks up toward the tiers (face + head level); over-the-shoulder on Hero not cut
-  shot 29 ASSUMPTION: flashback = the frame-0 staging wider; the desaturated grade is NOT applied (no per-shot grades)
-  shot 30 ASSUMPTION: the crowd looking away is not staged
-  shot 31 ASSUMPTION: hands over her eyes = facepalm pose; the hug = the two kids side by side
-  shot 32 ASSUMPTION: the stare-off montage = shot 16's staging reused (call 1)
-  shot 33 ASSUMPTION: eyes closed on purpose = the sleepy face, then a smile
-  shot 34 ASSUMPTION: Medusa faces the tiers (yaw 0); camera on her HEAD box, not her body
+  shot 23 ASSUMPTION: the packed tiers seen from the stage; on "Mae!" every head turns to her seat in the aisle
+  shot 24 ASSUMPTION: Mae walks the aisle toward the stage seen from the stage; then the dial top-down
+  shot 25 ASSUMPTION: shot / reverse: Mae's watering eyes, then Medusa's huge eyes
+  shot 26 ASSUMPTION: he yells on his feet; then the whole crowd faces forward, nobody turns
+  shot 27 ASSUMPTION: his arm reaches for her sleeve; her eyes stay on the stage past him
+  shot 28 ASSUMPTION: Mae looks up (head up + warm face) at the tiers, then the hero readable on the aisle past her
+  shot 29 ASSUMPTION: flashback = frame 0 replayed wider; no per-shot desaturation (LESSONS 6); the 0.7 s silence is in the audio
+  shot 30 ASSUMPTION: he blinks; the crowd's heads turn away from him
+  shot 31 ASSUMPTION: Mae-kid's hands over her eyes (facepalm), then the two kids reach for each other (arms forward)
+  shot 32 ASSUMPTION: call-back: close on Mae in the bedroom
+  shot 33 ASSUMPTION: eyes closed on purpose = the sleepy face, then a warm smile
+  shot 34 ASSUMPTION: her eyes turn from Mae to the tiers (head turn), then the hero realising (eyeline cut)
   shot 35 ASSUMPTION: the beanie statue is the marble hero body (clue C3), slot 6
-  shot 36 ASSUMPTION: the pet is placed on the aisle (no slither animation); blink at the end
-  shot 37 ASSUMPTION: he walks the aisle toward the stage; stepping over feet is not staged
-  shot 38 ASSUMPTION: tiny hero vs Medusa = group frame from the side (over-the-shoulder not cut)
-  shot 39 ASSUMPTION: face swap calm (neutral) -> moved (sad_soft) at mid-shot
-  shot 40 ASSUMPTION: looking away = she turns her body 90 deg; the sundial stop is not a second image
-  shot 42 ASSUMPTION: Mom turns around in her seat to face the aisle where the hero stands
-  shot 43 ASSUMPTION: the pet in her hair = not staged (it stays a ground prop elsewhere)
-  shot 44 ASSUMPTION: Mom's warm light in the doorway = Mom standing there (no extra light)
-  shot 45 ASSUMPTION: final close two-shot; Mae's laugh = the laugh face
-FIVE WEAKEST: #28 TH close: luma 0.21 outside .38-.62; 1 MISSING | #25 TH close: luma 0.29 outside .38-.62; 1 MISSING | #26 TH close: luma 0.35 outside .38-.62; 1 MISSING | #42 TH medium: luma 0.35 outside .38-.62; 1 MISSING | #27 TH detail: luma 0.37 outside .38-.62; 1 MISSING
+  shot 36 ASSUMPTION: the pet slithers (wiggling) to his feet and rides up as he lifts it
+  shot 37 ASSUMPTION: he walks the aisle, then (cut) steps in beside Mae in front of Medusa
+  shot 38 ASSUMPTION: over-the-shoulder: hero's shoulder low in frame, Medusa towering; then his calm face
+  shot 39 ASSUMPTION: face swap calm -> moved on "centuries", with a soft head tilt
+  shot 40 ASSUMPTION: she turns her head ~70 deg over 0.6 s, eyes off the hero
+  shot 41 ASSUMPTION: the plinths empty one by one; kids pop back in among the families, who bounce and cheer
+  shot 42 ASSUMPTION: Mom turns in her seat, looks straight at the hero, hands to her mouth (held)
+  shot 43 ASSUMPTION: Zeus arms wide, facing us; Medusa's tiny smile with the pet back on her head
+  shot 44 ASSUMPTION: profile two-shot; Mom stands in the doorway
+  shot 45 ASSUMPTION: close on Mae's laugh, then close on the hero saying it (never a pull-back)
+FIVE WEAKEST: #19 HO close: luma 0.74 outside .38-.62; flat (rms 0.11); 1 MISSING | #36 TH detail: luma 0.33 outside .38-.62; flat (rms 0.11); 1 MISSING | #37 TH wide: luma 0.64 outside .38-.62; 1 MISSING | #17 HO close: luma 0.63 outside .38-.62; 1 MISSING | #42 TH close: luma 0.68 outside .38-.62
