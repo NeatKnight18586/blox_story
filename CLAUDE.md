@@ -1,5 +1,5 @@
 # CLAUDE.md — blox_story engine
-Read docs/season1/LESSONS.md (mistakes we never repeat) and NEXT.md (the one-page brief: goal, look, camera, process, where we are) first, then ONLY the files your prompt names. Other docs (RULEBOOK.md, docs/PRODUCTION.md, docs/STUDY_VOLZE.md, docs/STORY_CRAFT.md, docs/LIBRARY.md) are reference: open only the section your prompt names. The old long state log is docs/archive/NEXT-log-2026-12.md. Old briefs/specs are in docs/archive/ (reference only).
+Read docs/season1/LESSONS.md (§0: reel first, docs/CAMERA.md, docs/STORYBOARD.md = storyboard first) (mistakes we never repeat) and NEXT.md (the one-page brief: goal, look, camera, process, where we are) first, then ONLY the files your prompt names. Other docs (RULEBOOK.md, docs/PRODUCTION.md, docs/STUDY_VOLZE.md, docs/STORY_CRAFT.md, docs/LIBRARY.md) are reference: open only the section your prompt names. The old long state log is docs/archive/NEXT-log-2026-12.md. Old briefs/specs are in docs/archive/ (reference only).
 
 - Find code via CODEMAP.md (`npm run codemap`) + `grep -n`; reusable pieces: docs/LIBRARY.md (add one line per new piece).
 - Frozen: `stories/names100/**`, `production/render.js`, existing module behaviour; extend via new opt-in options. `npm test` stays green.

@@ -12,6 +12,7 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 - Hero = red bear beanie (his own cream/green outfit); the beanie is the only strong red. Sister = a normal little girl in everyday clothes (not a pirate). Knotmaster = THE CAPTAIN (original rogue captain, teal coat, cast/captain.json). Crew = remixed Creator Store pirates, calm palette, faces visible, weapons at rest only.
 
 ## The camera (owner decision 2026-12-16)
+docs/STORYBOARD.md (owner 2026-12-16): storyboard first — the chat session boards every setup as a projected layout (stories/<slug>/board/layout.json), the owner approves it, Claude Code renders by copying it.
 docs/CAMERA.md: the Gneef camera standard (pace mixed by beat, every cut moves, low camera, big people, foreground layer, dutch on hook/tension, face + object, warm light + bloom + depth of field). It replaces the older shot menu / drone wides.
 
 ## Process (owner decision 2026-12-16, LESSONS 0)
