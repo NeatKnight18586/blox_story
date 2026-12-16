@@ -1,13 +1,13 @@
 review/you-win-again/reel-v2-motion.png (1560, 1304)
 reel: review/you-win-again/reel-v2.mp4 4.8 MB, 120.94 s, 1814 frames @ 15 fps, 1814 rendered, voice yes
-HARD gates: FAIL (black 0, missing frames 0, assets 0, camera-in/behind-geometry 2, limbs 0, shard errors 0)
-  camera: {"shot": "S31", "view": 0, "why": "camera behind geometry (subject MAE-KID hidden at 3/3 samples)"}
-  camera: {"shot": "S31", "view": 0, "why": "camera behind geometry (subject MAE-KID hidden at 3/3 samples)"}
-SFX: hiss@0.0, murmur@0.0, tick@4.1, murmur@8.0, tick@37.2, murmur@56.5, murmur@64.4, murmur@70.8, tick@74.3, murmur@76.6, murmur@82.8, murmur@89.1, murmur@94.4, murmur@100.6, murmur@106.6, cheer@110.4, tick@116.9 | silence [[70.068, 70.768]]
-SOFT: shots 45, luma in V1 band 39/45, mean luma 0.52, durations 0.9-5.3 s (mean 2.7), cuts/10 s [5, 3, 5, 4, 3, 4, 4, 3, 4, 2, 5, 3, 0]
-CUTS TOTAL 110 (owner band 80-110)
-CUTS (C7, soft): shot.cut len s | move | cam height | roll | subject size h/w % | fg
-  1.1 1.20 | push-in 6% + cam move | h 11.3 | roll 0 | 14/17 HERO-KID | fg no
-  1.2 2.50 | push-in 6% + cam move | h 10.1 | roll 0 | 19/22 HERO-KID | fg no
-  2.1 0.74 | push-in 6% + cam move | h 7.0 | roll 0 | 79/100 HERO-KID | fg no
-  2.2 0.63 | push-in 6% + cam move | h 6.9 | roll 0 | 100/100 HERO-KID | fg no
+HARD gates: FAIL (black 0, missing frames 0, assets 0, camera-in/behind-geometry 16, limbs 0, shard errors 0)
+  camera: {"shot": "S44", "frame": 1750, "why": "camera inside geometry (clearance 0.29 < 0.3)"}
+  camera: {"shot": "S44", "frame": 1755, "why": "camera inside geometry (clearance 0.24 < 0.3)"}
+  camera: {"shot": "S44", "frame": 1760, "why": "camera inside geometry (clearance 0.12 < 0.3)"}
+  camera: {"shot": "S44", "frame": 1765, "why": "camera inside geometry (clearance 0.04 < 0.3)"}
+  camera: {"shot": "S44", "frame": 1770, "why": "camera inside geometry (clearance 0.19 < 0.3)"}
+  camera: {"shot": "S16", "frame": 535, "why": "camera inside geometry (clearance 0.29 < 0.3)"}
+  camera: {"shot": "S16", "frame": 540, "why": "camera inside geometry (clearance 0.28 < 0.3)"}
+  camera: {"shot": "S16", "frame": 545, "why": "camera inside geometry (clearance 0.24 < 0.3)"}
+  camera: {"shot": "S16", "frame": 550, "why": "camera inside geometry (clearance 0.19 < 0.3)"}
+  camera: {"shot": "S16", "frame": 555, "why": "camera inside geometry (clearance 0.13 < 0.3)"}

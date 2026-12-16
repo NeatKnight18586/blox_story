@@ -1,21 +1,35 @@
 reel: review/you-win-again/reel-v2.mp4 4.8 MB, 120.94 s, 1814 frames @ 15 fps, 1814 rendered, voice yes
-HARD gates: FAIL (black 0, missing frames 0, assets 0, camera-in/behind-geometry 2, limbs 0, shard errors 0)
-  camera: {"shot": "S31", "view": 0, "why": "camera behind geometry (subject MAE-KID hidden at 3/3 samples)"}
-  camera: {"shot": "S31", "view": 0, "why": "camera behind geometry (subject MAE-KID hidden at 3/3 samples)"}
+HARD gates: FAIL (black 0, missing frames 0, assets 0, camera-in/behind-geometry 16, limbs 0, shard errors 0)
+  camera: {"shot": "S44", "frame": 1750, "why": "camera inside geometry (clearance 0.29 < 0.3)"}
+  camera: {"shot": "S44", "frame": 1755, "why": "camera inside geometry (clearance 0.24 < 0.3)"}
+  camera: {"shot": "S44", "frame": 1760, "why": "camera inside geometry (clearance 0.12 < 0.3)"}
+  camera: {"shot": "S44", "frame": 1765, "why": "camera inside geometry (clearance 0.04 < 0.3)"}
+  camera: {"shot": "S44", "frame": 1770, "why": "camera inside geometry (clearance 0.19 < 0.3)"}
+  camera: {"shot": "S16", "frame": 535, "why": "camera inside geometry (clearance 0.29 < 0.3)"}
+  camera: {"shot": "S16", "frame": 540, "why": "camera inside geometry (clearance 0.28 < 0.3)"}
+  camera: {"shot": "S16", "frame": 545, "why": "camera inside geometry (clearance 0.24 < 0.3)"}
+  camera: {"shot": "S16", "frame": 550, "why": "camera inside geometry (clearance 0.19 < 0.3)"}
+  camera: {"shot": "S16", "frame": 555, "why": "camera inside geometry (clearance 0.13 < 0.3)"}
+  camera: {"shot": "S16", "frame": 560, "why": "camera inside geometry (clearance 0.06 < 0.3)"}
+  camera: {"shot": "S16", "frame": 565, "why": "camera inside geometry (clearance 0.01 < 0.3)"}
+  camera: {"shot": "S16", "frame": 570, "why": "camera inside geometry (clearance 0.09 < 0.3)"}
+  camera: {"shot": "S16", "frame": 575, "why": "camera inside geometry (clearance 0.16 < 0.3)"}
+  camera: {"shot": "S16", "frame": 580, "why": "camera inside geometry (clearance 0.22 < 0.3)"}
+  camera: {"shot": "S16", "frame": 585, "why": "camera inside geometry (clearance 0.28 < 0.3)"}
 SFX: hiss@0.0, murmur@0.0, tick@4.1, murmur@8.0, tick@37.2, murmur@56.5, murmur@64.4, murmur@70.8, tick@74.3, murmur@76.6, murmur@82.8, murmur@89.1, murmur@94.4, murmur@100.6, murmur@106.6, cheer@110.4, tick@116.9 | silence [[70.068, 70.768]]
-SOFT: shots 45, luma in V1 band 39/45, mean luma 0.52, durations 0.9-5.3 s (mean 2.7), cuts/10 s [5, 3, 5, 4, 3, 4, 4, 3, 4, 2, 5, 3, 0]
+SOFT: shots 45, luma in V1 band 39/45, mean luma 0.49, durations 0.9-5.3 s (mean 2.7), cuts/10 s [5, 3, 5, 4, 3, 4, 4, 3, 4, 2, 5, 3, 0]
 CUTS TOTAL 110 (owner band 80-110)
 CUTS (C7, soft): shot.cut len s | move | cam height | roll | subject size h/w % | fg
-  1.1 1.20 | push-in 6% + cam move | h 11.3 | roll 0 | 14/17 HERO-KID | fg no
-  1.2 2.50 | push-in 6% + cam move | h 10.1 | roll 0 | 19/22 HERO-KID | fg no
-  2.1 0.74 | push-in 6% + cam move | h 7.0 | roll 0 | 79/100 HERO-KID | fg no
-  2.2 0.63 | push-in 6% + cam move | h 6.9 | roll 0 | 100/100 HERO-KID | fg no
-  3.1 0.65 | push-in 6% + cam move | h 13.3 | roll 0 | 48/83 MEDUSA-UP | fg no
-  3.2 0.76 | push-in 6% + cam move | h 13.3 | roll 0 | 56/79 MEDUSA-UP | fg no
-  4.1 0.68 | push-in 6% + cam move | h 24.2 | roll 0 | 21/63 MEDUSA-HAIR | fg no
-  4.2 0.80 | push-in 6% + cam move | h 24.2 | roll 0 | 29/50 MEDUSA-HAIR | fg no
-  5.1 1.28 | push-in 6% + cam move | h 5.9 | roll 0 | 31/95 STATUES-R | fg no
-  5.2 0.72 | push-in 6% + cam move | h 5.8 | roll 0 | 54/100 STATUES-R | fg no
+  1.1 1.20 | push-in 6% + cam move | h 14.8 | roll -8 | 15/22 HERO-KID | fg no
+  1.2 2.50 | push-in 6% + cam move | h 12.9 | roll -8 | 20/29 HERO-KID | fg no
+  2.1 0.74 | push-in 6% + cam move | h 7.0 | roll 9 | 79/100 HERO-KID | fg no
+  2.2 0.63 | push-in 6% + cam move | h 6.9 | roll 9 | 100/100 HERO-KID | fg no
+  3.1 0.65 | push-in 6% + cam move | h 13.3 | roll -12 | 47/90 MEDUSA-UP | fg no
+  3.2 0.76 | push-in 6% + cam move | h 13.3 | roll -12 | 55/88 MEDUSA-UP | fg no
+  4.1 0.68 | push-in 6% + cam move | h 24.2 | roll 8 | 26/67 MEDUSA-HAIR | fg no
+  4.2 0.80 | push-in 6% + cam move | h 24.2 | roll 8 | 36/53 MEDUSA-HAIR | fg no
+  5.1 1.28 | push-in 6% + cam move | h 6.4 | roll 0 | 32/100 STATUES-R | fg no
+  5.2 0.72 | push-in 6% + cam move | h 6.1 | roll 0 | 52/100 STATUES-R | fg no
   5.3 1.23 | push-in 6% + cam move | h 6.3 | roll 0 | 60/60 JAR | fg no
   6.1 0.89 | push-in 6% + cam move | h 5.1 | roll 0 | 4/12 BANNER | fg no
   7.1 1.72 | push-in 6% + cam move | h 5.3 | roll 0 | 39/70 ZEUS | fg no
@@ -27,95 +41,95 @@ CUTS (C7, soft): shot.cut len s | move | cam height | roll | subject size h/w % 
   8.3 1.64 | push-in 6% + cam move | h 5.8 | roll 0 | 61/99 HERO | fg no
   9.1 1.12 | push-in 6% + cam move | h 5.6 | roll 0 | 14/24 MINO | fg no
   9.2 0.76 | push-in 6% + cam move | h 5.3 | roll 0 | 19/24 MINO | fg no
-  10.1 0.98 | push-in 6% + cam move | h 3.2 | roll 0 | 36/49 TEACHER | fg no
-  10.2 0.98 | push-in 6% + cam move | h 3.2 | roll 0 | 50/65 TEACHER | fg no
+  10.1 0.98 | push-in 6% + cam move | h 3.6 | roll 0 | 28/34 TEACHER | fg no
+  10.2 0.98 | push-in 6% + cam move | h 3.6 | roll 0 | 38/40 TEACHER | fg no
   10.3 0.98 | push-in 6% + cam move | h 3.6 | roll 0 | 16/21 TEACHER | fg no
   10.4 0.98 | push-in 6% + cam move | h 3.6 | roll 0 | 21/29 TEACHER | fg no
   11.1 0.57 | push-in 6% + cam move | h 5.7 | roll 0 | 65/100 HERO | fg no
   11.2 0.92 | push-in 6% + cam move | h 5.6 | roll 0 | 70/100 HERO | fg no
-  12.1 0.68 | push-in 6% + cam move | h 3.9 | roll 0 | 20/16 HERO | fg no
-  12.2 0.95 | push-in 6% + cam move | h 3.9 | roll 0 | 26/11 HERO | fg no
+  12.1 0.68 | push-in 6% + cam move | h 3.5 | roll 0 | 18/25 HERO | fg no
+  12.2 0.95 | push-in 6% + cam move | h 3.5 | roll 0 | 24/24 HERO | fg no
   13.1 1.49 | push-in 6% + cam move | h 1.7 | roll 0 | 10/23 PET | fg no
   13.2 0.83 | push-in 6% + cam move | h 1.7 | roll 0 | 11/28 PET | fg no
   14.1 1.07 | push-in 6% + cam move | h 4.4 | roll 0 | 32/55 PET | fg no
   14.2 1.07 | push-in 6% + cam move | h 6.1 | roll 0 | 53/90 HERO | fg no
   15.1 0.77 | push-in 6% + cam move | h 4.5 | roll 0 | 41/32 MAE | fg no
   15.2 1.23 | push-in 6% + cam move | h 4.5 | roll 0 | 55/28 MAE | fg no
-  16.1 2.19 | push-in 6% + cam move | h 4.4 | roll 0 | 20/80 MAE-FACE | fg no
-  16.2 2.36 | push-in 6% + cam move | h 4.2 | roll 0 | 27/100 MAE-FACE | fg no
-  17.1 1.40 | push-in 6% + cam move | h 6.4 | roll 0 | 15/38 HERO-FACE | fg no
-  17.2 0.81 | push-in 6% + cam move | h 6.4 | roll 0 | 18/28 HERO-FACE | fg no
-  18.1 1.07 | push-in 6% + cam move | h 4.4 | roll 0 | 37/37 MOM | fg no
-  18.2 1.00 | push-in 6% + cam move | h 4.4 | roll 0 | 49/25 MOM | fg no
+  16.1 2.19 | push-in 6% + cam move | h 5.0 | roll 0 | 68/100 MAE-FACE | fg yes
+  16.2 2.36 | push-in 6% + cam move | h 5.0 | roll 0 | 74/100 MAE-FACE | fg yes
+  17.1 1.40 | push-in 6% + cam move | h 6.5 | roll 0 | 13/39 HERO-FACE | fg no
+  17.2 0.81 | push-in 6% + cam move | h 6.5 | roll 0 | 18/19 HERO-FACE | fg no
+  18.1 1.07 | push-in 6% + cam move | h 4.7 | roll 0 | 27/39 MOM | fg no
+  18.2 1.00 | push-in 6% + cam move | h 4.7 | roll 0 | 36/26 MOM | fg no
   18.3 1.00 | push-in 6% + cam move | h 3.0 | roll 0 | 11/25 MAE-HAND | fg no
   18.4 0.69 | push-in 6% + cam move | h 3.0 | roll 0 | 15/30 MAE-HAND | fg no
   19.1 1.59 | push-in 6% + cam move | h 4.4 | roll 0 | 22/54 HERO-FACE | fg no
   19.2 0.81 | push-in 6% + cam move | h 4.1 | roll 0 | 38/97 HERO-FACE | fg no
   20.1 1.54 | push-in 6% + cam move | h 4.2 | roll 0 | 49/48 HERO | fg no
-  20.2 1.54 | push-in 6% + cam move | h 5.2 | roll 0 | 42/62 MAE | fg no
+  20.2 1.54 | push-in 6% + cam move | h 5.1 | roll 0 | 47/70 MAE | fg no
   21.1 0.67 | push-in 6% + cam move | h 6.1 | roll 0 | 21/56 HERO-FACE | fg no
   21.2 0.93 | push-in 6% + cam move | h 5.9 | roll 0 | 26/69 HERO-FACE | fg no
   21.3 0.93 | push-in 6% + cam move | h 5.7 | roll 0 | 37/96 HERO-FACE | fg no
   22.1 0.98 | push-out 7% + cam move | h 4.8 | roll 0 | 31/56 MAE | fg no
   22.2 1.58 | push-out 7% + cam move | h 4.8 | roll 0 | 41/74 MAE | fg no
-  23.1 1.18 | push-in 6% + cam move | h 4.9 | roll 0 | 100/100 CROWD | fg no
-  23.2 1.03 | push-in 6% + cam move | h 5.3 | roll 0 | 100/100 CROWD | fg no
-  23.3 0.57 | push-in 6% + cam move | h 5.6 | roll 0 | 100/100 CROWD | fg no
-  24.1 1.08 | push-in 6% + cam move | h 5.7 | roll 0 | 42/55 MAE | fg no
-  24.2 0.74 | push-in 6% + cam move | h 5.6 | roll 0 | 65/85 MAE | fg no
-  24.3 1.82 | push-in 6% + cam move | h 11.9 | roll 0 | 78/89 SUNDIAL | fg no
-  25.1 0.79 | push-in 6% + cam move | h 4.6 | roll 0 | 26/55 MAE-FACE | fg no
-  25.2 0.65 | push-in 6% + cam move | h 15.6 | roll 0 | 31/65 MEDUSA-FACE | fg no
-  26.1 1.09 | push-in 6% + cam move | h 10.6 | roll 0 | 20/58 HERO-FACE | fg no
-  26.2 0.89 | push-in 6% + cam move | h 4.4 | roll 0 | 13/98 CROWD-FRONT | fg no
-  27.1 1.69 | push-in 6% + cam move | h 11.5 | roll 0 | 44/52 HERO | fg no
-  27.2 0.74 | push-in 6% + cam move | h 11.5 | roll 0 | 54/24 HERO | fg no
-  28.1 0.99 | push-in 6% + cam move | h 4.8 | roll 0 | 27/57 MAE-FACE | fg no
-  28.2 0.99 | push-in 6% + cam move | h 5.6 | roll 0 | 69/87 HERO | fg no
-  29.1 1.47 | push-out 7% + cam move | h 23.5 | roll 0 | 12/11 HERO-KID | fg no
-  29.2 2.05 | push-out 7% + cam move | h 21.0 | roll 0 | 16/16 HERO-KID | fg no
+  23.1 1.18 | push-in 6% + cam move | h 4.9 | roll 8 | 100/100 CROWD | fg no
+  23.2 1.03 | push-in 6% + cam move | h 5.3 | roll 8 | 100/100 CROWD | fg no
+  23.3 0.57 | push-in 6% + cam move | h 5.6 | roll 8 | 100/100 CROWD | fg no
+  24.1 1.08 | push-in 6% + cam move | h 5.7 | roll -9 | 46/66 MAE | fg no
+  24.2 0.74 | push-in 6% + cam move | h 5.6 | roll -9 | 72/100 MAE | fg no
+  24.3 1.82 | push-in 6% + cam move | h 11.9 | roll -9 | 85/100 SUNDIAL | fg no
+  25.1 0.79 | push-in 6% + cam move | h 4.6 | roll 8 | 28/61 MAE-FACE | fg no
+  25.2 0.65 | push-in 6% + cam move | h 15.6 | roll 8 | 36/72 MEDUSA-FACE | fg no
+  26.1 1.09 | push-in 6% + cam move | h 10.6 | roll -10 | 24/63 HERO-FACE | fg no
+  26.2 0.89 | push-in 6% + cam move | h 4.4 | roll -10 | 21/100 CROWD-FRONT | fg no
+  27.1 1.69 | push-in 6% + cam move | h 11.5 | roll 9 | 46/62 HERO | fg no
+  27.2 0.74 | push-in 6% + cam move | h 11.5 | roll 9 | 56/28 HERO | fg no
+  28.1 0.99 | push-in 6% + cam move | h 4.8 | roll -8 | 30/62 MAE-FACE | fg no
+  28.2 0.99 | push-in 6% + cam move | h 5.6 | roll -8 | 71/98 HERO | fg no
+  29.1 1.47 | push-out 7% + cam move | h 9.9 | roll 0 | 22/24 HERO-KID | fg no
+  29.2 2.05 | push-out 7% + cam move | h 9.2 | roll 0 | 31/34 HERO-KID | fg no
   30.1 1.18 | push-out 7% + cam move | h 6.9 | roll 0 | 59/100 HERO-KID | fg no
   30.2 1.18 | push-out 7% + cam move | h 4.4 | roll 0 | 12/96 CROWD-FRONT | fg no
-  31.1 1.19 | push-in 6% + cam move | h 6.8 | roll 0 | 4/8 MAE-KID | fg no
-  31.2 1.06 | push-in 6% + cam move | h 6.8 | roll 0 | 6/10 MAE-KID | fg no
+  31.1 1.19 | push-in 6% + cam move | h 3.6 | roll 0 | 11/14 MAE-KID | fg no
+  31.2 1.06 | push-in 6% + cam move | h 3.6 | roll 0 | 12/17 MAE-KID | fg no
   31.3 1.84 | push-in 6% + cam move | h 5.3 | roll 0 | 42/26 MAE-KID | fg no
-  32.1 1.25 | push-in 6% + cam move | h 4.1 | roll 0 | 20/56 MAE-FACE | fg no
-  32.2 0.79 | push-in 6% + cam move | h 3.8 | roll 0 | 27/76 MAE-FACE | fg no
-  33.1 1.29 | push-out 7% + cam move | h 4.7 | roll 0 | 27/55 MAE-FACE | fg no
-  33.2 2.59 | push-out 7% + cam move | h 4.6 | roll 0 | 34/69 MAE-FACE | fg no
+  32.1 1.25 | push-in 6% + cam move | h 4.2 | roll 0 | 18/56 MAE-FACE | fg no
+  32.2 0.79 | push-in 6% + cam move | h 3.9 | roll 0 | 25/76 MAE-FACE | fg no
+  33.1 1.29 | push-out 7% + cam move | h 4.7 | roll 0 | 25/55 MAE-FACE | fg no
+  33.2 2.59 | push-out 7% + cam move | h 4.6 | roll 0 | 32/69 MAE-FACE | fg no
   34.1 0.61 | push-in 6% + cam move | h 15.1 | roll 0 | 27/59 MEDUSA-FACE | fg no
   34.2 0.87 | push-in 6% + cam move | h 15.5 | roll 0 | 33/73 MEDUSA-FACE | fg no
   34.3 0.99 | push-in 6% + cam move | h 10.4 | roll 0 | 25/56 HERO-FACE | fg no
-  35.1 0.66 | push-in 6% + cam move | h 5.8 | roll 0 | 30/92 STATUES | fg no
-  35.2 1.04 | push-in 6% + cam move | h 5.8 | roll 0 | 35/95 STATUES | fg no
-  35.3 0.68 | push-in 6% + cam move | h 5.8 | roll 0 | 40/92 STATUES | fg no
-  35.4 1.58 | push-in 6% + cam move | h 5.8 | roll 0 | 54/65 BEANIE | fg no
+  35.1 0.66 | push-in 6% + cam move | h 6.5 | roll 0 | 49/100 STATUES | fg no
+  35.2 1.04 | push-in 6% + cam move | h 6.3 | roll 0 | 63/100 STATUES | fg no
+  35.3 0.68 | push-in 6% + cam move | h 6.0 | roll 0 | 90/100 STATUES | fg no
+  35.4 1.58 | push-in 6% + cam move | h 6.1 | roll 0 | 54/67 BEANIE | fg no
   35.5 1.32 | push-in 6% + cam move | h 14.6 | roll 0 | 48/60 MEDUSA | fg no
   36.1 0.94 | push-in 6% + cam move | h 3.9 | roll 0 | 30/57 PET | fg no
   36.2 1.28 | push-in 6% + cam move | h 3.9 | roll 0 | 39/57 PET | fg no
   36.3 0.79 | push-in 6% + cam move | h 3.9 | roll 0 | 38/10 PET | fg no
-  37.1 0.73 | push-in 6% + cam move | h 9.5 | roll 0 | 74/90 HERO | fg no
-  37.2 0.85 | push-in 6% + cam move | h 9.4 | roll 0 | 100/100 HERO | fg no
-  37.3 0.87 | push-in 6% + cam move | h 13.5 | roll 0 | 22/22 HERO | fg no
-  37.4 0.72 | push-in 6% + cam move | h 13.3 | roll 0 | 33/16 HERO | fg no
-  38.1 0.99 | push-in 6% + cam move | h 6.3 | roll 0 | 48/100 HERO | fg no
-  38.2 0.91 | push-in 6% + cam move | h 8.2 | roll 0 | 19/39 HERO-FACE | fg no
-  39.1 1.22 | push-in 6% + cam move | h 15.5 | roll 0 | 37/81 MEDUSA-FACE | fg no
-  39.2 0.87 | push-in 6% + cam move | h 15.7 | roll 0 | 57/100 MEDUSA-FACE | fg no
-  40.1 0.69 | push-in 6% + cam move | h 15.4 | roll 0 | 36/80 MEDUSA-FACE | fg no
-  40.2 0.76 | push-in 6% + cam move | h 15.7 | roll 0 | 49/100 MEDUSA-FACE | fg no
+  37.1 0.73 | push-in 6% + cam move | h 9.5 | roll 10 | 82/100 HERO | fg no
+  37.2 0.85 | push-in 6% + cam move | h 9.4 | roll 10 | 100/100 HERO | fg no
+  37.3 0.87 | push-in 6% + cam move | h 13.5 | roll 10 | 21/24 HERO | fg no
+  37.4 0.72 | push-in 6% + cam move | h 13.3 | roll 10 | 33/12 HERO | fg no
+  38.1 0.99 | push-in 6% + cam move | h 6.3 | roll -8 | 46/91 HERO | fg no
+  38.2 0.91 | push-in 6% + cam move | h 8.0 | roll -10 | 31/69 HERO-FACE | fg no
+  39.1 1.22 | push-in 6% + cam move | h 8.2 | roll 0 | 97/100 MEDUSA-FACE | fg yes
+  39.2 0.87 | push-in 6% + cam move | h 8.2 | roll 0 | 100/100 MEDUSA-FACE | fg yes
+  40.1 0.69 | push-in 6% + cam move | h 8.2 | roll 0 | 100/100 MEDUSA-FACE | fg yes
+  40.2 0.76 | push-in 6% + cam move | h 8.2 | roll 0 | 100/100 MEDUSA-FACE | fg yes
   40.3 0.56 | push-in 6% + cam move | h 12.0 | roll 0 | 94/100 SUNDIAL | fg no
   41.1 0.93 | push-in 6% + cam move | h 6.1 | roll 0 | 10/94 STATUES-R | fg no
   41.2 1.29 | push-in 6% + cam move | h 4.4 | roll 0 | 12/96 CROWD-FRONT | fg no
-  42.1 1.62 | push-in 6% + cam move | h 10.4 | roll 0 | 16/68 MOM-FACE | fg no
+  42.1 1.62 | push-in 6% + cam move | h 10.6 | roll 0 | 10/40 MOM-FACE | fg no
   43.1 0.88 | push-in 6% + cam move | h 8.2 | roll 0 | 37/71 ZEUS | fg no
   43.2 1.20 | push-in 6% + cam move | h 8.2 | roll 0 | 49/80 ZEUS | fg no
-  43.3 2.07 | push-in 6% + cam move | h 17.9 | roll 0 | 87/100 MEDUSA | fg no
+  43.3 2.07 | push-in 6% + cam move | h 18.5 | roll 0 | 55/69 MEDUSA | fg no
   44.1 1.37 | push-in 6% + cam move | h 4.5 | roll 0 | 27/38 MAE | fg no
   44.2 0.69 | push-in 6% + cam move | h 4.5 | roll 0 | 35/19 MAE | fg no
-  44.3 2.06 | push-in 6% + cam move | h 4.0 | roll 0 | 29/66 MAE-FACE | fg no
+  44.3 2.06 | push-in 6% + cam move | h 5.0 | roll 0 | 66/100 MAE-FACE | fg yes
   45.1 1.12 | push-in 6% + cam move | h 4.8 | roll 0 | 12/44 MAE-FACE | fg no
-  45.2 1.12 | push-in 6% + cam move | h 6.4 | roll 0 | 16/40 HERO-FACE | fg no
+  45.2 1.12 | push-in 6% + cam move | h 6.5 | roll 0 | 14/40 HERO-FACE | fg no
 MISSING / ASSUMPTION:
   shot 3 MISSING: the kid's beanie edge in the lower corner
   shot 4 MISSING: lidless snake eyes staring at the lens (no snake-eye decals)
@@ -183,4 +197,4 @@ MISSING / ASSUMPTION:
   shot 43 ASSUMPTION: Zeus arms wide, facing us; Medusa's tiny smile with the pet back on her head
   shot 44 ASSUMPTION: profile two-shot; Mom stands in the doorway
   shot 45 ASSUMPTION: close on Mae's laugh, then close on the hero saying it (never a pull-back)
-FIVE WEAKEST: #19 HO close: luma 0.74 outside .38-.62; flat (rms 0.11); 1 MISSING | #36 TH detail: luma 0.33 outside .38-.62; flat (rms 0.11); 1 MISSING | #37 TH wide: luma 0.64 outside .38-.62; 1 MISSING | #17 HO close: luma 0.63 outside .38-.62; 1 MISSING | #42 TH close: luma 0.68 outside .38-.62
+FIVE WEAKEST: #36 TH detail: luma 0.33 outside .38-.62; flat (rms 0.11); 1 MISSING | #16 HO close: luma 0.30 outside .38-.62; flat (rms 0.11) | #19 HO close: luma 0.66 outside .38-.62; 1 MISSING | #1 TH wide: luma 0.63 outside .38-.62 | #26 TH close: luma 0.37 outside .38-.62

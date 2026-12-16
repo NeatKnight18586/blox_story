@@ -5,14 +5,84 @@
   "assets": [],
   "camera_geometry": [
    {
-    "shot": "S31",
-    "view": 0,
-    "why": "camera behind geometry (subject MAE-KID hidden at 3/3 samples)"
+    "shot": "S44",
+    "frame": 1750,
+    "why": "camera inside geometry (clearance 0.29 < 0.3)"
    },
    {
-    "shot": "S31",
-    "view": 0,
-    "why": "camera behind geometry (subject MAE-KID hidden at 3/3 samples)"
+    "shot": "S44",
+    "frame": 1755,
+    "why": "camera inside geometry (clearance 0.24 < 0.3)"
+   },
+   {
+    "shot": "S44",
+    "frame": 1760,
+    "why": "camera inside geometry (clearance 0.12 < 0.3)"
+   },
+   {
+    "shot": "S44",
+    "frame": 1765,
+    "why": "camera inside geometry (clearance 0.04 < 0.3)"
+   },
+   {
+    "shot": "S44",
+    "frame": 1770,
+    "why": "camera inside geometry (clearance 0.19 < 0.3)"
+   },
+   {
+    "shot": "S16",
+    "frame": 535,
+    "why": "camera inside geometry (clearance 0.29 < 0.3)"
+   },
+   {
+    "shot": "S16",
+    "frame": 540,
+    "why": "camera inside geometry (clearance 0.28 < 0.3)"
+   },
+   {
+    "shot": "S16",
+    "frame": 545,
+    "why": "camera inside geometry (clearance 0.24 < 0.3)"
+   },
+   {
+    "shot": "S16",
+    "frame": 550,
+    "why": "camera inside geometry (clearance 0.19 < 0.3)"
+   },
+   {
+    "shot": "S16",
+    "frame": 555,
+    "why": "camera inside geometry (clearance 0.13 < 0.3)"
+   },
+   {
+    "shot": "S16",
+    "frame": 560,
+    "why": "camera inside geometry (clearance 0.06 < 0.3)"
+   },
+   {
+    "shot": "S16",
+    "frame": 565,
+    "why": "camera inside geometry (clearance 0.01 < 0.3)"
+   },
+   {
+    "shot": "S16",
+    "frame": 570,
+    "why": "camera inside geometry (clearance 0.09 < 0.3)"
+   },
+   {
+    "shot": "S16",
+    "frame": 575,
+    "why": "camera inside geometry (clearance 0.16 < 0.3)"
+   },
+   {
+    "shot": "S16",
+    "frame": 580,
+    "why": "camera inside geometry (clearance 0.22 < 0.3)"
+   },
+   {
+    "shot": "S16",
+    "frame": 585,
+    "why": "camera inside geometry (clearance 0.28 < 0.3)"
    }
   ],
   "detached_limbs": [],
@@ -20,43 +90,43 @@
  },
  "soft": {
   "S01": {
-   "luma": 0.661,
-   "rms": 0.136,
+   "luma": 0.634,
+   "rms": 0.139,
    "dur": 3.697
   },
   "S02": {
-   "luma": 0.463,
-   "rms": 0.151,
+   "luma": 0.456,
+   "rms": 0.15,
    "dur": 1.376
   },
   "S03": {
-   "luma": 0.536,
-   "rms": 0.18,
+   "luma": 0.528,
+   "rms": 0.184,
    "dur": 1.411
   },
   "S04": {
-   "luma": 0.539,
-   "rms": 0.186,
+   "luma": 0.537,
+   "rms": 0.192,
    "dur": 1.471
   },
   "S05": {
-   "luma": 0.46,
-   "rms": 0.152,
+   "luma": 0.514,
+   "rms": 0.127,
    "dur": 3.234
   },
   "S06": {
-   "luma": 0.568,
-   "rms": 0.144,
+   "luma": 0.567,
+   "rms": 0.145,
    "dur": 0.891
   },
   "S07": {
-   "luma": 0.511,
-   "rms": 0.167,
+   "luma": 0.5,
+   "rms": 0.176,
    "dur": 4.68
   },
   "S08": {
-   "luma": 0.523,
-   "rms": 0.18,
+   "luma": 0.501,
+   "rms": 0.199,
    "dur": 3.281
   },
   "S09": {
@@ -65,18 +135,18 @@
    "dur": 1.882
   },
   "S10": {
-   "luma": 0.58,
-   "rms": 0.149,
+   "luma": 0.456,
+   "rms": 0.154,
    "dur": 3.906
   },
   "S11": {
-   "luma": 0.557,
-   "rms": 0.164,
+   "luma": 0.528,
+   "rms": 0.193,
    "dur": 1.49
   },
   "S12": {
-   "luma": 0.531,
-   "rms": 0.158,
+   "luma": 0.527,
+   "rms": 0.169,
    "dur": 1.628
   },
   "S13": {
@@ -85,83 +155,83 @@
    "dur": 2.324
   },
   "S14": {
-   "luma": 0.529,
-   "rms": 0.165,
+   "luma": 0.524,
+   "rms": 0.17,
    "dur": 2.142
   },
   "S15": {
-   "luma": 0.457,
-   "rms": 0.207,
+   "luma": 0.455,
+   "rms": 0.208,
    "dur": 2.002
   },
   "S16": {
-   "luma": 0.414,
-   "rms": 0.169,
+   "luma": 0.297,
+   "rms": 0.109,
    "dur": 4.544
   },
   "S17": {
-   "luma": 0.627,
-   "rms": 0.145,
+   "luma": 0.55,
+   "rms": 0.197,
    "dur": 2.209
   },
   "S18": {
-   "luma": 0.57,
-   "rms": 0.131,
+   "luma": 0.562,
+   "rms": 0.14,
    "dur": 3.764
   },
   "S19": {
-   "luma": 0.742,
-   "rms": 0.112,
+   "luma": 0.658,
+   "rms": 0.158,
    "dur": 2.394
   },
   "S20": {
-   "luma": 0.533,
-   "rms": 0.153,
+   "luma": 0.586,
+   "rms": 0.138,
    "dur": 3.086
   },
   "S21": {
-   "luma": 0.482,
-   "rms": 0.183,
+   "luma": 0.481,
+   "rms": 0.184,
    "dur": 2.529
   },
   "S22": {
-   "luma": 0.49,
-   "rms": 0.2,
+   "luma": 0.477,
+   "rms": 0.21,
    "dur": 2.563
   },
   "S23": {
-   "luma": 0.496,
+   "luma": 0.492,
    "rms": 0.163,
    "dur": 2.776
   },
   "S24": {
-   "luma": 0.448,
-   "rms": 0.106,
+   "luma": 0.444,
+   "rms": 0.108,
    "dur": 3.65
   },
   "S25": {
-   "luma": 0.565,
-   "rms": 0.154,
+   "luma": 0.558,
+   "rms": 0.164,
    "dur": 1.437
   },
   "S26": {
-   "luma": 0.416,
-   "rms": 0.138,
+   "luma": 0.372,
+   "rms": 0.136,
    "dur": 1.986
   },
   "S27": {
-   "luma": 0.385,
-   "rms": 0.157,
+   "luma": 0.387,
+   "rms": 0.16,
    "dur": 2.432
   },
   "S28": {
-   "luma": 0.413,
-   "rms": 0.139,
+   "luma": 0.41,
+   "rms": 0.142,
    "dur": 1.983
   },
   "S29": {
-   "luma": 0.531,
-   "rms": 0.13,
+   "luma": 0.435,
+   "rms": 0.158,
    "dur": 3.521
   },
   "S30": {
@@ -170,78 +240,78 @@
    "dur": 2.36
   },
   "S31": {
-   "luma": 0.555,
-   "rms": 0.178,
+   "luma": 0.486,
+   "rms": 0.145,
    "dur": 4.1
   },
   "S32": {
-   "luma": 0.429,
-   "rms": 0.192,
+   "luma": 0.581,
+   "rms": 0.188,
    "dur": 2.041
   },
   "S33": {
-   "luma": 0.567,
-   "rms": 0.164,
+   "luma": 0.403,
+   "rms": 0.15,
    "dur": 3.881
   },
   "S34": {
-   "luma": 0.473,
-   "rms": 0.142,
+   "luma": 0.464,
+   "rms": 0.15,
    "dur": 2.47
   },
   "S35": {
-   "luma": 0.527,
-   "rms": 0.152,
+   "luma": 0.537,
+   "rms": 0.123,
    "dur": 5.275
   },
   "S36": {
-   "luma": 0.335,
-   "rms": 0.11,
+   "luma": 0.329,
+   "rms": 0.112,
    "dur": 3.013
   },
   "S37": {
-   "luma": 0.644,
-   "rms": 0.134,
+   "luma": 0.592,
+   "rms": 0.152,
    "dur": 3.169
   },
   "S38": {
-   "luma": 0.501,
-   "rms": 0.152,
+   "luma": 0.457,
+   "rms": 0.166,
    "dur": 1.902
   },
   "S39": {
-   "luma": 0.489,
-   "rms": 0.168,
+   "luma": 0.439,
+   "rms": 0.164,
    "dur": 2.089
   },
   "S40": {
-   "luma": 0.511,
-   "rms": 0.154,
+   "luma": 0.471,
+   "rms": 0.153,
    "dur": 2.011
   },
   "S41": {
-   "luma": 0.489,
-   "rms": 0.143,
+   "luma": 0.485,
+   "rms": 0.145,
    "dur": 2.217
   },
   "S42": {
-   "luma": 0.676,
-   "rms": 0.166,
+   "luma": 0.375,
+   "rms": 0.149,
    "dur": 1.623
   },
   "S43": {
-   "luma": 0.595,
-   "rms": 0.157,
+   "luma": 0.533,
+   "rms": 0.15,
    "dur": 4.149
   },
   "S44": {
-   "luma": 0.475,
-   "rms": 0.203,
+   "luma": 0.389,
+   "rms": 0.154,
    "dur": 4.113
   },
   "S45": {
-   "luma": 0.557,
-   "rms": 0.178,
+   "luma": 0.518,
+   "rms": 0.206,
    "dur": 2.242
   }
  }
