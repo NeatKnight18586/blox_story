@@ -1772,7 +1772,7 @@
   }
  ],
  "ywaReel": {
-  "cutTotal": 110,
+  "cutTotal": 112,
   "fps": 15,
   "w": 270,
   "h": 480,
@@ -1805,6 +1805,37 @@
     "notes": "lock rows 1 · loc: TH · sync: lose to MEDUSA… forgets you · markers: loopOpen · clue C1 (frame 0) · MUST SEE: r1: FRAME 0 = FLASHBACK BLINK DAY, already happening. PROFILE stare-off: camera perpendicular to the stare line at stage height; MEDUSA fills the left side top to bottom (unblinking wide stare face), HERO-KID bottom-right facing her (beanie readable, ≥ 1/6 frame height), the packed tiers c",
     "views": [
      {
+      "panel": {
+       "n": 1,
+       "k": 0,
+       "cam": "low",
+       "dutch": -12,
+       "move": "in",
+       "targets": [
+        {
+         "id": "medusa",
+         "x": 0.7,
+         "y": 0.2,
+         "w": 0.36,
+         "weight": 1
+        },
+        {
+         "id": "heroKid",
+         "x": 0.22,
+         "y": 0.781,
+         "w": 0.0747,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": {
+        "heroKid": 32
+       },
+       "size": "WS"
+      },
       "from": 0,
       "type": "GROUP",
       "subjects": [
@@ -1813,34 +1844,7 @@
       "angle": null,
       "framing": null,
       "move": "push",
-      "cam": {
-       "pos": [
-        -19,
-        15,
-        -2
-       ],
-       "target": [
-        3,
-        6.5,
-        -15.2
-       ],
-       "fov": 58,
-       "end": {
-        "pos": [
-         -13.5,
-         12,
-         -5
-        ],
-        "target": [
-         3.4,
-         6,
-         -15.2
-        ],
-        "fov": 48
-       }
-      },
-      "face": "heroKid",
-      "roll": -8,
+      "cam": null,
       "stage": {
        "set": "TH",
        "actors": [
@@ -1952,22 +1956,48 @@
     "notes": "lock rows 2 · loc: TH · sync: BLINKED out · MUST SEE: r2: HERO-KID blinks (eye-closed face, 1 frame hold) → hard cut",
     "views": [
      {
+      "panel": {
+       "n": 2,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "heroKid",
+         "x": 0.5,
+         "y": 0.52,
+         "w": 0.5,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "fx": [
+       {
+        "type": "tone",
+        "dark": 0.52
+       },
+       {
+        "type": "focus",
+        "inner": 0.3,
+        "alpha": 0.5
+       }
+      ],
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "HERO-KID"
       ],
-      "angle": {
-       "yaw": -62,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.55
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "face": "heroKid",
-      "roll": 9,
       "stage": {
        "set": "TH",
        "actors": [
@@ -2045,23 +2075,48 @@
     "notes": "lock rows 3 · loc: TH · sync: never BLINKS · MUST SEE: r3: LOW ANGLE from the kid's eye height up at MEDUSA (waist up), her open unblinking eyes, snakes curling; the kid's beanie edge in the lower corner for scale",
     "views": [
      {
+      "panel": {
+       "n": 3,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 8,
+       "move": "in",
+       "targets": [
+        {
+         "id": "medusa",
+         "x": 0.5,
+         "y": 0.45,
+         "w": 1.1,
+         "eyes": true,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "ECU"
+      },
+      "fx": [
+       {
+        "type": "tone",
+        "dark": 0.4
+       },
+       {
+        "type": "eyestrip",
+        "y0": 0.27,
+        "y1": 0.55
+       }
+      ],
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "MEDUSA-UP"
       ],
-      "angle": {
-       "yaw": 55,
-       "el": -6
-      },
-      "framing": {
-       "fill": 0.86,
-       "part": "all"
-      },
-      "move": "drift",
+      "angle": null,
+      "framing": null,
+      "move": "push",
       "cam": null,
-      "face": "medusa",
-      "roll": -12,
       "stage": {
        "set": "TH",
        "actors": [
@@ -2141,6 +2196,26 @@
     "notes": "lock rows 4 · loc: TH · sync: EYELIDS · MUST SEE: r4: MACRO: 2–3 snake heads from her hair fill the frame, lidless eyes staring at the lens",
     "views": [
      {
+      "panel": {
+       "n": 4,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [],
+       "objs": [],
+       "insert": true,
+       "keep": true,
+       "off": null,
+       "size": "ECU"
+      },
+      "fx": [
+       {
+        "type": "tone",
+        "dark": 0.45
+       }
+      ],
+      "keep": true,
       "from": 0,
       "type": "DETAIL",
       "subjects": [
@@ -2230,6 +2305,50 @@
     "notes": "lock rows 5,6 · loc: TH · sync: gives them all BACK; NOBODY ever has · markers: clue C3 (beanie statue) · MUST SEE: r5: WIDE on the statue row behind the stage: 10 marble kids on plinths in natural kid poses (never T-pose), slow drift; the beanie statue in frame (clue 1) / r6: Empty stage, the jar on its stand, long late-afternoon shadows",
     "views": [
      {
+      "panel": {
+       "n": 5,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "tilt",
+       "targets": [
+        {
+         "id": "statue:3",
+         "x": 0.78,
+         "y": 0.444,
+         "w": 0.0853,
+         "weight": 0.35
+        },
+        {
+         "id": "statue:5",
+         "x": 0.52,
+         "y": 0.454,
+         "w": 0.1209,
+         "weight": 1
+        },
+        {
+         "id": "statue:3",
+         "x": 0.2,
+         "y": 0.53,
+         "w": 0.1778,
+         "weight": 0.35
+        }
+       ],
+       "objs": [
+        {
+         "kind": "jar",
+         "x": 0.86,
+         "y": 0.9,
+         "w": 0.12,
+         "weight": 0.6
+        }
+       ],
+       "insert": true,
+       "keep": true,
+       "off": null,
+       "size": "MS"
+      },
+      "keep": true,
       "from": 0,
       "type": "GROUP",
       "subjects": [
@@ -2271,6 +2390,50 @@
       }
      },
      {
+      "panel": {
+       "n": 5,
+       "k": 1,
+       "cam": "low",
+       "dutch": 0,
+       "move": "tilt",
+       "targets": [
+        {
+         "id": "statue:3",
+         "x": 0.78,
+         "y": 0.444,
+         "w": 0.0853,
+         "weight": 0.35
+        },
+        {
+         "id": "statue:5",
+         "x": 0.52,
+         "y": 0.454,
+         "w": 0.1209,
+         "weight": 1
+        },
+        {
+         "id": "statue:3",
+         "x": 0.2,
+         "y": 0.53,
+         "w": 0.1778,
+         "weight": 0.35
+        }
+       ],
+       "objs": [
+        {
+         "kind": "jar",
+         "x": 0.86,
+         "y": 0.9,
+         "w": 0.12,
+         "weight": 0.6
+        }
+       ],
+       "insert": true,
+       "keep": true,
+       "off": null,
+       "size": "MS"
+      },
+      "keep": true,
       "from": 0.62,
       "type": "GROUP",
       "subjects": [
@@ -2339,20 +2502,35 @@
     "notes": "lock rows 7 · loc: AG · sync: BLINK DAY · MUST SEE: r7: Agora: Blink Day banner going up between columns, townsfolk busy",
     "views": [
      {
+      "panel": {
+       "n": 6,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [],
+       "objs": [
+        {
+         "kind": "banner",
+         "x": 0.5,
+         "y": 0.25,
+         "w": 0.8,
+         "weight": 0.6
+        }
+       ],
+       "insert": true,
+       "keep": false,
+       "off": null,
+       "size": "WS"
+      },
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "BANNER",
        "FOLK"
       ],
-      "angle": {
-       "yaw": -20,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.9,
-       "part": "all"
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
       "stage": {
@@ -2472,19 +2650,83 @@
     "notes": "lock rows 8,9 · loc: AG · sync: the JAR; NOBODY loses · MUST SEE: r8: ZEUS shakes the name jar on the temple steps / r9: ZEUS beams, arms wide, crowd cheers",
     "views": [
      {
+      "panel": {
+       "n": 7,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "zeus",
+         "x": 0.5,
+         "y": 0.16,
+         "w": 0.3911,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [
+        {
+         "kind": "jar",
+         "x": 0.3,
+         "y": 0.55,
+         "w": 0.16,
+         "weight": 0.6
+        }
+       ],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MCU"
+      },
+      "fx": [
+       {
+        "type": "sparkle",
+        "pts": [
+         [
+          0.22,
+          0.2,
+          0.05,
+          0.1
+         ],
+         [
+          0.8,
+          0.27,
+          0.04,
+          0.5
+         ],
+         [
+          0.14,
+          0.62,
+          0.035,
+          0.8
+         ],
+         [
+          0.86,
+          0.7,
+          0.05,
+          0.3
+         ],
+         [
+          0.5,
+          0.08,
+          0.035,
+          0.65
+         ]
+        ],
+        "t0": 1.76
+       }
+      ],
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "ZEUS"
       ],
-      "angle": {
-       "yaw": 10,
-       "el": 1
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
-      "face": "zeus",
       "stage": {
        "set": "AG",
        "actors": [
@@ -2526,20 +2768,75 @@
       }
      },
      {
-      "from": 0.55,
+      "panel": {
+       "n": 7,
+       "k": 1,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "zeus",
+         "x": 0.5,
+         "y": 0.42,
+         "w": 0.62,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MCU"
+      },
+      "fx": [
+       {
+        "type": "sparkle",
+        "pts": [
+         [
+          0.22,
+          0.2,
+          0.05,
+          0.1
+         ],
+         [
+          0.8,
+          0.27,
+          0.04,
+          0.5
+         ],
+         [
+          0.14,
+          0.62,
+          0.035,
+          0.8
+         ],
+         [
+          0.86,
+          0.7,
+          0.05,
+          0.3
+         ],
+         [
+          0.5,
+          0.08,
+          0.035,
+          0.65
+         ]
+        ]
+       }
+      ],
+      "from": 0.364406779661017,
       "type": "GROUP",
       "subjects": [
        "ZEUS",
        "FOLK"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 1
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
-      "face": "zeus",
       "stage": {
        "set": "AG",
        "actors": [
@@ -2633,8 +2930,7 @@
     "t1": 16.76,
     "dur": 4.68,
     "cuts": [
-     1.72,
-     3.627
+     3.193
     ]
    },
    {
@@ -2665,19 +2961,53 @@
     "notes": "lock rows 10,11 · loc: AG · sync: best STARER; DARES look · MUST SEE: r10: HERO (present day, adult-sized) strikes a stare pose in the street — hero on screen (by ~0:13; frame 0 already holds HERO-KID) / r11: CLOSE on HERO's smug smirk; townsfolk walk past behind him mid-stride, eyes elsewhere (clue 2)",
     "views": [
      {
+      "panel": {
+       "n": 8,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "folk0",
+         "x": 0.12,
+         "y": 0.445,
+         "w": 0.16,
+         "weight": 0.25,
+         "body": true
+        },
+        {
+         "id": "folk1",
+         "x": 0.9,
+         "y": 0.445,
+         "w": 0.16,
+         "weight": 0.25,
+         "body": true
+        },
+        {
+         "id": "hero",
+         "x": 0.52,
+         "y": 0.33,
+         "w": 0.2844,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "HERO"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 1
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
-      "face": "hero",
       "stage": {
        "set": "AG",
        "actors": [
@@ -2697,7 +3027,7 @@
            "neutral"
           ],
           [
-           0.3414,
+           1,
            "smirk"
           ]
          ],
@@ -2770,21 +3100,37 @@
       }
      },
      {
-      "from": 0.5,
+      "panel": {
+       "n": 8,
+       "k": 1,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.5,
+         "y": 0.45,
+         "w": 0.6,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
+      "from": 0.15853658536585366,
       "type": "CLOSE",
       "subjects": [
        "HERO"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.55
-      },
-      "move": "drift",
+      "angle": null,
+      "framing": null,
+      "move": "push",
       "cam": null,
-      "face": "hero",
       "stage": {
        "set": "AG",
        "actors": [
@@ -2804,7 +3150,7 @@
            "smirk"
           ],
           [
-           0.3167,
+           0.594,
            "grin"
           ]
          ],
@@ -2865,7 +3211,7 @@
     "t1": 20.041,
     "dur": 3.281,
     "cuts": [
-     0.52
+     2.12
     ]
    },
    {
@@ -2893,20 +3239,44 @@
     "notes": "lock rows 12 · loc: AG · sync: never finds the STAGE · MUST SEE: r12: MINO stands lost at a wrong street corner, scratching his head, theatre sign pointing the other way",
     "views": [
      {
+      "panel": {
+       "n": 9,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mino",
+         "x": 0.4,
+         "y": 0.255,
+         "w": 0.3022,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [
+        {
+         "kind": "sign",
+         "x": 0.8,
+         "y": 0.6,
+         "w": 0.2,
+         "weight": 0.6
+        }
+       ],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "MINO",
        "SIGN"
       ],
-      "angle": {
-       "yaw": 25,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.85,
-       "part": "all"
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
       "stage": {
@@ -2967,20 +3337,46 @@
     "notes": "lock rows 13,14 · loc: AG · sync: skips my NAME; EVERYONE'S here · MUST SEE: r13: Stoa school: TEACHER reading a scroll; HERO's hand up, ignored (clue 3) / r14: TEACHER rolls up the scroll, smiling; HERO's seat looks empty to the class",
     "views": [
      {
+      "panel": {
+       "n": 10,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "teacher",
+         "x": 0.25,
+         "y": 0.285,
+         "w": 0.3022,
+         "weight": 1,
+         "body": true
+        },
+        {
+         "id": "hero",
+         "x": 0.75,
+         "y": 0.515,
+         "w": 0.16,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "TEACHER",
        "HERO"
       ],
-      "angle": {
-       "yaw": 85,
-       "el": 1
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
-      "face": "teacher",
       "stage": {
        "set": "AG",
        "actors": [
@@ -2996,7 +3392,7 @@
            "neutral"
           ],
           [
-           0.8587,
+           1,
            "smile"
           ]
          ],
@@ -3026,7 +3422,7 @@
            "smile"
           ],
           [
-           0.8587,
+           1,
            "sad_soft"
           ]
          ],
@@ -3078,20 +3474,38 @@
       }
      },
      {
-      "from": 0.5,
+      "panel": {
+       "n": 10,
+       "k": 1,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "teacher",
+         "x": 0.5,
+         "y": 0.45,
+         "w": 0.6,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
+      "from": 0.41579883159766323,
       "type": "GROUP",
       "subjects": [
        "TEACHER",
        "KIDS"
       ],
-      "angle": {
-       "yaw": 15,
-       "el": 1
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
-      "face": "teacher",
       "stage": {
        "set": "AG",
        "actors": [
@@ -3175,8 +3589,7 @@
     "t1": 25.829,
     "dur": 3.906,
     "cuts": [
-     0.977,
-     2.929
+     2.765
     ]
    },
    {
@@ -3204,21 +3617,49 @@
     "notes": "lock rows 15 · loc: AG · sync: hate CHAMPIONS · markers: lookIntoLens · MUST SEE: r15: HERO shrugs to camera (the ONE look-into-lens of the episode)",
     "views": [
      {
+      "panel": {
+       "n": 11,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.5,
+         "y": 0.5,
+         "w": 0.55,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "fx": [
+       {
+        "type": "flatbg",
+        "mask": "hero",
+        "color": [
+         250,
+         222,
+         110
+        ]
+       }
+      ],
+      "maskActor": "hero",
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "HERO"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.55
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "face": "hero",
       "stage": {
        "set": "AG",
        "actors": [
@@ -3287,20 +3728,55 @@
     "notes": "lock rows 16 · loc: AG · sync: won't STOP · MUST SEE: r16: Chariot-bus rolls straight past HERO at the stop; dust",
     "views": [
      {
+      "panel": {
+       "n": 12,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "pan",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.8,
+         "y": 0.53,
+         "w": 0.1778,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [
+        {
+         "kind": "chariot",
+         "x": 0.4,
+         "y": 0.8,
+         "w": 0.55,
+         "weight": 0.6
+        }
+       ],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "WS"
+      },
+      "fx": [
+       {
+        "type": "speed",
+        "angle": 0,
+        "n": 30,
+        "gap": 0.2,
+        "cy": 0.55
+       }
+      ],
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "HERO",
        "CHARIOT"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 1
-      },
+      "angle": null,
       "framing": null,
       "move": "drift",
       "cam": null,
-      "face": "hero",
       "stage": {
        "set": "AG",
        "actors": [
@@ -3372,20 +3848,36 @@
     "notes": "lock rows 17 · loc: AG · sync: EVERYWHERE · MUST SEE: r17: PET peeks from under the stoa bench by HERO's feet (bomb-under-the-table)",
     "views": [
      {
+      "panel": {
+       "n": 13,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [],
+       "objs": [
+        {
+         "kind": "pet",
+         "x": 0.4,
+         "y": 0.78,
+         "w": 0.4,
+         "weight": 0.6
+        }
+       ],
+       "insert": true,
+       "keep": false,
+       "off": null,
+       "size": "ECU"
+      },
       "from": 0,
       "type": "DETAIL",
       "subjects": [
        "PET",
        "HERO-FEET"
       ],
-      "angle": {
-       "yaw": 25,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.8
-      },
-      "move": "drift",
+      "angle": null,
+      "framing": null,
+      "move": "push",
       "cam": null,
       "stage": {
        "set": "AG",
@@ -3470,64 +3962,46 @@
     "notes": "lock rows 18,19 · loc: HO · sync: PILLOW; WATCHING me · MUST SEE: r18: HO bedroom, night: PET coiled on HERO's pillow, blinks (decal swap) / r19: HERO in bed, sheet pulled up, eyes on the snake",
     "views": [
      {
+      "panel": {
+       "n": 14,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.7,
+         "y": 0.35,
+         "w": 0.36,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [
+        {
+         "kind": "pet",
+         "x": 0.35,
+         "y": 0.7,
+         "w": 0.4,
+         "weight": 0.6
+        }
+       ],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
       "from": 0,
-      "type": "CLOSE",
-      "subjects": [
-       "PET"
-      ],
-      "angle": {
-       "yaw": 20,
-       "el": 4
-      },
-      "framing": {
-       "fill": 0.55
-      },
-      "move": "push",
-      "cam": null,
-      "stage": {
-       "set": "HO",
-       "night": true,
-       "actors": [],
-       "pet": {
-        "at": [
-         6,
-         2.55,
-         -3.1
-        ],
-        "yawDeg": 0,
-        "eyes": [
-         [
-          0,
-          "open"
-         ],
-         [
-          0.5126,
-          "closed"
-         ],
-         [
-          0.6527,
-          "open"
-         ]
-        ]
-       },
-       "wallHide": true
-      }
-     },
-     {
-      "from": 0.5,
       "type": "GROUP",
       "subjects": [
        "HERO",
        "PET"
       ],
-      "angle": {
-       "yaw": 300,
-       "el": 4
-      },
+      "angle": null,
       "framing": null,
       "move": "push",
       "cam": null,
-      "face": "hero",
       "stage": {
        "set": "HO",
        "night": true,
@@ -3549,7 +4023,95 @@
            "neutral"
           ],
           [
+           1,
+           "shock"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 0.249,
+           "pose": "gaspHands",
+           "dur": 1.6
+          },
+          {
+           "t": 0.249,
+           "pose": "back",
+           "dur": 1.2
+          }
+         ]
+        }
+       ],
+       "pet": {
+        "at": [
+         6,
+         2.55,
+         -3.1
+        ],
+        "yawDeg": 0,
+        "eyes": [
+         [
+          0,
+          "open"
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "panel": {
+       "n": 14,
+       "k": 1,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.5,
+         "y": 0.45,
+         "w": 0.55,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "from": 0.10052910052910051,
+      "type": "GROUP",
+      "subjects": [
+       "HERO",
+       "PET"
+      ],
+      "angle": null,
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "hero",
+         "at": "HO:heroBed",
+         "poses": [
+          [
            0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 270,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.0175,
            "shock"
           ]
          ],
@@ -3592,7 +4154,9 @@
     ],
     "t1": 33.413,
     "dur": 2.142,
-    "cuts": []
+    "cuts": [
+     1.179
+    ]
    },
    {
     "id": "S15",
@@ -3621,18 +4185,72 @@
     "notes": "lock rows 20 · loc: HO · sync: MAE · MUST SEE: r20: MAE enters, sits cross-legged on the floor facing him (introduce her warmly, sky blue)",
     "views": [
      {
+      "panel": {
+       "n": 15,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mae",
+         "x": 0.55,
+         "y": 0.375,
+         "w": 0.2667,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
+      "fx": [
+       {
+        "type": "glow",
+        "amount": 0.35
+       },
+       {
+        "type": "sparkle",
+        "pts": [
+         [
+          0.2,
+          0.18,
+          0.04,
+          0.1
+         ],
+         [
+          0.84,
+          0.35,
+          0.05,
+          0.6
+         ],
+         [
+          0.12,
+          0.75,
+          0.035,
+          0.3
+         ],
+         [
+          0.9,
+          0.82,
+          0.04,
+          0.8
+         ]
+        ]
+       }
+      ],
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "MAE",
        "HERO"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 4
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
       "stage": {
        "set": "HO",
@@ -3733,29 +4351,45 @@
     "notes": "lock rows 21,22 · loc: HO · sync: Mae blinks FIRST; you win AGAIN · MUST SEE: r21: Two-shot profile stare-off; MAE blinks / r22: MAE smiling (call 1)",
     "views": [
      {
+      "panel": {
+       "n": 16,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.24,
+         "y": 0.5,
+         "w": 0.38,
+         "look": "R",
+         "weight": 1
+        },
+        {
+         "id": "mae",
+         "x": 0.76,
+         "y": 0.5,
+         "w": 0.38,
+         "look": "L",
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "MAE-FACE"
       ],
-      "angle": {
-       "yaw": 62,
-       "el": 3
-      },
-      "framing": {
-       "fill": 0.8
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "fg": true,
-      "ots": {
-       "from": "hero",
-       "to": "mae",
-       "back": 3.4,
-       "side": 1.9,
-       "up": 0.9,
-       "fov": 34
-      },
       "stage": {
        "set": "HO",
        "night": true,
@@ -3778,7 +4412,169 @@
            "determined"
           ],
           [
-           0.4897,
+           1,
+           "smile"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 2.225,
+           "pose": "nod",
+           "dur": 0.6
+          }
+         ]
+        },
+        {
+         "id": "hero",
+         "at": "HO:heroBed",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 270
+        }
+       ]
+      }
+     },
+     {
+      "panel": {
+       "n": 16,
+       "k": 1,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mae",
+         "x": 0.5,
+         "y": 0.45,
+         "w": 0.75,
+         "eyes": true,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "from": 0.19344262295081965,
+      "type": "CLOSE",
+      "subjects": [
+       "MAE-FACE"
+      ],
+      "angle": null,
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "mae",
+         "at": "HO:maeFloor",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 90,
+         "blinkAt": 1.825,
+         "faces": [
+          [
+           0,
+           "determined"
+          ],
+          [
+           1,
+           "smile"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 2.225,
+           "pose": "nod",
+           "dur": 0.6
+          }
+         ]
+        },
+        {
+         "id": "hero",
+         "at": "HO:heroBed",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 270
+        }
+       ]
+      }
+     },
+     {
+      "panel": {
+       "n": 16,
+       "k": 2,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mae",
+         "x": 0.5,
+         "y": 0.5,
+         "w": 0.55,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "from": 0.47759562841530057,
+      "type": "CLOSE",
+      "subjects": [
+       "MAE-FACE"
+      ],
+      "angle": null,
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "mae",
+         "at": "HO:maeFloor",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 90,
+         "blinkAt": 1.825,
+         "faces": [
+          [
+           0,
+           "determined"
+          ],
+          [
+           0.0231,
            "smile"
           ]
          ],
@@ -3812,9 +4608,7 @@
     "miss": [],
     "t1": 39.959,
     "dur": 4.544,
-    "cuts": [
-     2.185
-    ]
+    "cuts": []
    },
    {
     "id": "S17",
@@ -3841,21 +4635,45 @@
     "notes": "lock rows 23 · loc: HO · sync: she JOKES · MUST SEE: r23: MAE playfully pokes his beanie; he grins",
     "views": [
      {
+      "panel": {
+       "n": 17,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.3,
+         "y": 0.375,
+         "w": 0.2667,
+         "weight": 1,
+         "body": true
+        },
+        {
+         "id": "mae",
+         "x": 0.72,
+         "y": 0.375,
+         "w": 0.2667,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "HERO-FACE"
       ],
-      "angle": {
-       "yaw": 250,
-       "el": 3
-      },
-      "framing": {
-       "fill": 0.55
-      },
-      "move": "drift",
+      "angle": null,
+      "framing": null,
+      "move": "push",
       "cam": null,
-      "face": "hero",
       "stage": {
        "set": "HO",
        "night": true,
@@ -3958,85 +4776,74 @@
     "notes": "lock rows 24,25 · loc: HO · sync: THREE plates; FOURTH · markers: clue C2 (4th plate) · MUST SEE: r24: Dining table: MOM sets three plates / r25: MAE quietly sets a 4th plate at HERO's place; MOM doesn't look (clue 4, wide later)",
     "views": [
      {
-      "from": 0,
-      "type": "GROUP",
-      "subjects": [
-       "MOM",
-       "TABLE"
-      ],
-      "angle": {
-       "yaw": 100,
-       "el": 4
-      },
-      "framing": null,
-      "move": "drift",
-      "cam": null,
-      "face": "mom",
-      "stage": {
-       "set": "HO",
-       "actors": [
+      "panel": {
+       "n": 18,
+       "k": 0,
+       "cam": "high",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
         {
          "id": "mom",
-         "at": "HO:mom",
-         "pose": "idle",
-         "yawDeg": 90,
-         "acts": [
-          {
-           "t": 1.112,
-           "pose": "lift",
-           "dur": 1.2
-          }
-         ]
+         "x": 0.15,
+         "y": 0.15,
+         "w": 0.22,
+         "look": null,
+         "weight": 1
         }
        ],
-       "platesAt": [
-        [
-         0,
-         []
-        ],
-        [
-         0.2956,
-         [
-          0
-         ]
-        ],
-        [
-         0.5371,
-         [
-          0,
-          1
-         ]
-        ],
-        [
-         0.7304,
-         [
-          0,
-          1,
-          2
-         ]
-        ]
+       "objs": [
+        {
+         "kind": "plate:0",
+         "x": 0.25,
+         "y": 0.62,
+         "w": 0.16,
+         "weight": 0.6
+        },
+        {
+         "kind": "plate:1",
+         "x": 0.5,
+         "y": 0.7,
+         "w": 0.16,
+         "weight": 0.6
+        },
+        {
+         "kind": "plate:2",
+         "x": 0.75,
+         "y": 0.62,
+         "w": 0.16,
+         "weight": 0.6
+        },
+        {
+         "kind": "plate:3",
+         "x": 0.5,
+         "y": 0.4,
+         "w": 0.16,
+         "weight": 0.6
+        },
+        {
+         "kind": "hand:mae",
+         "x": 0.55,
+         "y": 0.36,
+         "w": 0.12,
+         "weight": 0.6
+        }
        ],
-       "wallHide": true
-      }
-     },
-     {
-      "from": 0.55,
+       "insert": true,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "from": 0,
       "type": "GROUP",
       "subjects": [
        "MAE-HAND",
        "TABLE"
       ],
-      "angle": {
-       "yaw": -135,
-       "el": 4
-      },
-      "framing": {
-       "fill": 0.8,
-       "part": "all"
-      },
-      "move": "drift",
+      "angle": null,
+      "framing": null,
+      "move": "push",
       "cam": null,
-      "face": "mae",
       "stage": {
        "set": "HO",
        "actors": [
@@ -4069,7 +4876,7 @@
          ]
         ],
         [
-         0.6151,
+         0.8268,
          [
           0,
           1,
@@ -4092,6 +4899,7 @@
     "dur": 3.764,
     "cuts": [
      1.072,
+     2.072,
      3.072
     ]
    },
@@ -4120,21 +4928,37 @@
     "notes": "lock rows 26 · loc: HO · sync: always LOSE · MUST SEE: r26: HERO eating, puzzled look at MAE",
     "views": [
      {
+      "panel": {
+       "n": 19,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.5,
+         "y": 0.5,
+         "w": 0.5,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "HERO-FACE"
       ],
-      "angle": {
-       "yaw": 150,
-       "el": 4
-      },
-      "framing": {
-       "fill": 0.55
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "face": "hero",
       "stage": {
        "set": "HO",
        "actors": [
@@ -4233,20 +5057,46 @@
     "notes": "lock rows 27,28 · loc: HO · sync: MIRROR; ONE blink · MUST SEE: r27: HERO in the doorway; MAE in front of the bronze mirror / r28: MAE's reflection, eyes wide open; a candle beside her has burned low (time passed)",
     "views": [
      {
+      "panel": {
+       "n": 20,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mae",
+         "x": 0.62,
+         "y": 0.47,
+         "w": 0.16,
+         "look": null,
+         "weight": 0.5
+        }
+       ],
+       "objs": [
+        {
+         "kind": "mirror",
+         "x": 0.62,
+         "y": 0.45,
+         "w": 0.28,
+         "weight": 0.6
+        }
+       ],
+       "insert": true,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "HERO",
        "MAE"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 4
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
-      "face": "mae",
       "stage": {
        "set": "HO",
        "actors": [
@@ -4261,7 +5111,7 @@
            "neutral"
           ],
           [
-           0.8516,
+           1,
            "shock"
           ]
          ],
@@ -4294,20 +5144,46 @@
       }
      },
      {
-      "from": 0.5,
+      "panel": {
+       "n": 20,
+       "k": 1,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mae",
+         "x": 0.5,
+         "y": 0.45,
+         "w": 0.45,
+         "look": null,
+         "weight": 0.5
+        }
+       ],
+       "objs": [
+        {
+         "kind": "mirror",
+         "x": 0.5,
+         "y": 0.45,
+         "w": 0.85,
+         "weight": 0.6
+        }
+       ],
+       "insert": true,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
+      "from": 0.4039315155358275,
       "type": "GROUP",
       "subjects": [
-       "MAE",
-       "MIRROR"
+       "HERO",
+       "MAE"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 4
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
-      "face": "mae",
       "stage": {
        "set": "HO",
        "actors": [
@@ -4315,7 +5191,27 @@
          "id": "hero",
          "at": "HO:heroDoor",
          "pose": "idle",
-         "yawDeg": 90
+         "yawDeg": 90,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.0367,
+           "shock"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 1.314,
+           "pose": "doubleTake",
+           "dur": 0.9,
+           "parts": [
+            "head"
+           ]
+          }
+         ]
         },
         {
          "id": "mae",
@@ -4330,7 +5226,7 @@
        ],
        "candle": {
         "from": 5,
-        "to": 55
+        "to": 5
        }
       }
      }
@@ -4341,7 +5237,9 @@
     "miss": [],
     "t1": 51.412,
     "dur": 3.086,
-    "cuts": []
+    "cuts": [
+     2.034
+    ]
    },
    {
     "id": "S21",
@@ -4368,21 +5266,43 @@
     "notes": "lock rows 29,30 · loc: HO · sync: on PURPOSE; QUIT training · markers: taboo · MUST SEE: r29: HERO's face falls / r30: HERO turns his back on MAE's open door (taboo)",
     "views": [
      {
+      "panel": {
+       "n": 21,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 10,
+       "move": "out",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.5,
+         "y": 0.48,
+         "w": 0.52,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "fx": [
+       {
+        "type": "tone",
+        "dark": 0.6
+       }
+      ],
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "HERO-FACE"
       ],
-      "angle": {
-       "yaw": 70,
-       "el": 3
-      },
-      "framing": {
-       "fill": 0.55
-      },
-      "move": "push",
+      "angle": null,
+      "framing": null,
+      "move": "drift",
       "cam": null,
-      "face": "hero",
       "stage": {
        "set": "HO",
        "actors": [
@@ -4462,22 +5382,37 @@
     "notes": "lock rows 31 · loc: HO · sync: nobody SAYS · MUST SEE: r31: Night: MAE alone sitting on the floor facing an empty bed spot",
     "views": [
      {
+      "panel": {
+       "n": 22,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "out",
+       "targets": [
+        {
+         "id": "mae",
+         "x": 0.4,
+         "y": 0.48,
+         "w": 0.2133,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "MAE"
       ],
-      "angle": {
-       "yaw": 55,
-       "el": 4
-      },
-      "framing": {
-       "fill": 0.7,
-       "part": "all"
-      },
+      "angle": null,
+      "framing": null,
       "move": "drift",
       "cam": null,
-      "face": "mae",
       "stage": {
        "set": "HO",
        "night": true,
@@ -4558,47 +5493,37 @@
     "notes": "lock rows 32,33 · loc: TH · sync: FILLS the theater; MAE · MUST SEE: r32: Present-day Blink Day: packed theatre, warm sun / r33: ZEUS pulls the scroll, reads; crowd turns to MAE in the tiers",
     "views": [
      {
+      "panel": {
+       "n": 23,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "zeus",
+         "x": 0.5,
+         "y": 0.258,
+         "w": 0.064,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "WS"
+      },
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "CROWD"
       ],
-      "angle": {
-       "yaw": 180,
-       "el": 14
-      },
-      "framing": {
-       "fill": 0.95,
-       "part": "all"
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
-      "cam": {
-       "pos": [
-        3,
-        4.8,
-        -11.5
-       ],
-       "target": [
-        0,
-        16,
-        28
-       ],
-       "fov": 64,
-       "end": {
-        "pos": [
-         0,
-         5.6,
-         -12.5
-        ],
-        "target": [
-         0,
-         15,
-         28
-        ],
-        "fov": 58
-       }
-      },
-      "roll": 8,
+      "cam": null,
       "stage": {
        "set": "TH",
        "actors": [
@@ -4702,23 +5627,37 @@
     "notes": "lock rows 34,35 · loc: TH · sync: down to MEDUSA; the LAST step · MUST SEE: r34: MAE walks down the aisle stairs toward the stage / r35: TOP-DOWN on the round marble sundial: shadow on line 2 → creeping (clock)",
     "views": [
      {
+      "panel": {
+       "n": 24,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mae",
+         "x": 0.4,
+         "y": 0.455,
+         "w": 0.1956,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "MAE"
       ],
-      "angle": {
-       "yaw": 180,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.55,
-       "part": "all"
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "face": "mae",
-      "roll": -9,
       "stage": {
        "set": "TH",
        "dial": {
@@ -4765,6 +5704,29 @@
       }
      },
      {
+      "panel": {
+       "n": 24,
+       "k": 1,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mae",
+         "x": 0.4,
+         "y": 0.455,
+         "w": 0.1956,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": true,
+       "keep": true,
+       "off": null,
+       "size": "MS"
+      },
+      "keep": true,
       "from": 0.5,
       "type": "TOPDOWN",
       "subjects": [
@@ -4824,22 +5786,48 @@
     "notes": "lock rows 36 · loc: TH · sync: WATER · MUST SEE: r36: MAE's eyes watering vs MEDUSA's huge eyes (shot/reverse)",
     "views": [
      {
+      "panel": {
+       "n": 25,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mae",
+         "x": 0.5,
+         "y": 0.45,
+         "w": 1.1,
+         "eyes": true,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "ECU"
+      },
+      "fx": [
+       {
+        "type": "tone",
+        "dark": 0.52
+       },
+       {
+        "type": "eyestrip",
+        "y0": 0.27,
+        "y1": 0.55
+       }
+      ],
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "MAE-FACE"
       ],
-      "angle": {
-       "yaw": 190,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.55
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "face": "mae",
-      "roll": 8,
       "stage": {
        "set": "TH",
        "actors": [
@@ -4885,23 +5873,48 @@
       }
      },
      {
+      "panel": {
+       "n": 25,
+       "k": 1,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "medusa",
+         "x": 0.5,
+         "y": 0.45,
+         "w": 1.1,
+         "eyes": true,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "ECU"
+      },
+      "fx": [
+       {
+        "type": "tone",
+        "dark": 0.52
+       },
+       {
+        "type": "eyestrip",
+        "y0": 0.27,
+        "y1": 0.55
+       }
+      ],
       "from": 0.55,
       "type": "CLOSE",
       "subjects": [
        "MEDUSA-FACE"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": -2
-      },
-      "framing": {
-       "fill": 0.55,
-       "part": "all"
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "face": "medusa",
-      "roll": 8,
       "stage": {
        "set": "TH",
        "actors": [
@@ -4966,22 +5979,46 @@
     "notes": "lock rows 37,38 · loc: TH · sync: YELL; Nobody TURNS · MUST SEE: r37: HERO on his feet in the tiers, shouting / r38: Wide: the crowd all faces forward, nobody turns to him",
     "views": [
      {
+      "panel": {
+       "n": 26,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.5,
+         "y": 0.45,
+         "w": 0.5,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "fx": [
+       {
+        "type": "focus",
+        "inner": 0.34,
+        "alpha": 0.55,
+        "n": 64,
+        "color": "40,34,28"
+       }
+      ],
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "HERO-FACE"
       ],
-      "angle": {
-       "yaw": 150,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.55
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "face": "hero",
-      "roll": -10,
       "stage": {
        "set": "TH",
        "actors": [
@@ -4996,7 +6033,7 @@
            "shock"
           ],
           [
-           0.0668,
+           1,
            "yell"
           ]
          ],
@@ -5013,22 +6050,37 @@
       }
      },
      {
-      "from": 0.55,
+      "panel": {
+       "n": 26,
+       "k": 1,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.5,
+         "y": 0.46,
+         "w": 0.2133,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "from": 0.015471167369901544,
       "type": "GROUP",
       "subjects": [
        "CROWD-FRONT"
       ],
-      "angle": {
-       "yaw": 180,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.95,
-       "part": "all"
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "roll": -10,
       "stage": {
        "set": "TH",
        "actors": [
@@ -5055,7 +6107,9 @@
     "miss": [],
     "t1": 66.353,
     "dur": 1.986,
-    "cuts": []
+    "cuts": [
+     1.008
+    ]
    },
    {
     "id": "S27",
@@ -5085,23 +6139,48 @@
     "notes": "lock rows 39,40 · loc: TH · sync: MOM'S sleeve; THROUGH me · MUST SEE: r39: HERO grabs MOM's sleeve (hand on cloth, she doesn't move) / r40: MOM's eyes on the stage, looking straight past him",
     "views": [
      {
+      "panel": {
+       "n": 27,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mom",
+         "x": 0.55,
+         "y": 0.3,
+         "w": 0.4,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [
+        {
+         "kind": "hand:hero",
+         "x": 0.4,
+         "y": 0.7,
+         "w": 0.16,
+         "weight": 0.6
+        }
+       ],
+       "insert": false,
+       "keep": false,
+       "off": {
+        "mom": 30
+       },
+       "size": "CU"
+      },
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "HERO",
        "MOM-FACE"
       ],
-      "angle": {
-       "yaw": 165,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.8
-      },
-      "move": "drift",
+      "angle": null,
+      "framing": null,
+      "move": "push",
       "cam": null,
-      "face": "mom",
-      "roll": 9,
       "stage": {
        "set": "TH",
        "actors": [
@@ -5125,7 +6204,86 @@
            "neutral"
           ],
           [
-           0.1345,
+           1,
+           "shock"
+          ]
+         ]
+        },
+        {
+         "id": "mom",
+         "at": "SEAT:5:22",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 180
+        }
+       ],
+       "crowd": {}
+      }
+     },
+     {
+      "panel": {
+       "n": 27,
+       "k": 1,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mom",
+         "x": 0.5,
+         "y": 0.4,
+         "w": 0.65,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": {
+        "mom": 30
+       },
+       "size": "CU"
+      },
+      "from": 0.11540008041817451,
+      "type": "GROUP",
+      "subjects": [
+       "HERO",
+       "MOM-FACE"
+      ],
+      "angle": null,
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "AISLE:3:12",
+         "look": "mom",
+         "poses": [
+          [
+           0,
+           "idle"
+          ],
+          [
+           0.2,
+           "point"
+          ]
+         ],
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.0215,
            "shock"
           ]
          ]
@@ -5184,22 +6342,37 @@
     "notes": "lock rows 41,42 · loc: TH · sync: looks UP; ONLY at me · MUST SEE: r41: MAE on stage looks up at the tiers / r42: Over-MAE shot: HERO alone readable among the crowd",
     "views": [
      {
+      "panel": {
+       "n": 28,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mae",
+         "x": 0.5,
+         "y": 0.5,
+         "w": 0.5,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "MAE-FACE"
       ],
-      "angle": {
-       "yaw": 10,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.55
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "face": "mae",
-      "roll": -8,
       "stage": {
        "set": "TH",
        "actors": [
@@ -5218,7 +6391,7 @@
            "sad_soft"
           ],
           [
-           0.4992,
+           1,
            "warm"
           ]
          ],
@@ -5236,20 +6409,45 @@
       }
      },
      {
-      "from": 0.5,
+      "panel": {
+       "n": 28,
+       "k": 1,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.6,
+         "y": 0.42,
+         "w": 0.13,
+         "look": null,
+         "weight": 1
+        },
+        {
+         "id": "mae",
+         "x": 0.2,
+         "y": 1,
+         "w": 0.5,
+         "look": null,
+         "weight": 0.35
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "from": 0.23636363636363636,
       "type": "GROUP",
       "subjects": [
        "HERO"
       ],
-      "angle": {
-       "yaw": 160,
-       "el": 1
-      },
+      "angle": null,
       "framing": null,
       "move": "push",
       "cam": null,
-      "face": "hero",
-      "roll": -8,
       "stage": {
        "set": "TH",
        "actors": [
@@ -5319,6 +6517,42 @@
     "notes": "lock rows 43,44 · loc: TH · sync: THIS stage; red BEANIE · markers: twist · silence 0.7 s before · MUST SEE: r43: SILENCE 0.7 s before. Flashback (frame 0 replayed WIDER, desaturated): same staging, years ago / r44: HERO-KID's beanie, close",
     "views": [
      {
+      "panel": {
+       "n": 29,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "medusa",
+         "x": 0.7,
+         "y": 0.2,
+         "w": 0.36,
+         "weight": 1
+        },
+        {
+         "id": "heroKid",
+         "x": 0.22,
+         "y": 0.781,
+         "w": 0.0747,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": {
+        "heroKid": 32
+       },
+       "size": "WS"
+      },
+      "fx": [
+       {
+        "type": "desat"
+       }
+      ],
       "from": 0,
       "type": "DRONE_WIDE",
       "subjects": [
@@ -5327,33 +6561,77 @@
       "angle": null,
       "framing": null,
       "move": "push",
-      "cam": {
-       "pos": [
-        17,
-        10,
-        -1.5
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": [
+          -4,
+          3,
+          -17.5
+         ],
+         "mult": 1.6,
+         "yawDeg": 90,
+         "sway": 0.5
+        },
+        {
+         "id": "heroKid",
+         "at": [
+          4,
+          3,
+          -15.2
+         ],
+         "yawDeg": -90,
+         "faces": [
+          [
+           0,
+           "determined"
+          ]
+         ]
+        }
        ],
-       "target": [
-        -0.5,
-        9,
-        -15.5
+       "crowd": {}
+      }
+     },
+     {
+      "panel": {
+       "n": 29,
+       "k": 1,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "heroKid",
+         "x": 0.5,
+         "y": 0.5,
+         "w": 0.55,
+         "look": null,
+         "weight": 1
+        }
        ],
-       "fov": 62,
-       "end": {
-        "pos": [
-         13,
-         9,
-         -4.5
-        ],
-        "target": [
-         -0.5,
-         8.5,
-         -15.5
-        ],
-        "fov": 56
-       }
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "WS"
       },
-      "face": "heroKid",
+      "fx": [
+       {
+        "type": "desat"
+       }
+      ],
+      "from": 0.7950589556428972,
+      "type": "DRONE_WIDE",
+      "subjects": [
+       "HERO-KID"
+      ],
+      "angle": null,
+      "framing": null,
+      "move": "push",
+      "cam": null,
       "stage": {
        "set": "TH",
        "actors": [
@@ -5427,21 +6705,42 @@
     "notes": "lock rows 45,46 · loc: TH · sync: BLINKED; FORGOT him · MUST SEE: r45: HERO-KID blinks (frame 2 shown again, now explained) / r46: The crowd's eyes slide off the kid; he stands alone on the stage",
     "views": [
      {
+      "panel": {
+       "n": 30,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "out",
+       "targets": [
+        {
+         "id": "heroKid",
+         "x": 0.5,
+         "y": 0.5,
+         "w": 0.5,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "fx": [
+       {
+        "type": "desat"
+       }
+      ],
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "HERO-KID"
       ],
-      "angle": {
-       "yaw": -62,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.55
-      },
-      "move": "push",
+      "angle": null,
+      "framing": null,
+      "move": "drift",
       "cam": null,
-      "face": "heroKid",
       "stage": {
        "set": "TH",
        "actors": [
@@ -5471,7 +6770,7 @@
            "determined"
           ],
           [
-           0.1958,
+           0.1562,
            "sad_soft"
           ]
          ]
@@ -5481,20 +6780,41 @@
       }
      },
      {
-      "from": 0.5,
+      "panel": {
+       "n": 30,
+       "k": 1,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "out",
+       "targets": [
+        {
+         "id": "heroKid",
+         "x": 0.5,
+         "y": 0.68,
+         "w": 0.1067,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "fx": [
+       {
+        "type": "desat"
+       }
+      ],
+      "from": 0.6267109083367904,
       "type": "GROUP",
       "subjects": [
        "CROWD-FRONT"
       ],
-      "angle": {
-       "yaw": 180,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.95,
-       "part": "all"
-      },
-      "move": "push",
+      "angle": null,
+      "framing": null,
+      "move": "drift",
       "cam": null,
       "stage": {
        "set": "TH",
@@ -5561,20 +6881,45 @@
     "notes": "lock rows 47,48 · loc: TH · sync: HANDS over her eyes; you WON · markers: clue C1 paid wide · MUST SEE: r47: MAE-KID in the crowd with her hands over her eyes (clue 1 paid wide) / r48: MAE-KID hugs HERO-KID at the stage edge, smiling through tears",
     "views": [
      {
+      "panel": {
+       "n": 31,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "maeKid",
+         "x": 0.5,
+         "y": 0.545,
+         "w": 0.16,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
+      "fx": [
+       {
+        "type": "desat",
+        "keep": "maeKid"
+       }
+      ],
+      "maskActor": "maeKid",
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "MAE-KID",
        "HERO-KID"
       ],
-      "angle": {
-       "yaw": 160,
-       "el": 1
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
-      "face": "maeKid",
       "stage": {
        "set": "TH",
        "actors": [
@@ -5588,7 +6933,7 @@
            "idle"
           ],
           [
-           0.4129,
+           0.3452,
            "facepalm"
           ]
          ],
@@ -5598,7 +6943,7 @@
            "neutral"
           ],
           [
-           0.4129,
+           0.3452,
            "sleepy"
           ]
          ]
@@ -5617,18 +6962,52 @@
       }
      },
      {
-      "from": 0.55,
+      "panel": {
+       "n": 31,
+       "k": 1,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "maeKid",
+         "x": 0.38,
+         "y": 0.59,
+         "w": 0.1422,
+         "weight": 1,
+         "body": true
+        },
+        {
+         "id": "heroKid",
+         "x": 0.62,
+         "y": 0.59,
+         "w": 0.1422,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
+      "fx": [
+       {
+        "type": "desat",
+        "keep": "maeKid"
+       }
+      ],
+      "maskActor": "maeKid",
+      "from": 0.6578500363989334,
       "type": "GROUP",
       "subjects": [
        "MAE-KID",
        "HERO-KID"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 1
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
       "stage": {
        "set": "TH",
@@ -5725,21 +7104,78 @@
     "notes": "lock rows 49 · loc: HO · sync: LOOK at me · MUST SEE: r49: Back to the bedroom stare-off montage (call 1 shot reused) — now we see MAE is the only one who looks at him",
     "views": [
      {
+      "panel": {
+       "n": 32,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mae",
+         "x": 0.5,
+         "y": 0.5,
+         "w": 0.5,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "fx": [
+       {
+        "type": "glow",
+        "amount": 0.35
+       },
+       {
+        "type": "sparkle",
+        "pts": [
+         [
+          0.22,
+          0.2,
+          0.05,
+          0.1
+         ],
+         [
+          0.8,
+          0.27,
+          0.04,
+          0.5
+         ],
+         [
+          0.14,
+          0.62,
+          0.035,
+          0.8
+         ],
+         [
+          0.86,
+          0.7,
+          0.05,
+          0.3
+         ],
+         [
+          0.5,
+          0.08,
+          0.035,
+          0.65
+         ]
+        ]
+       }
+      ],
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "MAE-FACE"
       ],
-      "angle": {
-       "yaw": 70,
-       "el": 3
-      },
-      "framing": {
-       "fill": 0.55
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "face": "mae",
       "stage": {
        "set": "HO",
        "night": true,
@@ -5824,21 +7260,37 @@
     "notes": "lock rows 50,51 · loc: TH · sync: on PURPOSE; won't be ALONE · MUST SEE: r50: Present: MAE on stage closes her eyes deliberately / r51: MAE smiling sadly up at HERO",
     "views": [
      {
+      "panel": {
+       "n": 33,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "out",
+       "targets": [
+        {
+         "id": "mae",
+         "x": 0.5,
+         "y": 0.5,
+         "w": 0.5,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "MAE-FACE"
       ],
-      "angle": {
-       "yaw": 200,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.55
-      },
-      "move": "push",
+      "angle": null,
+      "framing": null,
+      "move": "drift",
       "cam": null,
-      "face": "mae",
       "stage": {
        "set": "TH",
        "actors": [
@@ -5926,22 +7378,48 @@
     "notes": "lock rows 52,53 · loc: TH · sync: LOOKING at me; SEE me · MUST SEE: r52: MEDUSA's eyes have turned from MAE to the tiers — to HERO / r53: Eyeline match: HERO realizing",
     "views": [
      {
+      "panel": {
+       "n": 34,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "medusa",
+         "x": 0.5,
+         "y": 0.45,
+         "w": 1.1,
+         "eyes": true,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "ECU"
+      },
+      "fx": [
+       {
+        "type": "tone",
+        "dark": 0.42
+       },
+       {
+        "type": "eyestrip",
+        "y0": 0.27,
+        "y1": 0.55
+       }
+      ],
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "MEDUSA-FACE"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": -2
-      },
-      "framing": {
-       "fill": 0.55,
-       "part": "all"
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "face": "medusa",
       "stage": {
        "set": "TH",
        "actors": [
@@ -5977,21 +7455,37 @@
       }
      },
      {
-      "from": 0.6,
+      "panel": {
+       "n": 34,
+       "k": 1,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.5,
+         "y": 0.45,
+         "w": 0.5,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "ECU"
+      },
+      "from": 0.24369747899159663,
       "type": "CLOSE",
       "subjects": [
        "HERO-FACE"
       ],
-      "angle": {
-       "yaw": 160,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.55
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "face": "hero",
       "stage": {
        "set": "TH",
        "actors": [
@@ -6006,7 +7500,7 @@
            "neutral"
           ],
           [
-           0.25,
+           0.6033,
            "shock"
           ]
          ],
@@ -6030,7 +7524,7 @@
     "t1": 89.141,
     "dur": 2.47,
     "cuts": [
-     0.609
+     1.689
     ]
    },
    {
@@ -6061,100 +7555,98 @@
     "notes": "lock rows 54,55,56 · loc: TH · sync: STONE kids; CARVED; REMEMBERS us · markers: clue C3 paid · MUST SEE: r54: Statue row again / r55: Beanie statue (slot 6) close: it's HIM (clue paid) / r56: MEDUSA in front of her statues, quiet",
     "views": [
      {
+      "panel": {
+       "n": 35,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "statue:5",
+         "x": 0.3,
+         "y": 0.41,
+         "w": 0.2133,
+         "weight": 1
+        },
+        {
+         "id": "medusa",
+         "x": 0.74,
+         "y": 0.3,
+         "w": 0.3,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
       "from": 0,
-      "type": "DETAIL",
-      "subjects": [
-       "STATUES"
-      ],
-      "angle": null,
-      "framing": null,
-      "move": "drift",
-      "cam": {
-       "pos": [
-        -24,
-        6.5,
-        -9
-       ],
-       "target": [
-        -25,
-        5,
-        -22.5
-       ],
-       "fov": 50,
-       "end": {
-        "pos": [
-         -24.5,
-         6,
-         -12
-        ],
-        "target": [
-         -25,
-         5,
-         -22.5
-        ],
-        "fov": 44
-       }
-      },
-      "stage": {
-       "set": "TH",
-       "actors": []
-      }
-     },
-     {
-      "from": 0.45,
-      "type": "DETAIL",
-      "subjects": [
-       "BEANIE"
-      ],
-      "angle": null,
-      "framing": null,
-      "move": "drift",
-      "cam": {
-       "pos": [
-        17.4,
-        6.2,
-        -12
-       ],
-       "target": [
-        17.4,
-        5.4,
-        -22.5
-       ],
-       "fov": 34,
-       "end": {
-        "pos": [
-         17.4,
-         6,
-         -14
-        ],
-        "target": [
-         17.4,
-         5.4,
-         -22.5
-        ],
-        "fov": 28
-       }
-      },
-      "stage": {
-       "set": "TH",
-       "actors": []
-      }
-     },
-     {
-      "from": 0.75,
       "type": "GROUP",
       "subjects": [
        "MEDUSA",
        "STATUES-R"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 1
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
-      "face": "medusa",
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": [
+          12,
+          3,
+          -18.5
+         ],
+         "mult": 1.6,
+         "yawDeg": 20,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "panel": {
+       "n": 35,
+       "k": 1,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "statue:5",
+         "x": 0.5,
+         "y": 0.55,
+         "w": 0.1778,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
+      "from": 0.31822438658924707,
+      "type": "GROUP",
+      "subjects": [
+       "MEDUSA",
+       "STATUES-R"
+      ],
+      "angle": null,
+      "framing": null,
+      "move": "push",
+      "cam": null,
       "stage": {
        "set": "TH",
        "actors": [
@@ -6186,7 +7678,7 @@
     "dur": 5.275,
     "cuts": [
      0.659,
-     1.699
+     3.477
     ]
    },
    {
@@ -6217,20 +7709,45 @@
     "notes": "lock rows 57,58 · loc: TH · sync: never SPYING; COMPANY · MUST SEE: r57: PET slithers up to HERO's feet in the tiers / r58: HERO picks up PET; PET blinks at him",
     "views": [
      {
+      "panel": {
+       "n": 36,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.5,
+         "y": 0.3,
+         "w": 0.35,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [
+        {
+         "kind": "pet",
+         "x": 0.5,
+         "y": 0.7,
+         "w": 0.4,
+         "weight": 0.6
+        }
+       ],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
       "from": 0,
       "type": "DETAIL",
       "subjects": [
        "PET",
        "HERO-FEET"
       ],
-      "angle": {
-       "yaw": 150,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.8
-      },
-      "move": "drift",
+      "angle": null,
+      "framing": null,
+      "move": "push",
       "cam": null,
       "stage": {
        "set": "TH",
@@ -6340,19 +7857,46 @@
     "notes": "lock rows 59,60 · loc: TH · sync: onto the STAGE; TWICE · MUST SEE: r59: HERO walks down the aisle (nobody makes room; he steps over feet) / r60: HERO steps between MAE and MEDUSA",
     "views": [
      {
+      "panel": {
+       "n": 37,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.5,
+         "y": 0.32,
+         "w": 0.2489,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
+      "fx": [
+       {
+        "type": "speed",
+        "angle": 0,
+        "n": 34,
+        "gap": 0.26,
+        "cy": 0.45
+       }
+      ],
       "from": 0,
       "type": "DRONE_WIDE",
       "subjects": [
        "HERO"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 3
-      },
+      "angle": null,
       "framing": null,
       "move": "push",
       "cam": null,
-      "roll": 10,
       "stage": {
        "set": "TH",
        "actors": [
@@ -6386,24 +7930,39 @@
       }
      },
      {
-      "from": 0.5,
+      "panel": {
+       "n": 37,
+       "k": 1,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.5,
+         "y": 0.46,
+         "w": 0.2133,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
+      "from": 0.2255476704720765,
       "type": "GROUP",
       "subjects": [
        "HERO",
        "MAE",
        "MEDUSA"
       ],
-      "angle": {
-       "yaw": 80,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.85,
-       "part": "all"
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "roll": 10,
       "stage": {
        "set": "TH",
        "actors": [
@@ -6455,7 +8014,7 @@
            "sad_soft"
           ],
           [
-           0.5721,
+           0.7237,
            "shock"
           ]
          ]
@@ -6474,7 +8033,6 @@
     "t1": 100.598,
     "dur": 3.169,
     "cuts": [
-     0.731,
      2.451
     ]
    },
@@ -6503,6 +8061,35 @@
     "notes": "lock rows 61,62 · loc: TH · sync: LOOK at Medusa; not SCARED · MUST SEE: r61: Over-shoulder: tiny HERO vs giant MEDUSA (scale) / r62: HERO's calm, soft face",
     "views": [
      {
+      "panel": {
+       "n": 38,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "medusa",
+         "x": 0.6,
+         "y": 0.22,
+         "w": 0.4,
+         "weight": 1
+        },
+        {
+         "id": "hero",
+         "x": 0.06,
+         "y": 1.02,
+         "w": 0.5,
+         "look": null,
+         "weight": 0.35
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
       "from": 0,
       "type": "GROUP",
       "subjects": [
@@ -6511,35 +8098,8 @@
       ],
       "angle": null,
       "framing": null,
-      "move": "drift",
-      "cam": {
-       "pos": [
-        -2.2,
-        6.4,
-        -7.4
-       ],
-       "target": [
-        0.6,
-        15,
-        -17
-       ],
-       "fov": 58,
-       "end": {
-        "pos": [
-         -1.2,
-         6.2,
-         -8.4
-        ],
-        "target": [
-         0.2,
-         13.5,
-         -17
-        ],
-        "fov": 52
-       }
-      },
-      "face": "hero",
-      "roll": -8,
+      "move": "push",
+      "cam": null,
       "stage": {
        "set": "TH",
        "actors": [
@@ -6580,22 +8140,37 @@
       }
      },
      {
-      "from": 0.52,
+      "panel": {
+       "n": 38,
+       "k": 1,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.5,
+         "y": 0.48,
+         "w": 0.5,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
+      "from": 0.5632530120481959,
       "type": "CLOSE",
       "subjects": [
        "HERO-FACE"
       ],
-      "angle": {
-       "yaw": 15,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.55
-      },
-      "move": "drift",
+      "angle": null,
+      "framing": null,
+      "move": "push",
       "cam": null,
-      "face": "hero",
-      "roll": -10,
       "stage": {
        "set": "TH",
        "actors": [
@@ -6667,31 +8242,43 @@
     "notes": "lock rows 63 · loc: TH · sync: CENTURIES · MUST SEE: r63: MEDUSA's eyes soften (face swap: calm → moved)",
     "views": [
      {
+      "panel": {
+       "n": 39,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "medusa",
+         "x": 0.5,
+         "y": 0.5,
+         "w": 0.55,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "fx": [
+       {
+        "type": "glow",
+        "amount": 0.3
+       }
+      ],
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "MEDUSA-FACE"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": -2
-      },
-      "framing": {
-       "fill": 0.8,
-       "part": "all"
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "fg": true,
-      "ots": {
-       "from": "hero",
-       "to": "medusa",
-       "back": 3.4,
-       "side": 0.9,
-       "up": 1.2,
-       "fov": 56,
-       "dy": 1
-      },
       "stage": {
        "set": "TH",
        "actors": [
@@ -6721,22 +8308,6 @@
            "pose": "nod",
            "dur": 0.5
           }
-         ]
-        },
-        {
-         "id": "hero",
-         "at": [
-          0,
-          3,
-          -11.5
-         ],
-         "yawDeg": 0,
-         "pose": "idle",
-         "faces": [
-          [
-           0,
-           "neutral"
-          ]
          ]
         }
        ],
@@ -6781,31 +8352,44 @@
     "notes": "lock rows 64,65 · loc: TH · sync: looks AWAY; That COUNTS · markers: twist image (biggest change) · MUST SEE: r64: MEDUSA turns her head away (the twist image; brightest change) / r65: The sundial shadow stops before the last line",
     "views": [
      {
+      "panel": {
+       "n": 40,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "medusa",
+         "x": 0.62,
+         "y": 0.5,
+         "w": 0.48,
+         "look": "R",
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "fx": [
+       {
+        "type": "impact",
+        "t0": 0.731,
+        "t1": 1.001
+       }
+      ],
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "MEDUSA-FACE"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": -2
-      },
-      "framing": {
-       "fill": 0.8,
-       "part": "all"
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
-      "fg": true,
-      "ots": {
-       "from": "hero",
-       "to": "medusa",
-       "back": 3.4,
-       "side": 0.9,
-       "up": 1.2,
-       "fov": 56,
-       "dy": 1
-      },
       "stage": {
        "set": "TH",
        "actors": [
@@ -6829,22 +8413,35 @@
            "dur": 3
           }
          ]
-        },
-        {
-         "id": "hero",
-         "at": [
-          0,
-          3,
-          -11.5
-         ],
-         "yawDeg": 0,
-         "pose": "idle"
         }
        ],
        "crowd": {}
       }
      },
      {
+      "panel": {
+       "n": 40,
+       "k": 1,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "medusa",
+         "x": 0.62,
+         "y": 0.5,
+         "w": 0.48,
+         "look": "R",
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": true,
+       "keep": true,
+       "off": null,
+       "size": "CU"
+      },
+      "keep": true,
       "from": 0.72,
       "type": "TOPDOWN",
       "subjects": [
@@ -6905,58 +8502,122 @@
     "notes": "lock rows 66 · loc: TH · sync: REMEMBERS · MUST SEE: r66: The statues' plinths are empty one by one; blinked-out kids appear in the tiers among families, hugs",
     "views": [
      {
+      "panel": {
+       "n": 41,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "folk0",
+         "x": 0.3,
+         "y": 0.42,
+         "w": 0.2489,
+         "weight": 0.25,
+         "body": true
+        },
+        {
+         "id": "heroKid",
+         "x": 0.7,
+         "y": 0.595,
+         "w": 0.16,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
+      "fx": [
+       {
+        "type": "glow",
+        "amount": 0.35
+       },
+       {
+        "type": "sparkle",
+        "pts": [
+         [
+          0.22,
+          0.2,
+          0.05,
+          0.1
+         ],
+         [
+          0.8,
+          0.27,
+          0.04,
+          0.5
+         ],
+         [
+          0.14,
+          0.62,
+          0.035,
+          0.8
+         ],
+         [
+          0.86,
+          0.7,
+          0.05,
+          0.3
+         ],
+         [
+          0.5,
+          0.08,
+          0.035,
+          0.65
+         ]
+        ]
+       }
+      ],
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "STATUES-R"
       ],
-      "angle": {
-       "yaw": 15,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.95,
-       "part": "all"
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
       "cam": null,
       "stage": {
        "set": "TH",
-       "actors": [],
-       "statuesGone": {
-        "t0": 0.88,
-        "t1": 2.68
-       },
-       "crowd": {
-        "kids": {
-         "t": 1.28,
-         "dt": 1.3
+       "actors": [
+        {
+         "id": "folk0",
+         "at": [
+          -2.6,
+          3,
+          -13.5
+         ],
+         "yawDeg": 180,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "smile"
+          ]
+         ]
         },
-        "cheer": {
-         "t": 1.98
+        {
+         "id": "heroKid",
+         "at": [
+          2.2,
+          3,
+          -13.5
+         ],
+         "yawDeg": 180,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "smile"
+          ]
+         ]
         }
-       }
-      }
-     },
-     {
-      "from": 0.42,
-      "type": "GROUP",
-      "subjects": [
-       "CROWD-FRONT"
-      ],
-      "angle": {
-       "yaw": 180,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.95,
-       "part": "all"
-      },
-      "move": "push",
-      "cam": null,
-      "stage": {
-       "set": "TH",
-       "actors": [],
+       ],
        "statuesGone": {
         "t0": 0.88,
         "t1": 2.68
@@ -6981,7 +8642,9 @@
     ],
     "t1": 108.817,
     "dur": 2.217,
-    "cuts": []
+    "cuts": [
+     1.24
+    ]
    },
    {
     "id": "S42",
@@ -7011,21 +8674,37 @@
     "notes": "lock rows 67,68 · loc: TH · sync: TURNS around; SEES me · markers: PAYOFF SHOT (brightest, held) · MUST SEE: r67: MOM turns in her seat / r68: MOM looks right at HERO, hand to mouth (PAYOFF: brightest, held)",
     "views": [
      {
+      "panel": {
+       "n": 42,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mom",
+         "x": 0.5,
+         "y": 0.505,
+         "w": 0.1956,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "MOM-FACE"
       ],
-      "angle": {
-       "yaw": 20,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.55
-      },
-      "move": "drift",
+      "angle": null,
+      "framing": null,
+      "move": "push",
       "cam": null,
-      "face": "mom",
       "stage": {
        "set": "TH",
        "actors": [
@@ -7051,11 +8730,142 @@
            "neutral"
           ],
           [
-           0.1374,
+           1,
            "awe"
           ],
           [
-           0.8028,
+           1,
+           "relief"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 1.303,
+           "pose": "gaspHands",
+           "dur": 99,
+           "lead": 0.3
+          }
+         ]
+        },
+        {
+         "id": "hero",
+         "at": "AISLE:3:17",
+         "yawDeg": 180,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "warm"
+          ]
+         ]
+        }
+       ],
+       "crowd": {}
+      }
+     },
+     {
+      "panel": {
+       "n": 42,
+       "k": 1,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "mom",
+         "x": 0.5,
+         "y": 0.48,
+         "w": 0.55,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "fx": [
+       {
+        "type": "sparkle",
+        "pts": [
+         [
+          0.22,
+          0.2,
+          0.05,
+          0.1
+         ],
+         [
+          0.8,
+          0.27,
+          0.04,
+          0.5
+         ],
+         [
+          0.14,
+          0.62,
+          0.035,
+          0.8
+         ],
+         [
+          0.86,
+          0.7,
+          0.05,
+          0.3
+         ],
+         [
+          0.5,
+          0.08,
+          0.035,
+          0.65
+         ]
+        ]
+       },
+       {
+        "type": "glow",
+        "amount": 0.45
+       }
+      ],
+      "from": 0.09045971329708354,
+      "type": "CLOSE",
+      "subjects": [
+       "MOM-FACE"
+      ],
+      "angle": null,
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "mom",
+         "at": "SEAT:5:22",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 180,
+         "turn": [
+          0.15,
+          "hero",
+          0.3
+         ],
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.0516,
+           "awe"
+          ],
+          [
+           0.7832,
            "relief"
           ]
          ],
@@ -7118,19 +8928,37 @@
     "notes": "lock rows 69,70 · loc: TH · sync: NOBODY loses; he's RIGHT · MUST SEE: r69: ZEUS, arms wide, triumphant / r70: MEDUSA, tiny smile, PET back in her hair (last laugh)",
     "views": [
      {
+      "panel": {
+       "n": 43,
+       "k": 0,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "zeus",
+         "x": 0.5,
+         "y": 0.2,
+         "w": 0.3556,
+         "weight": 1,
+         "body": true
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "ZEUS"
       ],
-      "angle": {
-       "yaw": 20,
-       "el": 1
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
-      "face": "zeus",
       "stage": {
        "set": "TH",
        "actors": [
@@ -7143,7 +8971,7 @@
            "idle"
           ],
           [
-           0.3471,
+           0.8085,
            "heroPose"
           ]
          ],
@@ -7181,20 +9009,38 @@
       }
      },
      {
-      "from": 0.5,
+      "panel": {
+       "n": 43,
+       "k": 1,
+       "cam": "low",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "medusa",
+         "x": 0.5,
+         "y": 0.5,
+         "w": 0.5,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "MS"
+      },
+      "from": 0.21463414634146344,
       "type": "GROUP",
       "subjects": [
        "MEDUSA",
        "PET"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 1
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
-      "face": "medusa",
       "stage": {
        "set": "TH",
        "actors": [
@@ -7209,7 +9055,7 @@
            "smile"
           ],
           [
-           0,
+           0.009,
            "grin"
           ]
          ]
@@ -7234,11 +9080,11 @@
           "open"
          ],
          [
-          0,
+          0.009,
           "closed"
          ],
          [
-          0,
+          0.0551,
           "open"
          ]
         ]
@@ -7258,7 +9104,7 @@
     "t1": 114.589,
     "dur": 4.149,
     "cuts": [
-     0.88
+     2.52
     ]
    },
    {
@@ -7286,18 +9132,45 @@
     "notes": "lock rows 71,72 · loc: HO · sync: stares at ME; blink FIRST · MUST SEE: r71: HO bedroom night: stare-off two-shot, MOM's warm light in the doorway / r72: HERO blinks on purpose",
     "views": [
      {
+      "panel": {
+       "n": 44,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.24,
+         "y": 0.5,
+         "w": 0.38,
+         "look": "R",
+         "weight": 1
+        },
+        {
+         "id": "mae",
+         "x": 0.76,
+         "y": 0.5,
+         "w": 0.38,
+         "look": "L",
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
       "from": 0,
       "type": "GROUP",
       "subjects": [
        "MAE",
        "HERO"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 4
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
       "stage": {
        "set": "HO",
@@ -7362,27 +9235,38 @@
       }
      },
      {
-      "from": 0.5,
+      "panel": {
+       "n": 44,
+       "k": 1,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.5,
+         "y": 0.5,
+         "w": 0.8,
+         "eyes": true,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "from": 0.2624356775300171,
       "type": "GROUP",
       "subjects": [
-       "MAE-FACE"
+       "MAE",
+       "HERO"
       ],
-      "angle": {
-       "yaw": 0,
-       "el": 6
-      },
+      "angle": null,
       "framing": null,
-      "move": "drift",
+      "move": "push",
       "cam": null,
-      "fg": true,
-      "ots": {
-       "from": "hero",
-       "to": "mae",
-       "back": 3.4,
-       "side": 1.9,
-       "up": 0.9,
-       "fov": 34
-      },
       "stage": {
        "set": "HO",
        "night": true,
@@ -7455,7 +9339,7 @@
     "t1": 118.702,
     "dur": 4.113,
     "cuts": [
-     1.371
+     2.596
     ]
    },
    {
@@ -7483,21 +9367,86 @@
     "notes": "lock rows 73 · loc: HO · sync: you win AGAIN · markers: loopClose · final two-shot · MUST SEE: r73: FINAL: two-shot MAE + HERO, MAE's surprised laugh (close two-shot, never a pull-back); video ends 0.85 s after \"again\"",
     "views": [
      {
+      "panel": {
+       "n": 45,
+       "k": 0,
+       "cam": "eye",
+       "dutch": 0,
+       "move": "in",
+       "targets": [
+        {
+         "id": "hero",
+         "x": 0.3,
+         "y": 0.52,
+         "w": 0.36,
+         "look": null,
+         "weight": 1
+        },
+        {
+         "id": "mae",
+         "x": 0.7,
+         "y": 0.5,
+         "w": 0.38,
+         "look": null,
+         "weight": 1
+        }
+       ],
+       "objs": [],
+       "insert": false,
+       "keep": false,
+       "off": null,
+       "size": "CU"
+      },
+      "fx": [
+       {
+        "type": "glow",
+        "amount": 0.3
+       },
+       {
+        "type": "sparkle",
+        "pts": [
+         [
+          0.12,
+          0.2,
+          0.04,
+          0.2
+         ],
+         [
+          0.9,
+          0.3,
+          0.05,
+          0.6
+         ],
+         [
+          0.5,
+          0.1,
+          0.03,
+          0.8
+         ],
+         [
+          0.1,
+          0.8,
+          0.04,
+          0.4
+         ],
+         [
+          0.88,
+          0.85,
+          0.035,
+          0.1
+         ]
+        ]
+       }
+      ],
       "from": 0,
       "type": "CLOSE",
       "subjects": [
        "MAE-FACE"
       ],
-      "angle": {
-       "yaw": 62,
-       "el": 3
-      },
-      "framing": {
-       "fill": 0.55
-      },
-      "move": "drift",
+      "angle": null,
+      "framing": null,
+      "move": "push",
       "cam": null,
-      "face": "mae",
       "stage": {
        "set": "HO",
        "night": true,
@@ -7519,7 +9468,7 @@
            "neutral"
           ],
           [
-           0.0339,
+           0.0169,
            "laugh"
           ]
          ],
@@ -7542,70 +9491,6 @@
           ]
          ],
          "yawDeg": 270
-        }
-       ]
-      }
-     },
-     {
-      "from": 0.5,
-      "type": "CLOSE",
-      "subjects": [
-       "HERO-FACE"
-      ],
-      "angle": {
-       "yaw": 250,
-       "el": 3
-      },
-      "framing": {
-       "fill": 0.55
-      },
-      "move": "drift",
-      "cam": null,
-      "face": "hero",
-      "stage": {
-       "set": "HO",
-       "night": true,
-       "actors": [
-        {
-         "id": "mae",
-         "at": "HO:maeFloor",
-         "poses": [
-          [
-           0,
-           "sit",
-           true
-          ]
-         ],
-         "yawDeg": 90
-        },
-        {
-         "id": "hero",
-         "at": "HO:heroBed",
-         "poses": [
-          [
-           0,
-           "sit",
-           true
-          ]
-         ],
-         "yawDeg": 270,
-         "faces": [
-          [
-           0,
-           "smile"
-          ],
-          [
-           0,
-           "grin"
-          ]
-         ],
-         "acts": [
-          {
-           "t": 0.338,
-           "pose": "nod",
-           "dur": 0.6
-          }
-         ]
         }
        ]
       }

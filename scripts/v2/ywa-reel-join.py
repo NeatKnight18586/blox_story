@@ -61,6 +61,42 @@ for k, s in enumerate(S):
     else: d.rectangle([x, y, x + TW, y + TH], fill=(90, 0, 0))
     d.text((x + 4, y + TH + 1), f"{s['n']} {s['loc']} {s['size'][:3]}", fill=(235, 235, 235), font=F)
 sheet.save(os.path.join(OUT, NAME + '-sheet.png'))
+# ---- YWA-REEL-3 (camera: panel): the FACELESS-FRAME hard gate + the panel-vs-render pages. A cut (shot, cut index) whose gate frames show no panel face in frame + visible + facing is a hard fail unless the panel is a prop / insert panel.
+BOARD = arg('board', 'stories/you-win-again/board'); faceless = []; panel_rows = []
+if any(v.get('panel') for vs in shots.values() for v in vs):
+    byc = {}
+    for n, v in frames.items():
+        if v.get('faces') is not None: byc.setdefault((v['shot'], v.get('cut')), []).append(v['faces'])
+    for s_ in S:
+        for vi, vw in enumerate(shots.get(s_['id'], [])):
+            p = vw.get('panel')
+            if p: panel_rows.append((s_['n'], vi, p))
+        cl = sorted(set([round(v.get('from', 0) * s_['dur'], 3) for v in s_['views']] + s_.get('cuts', [])))
+        for ci in range(len(cl)):
+            fl = byc.get((s_['id'], ci));
+            if not fl: continue
+            vwi = max([k for k, v in enumerate(s_['views']) if v.get('from', 0) * s_['dur'] <= cl[ci] + 1e-6] or [0]); pv = (s_['views'][vwi].get('panel') or {})
+            if pv.get('insert') or pv.get('keep') or not (pv.get('targets')): continue
+            ok = any(any(f['inFrame'] and (f['vis'] is None or f['vis'] >= .4) and (f['facing'] is None or f['facing'] >= -.2) for f in fr) for fr in fl)
+            if not ok: faceless.append({'shot': s_['id'], 'cut': ci + 1, 'why': 'faceless frame: no panel face in frame + visible + facing'})
+    hard += faceless
+def board_img(n):
+    from PIL import Image as I
+    page, i = (n - 1) // 15, (n - 1) % 15; im = I.open(os.path.join(BOARD, f'board-p{page + 1}.png')).convert('RGB'); ox, oy = 16 + (i % 5) * 232, 50 + (i // 5) * 518
+    return im.crop((ox - 2, oy - 2, ox + 218, oy + 386))
+vsn = 0
+if os.path.isdir(BOARD):
+    PW_, PH_, G_, C_, R_ = 176, 312, 8, 4, 4; per = C_ * R_; pages = math.ceil(len(S) / per)
+    for pg in range(pages):
+        W_ = C_ * (2 * PW_ + 3 * G_) + G_; sheet2 = Image.new('RGB', (W_, R_ * (PH_ + 22) + G_), (28, 28, 32)); d2 = ImageDraw.Draw(sheet2)
+        for k, s_ in enumerate(S[pg * per:(pg + 1) * per]):
+            x, y = G_ + (k % C_) * (2 * PW_ + 3 * G_), G_ + (k // C_) * (PH_ + 22); n = min(TOTAL - 1, int(round((s_['t0'] + s_['sync']['local']) * FPS))); p = have.get(n)
+            try: sheet2.paste(board_img(s_['n']).resize((PW_, PH_), Image.LANCZOS), (x, y))
+            except Exception as e: d2.rectangle([x, y, x + PW_, y + PH_], fill=(60, 0, 0))
+            if p: sheet2.paste(Image.open(p).convert('RGB').resize((PW_, PH_), Image.LANCZOS), (x + PW_ + G_, y))
+            else: d2.rectangle([x + PW_ + G_, y, x + 2 * PW_ + G_, y + PH_], fill=(90, 0, 0))
+            d2.text((x + 2, y + PH_ + 3), f"{s_['n']}  board | render @ '{s_['sync']['word']}' f{n}", fill=(235, 235, 235), font=F)
+        sheet2.save(os.path.join(OUT, f'{NAME}-vs-board' + ('' if pg == 0 else f'-{pg + 1}') + '.png')); vsn += 1
 # ---- soft numbers: luma band (V1 .38-.62), contrast (rms .17-.26), pacing (cuts per 10 s), per-shot luma
 lum = {}
 for n, v in frames.items():
@@ -109,6 +145,12 @@ for s_ in S:
         L2 = f"  {s_['n']}.{i + 1} {c1 - c0:.2f} | {'push-out 7%' if s_.get('out') else 'push-in 6%'}{' + cam move' if vw.get('cam') or True else ''} | h {sum(hs) / len(hs):.1f} | roll {vw.get('roll', 0)} | " + (f"{100 * sz[0]['h']:.0f}/{100 * sz[0]['w']:.0f} {sz[0]['name']}" if sz else 'n/a') + f" | fg {'yes' if vw.get('fg') else 'no'}"
         cl.append(L2)
 L.append(f'CUTS TOTAL {ncut} (owner band 80-110)'); L += cl
+if panel_rows:
+    L.append(f'PANEL CAMERA (soft): {len(panel_rows)} views, {vsn} vs-board page(s); faceless-frame gate: ' + ('PASS' if not faceless else f'FAIL {len(faceless)}'))
+    for x in faceless: L.append('  faceless: ' + json.dumps(x))
+    for n, vi, p in panel_rows:
+        fr = [r for r in p.get('res', []) if (r.get('weight') or 0) >= .5]; e = max([max(abs(r['want'][0] - r['got'][0]), abs(r['want'][1] - r['got'][1])) for r in fr] or [0]); sz = '/'.join(f"{r['got'][2] / r['want'][2]:.2f}" for r in fr if r['want'][2] and r.get('face') is not None or (r['want'][2] and r['id'] != 'x'))
+        L.append(f"  {n}.{vi} {p.get('cam')} err {e:.3f} size x{sz} clear {p.get('clear')} fov {p.get('fov')}" + (' INSERT' if p.get('insert') else ''))
 L.append('MISSING / ASSUMPTION:')
 for s in S:
     for x in s['miss']: L.append(f"  shot {s['n']} MISSING: {x}")

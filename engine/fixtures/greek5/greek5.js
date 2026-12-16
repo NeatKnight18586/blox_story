@@ -23,6 +23,8 @@ import {AGORA, buildAgora, buildChariot, mark as agoraMark, benchSeats, chariotA
 import {HOUSE, buildHouse, mark as houseMark, plateSpots, candleAt} from '../../../parts/locations/house.js';
 import {cypressCard} from '../../../parts/locations/cypress.js';
 import {kidOf, MEDUSA_FACES, petEyes, youngShareOf} from '../../castvariants.js';
+import {solvePanel, aimHold, heightClass, aimAngles, basis as pBasis, project as pProject, sizeFrac, D as PD} from '../../panelcam.js';   // YWA-REEL-3 panel camera (opt-in view.panel)
+import {applyFx} from '../../mangafx.js';
 
 const base = new URL('../../../', import.meta.url), q = new URLSearchParams(location.search), D = Math.PI / 180, LOCAL = q.get('local') === '1';   // LOCAL = plain colours + dummy R6 actors: a local FRAMING check only (LESSONS 5: never a farm sheet)
 const renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.toneMapping = T.NoToneMapping; document.body.appendChild(renderer.domElement);
@@ -443,6 +445,7 @@ function crowdAnim(lt, ev = {}) {   // the theatre crowd: breathing bob + sway, 
     let dy = .05 * Math.sin(lt * 1.9 + ph), roll = .03 * Math.sin(lt * 1.1 + ph * 1.7), hy = .18 * (m.headYaw ?? 0) + .2 * Math.sin(lt * .8 + ph * 1.3), nod = .04 * Math.sin(lt * 1.4 + ph), sk = 1;
     if (ev.turn) { const k = SM((lt - ev.turn.t - rank * .4) / .35); if (k > 0) { const tg = Math.atan2(ev.turn.to[0] - m.pos[0], ev.turn.to[2] - m.pos[2]), d = Math.max(-1.25, Math.min(1.25, wrap(tg - m.yaw))); hy = hy + (d - hy) * k; } }
     if (ev.cheer && lt > ev.cheer.t) { const k = SM((lt - ev.cheer.t - rank * .5) / .3); dy += k * .42 * Math.abs(Math.sin(lt * (5 + rank * 3) + ph)); roll += k * .1 * Math.sin(lt * 4 + ph); nod -= k * .12; }
+    if (ev.clear) { const px = m.pos[0], py = m.pos[1] + .6 * s, pz = m.pos[2]; for (const sg of ev.clear.segs) { const ax = sg[0], ay = sg[1], az = sg[2], dx = sg[3] - ax, dy = sg[4] - ay, dz = sg[5] - az, l2 = dx * dx + dy * dy + dz * dz || 1, k = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy + (pz - az) * dz) / l2)), ex = ax + dx * k - px, ey = ay + dy * k - py, ez = az + dz * k - pz; if (k < .96 && Math.hypot(ex, ey, ez) < ev.clear.r) { sk = .0001; break; } } }   // panel camera: the crowd members standing on the line from the camera to a panel face step out of the way
     if (ev.kids && s < 1) { const ta = ev.kids.t + rank * (ev.kids.dt ?? 1.4), k = (lt - ta) / .3; sk = k <= 0 ? .0001 : k < 1 ? SM(k) * 1.25 : k < 1.4 ? 1.25 - .25 * SM((k - 1) / .4) : 1; }
     P.set(m.pos[0], m.pos[1] - 1.5 * s + dy, m.pos[2]); Qy.setFromAxisAngle(Y, m.yaw); Qr.setFromAxisAngle(Zv, roll); Qy.multiply(Qr); Sc.setScalar(s * sk); Mx.compose(P, Qy, Sc);
     if (part === 'head') { Hx.makeTranslation(b.pivot.x, b.pivot.y, b.pivot.z); Ry.makeRotationY(hy); Rx.makeRotationX(nod); Hx.multiply(Ry).multiply(Rx); Mx.multiply(Hx); } im.setMatrixAt(i, Mx); }); im.instanceMatrix.needsUpdate = true; } }
@@ -471,7 +474,7 @@ function reelApply(st, u, lt, dur, vdur = dur) {   // u = 0..1 in the view; lt =
     applyPoseSample(o.a, s, {position: pos, yaw}); o.root.visible = true; o.root.updateMatrixWorld(true);
     if (!LOCAL) { o.face0 ??= o.a.a?.face ?? 'neutral'; const f = a.faces ? at4(a.faces, u) : null, blink = a.blinkAt != null && lt >= a.blinkAt && lt < a.blinkAt + REEL.blink, key = (f?.[1] ?? o.face0) + (blink ? '|b' : '');
       if (o.faceKey !== key) { setFace6(o.a, f?.[1] ?? o.face0, {blink, blinkVector: true}); o.faceKey = key; } } }
-  if (st.set === 'TH') { const cev = st.crowd ? {...st.crowd} : {}; if (cev.turn && typeof cev.turn.to === 'string') cev.turn = {...cev.turn, to: refPos(cev.turn.to).pos}; if (CROWD && !st.hideCrowd) crowdAnim(lt, cev);
+  if (st.set === 'TH') { const cev = st.crowd ? {...st.crowd} : {}; if (st.crowdClear) cev.clear = st.crowdClear; if (cev.turn && typeof cev.turn.to === 'string') cev.turn = {...cev.turn, to: refPos(cev.turn.to).pos}; if (CROWD && !st.hideCrowd) crowdAnim(lt, cev);
     if (S.statueRoots) { const g = st.statuesGone, n = S.statueRoots.length, cnt = !g || lt < g.t0 ? 0 : Math.min(n, 1 + Math.floor((lt - g.t0) / Math.max(.01, g.t1 - g.t0) * n)), ord = g?.order ?? S.statueRoots.map((_, i) => i); S.statueRoots.forEach((c, i) => { c.visible = !ord.slice(0, cnt).includes(i); }); } }
   if (st.pet && S.pet) { const p = st.pet, P0 = refPos(p.at), P1 = p.to ? refPos(p.to) : null, k = P1 ? ease((u - (p.t0 ?? 0)) / Math.max(1e-6, (p.t1 ?? 1) - (p.t0 ?? 0))) : 0, h = S.pet.hold, moving = P1 && k > 0 && k < 1;
     if (h.parent !== W[curSet]) W[curSet].add(h); h.position.set(...P0.pos.map((v, i) => v + (P1 ? (P1.pos[i] - v) * k : 0))); if (p.lift) h.position.y += p.lift * SM((lt - p.lift0) / .5);
@@ -484,7 +487,8 @@ function reelApply(st, u, lt, dur, vdur = dur) {   // u = 0..1 in the view; lt =
   world.rotation.y = 0; world.updateMatrixWorld(true);
 }
 // HO is a three-wall set, the camera side open: every tall wall piece the camera stands beyond (outside the room) is hidden for the frame
-function hoWalls(camPos) { const hid = []; if (!S.ho || curSet !== 'HO') return hid; const b = new T.Box3(), c = new T.Vector3(), sz = new T.Vector3();
+function hoWalls(camPos) { const hid = []; if (curSet === 'TH' && camPos[2] < -24.5) { world.traverse(o => { if (o.isMesh && o.visible && /^theatre:(skene|columns|doors|paraskenia|plinths)/.test(o.name) && !/plinths/.test(o.name)) { o.visible = false; hid.push(o); } }); return hid; }   // TH: a camera standing behind the skene (the open side of the stage set) sees past it
+  if (!S.ho || curSet !== 'HO') return hid; const b = new T.Box3(), c = new T.Vector3(), sz = new T.Vector3();
   S.ho.group.traverse(o => { if (!o.isMesh || !o.visible) return; b.setFromObject(o); b.getSize(sz); if (sz.y < 6.9) return; b.getCenter(c); const ax = Math.abs(c.x) > Math.abs(c.z) ? 'x' : 'z';
     if (Math.abs(c[ax]) < 3 || sz[ax] > 2) return; if (Math.sign(camPos[ax === 'x' ? 0 : 2] - c[ax]) === Math.sign(c[ax])) { o.visible = false; hid.push(o); } }); return hid; }
 function gainCam(sol, t, vdur, g) { const p0 = sol.sample(0), p = sol.sample(Math.min(t, vdur)); return {position: p0.position.map((v, i) => v + (p.position[i] - v) * g), target: p0.target.map((v, i) => v + (p.target[i] - v) * g), fov: p.fov}; }
@@ -493,6 +497,8 @@ function reelView(shot, vi, w, h) {
   const key = `${shot.id}:${vi}:${w}x${h}`; if (REEL.solved.has(key)) return REEL.solved.get(key);
   const V0 = shot.views, view = V0[vi], from = view.from ?? 0, to = V0[vi + 1]?.from ?? 1, vdur = Math.max(.2, (to - from) * shot.dur), aspect = w / h, rec = {id: shot.id, view: vi, fails: [], hard: [], tried: []};
   const mid = from + (to - from) * .5; reelApply(view.stage, .5, mid * shot.dur, shot.dur); world.updateMatrixWorld(true);
+  if (view.panel && !view.keep) return panelView(shot, vi, w, h, rec, view, from, to, vdur, key);
+  if (view.keep) view.roll = view.panel?.dutch ?? view.roll;
   let names = view.subjects.slice(); const subsAll = (() => { try { return subjectsFor(names); } catch (e) { rec.fails.push(String(e.message)); return []; } })();
   const missing = names.filter(n => !subsAll.some(s => s.group === n)); if (missing.length) rec.fails.push('subjects not in the scene: ' + missing.join(', '));
   let subs = subsAll; if (!subs.length) { subs = subjectsFor(Object.values(A).filter(o => o.root.visible).map(o => o.cls === 'medusa' ? 'MEDUSA' : null).filter(Boolean)); if (!subs.length) { rec.hard.push('no subject visible'); const r0 = {rec, sol: null, cam: null, view, vdur, from, to, subs: []}; REEL.solved.set(key, r0); return r0; } }
@@ -511,6 +517,91 @@ function reelView(shot, vi, w, h) {
   let gain = 1; for (const g of view.gain != null ? (view.gain < 0 ? [view.gain, view.gain * .65, view.gain * .4, 1] : [view.gain]) : [3.4, 2.6, 2, 1.5]) { let ok = true; for (const uu of [0, .25, .5, .75, 1]) { const q = gainCam(best.sol, uu * vdur, vdur, g), tt = test({position: q.position, target: q.target}); if (tt.clear < .8 || tt.blocked.includes(sNames[0])) { ok = false; break; } } if (ok) { gain = g; break; } }
   rec.gain = gain; const r = {rec, sol: best.sol, gain, view, vdur, from, to, subs, test}; REEL.solved.set(key, r); return r;
 }
+
+// ---- YWA-REEL-3 PANEL CAMERA (opt-in: a view with `panel`, engine/ywapanel.js; the solver = engine/panelcam.js): every listed FACE (head centre) lands at the panel's frame fractions at its size, from its camera height, with its dutch ----
+const SUBJNAME = {hero: 'HERO', heroKid: 'HERO-KID', mae: 'MAE', maeKid: 'MAE-KID', mom: 'MOM', zeus: 'ZEUS', medusa: 'MEDUSA', teacher: 'TEACHER', folk0: 'FOLK', folk1: 'FOLK', folk2: 'FOLK', folk3: 'FOLK'};
+function headInfo(id) {
+  world.updateMatrixWorld(true);
+  const boxOf = o => new T.Box3().setFromObject(o), fw = y => new T.Vector3(Math.sin(y), 0, Math.cos(y));
+  if (id === 'mino') { const m = S.mino; if (!m || !m.visible) return null; const b = boxOf(m), hh = b.max.y - b.min.y; return {id, c: new T.Vector3((b.min.x + b.max.x) / 2, b.max.y - .14 * hh, (b.min.z + b.max.z) / 2), u: .24 * hh, fwd: fw(m.rotation.y), y0: b.min.y}; }
+  if (id.startsWith('statue:')) { const c = S.statueRoots?.[+id.slice(7)]; if (!c || !c.visible) return null; const b = boxOf(c), hh = b.max.y - b.min.y; return {id, c: new T.Vector3((b.min.x + b.max.x) / 2, b.max.y - .1 * hh, (b.min.z + b.max.z) / 2), u: hh / 5 * 1.1, fwd: null, y0: b.min.y}; }
+  const o = A[id]; if (!o || !visChain(o.root)) return null; const sc = o.root.getWorldScale(new T.Vector3()).x, hp = o.a.pivots.head;
+  return {id, c: hp.localToWorld(new T.Vector3(0, .5, 0)), u: 1.1 * sc, fwd: new T.Vector3(0, 0, 1).applyQuaternion(hp.getWorldQuaternion(new T.Quaternion())), y0: o.root.getWorldPosition(new T.Vector3()).y, sc};
+}
+function objInfo(kind) {
+  world.updateMatrixWorld(true); const bx = (os) => { const b = new T.Box3(); os.forEach(o => b.expandByObject(o)); return b; }, wrap = b => b.isEmpty() ? null : {c: b.getCenter(new T.Vector3()), u: Math.max(b.max.x - b.min.x, b.max.z - b.min.z), y0: b.min.y};
+  if (kind === 'pet') return S.pet?.hold?.visible ? wrap(bx([S.pet.hold])) : null; if (kind === 'jar') return S.jar?.grp?.visible ? wrap(bx([S.jar.grp])) : null; if (kind === 'chariot') return S.chariot?.visible ? wrap(bx([S.chariot])) : null;
+  if (kind === 'banner' || kind === 'sign') return wrap(bx(rootsOfCls(kind))); if (kind === 'mirror') return S.ho?.mirror ? wrap(bx([S.ho.mirror])) : null;
+  if (kind.startsWith('plate:')) { const pl = S.ho?.plates?.[+kind.slice(6)]; return pl ? wrap(bx([pl])) : null; }
+  if (kind.startsWith('hand:')) { const o = A[kind.slice(5)]; if (!o) return null; const sc = o.root.getWorldScale(new T.Vector3()).x; return {c: o.a.pivots.rightShoulder.localToWorld(new T.Vector3(0, -1.6, 0)), u: sc, y0: 0}; }
+  return null;
+}
+const PTS = [1, .86, .8, .86, .8, .86];
+let GROUND = null;   // TH height map: the top of the theatre's own meshes (cavea, stage, terrain) on a 1.5-stud grid, built once
+function groundFn() {
+  if (!GROUND) { const ms = []; world.traverse(o => { if (o.isMesh && /^theatre:/.test(o.name)) ms.push(o); }); const rc4 = new T.Raycaster(), X0 = -90, Z0 = -70, ST = 1.5, NX = 121, NZ = 100, g = new Float32Array(NX * NZ); world.updateMatrixWorld(true);
+    for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { rc4.set(new T.Vector3(X0 + i * ST, 120, Z0 + j * ST), new T.Vector3(0, -1, 0)); rc4.far = 300; const h = rc4.intersectObjects(ms, false)[0]; g[j * NX + i] = h ? 120 - h.distance : 0; } GROUND = {g, X0, Z0, ST, NX, NZ}; }
+  const G2 = GROUND; return (x, z) => { const fx = Math.min(G2.NX - 2, Math.max(0, (x - G2.X0) / G2.ST)), fz = Math.min(G2.NZ - 2, Math.max(0, (z - G2.Z0) / G2.ST)), i = Math.floor(fx), j = Math.floor(fz), a = fx - i, b = fz - j, v = (ii, jj) => G2.g[jj * G2.NX + ii];
+    return (v(i, j) * (1 - a) + v(i + 1, j) * a) * (1 - b) + (v(i, j + 1) * (1 - a) + v(i + 1, j + 1) * a) * b; };
+}
+
+function panelView(shot, vi, w, h, rec, view, from, to, vdur, key) {
+  const P = view.panel, aspect = w / h, mid = from + (to - from) * .5, roll = P.dutch ?? 0, NMOVE = new Set(), TURN = new Set(); view.roll = roll;
+  const gather = () => { const faces = [], objs = [], miss = []; for (const t of P.targets) { const hi = headInfo(t.id); if (!hi) { miss.push(t.id); continue; } faces.push({t, hi}); } for (const ob of P.objs ?? []) { const oi = objInfo(ob.kind); if (!oi) { miss.push(ob.kind); continue; } objs.push({ob, oi}); } return {faces, objs, miss}; };
+  if (!P.keepAll && view.stage.actors) { const ids = new Set(P.targets.map(t => t.id)); view.stage.actors = view.stage.actors.filter(a => ids.has(a.id) || (P.with ?? []).includes(a.id)); reelApply(view.stage, .5, mid * shot.dur, shot.dur); world.updateMatrixWorld(true); }   // the panel shows who the board shows: nobody else stands in the way of its camera
+  let G = gather(); if (G.miss.length) rec.fails.push('panel targets not in the scene: ' + G.miss.join(', '));
+  if (!G.faces.length && !G.objs.length) { rec.hard.push('panel: no target visible (' + G.miss.join(', ') + ')'); return {rec, sol: null, view, vdur, from, to, subs: []}; }
+  const canMove = id => { const a = view.stage.actors?.find(x => x.id === id); if (!a || P.fixed?.includes(id)) return false; if (P.arrange?.includes(id)) return true; return (Array.isArray(a.at) || /^(TH|AG):/.test(String(a.at))) && !a.to; };
+  const mk = (G, {free = new Set(), move = true, loose = new Set()} = {}) => [...G.faces.map(({t, hi}) => ({free: move && t.weight >= .5 && canMove(t.id), p: hi.c.toArray(), nx: 2 * t.x - 1, ny: 1 - 2 * t.y, u: hi.u, wf: t.w, fwd: hi.fwd && !free.has(t.id) && !loose.has(t.id) && (t.weight >= .5 || t.eyes) ? hi.fwd.toArray() : null, look: t.look, w: t.weight ?? 1})),
+    ...G.objs.map(({ob, oi}) => ({p: oi.c.toArray(), nx: 2 * ob.x - 1, ny: 1 - 2 * ob.y, u: oi.u, wf: null, fwd: null, look: null, w: Math.min(.4, ob.weight ?? .4)}))];   // objects: position only (their board size is art, not geometry)
+  const ref = G.faces.length ? G.faces.reduce((a, b) => (b.hi.c.y - b.hi.y0 < a.hi.c.y - a.hi.y0 ? b : a)) : null, refC = ref ? ref.hi.c.y : G.objs[0].oi.c.y, y0 = ref ? ref.hi.y0 : G.objs[0].oi.y0, H = heightClass(P.cam ?? 'eye', refC, y0);
+  const names = [...new Set(G.faces.map(f => SUBJNAME[f.t.id]).filter(Boolean))]; let subs = []; try { subs = subjectsFor(names); } catch (e) { rec.fails.push(String(e.message)); } let test = makeTest(subs); const first = subs[0]?.name;
+  const testAt = (pos, target) => { const hid = hoWalls(pos), r = (hid.length ? makeTest(subs) : test)({position: pos, target}), solid = solidList(); let fv = 1; for (const {t} of G.faces) if (A[t.id] && t.weight >= .5 && !t.look) fv = Math.min(fv, faceCheck({actor: t.id}, pos, solid)?.face ?? 1); for (const o of hid) o.visible = true; return {clear: r.clear, fv}; };   // the FACES must be visible (rays to the head, 5 points), not the body box   // HO: the camera-side walls are hidden per frame (reelFrame), so they are not solid here either
+  const applyClear = pos => { if (curSet !== 'TH' || !CROWD || view.stage.hideCrowd) return; view.stage.crowdClear = {segs: G.faces.filter(f => f.t.weight >= .5).map(f => [...pos, ...f.hi.c.toArray()]), r: 1.45}; crowdAnim(mid * shot.dur, {...(view.stage.crowd ?? {}), clear: view.stage.crowdClear}); world.updateMatrixWorld(true); };
+  const pick = (tgs, starts) => { const cands = solvePanel(tgs, {aspect, roll, height: H, fov: [16, 74, P.size === 'ECU' ? 28 : 38], dist: [2, 500], freeMax: P.fmax ?? 30, ground: curSet === 'TH' ? groundFn() : null, region: curSet === 'HO' ? {x: [-7.2, 7.2], z: [-4.2, 15], y: [1, 7.4]} : null, dir: P.dir === undefined ? (curSet === 'TH' && ['WS', 'MS'].includes(P.size) ? [0, 1] : null) : P.dir, ...(starts ? {starts} : {})}); let best = null;
+    for (const c of cands.slice(0, 40)) { applyClear(c.pos); const tt = testAt(c.pos, c.target), blocked = tt.fv < .6 ? 1 : 0, sc = c.cost + (tt.clear < .8 ? 40 * (.8 - Math.min(.8, tt.clear)) : 0) + blocked * 60 + (tt.clear < .3 ? 400 : 0);
+      (rec.pd ??= []).push([+c.cost.toFixed(0), +tt.clear.toFixed(1), +tt.fv.toFixed(1), +c.pos[0].toFixed(0), +c.pos[1].toFixed(0), +c.pos[2].toFixed(0)]); if (!best || sc < best.sc) best = {sc, c, clear: tt.clear, blocked}; } return best; };
+  // stage 1: the ARRANGEMENT + the camera (movable actors may slide on the floor; faces turned away turn to the camera)
+  let best = pick(mk(G));
+  const free = new Set(); if (best) for (const {t, hi} of G.faces) if (hi.fwd && !t.look && t.weight >= .5) { const to2 = new T.Vector3(...best.c.pos).sub(hi.c).setY(0).normalize(); if (hi.fwd.clone().setY(0).normalize().dot(to2) < .6) free.add(t.id); }
+  if (free.size) { const b2 = pick(mk(G, {free})); if (b2) best = b2; }
+  if (!best) { rec.hard.push('panel: no camera'); return {rec, sol: null, view, vdur, from, to, subs}; }
+  applyClear(best.c.pos); let c = best.c; c.freeIdx?.forEach((ti, j) => { const f = G.faces[ti], st = f && view.stage.actors.find(a => a.id === f.t.id), [dx, dz] = c.shift[j]; if (!st || Math.hypot(dx, dz) < .05) return;
+    const pos = Array.isArray(st.at) ? st.at.slice() : refPos(st.at).pos.slice(); st.at = [pos[0] + dx, pos[1], pos[2] + dz]; (rec.moved ??= []).push({id: f.t.id, dx: +dx.toFixed(1), dz: +dz.toFixed(1)}); });
+  reelApply(view.stage, .5, mid * shot.dur, shot.dur); world.updateMatrixWorld(true); G = gather();
+  { const bs1 = pBasis(c.psi, c.theta, roll), cam1 = new T.Vector3(...c.pos), r1 = new T.Vector3(...bs1.r).setY(0).normalize();
+    for (const {t, hi} of G.faces) { const turn = free.has(t.id) || P.off?.[t.id] != null; const st = view.stage.actors?.find(a => a.id === t.id); if (!turn || !st || !hi.fwd) continue; TURN.add(t.id);
+      const toC = cam1.clone().sub(hi.c).setY(0).normalize(), off = (P.off?.[t.id] ?? 0) * PD, dir = toC.multiplyScalar(Math.cos(off)).addScaledVector(r1, Math.sin(off)); st.yawDeg = Math.atan2(dir.x, dir.z) / PD; delete st.look; delete st.turn; } }
+  reelApply(view.stage, .5, mid * shot.dur, shot.dur); world.updateMatrixWorld(true); G = gather(); test = makeTest(subs);
+  // stage 2: polish the camera on the final positions (nothing moves any more)
+  const b3 = pick(mk(G, {move: false, loose: new Set([...TURN].filter(id => P.off?.[id] != null))}), [c.az - .25, c.az, c.az + .25]); rec.st2 = {b3: b3 && [+b3.sc.toFixed(1), +b3.c.maxErr.toFixed(3), +b3.clear.toFixed(1), b3.blocked], b1: [+best.sc.toFixed(1), +best.c.maxErr.toFixed(3)]}; if (b3 && b3.sc <= best.sc + 30) { best = b3; c = b3.c; }
+  const bs = pBasis(c.psi, c.theta, roll), cam = new T.Vector3(...c.pos), hold = [], resr = [];
+  for (const {t, hi} of G.faces) { const q = pProject(c.pos, bs, c.fov, aspect, hi.c.toArray()), to2 = cam.clone().sub(hi.c).normalize(); resr.push({id: t.id, want: [t.x, t.y, t.w], got: [+((q.nx + 1) / 2).toFixed(3), +((1 - q.ny) / 2).toFixed(3), +sizeFrac(hi.u, q.z, c.fov, aspect).toFixed(3)], face: hi.fwd ? +hi.fwd.dot(to2).toFixed(2) : null, weight: t.weight, look: t.look ?? null}); if (t.weight >= .5) hold.push({p: hi.c.toArray(), nx: q.nx, ny: q.ny}); }
+  for (const {ob, oi} of G.objs) { const q = pProject(c.pos, bs, c.fov, aspect, oi.c.toArray()); resr.push({id: ob.kind, want: [ob.x, ob.y, ob.w], got: [+((q.nx + 1) / 2).toFixed(3), +((1 - q.ny) / 2).toFixed(3), +sizeFrac(oi.u, q.z, c.fov, aspect).toFixed(3)], weight: Math.min(.4, ob.weight ?? .4)}); if (!hold.length) hold.push({p: oi.c.toArray(), nx: q.nx, ny: q.ny}); }
+  if (!hold.length) hold.push({p: G.faces[0].hi.c.toArray(), nx: 0, ny: 0});
+  const C = hold.reduce((a, x) => a.map((v, i) => v + x.p[i] / hold.length), [0, 0, 0]), pos0 = c.pos, mv = P.move ?? 'in', k0 = mv === 'in' ? .08 : mv === 'out' ? -.08 : 0, base = {psi: c.psi, theta: c.theta};
+  const pcam = (u, K) => { const dd = k0 * (u - .5) * 2, pos = pos0.map((v, i) => v + (C[i] - v) * dd), sx = mv === 'pan' ? .12 * (1 - 2 * u) : 0, sy = mv === 'tilt' ? .15 * (1 - 2 * u) : 0, fov = c.fov * K;
+    const a = aimHold(pos, fov, roll, aspect, hold.map(x => ({...x, nx: x.nx + sx, ny: x.ny + sy})), base); return {position: pos, target: a.target, fov}; };
+  applyClear(c.pos); const pc0 = pcam(.5, 1), tt = testAt(c.pos, c.target); best.clear = tt.clear; best.blocked = tt.fv < .6 ? 1 : 0;
+  rec.panel = {n: P.n, k: P.k, err: +c.maxErr.toFixed(3), res: resr, clear: +best.clear.toFixed(2), blocked: best.blocked, cam: P.cam, camY: +c.pos[1].toFixed(2), fov: +c.fov.toFixed(1), az: +(c.az / PD).toFixed(0), turned: [...TURN], insert: !!P.insert};
+  rec.clear = +best.clear.toFixed(2); rec.blocked = best.blocked; rec.yaw = +(c.az / PD).toFixed(0);
+  if (best.clear < .3) rec.hard.push(`camera inside geometry (clearance ${rec.clear} < 0.3)`); else if (best.blocked) rec.hard.push(`camera behind geometry (a face is hidden: visibility ${tt.fv})`);
+  const r = {rec, gain: 1, pcam, sol: {ok: true, slide: 0, sample: () => ({position: pc0.position, target: pc0.target, fov: pc0.fov})}, view, vdur, from, to, subs, test, faces: G.faces.map(f => f.t.id), isPanel: true};
+  REEL.solved.set(key, r); return r;
+}
+// manga fx masks: the subject's silhouette (white on black) from a flat-material pass
+const MASKMAT = new T.MeshBasicMaterial({color: 0xffffff, toneMapped: false, fog: false});
+function maskPass(id, w, h) {
+  const root = A[id]?.root, cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d', {willReadFrequently: true}); if (!root) { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); return cv; }
+  const saved = []; world.traverse(o => { if (!o.isMesh) return; let mine = false; for (let p = o; p; p = p.parent) if (p === root) { mine = true; break; } saved.push([o, o.material, o.visible]); if (mine) o.material = MASKMAT; else o.visible = false; });
+  const bg = scene.background, env = scene.environment, sm = renderer.shadowMap.enabled; scene.background = new T.Color(0); scene.environment = null; renderer.shadowMap.enabled = false; renderer.render(scene, camera); g.drawImage(renderer.domElement, 0, 0, w, h);
+  for (const [o, m, v] of saved) { o.material = m; o.visible = v; } scene.background = bg; scene.environment = env; renderer.shadowMap.enabled = sm; return cv;
+}
+function faceGate(r, cam) {   // per gate frame: every panel face = in frame (head centre inside), facing the camera, visible (rays); a cut with none is a faceless frame
+  const out = [], pc = new T.PerspectiveCamera(cam.fov, 1, .1, 6000), solid = solidList(); pc.position.set(...cam.pos); pc.up.set(0, 1, 0); pc.lookAt(...cam.target); if (cam.roll) pc.rotateZ(cam.roll * D); pc.updateMatrixWorld(true);
+  for (const id of r.faces ?? []) { const hi = headInfo(id); if (!hi) continue; pc.aspect = r.w / r.h; pc.updateProjectionMatrix(); const v = hi.c.clone().project(pc), fc = A[id] ? faceCheck({actor: id}, cam.pos, solid) : null; out.push({id, inFrame: Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && v.z < 1, vis: fc ? +fc.face.toFixed(2) : null, facing: fc ? fc.facing : null}); }
+  return out;
+}
 function reelSolve(shot, w, h) { const out = []; for (let vi = 0; vi < shot.views.length; vi++) { const r = reelView(shot, vi, w, h); out.push(r.rec); } world.rotation.y = 0; return out; }
 function reelFrame(shot, lt, w, h, {gate = false} = {}) {
   let vi = 0; for (let k = 0; k < shot.views.length; k++) if (lt >= (shot.views[k].from ?? 0) * shot.dur - 1e-6) vi = k;
@@ -518,17 +609,24 @@ function reelFrame(shot, lt, w, h, {gate = false} = {}) {
   if (!r.sol) throw Error('reel: no camera for ' + shot.id + ' view ' + vi + ': ' + r.rec.hard.join('; '));
   // reel v2 camera standard (owner C1/C2): a CUT on every stressed word = the same setup, a tighter punch-in (10-20 %), then a slow push-in (+6 %) inside the cut; push-out shots pull back instead
   const cutsAll = [...new Set([...shot.views.map(v => +((v.from ?? 0) * shot.dur).toFixed(3)), ...(shot.cuts ?? [])])].sort((a, b) => a - b); let ci = 0; for (let i = 0; i < cutsAll.length; i++) if (lt >= cutsAll[i] - 1e-6) ci = i;
-  const cs = cutsAll[ci], ce = cutsAll[ci + 1] ?? shot.dur, q = clamp01((lt - cs) / Math.max(.25, ce - cs)), vs = r.from * shot.dur, jn = cutsAll.filter(c => c >= vs - .002 && c <= cs + 1e-6).length - 1, TS = [1, .87, .76, .88, .78, .7];
+  const cs = cutsAll[ci], ce = cutsAll[ci + 1] ?? shot.dur, q = clamp01((lt - cs) / Math.max(.25, ce - cs)), vs = r.from * shot.dur, jn = cutsAll.filter(c => c >= vs - .002 && c <= cs + 1e-6).length - 1, TS = r.isPanel ? PTS : [1, .87, .76, .88, .78, .7];
   const fovK = TS[Math.max(0, jn) % TS.length] * (1 - (shot.out ? -.07 : .06) * ease(q));
-  const p0 = r.view.cam ? r.sol.sample(u * r.vdur) : gainCam(r.sol, u * r.vdur, r.vdur, r.gain ?? 1); const p = {...p0, fov: p0.fov * fovK}, dist = Math.hypot(...p.position.map((v, i) => v - p.target[i])), cam = {pos: p.position, target: p.target, fov: p.fov, shadowR: Math.min(90, Math.max(16, dist * .9 + 10)), shadowMap: 2048, sunAngle: sunAngle(p.position, p.target), roll: r.view.roll ?? 0};
+  const p0 = r.isPanel ? r.pcam(u, fovK) : r.view.cam ? r.sol.sample(u * r.vdur) : gainCam(r.sol, u * r.vdur, r.vdur, r.gain ?? 1); const p = r.isPanel ? p0 : {...p0, fov: p0.fov * fovK}, dist = Math.hypot(...p.position.map((v, i) => v - p.target[i])), cam = {pos: p.position, target: p.target, fov: p.fov, shadowR: Math.min(90, Math.max(16, dist * .9 + 10)), shadowMap: 2048, sunAngle: sunAngle(p.position, p.target), roll: r.view.roll ?? 0};
   const hid = hoWalls(p.position); let clear = null, blocked = null; if (gate) { const tt = r.test({position: p.position, target: p.target}); clear = +tt.clear.toFixed(2); blocked = tt.blocked; }
   const fx = !LOCAL || FXLOCAL; if (fx) { const fd = r.subs?.[0] ? new T.Vector3(...boxCentre(r.subs[0].box)).distanceTo(new T.Vector3(...p.position)) : dist; bokehPass.uniforms.focus.value = fd; bokehPass.uniforms.aperture.value = .0011; bokehPass.uniforms.maxblur.value = .014; bloomPass.enabled = bokehPass.enabled = true; uWarm.value = 1; }
-  const png = render(cam, w, h); bloomPass.enabled = bokehPass.enabled = false; uWarm.value = 0; for (const o of hid) o.visible = true; world.rotation.y = 0;
+  let png = render(cam, w, h); const fxL = r.view.fx ?? [], fcv = fxL.length ? (() => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d', {willReadFrequently: true}).drawImage(renderer.domElement, 0, 0, w, h); return c; })() : null, masks = {};
+  if (fcv) for (const f of fxL) for (const k of [f.keep, f.mask]) if (k && !masks[k] && (f.t0 == null || lt >= f.t0) && (f.t1 == null || lt < f.t1)) masks[k] = maskPass(k, w, h);   // manga touches (engine/mangafx.js): the masks are drawn while the camera is still aimed
+  bloomPass.enabled = bokehPass.enabled = false; uWarm.value = 0; for (const o of hid) o.visible = true; world.rotation.y = 0;
+  if (fcv) { applyFx(fcv.getContext('2d'), w, h, fxL, lt, masks); png = fcv.toDataURL('image/png'); }
   let size = null; if (gate && r.subs?.[0]) { const pc = new T.PerspectiveCamera(cam.fov, w / h, .1, 6000); pc.position.set(...cam.pos); pc.up.set(0, 1, 0); pc.lookAt(...cam.target); if (cam.roll) pc.rotateZ(cam.roll * D); pc.updateMatrixWorld(true); pc.updateProjectionMatrix(); const b = r.subs[0].box, xs = [], ys = []; for (const x of [b.min[0], b.max[0]]) for (const y of [b.min[1], b.max[1]]) for (const z of [b.min[2], b.max[2]]) { const v = new T.Vector3(x, y, z).project(pc); xs.push(v.x); ys.push(v.y); } size = {w: +((Math.min(1, Math.max(...xs)) - Math.max(-1, Math.min(...xs))) / 2).toFixed(3), h: +((Math.min(1, Math.max(...ys)) - Math.max(-1, Math.min(...ys))) / 2).toFixed(3), name: r.subs[0].name}; }
-  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g2 = cv.getContext('2d', {willReadFrequently: true}); g2.drawImage(renderer.domElement, 0, 0); const px = g2.getImageData(0, 0, w, h).data; let sm = 0, s2 = 0; const np = w * h;
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g2 = cv.getContext('2d', {willReadFrequently: true}); g2.drawImage(fcv ?? renderer.domElement, 0, 0); const px = g2.getImageData(0, 0, w, h).data; let sm = 0, s2 = 0; const np = w * h;
   for (let i = 0; i < np; i++) { const y = (.299 * px[i * 4] + .587 * px[i * 4 + 1] + .114 * px[i * 4 + 2]) / 255; sm += y; s2 += y * y; } const lm = sm / np, luma = {mean: +lm.toFixed(4), std: +Math.sqrt(Math.max(0, s2 / np - lm * lm)).toFixed(4)};
-  return {png, luma, size, cut: ci, view: vi, u: +u.toFixed(3), cam: {pos: cam.pos.map(v => +v.toFixed(2)), target: cam.target.map(v => +v.toFixed(2)), fov: +cam.fov.toFixed(1)}, clear, blocked};
+  return {png, luma, size, faces: gate && r.isPanel ? faceGate({...r, w, h}, cam) : undefined, cut: ci, view: vi, u: +u.toFixed(3), cam: {pos: cam.pos.map(v => +v.toFixed(2)), target: cam.target.map(v => +v.toFixed(2)), fov: +cam.fov.toFixed(1)}, clear, blocked};
 }
 function reelInfo() { const limbs = {}, missing = []; for (const [k, o] of Object.entries(A)) { const g = o.rep?.r6; if (g) limbs[k] = {pass: g.gaps?.pass ?? g.pass ?? null, gaps: g.gaps?.gaps ?? g.gaps ?? null}; if (o.rep?.assets?.missing?.length) missing.push(k + ': ' + o.rep.assets.missing.join(', ')); } return {limbs, missing, actors: Object.keys(A)}; }
 
-window.__g5 = {build, tile, info, T, fitStore, S, previs, reelSolve, reelFrame, reelInfo};
+function dbgHit(id, pos) { world.updateMatrixWorld(true); const hi = headInfo(id), cp = new T.Vector3(...pos), solid = solidList(), rc3 = new T.Raycaster(), out = [], up = new T.Vector3(0, 1, 0), sc = hi.u;
+  const toCam = cp.clone().sub(hi.c).normalize(), right = new T.Vector3().crossVectors(up, toCam).normalize();
+  for (const q of [hi.c, hi.c.clone().addScaledVector(right, .3 * sc), hi.c.clone().addScaledVector(right, -.3 * sc), hi.c.clone().addScaledVector(up, .25 * sc), hi.c.clone().addScaledVector(up, -.25 * sc)]) { const d = q.clone().sub(cp), far = d.length(); rc3.set(cp, d.normalize()); rc3.near = 0; rc3.far = far + .5; const hit = rc3.intersectObjects(solid, false)[0]; if (!hit) { out.push('none'); continue; } const path = []; let mine = false; for (let p = hit.object; p; p = p.parent) { path.push((p.name || p.type) + (p.userData?.cls ? '#' + p.userData.cls : '')); if (A[id] && p === A[id].root) mine = true; } out.push({far: +far.toFixed(2), dist: +hit.distance.toFixed(2), mine, path: path.slice(0, 4).join('<')}); }
+  out.push({fwd: hi.fwd?.toArray().map(v => +v.toFixed(2)), c: hi.c.toArray().map(v => +v.toFixed(1)), rootYaw: A[id] ? +A[id].root.rotation.y.toFixed(2) : null}); return out; }
+window.__g5 = {dbgHit, build, tile, info, T, fitStore, S, A, previs, reelSolve, reelFrame, reelInfo};

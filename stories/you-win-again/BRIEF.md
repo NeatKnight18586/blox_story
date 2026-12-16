@@ -7,6 +7,7 @@
 - comment question: Who's the one person who'd never forget you?
 - length target: 120.94 (VO 120.09 s + 0.85 s)
 - spec flags: (session: closest existing format flags; owner line 2026-12-16)
+- camera: panel (YWA-REEL-3: every shot = its board panel, stories/you-win-again/board/board.json)
 
 ## PREMISE
 - rule line: "In this world, lose to Medusa, and the whole town forgets you."

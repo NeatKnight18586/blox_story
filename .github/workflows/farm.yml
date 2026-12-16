@@ -1342,7 +1342,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: ywareelprep-out, path: art-rp}
         continue-on-error: true
-      - name: Join the shards -> review/you-win-again/reel-v2.mp4 + reel-v2-sheet.png + pacing.png + reel.txt + gates-reel.json
+      - name: Join the shards -> review/you-win-again/reel-v3.mp4 + reel-v3-sheet.png + reel-v3-vs-board*.png + pacing.png + reel.txt + gates-reel.json
         id: join
         continue-on-error: true
         run: |
@@ -1352,15 +1352,15 @@ jobs:
           for d in art-rl/ywareelshard-*/; do cp -n "$d"F*.png renders/ywa-join/ 2>/dev/null || true; cp "$d"rl-*.json renders/ywa-join/ 2>/dev/null || true; done
           echo "frames joined: $(ls renders/ywa-join/F*.png 2>/dev/null | wc -l)"
           cp art-rp/review/you-win-again/reel-prep.txt art-rp/renders/rp/plan.txt review/you-win-again/ 2>/dev/null || true
-          python3 scripts/v2/ywa-reel-join.py --frames renders/ywa-join --out review/you-win-again --spec stories/you-win-again/episode.json --name reel-v2 2>&1 | tee review/you-win-again/reel-join.txt || rc=1
+          python3 scripts/v2/ywa-reel-join.py --frames renders/ywa-join --out review/you-win-again --spec stories/you-win-again/episode.json --name reel-v3 2>&1 | tee review/you-win-again/reel-join.txt || rc=1
           exit $rc
       - name: Commit the results (always; never the Roblox files, D6)
         if: always()
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
-          git add review/you-win-again/reel-v2.mp4 review/you-win-again/reel-v2-sheet.png review/you-win-again/reel-v2-motion.png review/you-win-again/pacing.png review/you-win-again/pacing.json review/you-win-again/reel.txt review/you-win-again/gates-reel.json review/you-win-again/reel-join.txt review/you-win-again/reel-prep.txt review/you-win-again/plan.txt 2>/dev/null || true
+          git add review/you-win-again/reel-v3-vs-board*.png 2>/dev/null || true; git add review/you-win-again/reel-v3.mp4 review/you-win-again/reel-v3-sheet.png review/you-win-again/reel-v3-motion.png review/you-win-again/pacing.png review/you-win-again/pacing.json review/you-win-again/reel.txt review/you-win-again/gates-reel.json review/you-win-again/reel-join.txt review/you-win-again/reel-prep.txt review/you-win-again/plan.txt 2>/dev/null || true
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
-          git diff --cached --quiet || { git commit -m "farm: YWA reel v2 (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done; }
+          git diff --cached --quiet || { git commit -m "farm: YWA reel v3 panel board (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done; }
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: ywareel-frames-sample, path: renders/ywa-join/rl-*.json, retention-days: 3}
