@@ -4,16 +4,24 @@
 // anchor the shot is about (bed / table / mirror / beanie statue) and any actor snapped to real ground / a real seat moves the camera by the same offset (rigid), so the picture stays the board's.
 // Cuts: the base setup (dolly 6-10 % along the view ray) + every listed punch-in (a cut on that CAPS word's start, same camera, fov x (1 - pct)) + every listed insert / reverse (INS below, same scene marks, resolved on the stage page from live head positions).
 import {seats, crowdSeats, statueSlot} from '../parts/locations/theatre.js';
+import {mark as houseMark} from '../parts/locations/house.js';
+import {mark as agoraMark} from '../parts/locations/agora.js';
 const D = Math.PI / 180, TH_O = [0, 3, -14.4], HO_O = {bed: [.95, .4, -4.05, 180], table: [2, 0, 1, 180], mirror: [-1.6, 0, 2.25, 0]}, HO_SHOT = {18: 'table', 19: 'table', 20: 'mirror'};
 const sceneOf = s => s.startsWith('TH') ? 'TH' : s.startsWith('HO') ? 'HO' : 'AG';
-// layout -> engine: [ox, oy, oz, thetaDeg]; engine = o + Ry(theta) * layout (theta 180 = (-x, y, -z))
+// layout -> engine: [ox, oy, oz, thetaDeg, k]; engine = o + k * Ry(theta) * layout. TH k = 1 (the real stage); HO / AG: the board's room / street is bigger than the real kit, so the whole picture is placed by the REAL MARK of its first cast member
+// (HO: uniform k = .7 about that mark, the cast scaled by k too -> the same picture; a similarity keeps every screen position, size and angle), AG k = 1.
+const HO_K = .7;
+const HO_MARK = (L, c) => c.who === 'hero' ? (c.pose === 'sit' ? ((L.props ?? []).includes('table') ? 'heroStool' : 'heroBed') : 'heroDoor') : c.who === 'mae' ? (c.pose === 'sit' ? 'maeFloor' : 'maeMirror') : c.who === 'mom' ? 'mom' : 'heroDoor';
+const AG_MARK = (L, c) => c.who === 'zeus' ? 'zeus' : c.who === 'teacher' ? 'teacher' : c.who === 'mino' ? 'mino' : c.who === 'hero' ? (c.pos[0] < -10 ? 'heroStoa' : 'hero') : null;
 export function xform(L) {
   const sc = sceneOf(L.scene);
-  if (sc === 'TH') { if (L.shot === 35) { const st = statueSlot(6).pos; return [st[0] - 9, 3, st[2] + 11.5, 180]; } return [...TH_O, 180]; }
-  if (sc === 'HO') return HO_O[HO_SHOT[L.shot] ?? 'bed'];
-  return [0, 0, 0, 180];
+  if (sc === 'TH') { if (L.shot === 35 || L.shot === 5) { const st = statueSlot(6).pos; return [st[0] - 9, 3, st[2] + 11.5, 180, 1]; } return [...TH_O, 180, 1]; }
+  const c = L.cast[0], th = sc === 'HO' && L.shot === 20 ? 0 : 180, k = sc === 'HO' ? HO_K : 1, r0 = [0, 0, 0, th, k];
+  const nm = c ? (sc === 'HO' ? HO_MARK(L, c) : AG_MARK(L, c)) : null; if (!nm) return sc === 'HO' ? [2.2, 0, 0, th, k] : [0, 0, 0, th, k];
+  const m = sc === 'HO' ? houseMark(nm) : agoraMark(nm), a = toEngine(r0, c.pos);   // anchor (layout) -> engine with zero offset
+  return [m.pos[0] - a[0], m.pos[1] - a[1], m.pos[2] - a[2], th, k];
 }
-export const toEngine = (xf, p) => { const c = Math.round(Math.cos(xf[3] * D)), s = Math.round(Math.sin(xf[3] * D)); return [xf[0] + p[0] * c + p[2] * s, xf[1] + p[1], xf[2] - p[0] * s + p[2] * c].map(v => +v.toFixed(6) + 0); };   // theta is 0 or 180 (rounded: exact)
+export const toEngine = (xf, p) => { const c = Math.round(Math.cos(xf[3] * D)), s = Math.round(Math.sin(xf[3] * D)), k = xf[4] ?? 1; return [xf[0] + k * (p[0] * c + p[2] * s), xf[1] + k * p[1], xf[2] + k * (-p[0] * s + p[2] * c)].map(v => +v.toFixed(6) + 0); };   // theta is 0 or 180 (rounded: exact)
 export const yawEngine = (xf, yaw) => +(yaw + xf[3]).toFixed(3);
 // layout who -> engine actor id
 export const ID = (who, scale, taken) => who === 'town' ? ['folk0', 'folk1', 'folk2', 'folk3'].find(x => !taken.has(x)) ?? 'folk0' : who === 'hero' && scale < .8 ? 'heroKid' : who === 'mae' && scale < .8 ? 'maeKid' : who;
@@ -39,7 +47,7 @@ export function layoutViews(L, P, ctx) {
     else if (sc === 'AG' && c.pos[1] > .3) { snap = [0, -pos[1], 0]; pos = [pos[0], 0, pos[2]]; }
     if (snap) snaps.push({snap, at: c.pos});
     const pr = life[id], face0 = FACE[c.face] ?? 'neutral', faces = pr?.faces?.length > 1 ? [[0, face0], ...pr.faces.slice(1)] : [[0, face0]], pose = POSE[c.pose] ?? 'idle', sit = pose === 'sit';
-    const a = {id, at: pos, yawDeg: yaw, ...(sit ? {poses: [[0, 'sit', true]]} : {pose}), faces, ...(c.who === 'medusa' ? {mult: 1.6, sway: .5} : {}), ...(pr?.blinkAt != null ? {blinkAt: pr.blinkAt} : {}), ...(pr?.acts ? {acts: pr.acts.filter(x => KEEP_ACT.has(x.pose))} : {})};
+    const a = {id, at: pos, yawDeg: yaw, ...(sit ? {poses: [[0, 'sit', true]]} : {pose}), faces, ...(c.who === 'medusa' ? {mult: 1.6, sway: .5} : xf[4] !== 1 ? {mult: xf[4]} : {}), ...(pr?.blinkAt != null ? {blinkAt: pr.blinkAt} : {}), ...(pr?.acts ? {acts: pr.acts.filter(x => KEEP_ACT.has(x.pose))} : {})};
     if (!a.acts?.length) delete a.acts; actors.push(a); E[id] = {id, pos, yaw, scale: c.scale, sit, who: c.who};
   }
   // camera: the board's, rigid-shifted by the snap of the first snapped actor when the camera stands on that side (tiers / street)
@@ -54,7 +62,7 @@ export function layoutViews(L, P, ctx) {
   // segments: base + punches + inserts, sorted by time
   const cuts = L.cuts ?? '', seg = [{t: 0, kind: 'base'}], W = tok => ctx.word(norm(tok.split(/\s+/)[0]));
   for (const m of cuts.matchAll(/punch (\d+)%(?: to the kid)? on "([^"]+)"/g)) { const t = W(m[2]); if (t != null) seg.push({t, kind: 'punch', pct: +m[1] / 100, word: m[2], toKid: /to the kid/.test(m[0])}); }
-  const cx = {...ctx, xf, toE: p => toEngine(xf, p), yawE: y => yawEngine(xf, y)}, ins = INS[L.shot]?.(E, cx, cam0) ?? []; for (const i of ins) seg.push({kind: 'ins', ...i});
+  const cx = {...ctx, xf, toE: p => toEngine(xf, p), yawE: y => yawEngine(xf, y)}, ins = (INS[L.shot]?.(E, cx, cam0) ?? []).map(i => i.rel && xf[4] !== 1 ? {...i, rel: {...i.rel, dist: i.rel.dist * xf[4], side: i.rel.side * xf[4], up: i.rel.up * xf[4], ldy: i.rel.ldy * xf[4]}} : i); for (const i of ins) seg.push({kind: 'ins', ...i});
   if (seg.some(x => x.kind === 'ins' && x.t <= .02)) seg.splice(0, 1);   // an insert at t = 0 REPLACES the board camera (rough panel refined in intent, logged)
   seg.sort((a, b) => a.t - b.t || (a.kind === 'base' ? -1 : 1));
   const dolly = /push out/.test(L.move) ? -.08 : /slow push/.test(L.move) ? .06 : /push in/.test(L.move) ? (L.shot === 1 ? .12 : .08) : 0, views = []; let cur = null;
@@ -72,12 +80,12 @@ const rel = (name, t, id, o = {}, extra = {}) => ({t, name, cam: {fov: o.fov ?? 
 const INS = {
   4: () => [rel('snake-eyes', 0, 'medusa', {dist: 15, fov: 32, up: 4.5, ldy: 3.5, side: -4})],   // rough panel 4 (snake ECU): framed on Medusa's live head, up in the hair, in intent
   5: (E, c) => { const t = c.word('nobody'); return t == null ? [] : [{t, name: 'jar', cam: {pos: [-14, 8.2, -9.5], look: [-14.8, 5.2, -16.5], fov: 40, roll: 0}, patch: s => ({...s, hideCrowd: true, props: [{id: 'jar', at: [-14.8, 3, -16.5], stand: true}]})}]; },
-  16: (E, c) => { const ta = c.word('again'); return ta == null ? [] : [rel('eyes', Math.max(.6, ta - 1.5), 'mae', {dist: 3.7, fov: 26, ldy: .1}, {patch: s => ({...s, actors: s.actors.map(a => a.id === 'mae' ? {...a, blinkAt: Math.max(.6, ta - 1.5) + .45} : a)})}), rel('smile', ta, 'mae', {dist: 3.3, fov: 30})]; },
+  16: (E, c) => { const ta = c.word('again'), tf = c.word('first') ?? 0, te = Math.max(tf + .35, (ta ?? 9) - 1.2); return ta == null ? [] : [rel('eyes', te, 'mae', {dist: 3.7, fov: 26, ldy: .1}, {patch: s => ({...s, actors: s.actors.map(a => a.id === 'mae' ? {...a, blinkAt: te + .45} : a)})}), rel('smile', ta, 'mae', {dist: 3.3, fov: 30})]; },
   18: (E, c) => { const t = c.word('fourth'); return t == null ? [] : [{t, name: 'plate', cam: {pos: [-3.95, 6.6, -1.0], look: [-4, 2.5, -1.02], fov: 30, roll: 0}}]; },
-  20: (E, c) => { const t = c.word('mirror'); return t == null ? [] : [rel('mirror', Math.max(.9, t - .9), 'mae', {dist: 2.0, fov: 50, side: -.3})]; },
+  20: (E, c) => { const t = c.word('mirror'); return t == null ? [] : [rel('mirror', t + .3, 'mae', {dist: 2.0, fov: 50, side: -.3})]; },
   23: (E, c) => { const t = c.word('mae'); return t == null ? [] : [{t, name: 'mae', cam: {pos: [-3, 5, 2], look: [-1.5, 7.5, 17], fov: 40, roll: 0}, patch: s => ({...s, actors: [...s.actors, {id: 'mae', at: (() => { const r = seatNear(4, -1.5, new Set()); return r.pos; })(), yawDeg: 180, pose: 'idle', faces: [[0, 'terrified']]}]})}]; },
   24: (E, c) => [{t: c.dur * .5, name: 'dial', cam: {pos: [-9, 14, -8.19], look: [-9, .4, -8.2], fov: 38, roll: 0}}],
-  25: (E, c) => [rel('medusa-eyes', c.dur * .45, 'medusa', {dist: 13, fov: 26, ldy: 0, side: -3.5})],
+  25: (E, c) => [rel('medusa-eyes', Math.min(c.dur - .5, (c.word('water') ?? c.dur * .5) + .9), 'medusa', {dist: 13, fov: 26, ldy: 0, side: -3.5})],
   26: (E, c, b) => { const t = c.word('turns'); return t == null ? [] : [{t, name: 'wide', cam: {pos: b.pos.map((v, i) => v + (v - b.look[i]) * .7 + (i === 1 ? 1.5 : 0)), look: b.look, fov: 52, roll: 0}}]; },
   27: (E, c) => { const t = c.word('through'); return t == null ? [] : [rel('mom-cu', t, 'mom', {dist: 4.0, fov: 30, side: .7})]; },
   28: (E, c) => [{...rel('ots', c.dur * .5, 'mae', {fov: 20}), ots: {from: 'mae', to: 'hero'}}],
@@ -90,6 +98,6 @@ const INS = {
   38: (E, c) => { const t = c.word('scared'); return t == null ? [] : [rel('calm-cu', t, 'hero', {dist: 4.0, fov: 30, side: -.6})]; },
   40: (E, c) => { const t = c.word('counts'); return t == null ? [] : [{t, name: 'dial', cam: {pos: [-9, 14, -8.19], look: [-9, .4, -8.2], fov: 38, roll: 0}}]; },
   43: (E, c) => { const t = c.word('right'); return t == null ? [] : [rel('medusa-smile', t, 'medusa', {dist: 22, fov: 30, side: -4}, {patch: s => ({...s, actors: [...s.actors.filter(a => a.id !== 'medusa'), {id: 'medusa', at: c.toE([0, 0, 8]), yawDeg: c.yawE(180), pose: 'idle', mult: 1.6, sway: .5, faces: [[0, 'smile']]}], pet: {at: [0, 3, 0], on: 'medusa', off: [0, .7, -.5], eyes: [[0, 'open']]}})})]; },
-  44: (E, c) => { const t = c.word('first'); const b = t == null ? 1.2 : Math.max(.7, t - 1.2); return [rel('eyes', b, 'hero', {dist: 3.7, fov: 26, ldy: .05}, {patch: s => ({...s, actors: s.actors.map(a => a.id === 'hero' ? {...a, blinkAt: b + .5} : a)})})]; },
+  44: (E, c) => { const t = c.word('first'); const b = t == null ? 1.2 : t + .25; return [rel('eyes', b, 'hero', {dist: 3.7, fov: 26, ldy: .05}, {patch: s => ({...s, actors: s.actors.map(a => a.id === 'hero' ? {...a, blinkAt: b + .5} : a)})})]; },
 };
 export const COUNT = L => 1 + [...(L.cuts ?? '').matchAll(/punch/g)].length;

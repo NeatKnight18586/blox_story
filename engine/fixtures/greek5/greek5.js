@@ -599,6 +599,20 @@ function maskPass(id, w, h) {
   const bg = scene.background, env = scene.environment, sm = renderer.shadowMap.enabled; scene.background = new T.Color(0); scene.environment = null; renderer.shadowMap.enabled = false; renderer.render(scene, camera); g.drawImage(renderer.domElement, 0, 0, w, h);
   for (const [o, m, v] of saved) { o.material = m; o.visible = v; } scene.background = bg; scene.environment = env; renderer.shadowMap.enabled = sm; return cv;
 }
+// YWA-REEL-4 DE-OCCLUSION (layout mode): a set piece that stands between the exact camera and a listed face, or around the camera itself (a stall awning, a roof, a column, a wall), is hidden for the frame
+// (the "camera-side walls hidden" rule, generalised). Never an actor, the crowd, or the ground / stands / stage. Returns the hidden meshes (restored by the caller); names are logged in rec.hidden.
+const DEOCC_KEEP = /terrain|ground|cavea|orchestra|stage|floor|ring|hill|sky|street|curb|plinth|ridge|earth|tree|sundial|dial/i;
+function deocc(camPos, faceIds) {
+  const hidden = [], rc = new T.Raycaster(), o3 = new T.Vector3(...camPos), actorRoots = Object.values(A).map(a => a.root), isActor = m => { for (let q = m; q; q = q.parent) if (actorRoots.includes(q)) return true; return false; };
+  const ok = m => !isActor(m) && !['crowd', 'pet', 'ignore', 'mirrorface', 'sundial', 'beanie', 'kidpair'].includes(clsOf(m)) && !DEOCC_KEEP.test(m.name || '') && !DEOCC_KEEP.test(m.parent?.name || '') && !(m.parent?.parent && DEOCC_KEEP.test(m.parent.parent.name || ''));
+  const bb = new T.Box3(); world.traverse(m => { if (m.isMesh && m.visible && visChain(m) && ok(m)) { bb.setFromObject(m); if (bb.containsPoint(o3) && !m.isInstancedMesh) { m.visible = false; hidden.push(m); } } });
+  for (let it = 0; it < 4; it++) { let any = false;
+    for (const id of faceIds ?? []) { const hi = headInfo(id); if (!hi) continue; const d = hi.c.clone().sub(o3), far = d.length(); rc.set(o3, d.normalize()); rc.near = 0; rc.far = far;
+      const all = []; world.traverse(m => { if (m.isMesh && visChain(m) && clsOf(m) !== 'ignore' && clsOf(m) !== 'mirrorface') all.push(m); }); const hit = rc.intersectObjects(all, false)[0];
+      if (hit && hit.distance < far - .25 && !isActor(hit.object) && ok(hit.object)) { hit.object.visible = false; hidden.push(hit.object); any = true; } }
+    if (!any) break; }
+  return hidden;
+}
 // ---- YWA-REEL-4 LAYOUT CAMERA (opt-in: a view with `layout`, engine/ywalayout.js): the camera sits EXACTLY at layout camera.pos looking at camera.look with camera.vfov + roll (engine studs, already transformed);
 // `rel` = a head-relative camera (insert / reverse) resolved from the live posed head; the move = a dolly of `dolly` x distance along the view ray over the shot; a punch = fov x fovK on the same camera.
 // HARD gate only on a failed clearance: the camera is nudged along its view ray or sideways <= 1.5 studs (look + vfov kept) and the nudge is logged.
@@ -612,7 +626,7 @@ function layoutView(shot, vi, w, h, rec, view, from, to, vdur, key) {
   if (L.look === 'kid') { const hk = headInfo('heroKid'); if (hk) c.look = hk.c.toArray(); }
   const names = [...new Set((shot.views[vi].subjects?.length ? shot.views[vi].subjects : Object.keys(A).filter(k => A[k].root.visible).map(k => SUBJNAME[k]).filter(Boolean)))];
   let subs = []; try { subs = subjectsFor(names.slice(0, 1)); } catch (e) { subs = []; }
-  const clearAt = (pos, tg) => { const hid = hoWalls(pos); let cl = Infinity; try { cl = makeTest(subs)({position: pos, target: tg}).clear; } finally { for (const o of hid) o.visible = true; } return cl; };
+  const clearAt = (pos, tg) => { const hid = hoWalls(pos); for (const o of deocc(pos, L.faces)) hid.push(o); let cl = Infinity; try { cl = makeTest(subs)({position: pos, target: tg}).clear; } finally { for (const o of hid) o.visible = true; } return cl; };
   const dollyPos = (cc, tShot) => { const p0 = V3(cc.pos), tg = V3(cc.look), dir = tg.clone().sub(p0), dist = dir.length(); dir.normalize(); return p0.addScaledVector(dir, dist * (L.dolly ?? 0) * ease(tShot / shot.dur)).toArray(); };
   const ts = [from * shot.dur, (from + (to - from) * .5) * shot.dur, to * shot.dur - .01], worst = cc => Math.min(...ts.map(t => clearAt(dollyPos(cc, t), cc.look)));
   if (curSet === 'TH' && CROWD && !view.stage.hideCrowd) { const hs = (L.faces ?? []).map(id => headInfo(id)).filter(Boolean); view.stage.crowdClear = {segs: [c.pos, ...ts.map(t => dollyPos(c, t))].flatMap(q => hs.length ? hs.map(hh => [...q, ...hh.c.toArray()]) : [[...q, ...c.look]]), r: 1.45}; crowdAnim(ts[1], {...(view.stage.crowd ?? {}), clear: view.stage.crowdClear}); world.updateMatrixWorld(true); }   // the crowd members on the camera's ray / at the camera step aside (engine crowdClear)
@@ -634,6 +648,7 @@ function faceGate(r, cam) {   // per gate frame: every panel face = in frame (he
 }
 function reelSolve(shot, w, h) { const out = []; for (let vi = 0; vi < shot.views.length; vi++) { const r = reelView(shot, vi, w, h); out.push(r.rec); } world.rotation.y = 0; return out; }
 function reelFrame(shot, lt, w, h, {gate = false} = {}) {
+  let hiddenLog = null;
   let vi = 0; for (let k = 0; k < shot.views.length; k++) if (lt >= (shot.views[k].from ?? 0) * shot.dur - 1e-6) vi = k;
   const r = reelView(shot, vi, w, h); HOFULL = !!r.isLayout; const u = clamp01((lt - r.from * shot.dur) / Math.max(1e-6, (r.to - r.from) * shot.dur)); reelApply(r.view.stage, u, lt, shot.dur, r.vdur);
   if (!r.sol) throw Error('reel: no camera for ' + shot.id + ' view ' + vi + ': ' + r.rec.hard.join('; '));
@@ -642,7 +657,8 @@ function reelFrame(shot, lt, w, h, {gate = false} = {}) {
   const cs = cutsAll[ci], ce = cutsAll[ci + 1] ?? shot.dur, q = clamp01((lt - cs) / Math.max(.25, ce - cs)), vs = r.from * shot.dur, jn = cutsAll.filter(c => c >= vs - .002 && c <= cs + 1e-6).length - 1, TS = r.isPanel ? PTS : [1, .87, .76, .88, .78, .7];
   const fovK = TS[Math.max(0, jn) % TS.length] * (1 - (shot.out ? -.07 : .06) * ease(q));
   const p0 = r.isLayout ? r.lcam(u * r.vdur) : r.isPanel ? r.pcam(u, fovK) : r.view.cam ? r.sol.sample(u * r.vdur) : gainCam(r.sol, u * r.vdur, r.vdur, r.gain ?? 1); const p = (r.isPanel || r.isLayout) ? p0 : {...p0, fov: p0.fov * fovK}, dist = Math.hypot(...p.position.map((v, i) => v - p.target[i])), cam = {pos: p.position, target: p.target, fov: p.fov, shadowR: Math.min(90, Math.max(16, dist * .9 + 10)), shadowMap: 2048, sunAngle: sunAngle(p.position, p.target), roll: r.view.roll ?? 0};
-  const hid = hoWalls(p.position); let clear = null, blocked = null; if (gate) { const tt = (r.testAt ?? r.test)(r.testAt ? p.position : {position: p.position, target: p.target}, p.target); clear = +tt.clear.toFixed(2); blocked = tt.blocked; }
+  const hid = hoWalls(p.position); if (r.isLayout) { const dh = deocc(p.position, r.faces); for (const o of dh) hid.push(o); if (gate && dh.length) hiddenLog = dh.map(o => (o.name || o.parent?.name || o.type) + '@' + o.position.toArray().map(v => +v.toFixed(0)).join(',')); } let facesRes = null; if (gate && r.isLayout) facesRes = faceGate({...r, w, h}, cam);
+  let clear = null, blocked = null; if (gate) { const tt = (r.testAt ?? r.test)(r.testAt ? p.position : {position: p.position, target: p.target}, p.target); clear = +tt.clear.toFixed(2); blocked = tt.blocked; }
   const fx = !LOCAL || FXLOCAL; if (fx) { const fd = r.subs?.[0] ? new T.Vector3(...boxCentre(r.subs[0].box)).distanceTo(new T.Vector3(...p.position)) : dist; bokehPass.uniforms.focus.value = fd; bokehPass.uniforms.aperture.value = .0011; bokehPass.uniforms.maxblur.value = .014; bloomPass.enabled = bokehPass.enabled = true; uWarm.value = 1; }
   let dbgF = null; if (gate && globalThis.__DBGLAY && r.isLayout) { const rc = new T.Raycaster(), all = []; world.traverse(o => { if (o.isMesh && visChain(o)) all.push(o); }); const o3 = new T.Vector3(...p.position), dv = new T.Vector3(...p.target).sub(o3).normalize(); rc.set(o3, dv); rc.near = 0; dbgF = rc.intersectObjects(all, false).slice(0, 3).map(h => { const q2 = h.object, bb = new T.Box3().setFromObject(q2); return {d: +h.distance.toFixed(2), n: q2.name || q2.type, box: [...bb.min.toArray(), ...bb.max.toArray()].map(v => +v.toFixed(1)), mat: q2.material?.name || q2.material?.type}; }); }
   let ray = null; if (gate && r.isLayout) { const rc = new T.Raycaster(), o3 = new T.Vector3(...p.position), d3 = new T.Vector3(...p.target).sub(o3).normalize(); rc.set(o3, d3); rc.near = 0; const hit = rc.intersectObjects(solidList(), false)[0]; if (hit) { const path = []; for (let q2 = hit.object; q2; q2 = q2.parent) path.push(q2.name || q2.type); ray = {d: +hit.distance.toFixed(2), path: path.slice(0, 3).join('<')}; } }   // layout debug: what the view ray hits first
@@ -653,7 +669,7 @@ function reelFrame(shot, lt, w, h, {gate = false} = {}) {
   let size = null; if (gate && r.subs?.[0]) { const pc = new T.PerspectiveCamera(cam.fov, w / h, .1, 6000); pc.position.set(...cam.pos); pc.up.set(0, 1, 0); pc.lookAt(...cam.target); if (cam.roll) pc.rotateZ(cam.roll * D); pc.updateMatrixWorld(true); pc.updateProjectionMatrix(); const b = r.subs[0].box, xs = [], ys = []; for (const x of [b.min[0], b.max[0]]) for (const y of [b.min[1], b.max[1]]) for (const z of [b.min[2], b.max[2]]) { const v = new T.Vector3(x, y, z).project(pc); xs.push(v.x); ys.push(v.y); } size = {w: +((Math.min(1, Math.max(...xs)) - Math.max(-1, Math.min(...xs))) / 2).toFixed(3), h: +((Math.min(1, Math.max(...ys)) - Math.max(-1, Math.min(...ys))) / 2).toFixed(3), name: r.subs[0].name}; }
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g2 = cv.getContext('2d', {willReadFrequently: true}); g2.drawImage(fcv ?? renderer.domElement, 0, 0); const px = g2.getImageData(0, 0, w, h).data; let sm = 0, s2 = 0; const np = w * h;
   for (let i = 0; i < np; i++) { const y = (.299 * px[i * 4] + .587 * px[i * 4 + 1] + .114 * px[i * 4 + 2]) / 255; sm += y; s2 += y * y; } const lm = sm / np, luma = {mean: +lm.toFixed(4), std: +Math.sqrt(Math.max(0, s2 / np - lm * lm)).toFixed(4)};
-  return {png, luma, size, faces: gate && (r.isPanel || r.isLayout) ? faceGate({...r, w, h}, cam) : undefined, cut: ci, view: vi, u: +u.toFixed(3), cam: {pos: cam.pos.map(v => +v.toFixed(2)), target: cam.target.map(v => +v.toFixed(2)), fov: +cam.fov.toFixed(1)}, clear, blocked, ray, dbgF};
+  return {png, luma, size, faces: r.isLayout ? facesRes ?? undefined : gate && r.isPanel ? faceGate({...r, w, h}, cam) : undefined, cut: ci, view: vi, u: +u.toFixed(3), cam: {pos: cam.pos.map(v => +v.toFixed(2)), target: cam.target.map(v => +v.toFixed(2)), fov: +cam.fov.toFixed(1)}, clear, blocked, ray, dbgF, hidden: hiddenLog};
 }
 function reelInfo() { const limbs = {}, missing = []; for (const [k, o] of Object.entries(A)) { const g = o.rep?.r6; if (g) limbs[k] = {pass: g.gaps?.pass ?? g.pass ?? null, gaps: g.gaps?.gaps ?? g.gaps ?? null}; if (o.rep?.assets?.missing?.length) missing.push(k + ': ' + o.rep.assets.missing.join(', ')); } return {limbs, missing, actors: Object.keys(A)}; }
 
