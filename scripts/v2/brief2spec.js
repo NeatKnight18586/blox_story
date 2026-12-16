@@ -16,7 +16,8 @@ import {parseTpl, KINDS as TPL_KINDS} from '../../engine/camtpl.js';
 import {KINDS as CREATURE_KINDS} from '../../parts/creatures.js';
 import {keyArt, anchor as cityAnchor} from '../../parts/city/plan.js';
 import {GOV_VERBS, FB_VERBS} from '../../engine/acting6.js';
-import {briefToSpecLF} from '../../engine/presets/lastfloor.js';   // REEL 1 (opt-in SPEC FLAGS `preset: lastfloor`): THE LAST FLOOR's locations / setups / giant / stalk time
+import {briefToSpecLF} from '../../engine/presets/lastfloor.js';
+import {layoutSpecLF} from '../../engine/lflayout.js';   // BOARD REEL (opt-in SPEC FLAGS `preset: lastfloor` + `camera: layout`): the spec IS stories/<slug>/board/layout.json, copied   // REEL 1 (opt-in SPEC FLAGS `preset: lastfloor`): THE LAST FLOOR's locations / setups / giant / stalk time
 import {POSE_NAMES} from '../../engine/poses.js';
 // fearbell pass 2 (owner A4, format ≥ 7 + a WORLD setting naming parts/city): Brief locations resolve to the city sets (parts/locations/city.json anchors,
 // heroHouse, cityClassroom, cityDining, the diner counter and bus stop kits); first matching keyword wins ([location file, city anchor]).
@@ -140,6 +141,8 @@ export function cityCam(loc, anc, root = '.') {
   const j = JSON.parse(readFileSync(`${root}/parts/locations/${loc}.json`, 'utf8')), a = Object.values(j.anchors ?? {}).find(x => x.camera); return {from: {...a.camera}};
 }
 export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
+  if (brief.flags?.preset === 'lastfloor' && brief.flags?.camera === 'layout') { const f = `${root}/stories/${slug}/board/layout.json`; if (!existsSync(f)) return {spec: null, errors: [`camera: layout needs ${f}`], missing: {locations: [], props: []}, tplLog: []};
+    const r = layoutSpecLF(JSON.parse(readFileSync(f, 'utf8')), cues, {slug}); return {spec: r.spec, errors: r.errors, missing: {locations: [], props: []}, tplLog: r.soft}; }   // opt-in (engine/lflayout.js)
   if (brief.flags?.preset === 'lastfloor') return briefToSpecLF(brief, cues, {moods: MOOD_NAMES, poses: POSE_NAMES, sizes: SIZES6, words: cueWords(cues)}, {slug});   // opt-in preset (engine/presets/lastfloor.js)
   if (brief.flags?.preset) return {spec: null, errors: [`SPEC FLAGS: unknown preset "${brief.flags.preset}" (lastfloor)`], missing: {locations: [], props: []}, tplLog: []};
   const errors = [], tplLog = [], missing = {locations: [], props: []}, E = (where, msg) => errors.push(`${where}: ${msg}`);

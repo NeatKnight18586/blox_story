@@ -1,0 +1,5 @@
+{
+ "place": "LAST FLOOR",
+ "page": "engine/fixtures/lastfloor/rig3c.html?giant=v3d&world=1&dress=1&board=1",
+ "note": "THE LAST FLOOR BOARD REEL page (engine/lflayout.js, camera: layout): the dressed reel page + &board=1 (the quick dressing fixes, engine/fixtures/lastfloor/boardfix.js) + &ground=green4w (warmer grass); rendered through engine/fixtures/lastfloor/ep.js -> eplayout.js (&ep=<segment spec>)"
+}

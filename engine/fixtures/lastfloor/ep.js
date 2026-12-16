@@ -16,6 +16,7 @@ import {dofOfSize} from '../../lookv3.js';
 export async function installEpisode(host) {
   const {T, renderer, camera, TILES, have} = host, Q = new URLSearchParams(location.search);
   const spec = await (await fetch(new URL('/' + Q.get('ep').replace(/^\/+/, ''), location.origin))).json();
+  if (spec.camera === 'layout') { const {installLayout} = await import('./eplayout.js'); return installLayout(host, spec); }   // BOARD REEL (opt-in): the board copied (engine/lflayout.js)
   const shots = layoutShots(spec), fps = spec.fps ?? 30, mine = s => (s.loc ?? spec.locations?.[0] ?? spec.location) === spec.location;
   let cur = null;   // {key, r, P, dist}
   const shotAt = f => shots.findLast(s => f >= s.start) ?? shots[0];

@@ -23,7 +23,7 @@ import {project} from '../../cine.js';
 import {loadItem, robloxProp} from '../../roblox.js';
 import {createStalk, stalkJoints, stalkStill, STALK} from '../../../parts/beanstalk.js';
 import {CLOUDVOL, CLOUDDECK, cloudClearance, cloudEnvelope, setDeckAxis, setDeckAerial, deckSlab, deckShadowProxy, deckOpacityMap, setDeckGap, setDeckFill} from '../../../parts/cloudvol.js';
-import {installAerial, AERIAL, aerialT, aerialKept, tierHaze, TIERHAZE_DRESS} from '../../aerial.js';
+import {installAerial, AERIAL, aerialT, aerialKept, tierHaze, TIERHAZE_DRESS, TIERHAZE_BOARD} from '../../aerial.js';
 import {createHorizon, HORIZON} from '../../../parts/horizon.js';
 import {GROUND_LOOKS, meadowReal, horizonGreen, applyGroundLook} from '../../../parts/groundgreen.js';
 import {lookUpFrame} from '../../shotkit.js';
@@ -42,7 +42,8 @@ const HP = Q.get('set') === 'hp';
 const SETS = Q.get('set') === 'sets';   // W-SETS (stories/last-floor/PROMPT-SETS.md): the HW3 world + the tier decks / sets tiles (engine/fixtures/lastfloor/sets.js, block near the end)   // HOOK PREVIS (rows 1–3, stories/last-floor/hook-shots.json): the HW3 world + tiles from the shot plan (block near the end)
 const SETS2 = SETS && Q.has('w2');   // W-SETS 2 (stories/last-floor/PROMPT-SETS2.md, opt-in &w2=1): islands, light by rank (the tier haze slabs), buildings on the stalk (sets2.js)
 const HW3 = Q.get('set') === 'hw3' || HP || SETS, HWX = HW2 || HW3;
-const DRESSQ = (HP || SETS) && Q.has('dress');   // WORLD DRESSING (opt-in &dress=1, engine/fixtures/lastfloor/dress.js): the reel pages made into lived-in places   // HOOK-WORLD-3 (owner 2026-12-10 after HW2): the HW2 world + the clearer sky + the near-clear haze preset; tiles R1a–R1c, R1n, R3a, R3b
+const DRESSQ = (HP || SETS) && Q.has('dress'), BOARDQ = DRESSQ && Q.has('board');   // BOARDQ: the BOARD REEL quick dressing fixes (opt-in &board=1, engine/fixtures/lastfloor/boardfix.js)
+   // WORLD DRESSING (opt-in &dress=1, engine/fixtures/lastfloor/dress.js): the reel pages made into lived-in places   // HOOK-WORLD-3 (owner 2026-12-10 after HW2): the HW2 world + the clearer sky + the near-clear haze preset; tiles R1a–R1c, R1n, R3a, R3b
 const EXPO = 1.0, CLOUDS = Q.get('clouds') ?? (HWX ? 'decks' : 'volume');
 // DEV stand-ins (local smoke test only): a canvas noise texture
 const devTex = (c0, c1, seed = 1) => { const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), im = x.createImageData(S, S); let s = seed * 9301;
@@ -85,7 +86,7 @@ if (!skyTex && DEV) { const W2 = 256, H2 = 128, a = new Float32Array(W2 * H2 * 4
   skyTex = dt; envTex = new T.PMREMGenerator(renderer).fromEquirectangular(dt).texture; SUN.az0 = .6; SUN.el = 48; SKYAMB.top.set(.55, .68, .9); HZ.lo = band(a, W2, H2, 4, v => v, .5, 4); HZ.hi = band(a, W2, H2, 4, v => v, 14, 28); }
 scene.environment = envTex; scene.background = skyTex;
 const AERPRESET = (HP || SETS) && Q.get('haze') ? Q.get('haze') : HW3 ? 'lastfloor3' : 'lastfloor';   // HP: &haze=lastfloor3c on the row-3 page (rows 1–2 keep lastfloor3 = R1a)
-const aerial = HWX && HZ.lo ? installAerial(T, scene, {preset: AERPRESET, lo: AERIAL[AERPRESET]?.band === 'hi' ? HZ.hi : HZ.lo, hi: HZ.hi, ...(SETS2 ? {local: tierHaze(HZ.lo, DRESSQ ? TIERHAZE_DRESS : undefined)} : {})}) : null;   // band 'hi' = the colour lab's test (c) preset only   // ONE haze model for every H / R tile (engine/aerial.js)
+const aerial = HWX && HZ.lo ? installAerial(T, scene, {preset: AERPRESET, lo: AERIAL[AERPRESET]?.band === 'hi' ? HZ.hi : HZ.lo, hi: HZ.hi, ...(SETS2 ? {local: tierHaze(HZ.lo, DRESSQ ? (BOARDQ ? TIERHAZE_BOARD : TIERHAZE_DRESS) : undefined)} : {})}) : null;   // band 'hi' = the colour lab's test (c) preset only   // ONE haze model for every H / R tile (engine/aerial.js)
 if (HWX && !aerial) errors.push('aerial haze: no HDRI to measure the haze colours from');
 if (aerial) info.aerial = {preset: AERPRESET, ...aerial.P, lo: aerial.lo.toArray().map(v => +v.toFixed(3)), hi: aerial.hi.toArray().map(v => +v.toFixed(3))};
 function hdriDir(phi, elDeg) { const e = elDeg * D; return new T.Vector3(Math.cos(e) * Math.cos(phi), Math.sin(e), Math.cos(e) * Math.sin(phi)).normalize(); }
@@ -848,6 +849,8 @@ if (SETS) { for (const k of Object.keys(TILES)) delete TILES[k]; const {installS
 // WORLD DRESSING (opt-in &dress=1): the Roots square + town ring + crowds, the leaves, every tier island dressed; tiles EST_* (engine/fixtures/lastfloor/dress.js)
 let DRESSR = null; if (DRESSQ) { try { const {installDress} = await import('./dress.js'); DRESSR = await installDress({T, scene, camera, stalk, hero, TILES, have, info, errors, base, DEV, FPK, STALK_R, towns, look, fitShadow, sunAz, dirAz, boxOf, setSun, aerial, showTownSide, SETSR}); }
   catch (e) { errors.push('dress: ' + e.message + ' ' + (e.stack ?? '').split('\n')[1]); } }
+if (BOARDQ && DRESSR) { try { const {installBoardFix} = await import('./boardfix.js'), {DRESS} = await import('./dress.js'); installBoardFix({T, scene, towns, STALK_R, sunAz, dirAz, SETSR, DRESS, info, errors}); }
+  catch (e) { errors.push('boardfix: ' + e.message + ' ' + (e.stack ?? '').split('\n')[1]); } }
 info.have = have; info.sun = {el: SUN.el, I: SUN.I, exposure: EXPO}; info.skyAmb = {top: SKYAMB.top.toArray().map(v => +v.toFixed(3))};
 window.__hookworld = {ready: true, errors, info, renderStrip, hp: HP ? HPV : null, tiles: Object.keys(TILES), titles: Object.fromEntries(Object.entries(TILES).map(([k, v]) => [k, v.title])), render};
 // REEL 1 (opt-in &ep=<segment spec>): the episode driver over these tiles (engine/fixtures/lastfloor/ep.js): window.__episode for render.js / plan.js
@@ -861,5 +864,7 @@ if (Q.has('ep')) { try { const {installEpisode} = await import('./ep.js'); await
     r.a.root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); r.a.root.visible = false; scene.add(r.a.root); const errs = []; await mapsReady([r.a], errs); if (errs.length) throw new Error(errs.join('; ')); return r.a; },
   townCenter: () => { const t = towns.find(q => q?.prop?.visible) ?? towns[0]; return t ? boxOf(t.prop).getCenter(new T.Vector3()) : null; },
   cloudTone: DRESSQ ? (await import('../../../parts/tierdeck.js')).CLOUDTONE_DRESS : null,   // WORLD DRESSING: the reel's island retone uses the dress tones
-  occluders: () => rayObjs().filter(o => !/^fg-|^prop-|^fx-/.test(o.name) && !/^fg-|^prop-/.test(o.parent?.name ?? ''))}); } catch (e) { errors.push('ep: ' + e.message); document.title = 'error'; } }
+  occluders: () => rayObjs().filter(o => !/^fg-|^prop-|^fx-/.test(o.name) && !/^fg-|^prop-/.test(o.parent?.name ?? '')),
+  // BOARD REEL (opt-in spec.camera 'layout', engine/fixtures/lastfloor/eplayout.js): the page's world facts for the board anchors + the dressed crowd builder
+  layout: {page: 'hookworld', stalk, hero, sunAz, dirAz, setSun, aerial, showTownSide, SETSR, crowdAt: DRESSR?.crowdAt ?? null, rayObjs, groundObjs: () => [meadow?.group, mud?.mesh].filter(Boolean)}}); } catch (e) { errors.push('ep: ' + e.message); document.title = 'error'; } }
 if (DEV) window.__hwdbg = {T, scene, stalk, meadow, mud, towns, camera, SUN, probe: src => eval(src)};   // ?dev only: probe = the page's own functions for staging searches (never on the farm)

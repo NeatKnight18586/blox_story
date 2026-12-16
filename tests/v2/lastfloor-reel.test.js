@@ -20,11 +20,12 @@ test('the BRIEF converts to 45 shots on the four pages, every setup a known tile
   for (const L of spec.locations) { const f = `parts/locations/${L}.json`; assert.ok(existsSync(f), f); assert.equal(JSON.parse(readFileSync(f, 'utf8')).page, PAGES[L].page); assert.doesNotThrow(() => segmentSpec(spec, L, {})); }
 });
 
-test('the synthetic cues: marked, ~3.3 words/s, the script unchanged', () => {
-  assert.equal(cues.synthetic, true); assert.equal(cues.audio, null);
-  const again = synthCues(readFileSync('stories/last-floor/script.txt', 'utf8'));
-  assert.equal(again.duration, cues.duration);
-  const n = cues.lines.reduce((a, l) => a + l.words.length, 0); assert.ok(Math.abs(n / cues.duration - 3.3) < .05);
+test('the cues: the owner\'s voice aligned (BOARD REEL step 0; the synthetic REEL 1 cues replaced), every script word in order', () => {
+  assert.notEqual(cues.synthetic, true); assert.ok(Math.abs(cues.duration - 114.73) < .05);
+  const norm = w => w.toLowerCase().replace(/[^a-z0-9']/g, ''), script = readFileSync('stories/last-floor/script.txt', 'utf8').split(/\s+/).map(norm).filter(Boolean);
+  const got = cues.lines.flatMap(l => l.words.map(w => norm(w.w))); assert.deepEqual(got, script);
+  const t = cues.lines.flatMap(l => l.words.map(w => w.start)); for (let i = 1; i < t.length; i++) assert.ok(t[i] >= t[i - 1]);
+  assert.equal(synthCues(readFileSync('stories/last-floor/script.txt', 'utf8')).synthetic ?? true, true);   // make_cues.js stays the synthetic tool
 });
 
 test('camMove: static keeps the pose, push closes in, drift / rise move lens and target together', () => {

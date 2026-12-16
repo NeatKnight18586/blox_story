@@ -20,7 +20,13 @@ export const GREEN4 = {
   fields: ['#3f7a26', '#56902c', '#6ea436', '#47702a'], forest: '#284a1c',
   macro: [['#43802a', 0], ['#5a9630', .35], ['#6ea83a', .65], ['#4d7a2c', 1]], macroScale: 220,
 };
+// G4W (BOARD REEL quick fix, PREFLIGHT "WORLD DRESSING VERDICT": the Roots grass too dark): GREEN4 warmed (more yellow-green, a touch lighter); opt-in &ground=green4w
+export const GREEN4W = {
+  fields: ['#4f8226', '#67982c', '#80aa36', '#58762a'], forest: '#30501c',
+  macro: [['#538a2a', 0], ['#6c9e30', .35], ['#82ae3a', .65], ['#5e812c', 1]], macroScale: 220,
+};
 export const GROUND_LOOKS = {
+  green4w: {palette: GREEN4W, norm: true, scale: 1.08},
   green4: {palette: GREEN4, norm: true, scale: 1},   // G4: the row-3 pick (saturated, finer macro, the map as detail)
   green: {palette: GREEN, norm: true, scale: 1},     // G1: the green palette is the albedo (the map = detail only)
   green2: {palette: GREEN, norm: false, scale: 1},   // G2: the green palette × the CC0 map as before (palette change only)

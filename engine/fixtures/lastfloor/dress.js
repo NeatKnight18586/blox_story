@@ -205,5 +205,5 @@ export async function installDress(c) {
   }
   if (DEV) TILES.DBG_SQUARE = {title: 'dev: the square from above', need: [], f: () => { sideCommon(); const q = at(0, 6); look({position: q.clone().addScaledVector(out, 90).setY(110).toArray(), target: q.toArray(), fov: 50}); return {subjects: [roots], min: 0, extra: {}}; }};
   R.tiles = Object.keys(TILES).filter(k => /^EST_/.test(k));
-  return {roots, leafG, tierSets};
+  return {roots, leafG, tierSets, crowdAt};   // crowdAt: the BOARD REEL places its townsfolk with the same crowd builder (opt-in, eplayout.js)
 }

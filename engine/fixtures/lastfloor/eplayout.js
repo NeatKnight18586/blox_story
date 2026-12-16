@@ -1,0 +1,143 @@
+// engine/fixtures/lastfloor/eplayout.js — the BOARD REEL driver (opt-in: spec.camera === 'layout', handed over by ep.js). COPY, DON'T SOLVE:
+// every cut = its board shot's camera (pos / look / vfov / roll, through ONE rigid transform per scene: engine/lflayout.js) + its cast at the board marks
+// (pos / yaw / pose / face). Shots 1–3 = the approved hook tiles R1a / R2b / R3b as they are (+ the board's punch-in). Deviation ONLY to clear a hard gate
+// (an actor inside the bark: pushed out to the bark surface; the camera inside geometry: moved ≤ 1.5 studs) and logged per cut. Everything missing is a
+// logged STAND-IN (never silent). window.__episode = {ready, renderFrame, planShot, shots, layoutLog}
+import {toEngine, yawEngine, fromEngine, camAt, POSE, CROWD_POSE, FACE, GIANT_POSE, SCARF, D} from '../../lflayout.js';
+import {samplePose, applyPoseSample, PIVOTS} from '../../poses.js';
+import {setFace6} from '../../../avatar-style/faces6.js';
+import {TIERLIGHT} from '../../presets/lastfloor.js';
+import {dofOfSize} from '../../lookv3.js';
+import {layoutShots} from '../../timeline.js';
+
+const SIZE = {WS: 'ws', MS: 'ms', MCU: 'mcu', CU: 'cu', INSERT: 'insert', TOP: 'ws', OTS: 'ots'};
+const CLIMBING = new Set(['climb', 'cling']);
+export async function installLayout(host, spec) {
+  const {T, renderer, camera, scene, TILES, errors} = host, L = host.layout; if (!L) throw new Error('layout: this page has no layout host (hookworld / rig3c &board=1)');
+  const fps = spec.fps ?? 30, all = layoutShots(spec), mine = s => s.loc === spec.location, shots = all, here = all.filter(mine), HW = L.page === 'hookworld';
+  const LOG = {}, log = (id, m) => (LOG[id] ??= []).push(m);
+  L.setSun?.();
+  // ---- anchors (board origin + the engine azimuth of the board's -z), one per scene ----
+  const {DRESS} = HW ? await import('./dress.js') : {DRESS: null}, SETS2 = HW && L.SETSR ? (await import('./sets2.js')).SETS2 : null, TD = HW ? await import('../../../parts/tierdeck.js') : null;
+  const tierG = t => L.stalk.tiers.find(g => g.name === 'tier-' + t);
+  const ANCH = {};
+  function anchorOf(sc) { if (ANCH[sc]) return ANCH[sc]; let A = null;
+    if (sc === 'RT' || sc === 'SK') { if (!DRESS) throw new Error(`layout: scene ${sc} needs the hookworld page`); A = {o: [0, 0, 0], az: L.sunAz() + 35 + DRESS.square.az}; }
+    else if (sc.startsWith('TI-')) { const t = sc.slice(3), g = tierG(t), isl = L.SETSR?.islands?.[t]; if (!g || !isl || !SETS2) throw new Error(`layout: tier ${t} is not on this page`); g.updateMatrixWorld(true);
+      const w = g.getWorldPosition(new T.Vector3()); A = {o: [w.x, w.y + isl.pad.floor, w.z], az: L.sunAz() + SETS2.tiers[t].az, tier: t, g, pad: isl.pad}; }
+    else if (sc === 'LF') { if (!L.worldSpot) throw new Error('layout: LF needs rig3c &world=1'); L.giantStage?.(); const w = L.worldSpot(); A = {o: [w.gc.x, w.top, w.gc.z], az: 0, top: w.top}; }
+    else throw new Error('layout: unknown scene ' + sc);
+    return (ANCH[sc] = A); }
+  // ---- the bark (stalk surface) along a radial: the surface radius at (azimuth from the axis, world y) ----
+  const bark = []; L.stalk?.stalk?.traverse(m => { if (m.isMesh) bark.push(m); }); const rc = new T.Raycaster();
+  function barkR(ax, az, y) { const d = [Math.sin(az), Math.cos(az)], far = 900; rc.set(new T.Vector3(ax[0] + d[0] * far, y, ax[2] + d[1] * far), new T.Vector3(-d[0], 0, -d[1])); rc.far = far; const h = rc.intersectObjects(bark, false)[0]; return h ? Math.hypot(h.point.x - ax[0], h.point.z - ax[2]) : null; }
+  function groundY(x, z, y0) { const objs = L.groundObjs?.() ?? []; if (!objs.length) return null; rc.set(new T.Vector3(x, y0 + 30, z), new T.Vector3(0, -1, 0)); rc.far = 80; const h = rc.intersectObjects(objs, true)[0]; return h ? h.point.y : null; }
+  // ---- placement of one board cast member (pure in the board data + the page's world): engine pos / yaw + deviations ----
+  function place(id, sc, c, onLeaf = false) { const A = anchorOf(sc); let pos = toEngine(A, c.pos), dev = null; const yaw = yawEngine(A, c.yaw);
+    if (sc === 'LF' && Math.abs(c.pos[1]) < .5) pos[1] += .3;   // feet on the top cloud (the giant page's own hero mark: top + .3)
+    if (sc.startsWith('TI-') && Math.abs(c.pos[1]) < .5 && A.pad) { const w = A.g.getWorldPosition(new T.Vector3()), lx = pos[0] - w.x, lz = pos[2] - w.z; if (TD.walkable(A.pad, lx, lz)) { const y = w.y + TD.standH(A.pad, lx, lz); if (Math.abs(y - pos[1]) > .05) { log(id, `${c.who} feet on the cloud top (${(y - pos[1]).toFixed(2)} stud)`); dev = [0, y - pos[1], 0]; } pos[1] = y; } else log(id, `${c.who} stands off the walkable deck (board mark kept)`); }
+    if ((sc === 'RT' || sc === 'SK') && Math.abs(c.pos[1]) < .5) { const y = groundY(pos[0], pos[2], 0); if (y != null && Math.abs(y) < 3) pos[1] = y; }
+    // the bark: a climber on the surface (+.9), anyone inside it pushed out (hard gate: actor in bark)
+    const g0 = dev, ax = A.o, az = Math.atan2(pos[0] - ax[0], pos[2] - ax[2]), r = Math.hypot(pos[0] - ax[0], pos[2] - ax[2]), rb = bark.length && r < 420 ? barkR(ax, az, pos[1] + 2.5) : null;
+    if (rb != null && (r < rb + .7 || (CLIMBING.has(c.pose) && c.pos[1] > 1.5 && r > rb + 1.6 && !onLeaf))) { const r2 = rb + .9, d = r2 - r; pos = [ax[0] + Math.sin(az) * r2, pos[1], ax[2] + Math.cos(az) * r2]; dev = [Math.sin(az) * d, g0?.[1] ?? 0, Math.cos(az) * d];
+      log(id, `${c.who} ${r < rb ? 'inside the bark' : 'off the bark (climbing)'}: moved ${d.toFixed(2)} studs radially to the bark surface${Math.abs(d) > 1.5 ? ' (OVER the 1.5 limit)' : ''}`); }
+    return {pos, yaw, dev}; }
+  // ---- the cast (built once per page): the hero, the roles (cast5 strict), townsfolk groups (dress crowd builder), the giant ----
+  const roles = {}, need = new Set(), crowds = {}, cutsHere = here.map(s => s.lay);
+  for (const z of cutsHere) for (const c of z.insCast ?? z.cast) if (!['hero', 'town', 'giant'].includes(c.who)) need.add(c.who); if (!HW && cutsHere.some(z => (z.insCast ?? z.cast).some(c => c.who === 'town'))) need.add('new13');
+  for (const r of need) { try { roles[r] = await host.castActor(r); } catch (e) { errors.push(`layout: cast ${r}: ${e.message}`); } }
+  const actorOf = who => who === 'hero' ? L.hero : roles[who] ?? null;
+  // townsfolk: one dress crowd group per board shot (the board's spots; poses from look5 CROWD_POSES; the scene's scarf), hidden until its cut
+  for (const z of cutsHere) { const key = `${z.n}|${z.scene}`, town = (z.insCast ?? z.cast).filter(c => c.who === 'town'); if (!town.length || crowds[key] || !HW) continue;
+    if (!L.crowdAt) { errors.push('layout: no crowd builder on this page (dress.js crowdAt)'); break; }
+    const spots = town.map(c => { const p = place(`S${String(z.n).padStart(2, '0')}`, z.scene, c); return {x: p.pos[0], y: p.pos[1], z: p.pos[2], yaw: p.yaw * D, pose: CROWD_POSE[c.pose] ?? 'idle'}; });
+    try { const g = await L.crowdAt(scene, spots, SCARF(z.scene), 'board-' + z.n); g.visible = false; crowds[key] = g; } catch (e) { errors.push(`layout: town crowd shot ${z.n}: ${e.message}`); } }
+  // props (the board's `props`): the first leaf (the stalk's own leaf geometry, as dress.js bigLeaf), the puddle (parts/tierprops.js); the rest = logged stand-ins
+  const PROPS = {}; async function propOf(kind, sc) { const key = kind + '|' + sc; if (key in PROPS) return PROPS[key]; let g = null;
+    if (kind === 'firstleaf' && HW && L.stalk?.leaves) { const A = anchorOf(sc), hb = toEngine(A, [20.9, 7.2, -148.5]), az = Math.atan2(hb[0] - A.o[0], hb[2] - A.o[2]), y = 7, rb = barkR(A.o, az, y) ?? 150, n = new T.Vector3(Math.sin(az), 0, Math.cos(az)), lift = -2 * D,
+        len = Math.max(16, Math.hypot(hb[0] - A.o[0], hb[2] - A.o[2]) - rb + 7);   // the board's first leaf (layout.py leaf(7, az 172)): rooted on the REAL bark, long enough to carry the hero's board mark
+      const out = new T.Vector3(n.x * Math.cos(lift), Math.sin(lift), n.z * Math.cos(lift)).normalize(), side = new T.Vector3().crossVectors(new T.Vector3(0, 1, 0), out).normalize(), up = new T.Vector3().crossVectors(out, side).normalize();
+      g = new T.Mesh(L.stalk.leaves.geometry, L.stalk.leaves.material); g.name = 'board-firstleaf'; g.castShadow = g.receiveShadow = true; g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(out, up, side.clone().negate()));
+      g.position.set(A.o[0] + n.x * (rb - 1.2), y - .6, A.o[2] + n.z * (rb - 1.2)); g.scale.setScalar(len); scene.add(g); }
+    else if (kind === 'puddle' && HW) { const {puddles} = await import('../../../parts/tierprops.js'), p = toEngine(anchorOf(sc), [-2, .06, -196]); g = puddles(T, [[p[0], p[1], p[2], 3.2], [p[0] + 3.5, p[1], p[2] - 2, 1.6]]); scene.add(g); }
+    if (g) g.visible = false; return (PROPS[key] = g); }
+  const STANDIN_PROP = {birthday: 'birthday balloons (no balloon prop in the kit)', notches: 'climb notches on the bark (not in the kit)', bighand: "the giant's open hand stands in (openHand pose)", tub: 'the roof tub does not slide off (static on the palace roof, scaled up)', empty: null};
+  for (const z of cutsHere) for (const k of z.props ?? []) await propOf(k, z.scene);
+  // ---- cut state ----
+  let cur = null;
+  const shotAt = f => shots.findLast(s => f >= s.start) ?? shots[0];
+  const managed = () => [...Object.values(roles), L.hero].filter(Boolean);
+  function hideAll() { for (const a of managed()) a.root.visible = false; for (const g of Object.values(crowds)) g.visible = false; for (const g of Object.values(PROPS)) if (g) g.visible = false;
+    for (const k of Object.values(host.actors?.().kids ?? {})) if (k?.root) k.root.visible = false;
+    const rc0 = scene.getObjectByName('dress-crowd-roots'); if (rc0) rc0.visible = true; }
+  function close() { if (cur) { try { cur.r?.after?.(); } catch (e) { errors.push('after: ' + e.message); } } cur = null; }
+  function setupCut(s, f, w, h) { const z = s.lay, id = s.id, t = (f - s.start) / fps, uShot = Math.min(1, Math.max(0, (f / fps - z.shotT0) / Math.max(.05, z.shotDur)));
+    host.prep(w, h);
+    if (z.hook) {   // the approved hook tile (R1a static; R2b / R3b move in u), then the board's punch (fov) + roll
+      if (!TILES[z.hook]) throw new Error(`${id}: hook tile ${z.hook} is not on this page`);
+      if (!cur || cur.id !== id) { close(); hideAll(); cur = {id, hook: true}; log(id, `hook tile ${z.hook} (approved), as it is` + (z.fovK < 1 ? `; punch ${Math.round((1 - z.fovK) * 100)} % on ${z.word}` : '') + (z.cam.roll ? `; board roll ${z.cam.roll}°` : '')); }
+      for (const a of Object.values(roles)) a.root.visible = false;
+      const r = TILES[z.hook].f(z.hook === 'R1a' ? undefined : uShot); cur.r = r; camera.fov = 2 * Math.atan(Math.tan(camera.fov * D / 2) * z.fovK) / D; if (z.cam.roll) camera.rotateZ(z.cam.roll * D);
+      camera.aspect = w / h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); scene.updateMatrixWorld(true);
+      return {r: {...r, focus: r.focus ?? 50}, post: {dofK: dofOfSize(SIZE[z.size] ?? 'ms'), focus: r.focus ?? 50, bloom: 1, ...(TIERLIGHT[z.light] ?? {})}}; }
+    if (!cur || cur.id !== id) { close(); hideAll(); const A = anchorOf(z.scene), cast = z.insCast ?? z.cast, staged = [], devs = [];
+      if (HW) { L.aerial?.set?.(1); L.showTownSide?.(0, 115); } else L.giantStage?.(GIANT_POSE[(cast.find(c => c.who === 'giant')?.pose) ?? 'hug'] ?? 'hugLow');
+      if (!HW && (z.props ?? []).includes('bighand')) { L.giantStage?.('openHand'); log(id, STANDIN_PROP.bighand); }
+      if ((z.props ?? []).includes('empty')) { const rc0 = scene.getObjectByName('dress-crowd-roots'); if (rc0) rc0.visible = false; log(id, 'the square emptied (the dressed Roots crowd hidden), as the board'); }
+      let townAlt = 0;
+      for (const c of cast) { if (c.who === 'giant') { const g = L.giant?.group; if (g) { const gp = g.getWorldPosition(new T.Vector3()).toArray(), bp = toEngine(A, c.pos); log(id, `giant: the locked hug stays where the page stands him (board mark ${Math.hypot(gp[0] - bp[0], gp[2] - bp[2]).toFixed(0)} studs away horizontally, ${(gp[1] - bp[1]).toFixed(0)} vertically); pose ${GIANT_POSE[c.pose] ?? c.pose}; face: the giant's own (no face set)`); } continue; }
+        if (c.who === 'town' && HW) { const g = crowds[`${z.n}|${z.scene}`]; if (g) { g.visible = true; } continue; }
+        const who = c.who === 'town' ? 'new13' : c.who, a = actorOf(who); if (!a) { errors.push(`${id}: cast ${c.who} missing`); log(id, `MISSING cast ${c.who}`); continue; }
+        if (c.who === 'town') log(id, 'town kid = the NEW13 cast actor (stand-in: no crowd builder on the giant page)');
+        const p = place(id, z.scene, c, (z.props ?? []).includes('firstleaf') && c.who === 'hero'); if (p.dev) devs.push({who: c.who, at: c.pos, dev: p.dev}); const verb = (z.insPose?.[c.who]) ?? POSE[c.pose] ?? 'idle';
+        a.root.visible = true; staged.push({a, pos: p.pos, yaw: p.yaw * D, verb, k: staged.length}); try { setFace6(a, FACE[c.face] ?? 'neutral'); } catch (e) { log(id, `face ${c.face}: ${e.message}`); }
+        if (!POSE[c.pose]) log(id, `pose ${c.pose}: no clip (idle)`); }
+      if (cast.some(c => c.who === 'town') && HW) log(id, `${cast.filter(c => c.who === 'town').length} townsfolk = the dressed crowd figures (look5 poses ${[...new Set(cast.filter(c => c.who === 'town').map(c => CROWD_POSE[c.pose] ?? 'idle'))].join('/')}; Face Pack mix, faces not set per person; ${SCARF(z.scene)} scarves)`);
+      for (const k of z.props ?? []) { const g = PROPS[k + '|' + z.scene]; if (g) g.visible = true; else if (STANDIN_PROP[k]) log(id, 'STAND-IN prop: ' + STANDIN_PROP[k]); }
+      // the camera follows a pushed-out actor it is looking at (rigid: the board picture kept), else stays exactly at the board's
+      const lk = z.cam.look, near = x => Math.hypot(lk[0] - x.at[0], lk[1] - x.at[1] - 3, lk[2] - x.at[2]), hit = devs.filter(x => near(x) < 12).sort((a, b) => near(a) - near(b))[0]; const shift = hit?.dev ?? [0, 0, 0];   // the subject = the moved actor nearest the board's look point
+      if (hit) log(id, `camera moved ${Math.hypot(...shift).toFixed(2)} studs with ${hit.who} (rigid: the framing kept)${Math.hypot(...shift) > 1.5 ? ' (OVER the 1.5 limit)' : ''}`);
+      cur = {id, A, staged, shift, camFix: null, tiltTo: z.tilt?.to ?? null, uLand: z.tilt?.uLand ?? 1, heroOn: staged.some(b => b.a === L.hero)}; }
+    L.hero.root.visible = cur.heroOn;   // the page's prep shows the hero every frame: only where the board has him
+    // acting: the clip sampled in time (never one held pose)
+    for (const b of cur.staged) { applyPoseSample(b.a, samplePose(b.verb, t + b.k * .37), {position: b.pos, yaw: b.yaw}); b.a.root.updateMatrixWorld(true); }
+    // the camera: the board's, through the anchor (+ the rigid actor shift, + a logged ≤ 1.5 stud clearance fix)
+    const P = camAt(z.cam, z.move, uShot, {tiltTo: cur.tiltTo, uLand: cur.uLand, fovK: z.fovK}), A = cur.A, sh = cur.shift, fix = cur.camFix ?? [0, 0, 0];
+    const pos = toEngine(A, P.pos).map((v, i) => v + sh[i] + fix[i]), look = toEngine(A, P.look).map((v, i) => v + sh[i] + fix[i]);
+    camera.position.set(...pos); camera.up.set(0, 1, 0); camera.lookAt(...look); camera.fov = P.vfov; if (P.roll) camera.rotateZ(P.roll * D);
+    camera.aspect = w / h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); scene.updateMatrixWorld(true);
+    if (cur.camFix == null) { cur.camFix = [0, 0, 0]; const cl = host.clearance?.()?.min;   // HARD gate: the camera inside geometry -> back along the view ray, then up, ≤ 1.5 studs
+      if (typeof cl === 'number' && cl < .3) { const fw = new T.Vector3(...look).sub(new T.Vector3(...pos)).normalize(); let done = false;
+        for (const step of [[-.5, 0], [-1, 0], [-1.5, 0], [0, .75], [0, 1.5], [-1, 1]]) { const d = fw.clone().multiplyScalar(step[0]).add(new T.Vector3(0, step[1], 0)); camera.position.set(...pos).add(d); camera.updateMatrixWorld(true); const c2 = host.clearance?.()?.min;
+          if (c2 === '>4' || c2 >= .3) { cur.camFix = d.toArray(); log(id, `camera inside geometry (${cl} stud): moved ${d.length().toFixed(2)} studs (${step[0] ? 'back along the view ray' : ''}${step[1] ? ' up' : ''})`); done = true; break; } }
+        if (!done) log(id, `camera inside geometry (${cl} stud): no fix within 1.5 studs (left at the board mark)`);
+        camera.position.set(...pos.map((v, i) => v + cur.camFix[i])); camera.lookAt(...look.map((v, i) => v + cur.camFix[i])); if (P.roll) camera.rotateZ(P.roll * D); camera.updateMatrixWorld(true); } }
+    const focus = Math.hypot(...look.map((v, i) => v - pos[i]));
+    return {r: {focus, fogGate: !HW, dressed: true}, post: {dofK: dofOfSize(SIZE[z.size] ?? 'ms'), focus, bloom: 1, ...(TIERLIGHT[z.light] ?? {})}}; }
+  // the exposure floor (as REEL 2): a cut whose first frame's luma mean is under .41 is lifted once (≤ 1.7×)
+  function luma(w, h) { const c = renderer.domElement, g = document.createElement('canvas'); g.width = w; g.height = h; const x = g.getContext('2d'); x.drawImage(c, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data;
+    let s = 0, s2 = 0, n = w * h, white = 0; for (let i = 0; i < n; i++) { const v = (.2126 * d[i * 4] + .7152 * d[i * 4 + 1] + .0722 * d[i * 4 + 2]) / 255; s += v; s2 += v * v; if (v > .93) white++; } const m = s / n; return {mean: +m.toFixed(3), std: +Math.sqrt(Math.max(0, s2 / n - m * m)).toFixed(3), white: +(white / n).toFixed(3)}; }
+  function drawCut(w, h, r, post) { const t0 = post.trim ?? 1; host.draw(w, h, r, {...post, trim: t0 * (cur?.trimK ?? 1)});
+    if (cur && cur.trimK == null) { const m = luma(36, 64).mean; cur.trimK = m < .41 ? +Math.min(1.7, Math.pow(.44 / Math.max(m, .05), 1.3)).toFixed(3) : 1; if (cur.trimK > 1) host.draw(w, h, r, {...post, trim: t0 * cur.trimK}); } }
+  function renderFrame(f, w, h) { const t0 = performance.now(), s = shotAt(f); if (!mine(s)) throw new Error(`frame ${f} (${s.id}) is not on page ${spec.location}`);
+    let info = null; try { const {r, post} = setupCut(s, f, w, h); renderer.info.reset?.(); drawCut(w, h, r, post); }
+    catch (e) { errors.push(`${s.id} frame ${f}: ${e.message}`); log(s.id, 'RENDER ERROR: ' + e.message); info = e.message; renderer.setClearColor(0xff00ff, 1); renderer.clear(); }   // a loud magenta fail card, listed (never a silent fallback)
+    return {ms: Math.round(performance.now() - t0), shot: s.id, triangles: renderer.info.render.triangles, calls: renderer.info.render.calls, cam: camera.position.toArray().map(v => +v.toFixed(1)), ...(info ? {error: info} : {})}; }
+  function limbGap(A) { if (!A?.pivots) return null; let worst = 0, at = null; for (const p of PIVOTS) { const pv = A.pivots[p], rest = A.restPositions?.[p]; if (!pv || !rest) continue; const d = pv.position.distanceTo(new T.Vector3(...rest)) * (A.root.scale.y || 1); if (d > worst) { worst = d; at = p; } } return {gap: +worst.toFixed(3), at}; }
+  function planShot(i, w = 180, h = 320) { const s = shots[i], hard = [], soft = [], frames = [];
+    for (const f of [s.start, s.start + Math.floor(s.frames / 2), s.start + s.frames - 1]) { let g;
+      try { const {r, post} = setupCut(s, f, w, h); drawCut(w, h, r, post); const Lm = luma(90, 160), cl = host.clearance?.() ?? {min: null}, lg = (cur?.staged ?? []).map(b => limbGap(b.a)).filter(Boolean).sort((a, b) => b.gap - a.gap)[0] ?? null;
+        g = {f, luma: Lm, clear: cl.min, limb: lg, cam: camera.position.toArray().map(v => +v.toFixed(1)), fov: +camera.fov.toFixed(1)};
+        if (Lm.mean < .04 || Lm.std < .012) hard.push(`black / empty frame at ${f} (luma mean ${Lm.mean}, std ${Lm.std})`);
+        if (typeof cl.min === 'number' && cl.min < .3) hard.push(`camera inside geometry at ${f} (nearest surface ${cl.min} stud)`); else if (typeof cl.min === 'number' && cl.min < 2) soft.push(`camera clearance ${cl.min} < 2 studs at ${f}`);
+        if (lg && lg.gap > .3) hard.push(`detached limb at ${f} (${lg.at} ${lg.gap} stud off its socket)`);
+        if (Lm.white > .3) soft.push(`white-out ${(Lm.white * 100).toFixed(0)} % at ${f}`); if (Lm.mean < .38) soft.push(`luma ${Lm.mean} < .38 at ${f}`); }
+      catch (e) { hard.push(String(e.message)); g = {f, error: e.message}; }
+      frames.push(g); }
+    for (const m of LOG[s.id] ?? []) if (/RENDER ERROR|MISSING/.test(m)) hard.push(m);
+    close(); return {id: s.id, loc: spec.location, setup: `board ${s.lay.n} ${s.lay.name}`, move: s.move, size: s.size, hard: [...new Set(hard)], soft: [...new Set(soft)], frames, log: [...new Set(LOG[s.id] ?? [])], standin: s.lay.standin}; }
+  // the anchors in the log (board origin in engine studs + azimuth), once per scene on this page
+  for (const z of cutsHere) { try { const A = anchorOf(z.scene); LOG['anchors'] ??= []; const m = `${z.scene}: o ${A.o.map(v => v.toFixed(1))} az ${A.az.toFixed(1)}`; if (!LOG.anchors.includes(m)) LOG.anchors.push(m); } catch (e) { errors.push(e.message); } }
+  const ep = {ready: true, location: spec.location, layout: true, shots: here.map(s => ({id: s.id, start: s.start, frames: s.frames, setup: 'board ' + s.lay.n})), renderFrame, planShot, index: id => shots.findIndex(s => s.id === id), errors, layoutLog: LOG, fromEngine};
+  window.__episode = ep; return ep;
+}

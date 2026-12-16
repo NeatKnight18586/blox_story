@@ -116,6 +116,8 @@ export const TIERHAZE_DRESS = {
   white: {y: [625, 770], rho: 1.5e-4, k: 1.0, tint: [1, 1, 1]},
   gold:  {y: [845, 990], rho: 0, k: 1.0, tint: [1, 1, 1]},
 };
+// TIERHAZE_BOARD (BOARD REEL quick fix, opt-in &board=1 with &dress=1; PREFLIGHT "WORLD DRESSING VERDICT": the tiers read as milky soup): the dressed slabs at 1/3 density
+export const TIERHAZE_BOARD = Object.fromEntries(Object.entries(TIERHAZE_DRESS).map(([k, h]) => [k, {...h, rho: +(h.rho / 3).toExponential(3)}]));
 export const tierHaze = (lo, H = TIERHAZE) => Object.entries(H).filter(([, h]) => h.rho > 0).map(([name, h]) => ({name, y: [...h.y], rho: h.rho, col: [lo.r * h.k * h.tint[0], lo.g * h.k * h.tint[1], lo.b * h.k * h.tint[2]]}));
 // pure twin: the slab length of the segment c → p inside [y0, y1]
 export function slabLen(c, p, y) { const L = Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]), dy = p[1] - c[1];

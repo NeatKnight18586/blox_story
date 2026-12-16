@@ -21,6 +21,7 @@ export function resolveBrowser() {
 
 export async function launch() {
   const b = resolveBrowser();
-  const browser = await chromium.launch({executablePath: b.executablePath, args: ARGS});
+  const heap = process.env.BLOX_HEAP ? ['--js-flags=--max-old-space-size=' + process.env.BLOX_HEAP, '--disable-dev-shm-usage'] : [];   // opt-in (BOARD REEL: the dressed Tiers page, as lf-dress.js)
+  const browser = await chromium.launch({executablePath: b.executablePath, args: [...ARGS, ...heap]});
   return Object.assign(browser, {resolved: b});
 }

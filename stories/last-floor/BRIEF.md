@@ -5,8 +5,8 @@
 - title: Beanstalk World… but I'm Scared of Heights 🌱 #shorts #roblox
 - pinned comment: Who's holding up YOUR town? Did you find the loophole before me?
 - comment question: Who's holding up YOUR town?
-- length target: 120.44 (SYNTHETIC cues.json, no voice yet: stories/last-floor/make_cues.js)
-SPEC FLAGS: `preset: lastfloor`, `camera: gneef` (REEL 2: every beat → cuts, engine/presets/gneefcam.js), `post: cine` (the episode DOF by size + focus + bloom on the same lookv3 post)
+- length target: 114.73 (the owner's voice, aligned: scripts/v2/align.py)
+SPEC FLAGS: `preset: lastfloor`, `camera: layout` (BOARD REEL: the spec is stories/last-floor/board/layout.json, copied shot by shot: engine/lflayout.js; the BEATS table below is kept as the REEL 2 record), `post: cine`
 
 ## PREMISE
 - feeling: awe

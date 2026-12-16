@@ -1,0 +1,5 @@
+{
+ "place": "STALK",
+ "page": "engine/fixtures/lastfloor/hookworld.html?set=hp&rows=3&towns=89668928964280&haze=lastfloor3k2&land=1&cshadow=1&ground=green4w&dress=1&board=1",
+ "note": "THE LAST FLOOR BOARD REEL page (engine/lflayout.js, camera: layout): the dressed reel page + &board=1 (the quick dressing fixes, engine/fixtures/lastfloor/boardfix.js) + &ground=green4w (warmer grass); rendered through engine/fixtures/lastfloor/ep.js -> eplayout.js (&ep=<segment spec>)"
+}
