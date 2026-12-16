@@ -45,3 +45,9 @@ Claude Code renders the reel by COPYING it (layout camera mode). Pages: `layout-
 - **Cloud clear** (`clear`, default 40 studs): every cloud piece within 40 studs of the lens → look segment is hidden for the cut (instanced billows / tufts; a cloud mesh the lens sits inside), the haze ×0.5 on the Roots / Tiers pages, the Sky page's soft fog off; logged per cut.
 - **CLAY CHECK** `node scripts/v2/lf-clay.js --layout <layout.json> --shots 1-44 --ver v2` → `review/last-floor/clay-v2-p<k>.png` (board panel | real engine first frame) + `clay-v2.json` (hard gates + MATCH rows). Panels are cropped from `layout-p<k>.png` (layout.py geometry) or read from `panels/<n>.png`.
 - **MATCH GATE**: `npm run v2:plan` (planlf) on a v2 board measures every shot's `expect` at the first + last frame (ID buffer: the subject alone = its projected box; with the world drawn black = its visible pixels) → HARD fails in plan.json + `review/last-floor/match.json`. Numbers: centre ≤ 0.05, height ±20 %, visible ≥ minVisible (0.6), fog = luma std < 0.06. Never moves anything.
+
+## board v2 (2026-12-16, chat) — drawn ON world.json
+- `layout2.py` (renderer: world.json stalk / decks / boxes / crowd / giant + v1 figures + the Roots square from dress.js) + `shots2.py` (45 setups) → `layout2.json` + `layout2-p1..4.png`. `python3 layout2.py check` lists key people whose backs face the camera.
+- Camera: the Gneef lens (vfov 66-76, camera 4-8 studs, 1.5-3 high) + scale ladder; beats = 2-3 cuts per setup on spoken words (82 cuts total). Hook (1-3) and the bookend (45) copy R1a / R2b / R3b.
+- Screen side: looking +z (north), +x is screen-LEFT (three.js); the hero stands at +x in two-shots so he is screen-left.
+- Next: CLAY v2 (PROMPT-CLAY2.md) renders every camera in the real engine; the chat fixes the board from it; then Mark approves.

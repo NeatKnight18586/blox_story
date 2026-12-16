@@ -1,0 +1,14 @@
+# Paste-only prompt — BOARD v2: beats in layout mode + CLAY v2 (no reel). One phase, one session. Model: Opus.
+
+```
+You are the CLAY v2 session for "THE LAST FLOOR" in NeatKnight18586/blox_story.
+Work ONLY on branch claude/noobified-last-floor (git pull first).
+READ FIRST, nothing else unless named: docs/season1/LESSONS.md (section 0 + 19-20), docs/CAMERA.md, docs/STORYBOARD.md, stories/last-floor/board/{README.md, DIRECTING.md, layout2.json, layout2-p1..4.png}, engine/lflayout.js, scripts/v2/planlf.js, scripts/v2/lf-clay.js.
+WHY: board v2 (layout2.json: 45 setups, 82 cuts) was drawn by the chat on world.json with the new camera rules. Before Mark sees it, every camera must be checked in the REAL engine. You build what the board needs and render the clay; you do NOT change any camera or mark (report misses; the chat fixes the board).
+
+1. LAYOUT v2 (opt-in: layout.json `v2: true` + a `beats` array per shot; v1 boards unchanged): each beat = {word, do, punch?, camera?, cast?}. A beat with `punch` = a cut on that word, same camera, fov narrowed; with `camera` = a cut to that NEW camera on the same marks; `cast: {who: {pose?, face?, yaw?}}` = changes from that word (with or without a cut). Board shots may cover PART of a script line (39 "The whole town climbed down." / 40 "Everyone but Crest."): match by contiguous words. Cast yaws are already resolved numbers. Props: objects {kind, pos, yaw} (balloons / ladder) and 'empty' (no crowd) must also work on TI-gold (40, 41). LF: per-shot `giant: 'hug' | 'wave'`. 28: state {tubSlide: [0, 1]}. Every shot: clear 40.
+2. WORLD EXPORT fix (world.json, same script): RT kept only the town copies (400-box cap) — export the Roots SQUARE dressing first (stalls, cart, photo wall, hay, stepladder, square crowd: everything within 120 studs of board (0, 0, -235)), then the towns as merged blocks. LF: export the Last Floor walk surface (what the hero stands on at y 0 in v1 shots 33-43) as a deck/walk entry.
+3. CLAY v2: `node scripts/v2/lf-clay.js --layout stories/last-floor/board/layout2.json --ver v2` for ALL 45 setups AND every beat that has a camera or punch (82 frames): first frame each at 270x480, sheets review/last-floor/clay-v2-p<k>.png = board panel (crop from layout2-p<k>.png) | engine frame, beat frames right after their setup (label "12b"), ≤ 1600 px. Plus clay-v2.json: per frame the hard gates + the MATCH rows of the setup's `expect` (centre / height / visible) + fog std.
+4. Open EVERY clay sheet yourself with Read. Report per setup in one line: OK / OFF (what is wrong in the engine frame: subject hidden, inside geometry, fog, wrong place, back of head, empty background). No fixes to the board.
+Do NOT render a reel. npm test + golden:check stay green. Commit + push (code, world.json, clay sheets + json). Report ≤ 15 lines + the per-setup list. Keep the Co-Authored-By trailer; end with `git log -1 --format='%an <%ae>'`. STOP.
+```
