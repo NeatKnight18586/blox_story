@@ -15,9 +15,9 @@ Pages `layout-p*.png`: frame + overhead map (camera, frustum, actors with facing
 1. 180° LINE per scene: all cameras on one side. In confrontations the challenger/hero is screen-LEFT facing right, the opponent screen-RIGHT facing left — every episode.
 2. CUT CHANGE: consecutive cuts differ by ≥ 20 % in size or ≥ 30° in angle (no jump cuts).
 3. VERTICAL DEPTH: two people are stacked in depth (over-the-shoulder, 3/4), never a flat side-by-side profile in 9:16. Foreground low, subject above, world behind.
-4. SIZES = the SCALE LADDER (CAMERA.md): every scene opens on an establish of the whole place, then wide → medium → close. Mix ≈ 45 % establish/wide · 35 % medium · 20 % close. Roblox faces are flat boxes, so acting lives in poses seen whole; true close-ups only on ≤ 8 key beats (face 25–35 % of frame width), never a face filling the frame.
+4. SIZES = the SCALE LADDER (CAMERA.md): every scene opens on an establish of the whole place, then wide → medium → close. Mix ≈ 25 % establish/wide · 50 % full-figure medium-wide with the Gneef lens (vFOV 65–80°, 4–8 studs, low) · 25 % close + inserts; every background dense and specific (CAMERA.md "The Gneef lens"). Roblox faces are flat boxes, so acting lives in poses seen whole; true close-ups only on ≤ 8 key beats (face 25–35 % of frame width), never a face filling the frame.
 5. CONFRONTATION = STANDOFF RHYTHM (Leone): wide → medium → close → ECU eyes, cuts accelerate.
-6. EVERY SHOT SHOWS ITS LINE: the subject of the words is on screen at the word; faces to camera (no backs, except an OTS shoulder); nothing blocks the lens.
+6. EVERY SHOT SHOWS ITS LINE: the subject of the words is on screen at the word; faces to camera on the line beats (backs only for walking/journeys/groups or an OTS); nothing blocks the lens.
 7. ANGLES CARRY MEANING (low = power/threat, high = small/fear of falling, eye level = honesty; they turn when the story turns), every cut moves (CAMERA.md). Vertical frame: top = above, middle = subject, bottom = below; key action clear of the Shorts UI (bottom ~20 %, right ~15 %). NO MANGA EFFECTS (no screentone, speed/impact lines, eye strips, sparkles); film grades only where the story needs them (e.g. a flashback).
 8. Lines the engine can't act are boarded as close inserts that need only a pose (hands + object); build the real animation only if the reel shows it is lacking.
 
