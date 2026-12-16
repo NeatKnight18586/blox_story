@@ -40,7 +40,7 @@ export async function planLF({spec, cues, specPath, cuesPath, slug, only = null}
   const order = new Map(shots.map((s, i) => [s.id, i])); rows.sort((a, b) => order.get(a.id) - order.get(b.id));
   const out = {spec: specPath, cues: cuesPath, preset: 'lastfloor', synthetic: !!spec.synthetic, profile: 'episode (hard: page / asset / camera-in-geometry / black frame / detached limb; soft: the rest)',
     pages, hard, soft, kidsRules: {note: 'kids-format checkPlan rules, reported only (episode profile)', errors: kids.errors, warnings: kids.warnings},
-    shots: shots.map(s => { const r = rows.find(q => q.id === s.id); return {id: s.id, t: +(s.start / fps).toFixed(2), dur: +(s.frames / fps).toFixed(2), loc: s.loc, setup: s.setup, then: s.then ?? null, move: s.move, size: s.size, standin: s.standin ?? null, hard: r?.hard ?? ['not measured'], soft: r?.soft ?? [], frames: r?.frames ?? []}; })};
+    shots: shots.map(s => { const r = rows.find(q => q.id === s.id); return {id: s.id, t: +(s.start / fps).toFixed(2), dur: +(s.frames / fps).toFixed(2), loc: s.loc, setup: s.setup, then: s.then ?? null, move: s.move, size: s.size, standin: s.standin ?? null, hard: r?.hard ?? ['not measured'], soft: r?.soft ?? [], frames: r?.frames ?? [], ...(r?.log ? {log: r.log} : {})}; })};
   await mkdir(`review/${slug}`, {recursive: true}); await writeFile(`review/${slug}/plan.json`, JSON.stringify(out, null, 1));
   console.table(out.shots.map(s => ({id: s.id, t: s.t, dur: s.dur, loc: s.loc, setup: s.setup + (s.then ? '→' + s.then : ''), move: s.move, hard: s.hard.length, soft: s.soft.length})));
   for (const w of soft) console.log('SOFT ', w); for (const w of kids.errors) console.log('KIDS ', w); for (const e of hard) console.log('HARD ', e);
