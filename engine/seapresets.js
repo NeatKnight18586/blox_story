@@ -32,7 +32,7 @@ export const SETCAMS = {
 export const SETCAM_NAMES = Object.keys(SETCAMS);
 export const KIDS = ['TODDLER', 'KID01', 'KID02', 'KID03'];
 // acting source: acting6 (R6 keys, anticipation / overshoot / settle, idle life between) where the verb exists there, else the animlib clip, else REPORTED (never a look-alike)
-export const ACTING6_VERBS = ['idle_alive', 'look_around', 'flinch', 'gasp_step_back', 'point', 'cheer', 'facepalm', 'shrug', 'arms_cross', 'grab', 'tug_pull', 'push', 'throw', 'catch', 'reach_for', 'jump', 'bonk_dizzy', 'beat', 'open_palms', 'head_nod', 'head_shake'];
+export const ACTING6_VERBS = ['idle_alive', 'look_around', 'flinch', 'gasp_step_back', 'point', 'cheer', 'facepalm', 'shrug', 'arms_cross', 'grab', 'tug_pull', 'push', 'throw', 'catch', 'reach_for', 'jump', 'bonk_dizzy', 'beat', 'open_palms', 'head_nod', 'head_shake', 'knees_collapse'];   // knees_collapse (engine/r6keys.js): the classic R6 kneel, legs laid flat behind (clay check 2: the board's kneel)
 export const VERB_ALIAS = {pull_rope: 'tug_pull', arms_crossed: 'arms_cross', reach_out: 'reach_for', rbx_point: 'point', rbx_cheer: 'cheer', rbx_jump: 'jump'};
 export const ACTOR_SEED = {HERO: 1, SISTER: 2, KNOTMASTER: 3, CREW01: 4, TODDLER: 5, KID01: 6, KID02: 7, KID03: 8};
 

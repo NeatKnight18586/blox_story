@@ -85,7 +85,7 @@ export async function mountKraken(X) {
   const aim = (pos, tgt, fov) => { camera.position.set(...pos); camera.fov = fov; camera.up.set(0, 1, 0); camera.lookAt(...tgt); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); };
   const ttPose = {out: .62, lean: 8, curl: 200, bias: 2.6, twist: 38, sway: 4};
   function midOf() { const F = tent.spine(), up = F.filter(f => f.c[1] > hAt(f.c[0], f.c[2], 6)); const lo = up[0]?.c ?? F[0].c, hi = up.reduce((a, f) => f.c[1] > a[1] ? f.c : a, lo); return {lo, hi, mid: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], H: hi[1] - lo[1]}; }
-  function eyePlace(t, at, faceYaw) { const E = KRAKEN.eye, y = hAt(at[0], at[1], t) + E.rise * E.r; eye.group.position.set(at[0], y, at[1]); eye.group.rotation.set(0, faceYaw * D, 0); eye.group.updateMatrixWorld(true); }
+  function eyePlace(t, at, faceYaw, ex = null) { const E = KRAKEN.eye, y = ex?.y ?? hAt(at[0], at[1], t) + E.rise * E.r * (ex?.scale ?? 1); eye.group.position.set(at[0], y, at[1]); eye.group.rotation.order = 'YXZ'; eye.group.rotation.set(-(ex?.pitch ?? 0) * D, faceYaw * D, 0); eye.group.scale.setScalar(ex?.scale ?? 1); eye.group.updateMatrixWorld(true); }   // opt-in ex {y (world), pitch (deg up), scale}: the clay check puts the eye in the gap, looking up
   const VIEWS = {
     // (a) turntable: 4 angles around the arm in open water
     ...Object.fromEntries([0, 90, 180, 270].map((az, k) => ['TT' + k, {size: 'medium', t: 6, set(t) { show(); const seq = seqs.still({anchor: open, yaw: awayYaw, preset: 'idle', pose: ttPose}); armAt(seq, t, {anchor: open}); const m = midOf(), a = (awayYaw + 90 + az) * D, d = m.H * 1.75 + 50;
@@ -244,7 +244,27 @@ export async function mountKraken(X) {
   const motionCtx = () => ({anchor: nbAnchor()}), MO = {fps: 60, seconds: 6};
   let moCam = null;
   // P5 (opt-in): free staging for the episode. place({seq: 'motion', tau, tw, at: 'nb'}) poses the arm (arm clock tau, sea clock tw) at the neighbour's anchor and puts the foam + splashes in the water; place({eye: 'hero'|'open', tw, open, look}) puts the eye above the water at that anchor; place(null) hides both.
-  const place = o => { if (!o) { show({arm: false, eyeOn: false}); K.setFoam([], null, 0); OC.clearSplashes(); return null; }
+  // P5b (opt-in, REEL clay check 2): FREE STAGING in WORLD coordinates. place({eyeAt: {at: [x, z], y, face: [x, y, z] | yaw, pitch, scale, open, look}, reach: [{at: [x, z], tip: [x, y, z], vis, wl}], tw}):
+  // `reach` = the existing arm FK-rises to `vis` studs above the water at `at`, then FABRIK (the existing 'pick' preset) puts its tip on `tip` (first reach = the main arm with foam + splashes, the others extra arms of the same kit, no foam);
+  // `eyeAt.face` = a world point the eye looks at (yaw + pitch from it). Nothing else changes: without eyeAt / reach the old place() is called.
+  const extraArms = [];
+  const reachSeq = r => { const L = spec.L, d = Math.hypot(r.tip[0] - r.at[0], r.tip[2] - r.at[1]), vis = r.vis ?? 1.15 * Math.hypot(d, Math.max(0, r.tip[1] - (r.wl ?? 0))), out = Math.min(.95, Math.max(.05, vis / L)), yaw = Math.atan2(r.tip[0] - r.at[0], r.tip[2] - r.at[1]) / D;
+    return [{preset: 'rest', t0: -1, anchor: r.at, yaw}, {preset: 'pick', t0: 0, anchor: r.at, yaw, point: r.tip, pose: {out, curl: 0, lean: 0, twist: 0, sway: 0}}]; };
+  const place0 = o => {
+    if (o.eyeAt || o.reach) {
+      const arms = o.reach ?? [], E = o.eyeAt; show({arm: arms.length > 0, eyeOn: !!E});
+      arms.forEach((r, k) => { const seq = reachSeq(r), ctx = {anchor: r.at, wl: r.wl ?? 0};
+        if (k === 0) { const wv = water(seq, ctx, 5, o.tw); return wv; }
+        const t2 = extraArms[k - 1] ??= K.tentacle('arm' + k); t2.mesh.visible = t2.suckers.visible = true; if (t2.wet) t2.wet.visible = false; t2.set(jointsAt(spec, seq, 5, ctx)); });
+      extraArms.forEach((t2, k) => { if (k + 1 >= arms.length) t2.mesh.visible = t2.suckers.visible = false; });
+      if (!arms.length) { K.setFoam([], null, o.tw); OC.clearSplashes(); }
+      if (E) { const at = E.at, yy = E.y ?? hAt(at[0], at[1], o.tw) + KRAKEN.eye.rise * KRAKEN.eye.r * (E.scale ?? 1); let yaw = typeof E.face === 'number' ? E.face : 0, pitch = E.pitch ?? 0;
+        if (Array.isArray(E.face)) { const dx = E.face[0] - at[0], dz = E.face[2] - at[1], dy = E.face[1] - yy; yaw = Math.atan2(dx, dz) / D; pitch = Math.atan2(dy, Math.hypot(dx, dz)) / D; }
+        eyePlace(o.tw, at, yaw, {y: yy, pitch, scale: E.scale}); eye.set({open: E.open ?? 1, look: E.look ?? null}); if (!arms.length) { OC.clearSplashes(); K.setFoam([], null, o.tw); } }
+      return {free: true, arms: arms.length, eye: !!E}; }
+    return null; };
+  const place = o => { const hide = extraArms.forEach(t2 => { t2.mesh.visible = t2.suckers.visible = false; }); void hide; if (o?.eyeAt || o?.reach) return place0(o);
+    if (!o) { show({arm: false, eyeOn: false}); K.setFoam([], null, 0); OC.clearSplashes(); return null; }
     if (o.eye) { show({arm: false, eyeOn: true}); const E = KRAKEN.eye, at = o.eye === 'hero' ? heroAnchor() : o.eye === 'nb' ? nbAnchor() : open, face = o.yaw ?? (awayYaw + 180); eyePlace(o.tw, at, face); eye.set({open: o.open ?? 1, look: o.look ?? null}); OC.clearSplashes(); K.setFoam([], null, o.tw); return {eye: at}; }
     show(); const seq = seqs.motion(), ctx = motionCtx(); armAt(seq, o.tau, ctx); const wv = water(seq, ctx, o.tau, o.tw); return {anchor: ctx.anchor, crossings: wv.crossings}; };
   return {

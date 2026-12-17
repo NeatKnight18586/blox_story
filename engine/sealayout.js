@@ -26,6 +26,10 @@ export function assignRoles(cast, scales = {}) {
 export const VERB = {hold: 'grab', pull: 'tug_pull', tie: 'grab', reach: 'reach_for', lean: 'reach_for', cross: 'arms_cross', point: 'point', handUp: 'point', cheer: 'cheer'};   // stand / sit / kneel: idle life only (logged)
 export const FACE = {open: 'neutral', smile: 'smile', scared: 'terrified', yell: 'yell', sad: 'sad_soft', blind: 'neutral', determined: 'determined'};
 export const NO_POSE = ['sit', 'kneel'];
+// CLAY CHECK 2 (opt-in, docs/STORYBOARD.md): the board's held poses from the EXISTING acting library, nothing idle: sit = animlib rbx_sit; kneel = acting6 knees_collapse (the classic R6 kneel); lean = acting6 push (hands out on the rail, body leaning);
+// handUp = animlib rbx_wave. Everything else = VERB. `HELD` poses are sampled after their settle (the first frame of a cut shows the pose, not its anticipation).
+export const VERB2 = {...VERB, sit: 'sit', kneel: 'knees_collapse', lean: 'push', handUp: 'wave'};
+export const HELD = ['sit', 'kneel', 'lean', 'handUp', 'cross', 'point', 'hold', 'tie', 'pull', 'reach'];
 
 // ---- the layout's camera cuts: base + the listed punch-ins + the listed inserts / reverses (the board's `cuts` text), on the cue times of the CAPS words
 // L = a layout.json shot, shot = {t0, t1} seconds, word(token) -> cue time | null.  Returns [{id, t0, t1, kind: 'base' | 'punch' | 'ins', pct, dolly, ins?}]

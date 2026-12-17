@@ -79,7 +79,17 @@ for n in sorted(S):
 lines += ['', 'PROPS NOT DRAWN / SUBSTITUTED:']
 for n in sorted(S):
     nd = S[n].get('props', {}).get('notDrawn', []); dr = [x for x in S[n].get('props', {}).get('drawn', []) if 'NOT at' in x or 'tentacle' in x]; pn = S[n].get('poseNotes', [])
-    if nd or pn or dr: lines.append('  %2d %s' % (n, '; '.join(['not drawn: ' + x for x in nd] + ['substitute: ' + x for x in dr] + pn)))
+    if nd or pn: lines.append('  %2d %s' % (n, '; '.join(['not drawn: ' + x for x in nd] + pn)))
+lines += ['', 'STORY PIECES DRAWN AT THE BOARD NUMBERS (clay check 2):']
+for n in sorted(S):
+    dr = S[n].get('props', {}).get('drawn', [])
+    if dr: lines.append('  %2d %s' % (n, '; '.join(dr)))
+lines += ['', 'KRAKEN STAGING / SISTER AWAY (world numbers, errors):']
+for n in sorted(S):
+    if S[n].get('kraken') or S[n].get('away'): lines.append('  %2d %s' % (n, json.dumps({'kraken': S[n].get('kraken'), 'away': S[n].get('away')})[:300]))
+lines += ['', 'NIGHT LIGHT (lamp x, exposure trim, rig x, luma): lanterns first, trim <= x1.41 (+0.5 stop), then the rig']
+for n in sorted(S):
+    if S[n].get('light') == 'night' and S[n].get('luma') is not None: lines.append('  %2d lamp x%s trim x%s rig x%s luma %.2f' % (n, S[n].get('lampK'), S[n].get('trim'), S[n].get('rigK'), S[n]['luma']))
 if errs: lines += ['', 'ERRORS:'] + ['  ' + e for e in errs[:20]]
 open(os.path.join(a.out, 'clay.txt'), 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines))
 json.dump({'rendered': done, 'matching': okm, 'lowLuma': low, 'yChanged': ych, 'setups': {str(k): v for k, v in sorted(S.items())}, 'errors': errs}, open(os.path.join(a.out, 'clay.json'), 'w'), indent=1)

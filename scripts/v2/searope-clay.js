@@ -4,13 +4,15 @@
 // minVisible (ID buffer), an actor's centre off by > 0.05, luma < 0.38. Placement: board -> hull frame by the reel's ONE anchor (engine/sealayout.js = world.json frame.toWorld), then each actor is SNAPPED to the real
 // deck / castle top under its mark by a downward raycast (the y change is logged, > 0.5 stud flagged).
 //   node scripts/v2/searope-clay.js --out renders/clay [--w 270 --h 480] --shard i/N
+// CLAY CHECK 2 (board v2.1): the story pieces the board names are IN FRAME at the board's own numbers (stories/sea-rope/board/extra2.py): the kraken arm / eye at their board spots (opt-in kraken.js place() eyeAt / reach), the hook rope, net + baby, washing line + pot,
+// knots in hands, the sister's ship sailing out, a fog wall, the lanterns as practical PointLights at night, the held poses from the existing acting library (sit / kneel / lean / handUp ...). Nothing is moved to match.
 // Writes <out>/C<NN>.png + <out>/clay-<i>.json {setups: {n: {...}}, errors}. Join: scripts/v2/searope-clay-join.py.
 // The page library (R6 acting, actors, camera helpers, the layout camera mode) is the REEL's: its PAGE function is extracted from scripts/v2/searope-reel.js at run time (one code path, no copy).
 import {writeFileSync, mkdirSync, readFileSync, rmSync} from 'node:fs';
 import {launch} from './browser.js';
 import {startServer} from './server.js';
 import {decodePng} from './png.js';
-import {layoutSpec, VERB, NO_POSE} from '../../engine/sealayout.js';
+import {layoutSpec, VERB2, HELD} from '../../engine/sealayout.js';
 import {actingOf} from '../../engine/seapresets.js';
 const A = process.argv.slice(2), arg = (k, d) => { const i = A.indexOf('--' + k); return i >= 0 ? A[i + 1] : d; };
 const out = arg('out', 'renders/clay'), W = +arg('w', 270), H = +arg('h', 480), [si, sn] = arg('shard', '0/1').split('/').map(Number), FPS = 60;
@@ -22,8 +24,8 @@ const mine = LAY.filter((L, k) => k % sn === si), OLD = {tentacle: {on: 'r1', f:
 const T0 = Object.fromEntries(LAY.map((L, k) => [L.shot, seaReel.shots[k]?.t0 ?? 0]));
 const LIGHTOF = {DK: 'dusk', DKN: 'night', DKM: 'morning', DKD: 'morning', UW: 'dusk'}, SIZEOF = {ESTABLISH: 'wide', WIDE: 'wide', MEDIUM: 'medium', CLOSE: 'close', INSERT: 'insert'};
 const CH = [30, -2.3, 5.9], CS = [29, 7.8, 1.0];   // the rope: our forecastle rail cleat -> her rail cleat in sealine's [a = board x, b = board z, y] (board README: CH (30, 5.9, -2.3) -> CS (29, 1.0, 7.8))
-// the clay's own krakenAt windows (the hook arm, the eye): a window of 1 s at the setup's frame time
-const krakenAt = LAY.flatMap(L => (L.props ?? []).includes('hookArm') ? [{t0: T0[L.shot], t1: T0[L.shot] + 1, tau0: .2, rate: .8}] : (L.props ?? []).includes('eyeGap') ? [{t0: T0[L.shot], t1: T0[L.shot] + 1, eye: 'hero'}] : []);
+// the kraken is staged per setup in WORLD coordinates (page: Q.kstage -> SEA.krakenAt, opt-in kraken.js place() eyeAt / reach): the spec starts with none
+const krakenAt = [];
 mkdirSync(out, {recursive: true}); mkdirSync('stories/sea-rope/smoke', {recursive: true});
 const server = await startServer(process.cwd()), browser = await launch(), res = {setups: {}, gates: {assets: []}}, errors = [];
 const statsOf = b => { const im = decodePng(b); let s = 0, s2 = 0; const n = im.w * im.h; for (let k = 0; k < n; k++) { const y = (.299 * im.rgb[k * 3] + .587 * im.rgb[k * 3 + 1] + .114 * im.rgb[k * 3 + 2]) / 255; s += y; s2 += y * y; } const m = s / n; return {luma: +m.toFixed(4), std: +Math.sqrt(Math.max(0, s2 / n - m * m)).toFixed(4)}; };
@@ -49,12 +51,25 @@ const CLAYPAGE = async () => {
       for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { const p = new T3.Vector3(x, y, z).applyMatrix4(o.matrixWorld).applyMatrix4(inv); if (p.z > -.05) { behind++; continue; } const q = p.applyMatrix4(pr); x0 = Math.min(x0, (q.x + 1) / 2); x1 = Math.max(x1, (q.x + 1) / 2); y0 = Math.min(y0, (1 - q.y) / 2); y1 = Math.max(y1, (1 - q.y) / 2); n++; } });
     if (!n) return {box: null, behind}; const cl = v => Math.min(1, Math.max(0, v)); return {raw: [x0, y0, x1 - x0, y1 - y0].map(v => +v.toFixed(4)), box: [cl(x0), cl(y0), cl(x1) - cl(x0), cl(y1) - cl(y0)].map(v => +v.toFixed(4)), behind}; };
   // the whirlpool: drawCamSync resets the swirl to null every frame; this keeps the fixture's F11 funnel (centre of the spiral) on for the setups that ask for it
+  // board -> world (the ONE anchor: hull frame X = side (B/2 + z), Y = deckY + y, Z = zA + x, then the hero group's matrix), the kraken staging (eye / arms at the board's numbers), the practical lanterns, the sister's ship sailing out, a fog wall
+  const W = p => { const G = S.stage.last(); G.S.group.updateMatrixWorld(true); return G.S.group.localToWorld(new T3.Vector3(G.X(p[2]), G.F + p[1], G.Z(p[0]))).toArray(); }, WATER = -17.23;
+  Q.bw = W;
+  Q.kstage = d => { if (!d) { S.krakenAt = []; return null; } const G = S.stage.last(), cw = G.S.group.localToWorld(new T3.Vector3(...Q.layCam[0].p)).toArray(), wl = W([0, WATER, 0])[1], out = {};
+    if (d.reach) out.reach = d.reach.map(r => { const a = W([r.at[0], WATER, r.at[1]]), tp = W(r.tip); return {at: [a[0], a[2]], tip: tp, vis: r.vis, wl: r.wlY != null ? W([0, r.wlY, 0])[1] : wl}; });   // r.wlY: a deeper 'water' for the arm's own FK (an arm that stays below the real surface)
+    if (d.eyeAt) { const e = d.eyeAt, a = W([e.at[0], e.y ?? WATER, e.at[1]]); out.eyeAt = {at: [a[0], a[2]], y: e.y != null ? a[1] : undefined, scale: e.scale, face: e.face === 'cam' ? cw : Array.isArray(e.face) ? W(e.face) : e.face, open: e.open}; }
+    S.krakenAt = [{t0: d.t0, t1: d.t0 + 1, stage: out}]; return {wl, out}; };
+  // the board's lanterns (extra2.py lanternsFC: 3 on our forecastle rail, 2 on hers) as practical key lights: a warm PointLight (the fleet's own lamp recipe: #ffb766, distance 48, decay 2) + an emissive core; always 5 lights (intensity 0 off) so no shader changes between setups
+  const LAMPS = [[26, -2.4, 7.18], [33, -2.4, 7.18], [40, -2.4, 7.18], [24, 8.0, -1.1], [31, 8.0, -1.1]];
+  Q.lamps = LAMPS.map(() => { const l = new T3.PointLight('#ffb766', 0, 48, 2); C.scene.add(l); const m = new T3.Mesh(new T3.SphereGeometry(.38, 12, 8), new T3.MeshBasicMaterial({color: new T3.Color(3.2, 1.9, .8), toneMapped: false})); m.frustumCulled = false; m.visible = false; C.scene.add(m); return {l, m}; });
+  Q.lampsOn = (on, k = 1) => { if (!on) { Q.lamps.forEach(({l, m}) => { l.intensity = 0; m.visible = false; }); return false; } LAMPS.forEach((q, i) => { const w = W([q[0], q[2], q[1]]), {l, m} = Q.lamps[i]; l.position.set(...w); m.position.set(...w); m.visible = !!on; l.intensity = on ? 520 * k : 0; }); return on; };
+  Q.nbAway = (xz, add) => { const nb = C.nb; if (!nb) return null; if (!nb.__home) nb.__home = {at: nb.at.slice(), yaw: nb.yaw}; if (!xz) { nb.at = nb.__home.at.slice(); nb.yaw = nb.__home.yaw; return {home: true}; } const w = W([xz[0], 0, xz[1]]); nb.at = [w[0], w[2]]; nb.yaw = nb.__home.yaw + (add ?? 0); return {at: nb.at.map(v => +v.toFixed(1)), yaw: nb.yaw}; };
+  Q.fog = null; { const so = Q.stepOf; Q.stepOf = (n, l) => { so(n, l); if (Q.fog && S.viewOverride?.cam) S.viewOverride.cam.fog = Q.fog; }; }   // opt-in cam.fog (SEA.stageCam -> useLight fog override): the fog wall on the horizon
   Q.swirl = s => { const OC = C.OC; if (!OC.__orig) { OC.__orig = OC.setSwirl; OC.setSwirl = v => OC.__orig.call(OC, v === null && OC.__swirl ? OC.__swirl : v); } OC.__swirl = s; };
   return true; };
 
 const ACTORS = ['HERO', 'SISTER', 'KNOTMASTER', 'CREW01', 'TODDLER', 'KID01', 'KID02', 'KID03'], KIDS = ACTORS.slice(4);
 const LUMA_FLOOR = .38, LUMA_AIM = .41, TRIM_MAX = Math.SQRT2, LP = {bloomK: 1.6, rigMax: 2.2, keyCol: {dusk: [1.0, 0.82, 0.55], night: [1.0, 0.74, 0.45]}, fillCol: {night: 1.25}};
-const T = Date.now();
+const T = Date.now(), WATER = -17.23;   // the board's water level
 async function run() {
   if (!mine.length) return;
   const SET = {...BASE, actors: [...BASE.actors, {actor: 'CREW01', a: -10.5, b: 0}, ...KIDS.map(id => ({actor: id, a: -30, b: 0}))], frames: [...BASE.frames]};
@@ -86,21 +101,49 @@ async function run() {
   for (const L of mine) { const n0 = L.shot, R = {shot: n0, scene: L.scene, size: L.size, vo: L.vo, light: LIGHTOF[L.scene] ?? 'dusk', flags: [], props: {drawn: [], notDrawn: []}}; res.setups[n0] = R;
     try {
       const light = R.light, nF = Math.round(T0[n0] * FPS), o = L.opts ?? {}, sp = layoutSpec(L, {t0: T0[n0], t1: T0[n0] + 1}, () => null, OLD), ids = sp.cast.map(c => c.id).filter(Boolean);
-      // ---- extras: the board rope (CH -> CS of the docked world), no rope when noRope, the tentacle / nets / wedding / washline / loose line the layout path already draws
+      // ---- extras: the board rope (CH -> CS of the docked world), no rope when noRope; then every story piece the board names, at the board's own numbers (extra2.py; sealine coordinates [a = board x, b = board z, y])
       const exs = {...sp.extras}; if (exs.ropes) { exs.ropes = exs.ropes.map(r => r.id === 'r1' ? {...r, from: CH, to: CS, states: [[0, (o.sag ?? .6) >= .5 ? 'slack' : 'taut', {}]]} : r); if (o.noRope) exs.ropes = exs.ropes.filter(r => r.id !== 'r1'); if (!exs.ropes.length) delete exs.ropes; }
-      if (exs.tentacle && !exs.ropes?.some(r => r.id === 'r1') && !(L.props ?? []).some(q => /^tent/.test(q))) delete exs.tentacle;
-      // the v2 board's own numbers (extra2.py, board x / y / z -> sealine [a = x, b = z, y]): the wedding rope, the loose rope; the old-board net / washline are NOT drawn (their positions belong to the old board)
-      delete exs.nets; delete exs.soup; exs.ropes = (exs.ropes ?? []).filter(r => !['r2', 'r3'].includes(r.id));
-      if ((L.props ?? []).includes('wedding')) exs.ropes.push({id: 'r2', from: [25, -2.3, 5.9], to: [25, 7.8, 1.0], r: .3, states: [[0, 'taut', {}]], ...(sp.cast.find(c => c.who === 'crew')?.id ? {holdA: {actor: sp.cast.find(c => c.who === 'crew').id, side: 'right'}} : {}), ...(sp.cast.find(c => c.who === 'mom')?.id ? {holdB: {actor: sp.cast.find(c => c.who === 'mom').id, side: 'left'}} : {})});
-      if ((L.props ?? []).includes('loose')) exs.ropes.push({id: 'r3', from: [44, -2.3, 5.9], to: [45, 2, -17.23], r: .3, states: [[0, 'slack', {}]]});
+      const PR = L.props ?? [], has = q => PR.includes(q), idOf = w => sp.cast.find(c => c.who === w)?.id ?? null, drawn = R.props.drawn, notDrawn = R.props.notDrawn;
+      delete exs.nets; delete exs.soup; delete exs.tentacle; exs.ropes = (exs.ropes ?? []).filter(r => !['r2', 'r3'].includes(r.id));
+      const NOCL = {cleats: false, nbCleatMoves: false, states: [[0, 'taut', {}]]};
+      let kstage = null; const knots = [], kn = (w, state, extra = {}) => { const id = idOf(w); if (id) knots.push({actor: id, kind: 'reef', state, side: 'both', scale: .36, seed: 2, ...extra}); return !!id; };
+      if (has('wedding')) { exs.ropes.push({id: 'r2', from: [25, -2.3, 5.9], to: [25, 7.8, 1.0], r: .3, states: [[0, 'taut', {}]], ...(idOf('crew') ? {holdA: {actor: idOf('crew'), side: 'right'}} : {}), ...(idOf('mom') ? {holdB: {actor: idOf('mom'), side: 'left'}} : {})}); drawn.push('wedding (white rope, board numbers)'); }
+      if (has('loose')) { exs.ropes.push({id: 'r3', from: [44, -2.3, 5.9], to: [45, 2, -17.23], r: .3, states: [[0, 'slack', {}]]}); drawn.push('loose (rope end down the hull, board numbers)'); }
+      // 1 hookArm: the existing arm rises from board (76, -17, 54), its tip on (70, 34, 50), ONE rope from (58, 1.5, 28) over the tip to (90, 2.4, 66) (board x, y, z)
+      if (has('hookArm')) { kstage = {reach: [{at: [76, 54], tip: [70, 34, 50]}]}; exs.ropes.push({id: 'hA', from: [58, 28, 1.5], to: [70, 50, 34], r: 1.1, ...NOCL}, {id: 'hB', from: [70, 50, 34], to: [90, 66, 2.4], r: 1.1, ...NOCL}); drawn.push('hookArm (the real kraken arm from (76,-17,54) to its tip (70,34,50) holding one rope)'); }
+      // 23 eyeGap: the existing eye in the gap water, centre (29.5, -20, 2.7), half size so it fits the 8-stud gap, looking up at the camera (the hero's POV)
+      if (has('eyeGap')) { kstage = {eyeAt: {at: [29.5, 2.7], y: -20, scale: .5, face: 'cam'}}; drawn.push('eyeGap (the real kraken eye at (29.5,-20,2.7), half size, looking up)'); }
+      // 24 UW establish: the eye + 2 arms below both hulls
+      if (L.shot === 24) { kstage = {eyeAt: {at: [29.5, 2.7], y: -45, scale: 2.4, face: 'cam'}, reach: [{at: [-8, -70], tip: [6, -36, -10], wlY: -80}, {at: [-4, 80], tip: [14, -36, 18], wlY: -80}]}; drawn.push('kraken (UW): the real eye + 2 arms below the hero hull and Minnow\'s'); }
+      // 25 / 29: a slim arm from the gap water to the rope / to her cleat (the sealine rope tentacle at the board's base point; t0 -3: already curled at the first frame)
+      if (has('tentRope')) { exs.tentacle = {on: 'r1', f: .5, t0: -3, wraps: 2, dur: 1.6, r: 1.5, base: [30.5, 3.7, WATER]}; drawn.push('tentRope (a slim arm from the gap water curling round the rope)'); }
+      if (has('tentPull')) { exs.tentacle = {on: 'r1', f: .93, t0: -3, wraps: 1.2, dur: 1.6, r: 1.6, base: [30.5, 5.7, WATER]}; drawn.push('tentPull (a slim arm from the gap water to her cleat)'); }
+      // 5 net + baby (her fore deck y -3.5; the net kit has the sleeping baby), 7 washing line + soup pot (foremast to her ship, sloped)
+      if (has('net') || has('baby')) { exs.nets = [{A: {a: 22.5, b: 22}, B: {a: 28.5, b: 22}, h: 2.1, y0: -3.5}]; drawn.push('net + baby (the seaprops babyNet between two posts at (22.5..28.5, 22), her deck)'); }
+      if (has('washline')) { exs.soup = {A: {a: 35.8, b: -2.6}, B: {a: 26, b: 9.5}, hA: 16, hB: 11, y0: 0, sag: 1.4, posts: false, run: {t0: 0, t1: 3, from: .44, to: .88}}; drawn.push('washline (the seaprops washing line + soup pot, foremast (35.8,16,-2.6) to her ship (26,11,9.5); the board\'s 3 hung cloths: no preset)'); notDrawn.push('washline cloths (no preset)'); }
+      // knots in hands: knotHand = the lumpy knot held up, bestKnot = her perfect knot, classKnots = a lumpy knot in each kneeling kid's lap, knife = the cut knot (the blade has no preset)
+      if (has('knotHand')) { if (kn('hero', 'lumpy', {scale: .42})) drawn.push('knotHand (the lumpy knot in the hero\'s hands)'); }
+      if (has('bestKnot')) { if (kn('minnow', 'perfect', {scale: .42})) drawn.push('bestKnot (her perfect knot held up)'); }
+      if (has('classKnots')) { sp.cast.forEach(c => { if (c.id && c.pose === 'kneel') knots.push({actor: c.id, kind: 'reef', state: 'lumpy', side: 'both', scale: .3, seed: 2, dy: -.15}); }); drawn.push('classKnots (a lumpy knot in each kneeling kid\'s hands)'); }
+      if (has('knife')) { if (kn('hero', 'cut', {scale: .4})) { drawn.push('knife (the CUT knot in his hands)'); notDrawn.push('knife blade (no preset)'); } }
+      // class blindfolds (face blind) are the layout path's own extra (exs.blind)
+      if (knots.length) exs.knots = knots; else delete exs.knots;
       if (!exs.ropes.length) delete exs.ropes;
-      for (const q of L.props ?? []) { if (['hookArm', 'eyeGap'].includes(q)) R.props.drawn.push(q + ' (the real kraken arm / eye at its pinned world spot, NOT at the board position)'); else if (['tentRope', 'tentPull'].includes(q)) R.props.drawn.push(q + ' (the rope tentacle)'); else if (['wedding', 'loose'].includes(q)) R.props.drawn.push(q + ' (board rope numbers)'); else if (q === 'lanternsFC') R.props.drawn.push('lanternsFC (the ships\' own lanterns)'); else R.props.notDrawn.push(q); }
-      if ((L.props ?? []).includes('fogwall')) R.props.notDrawn.push('fogwall: the real fleet fog only'); if (o.whirl) R.props.drawn.push(`whirlpool (the fixture's F11 funnel, board whirl ${o.whirl} not mapped)`);
-      const acts = {}, miss = []; sp.cast.forEach(c => { if (!c.id) return; const v = VERB[c.pose]; if (v) { const a = actingOf(v); if (a?.src === 'acting6') (acts[c.id] ??= []).push({t: -.6, ...a, intensity: 1}); else miss.push(`${c.who}: ${c.pose} (${v}) has no acting6 verb`); } else if (NO_POSE.includes(c.pose)) miss.push(`${c.who}: ${c.pose} = idle (no ${c.pose} clip)`); });
+      const night = R.light === 'night' && !o.whirl, lamps = has('lanternsFC') || night;   // the whirlpool establishers are far from every lantern: no lamp light there
+      if (has('lanternsFC') || night) drawn.push('lanterns (the board\'s 5 as practical PointLights + glow cores)');
+      const fogWall = has('fogwall'); if (fogWall) drawn.push('fogwall (opt-in cam.fog: a denser horizon fog, near 150 / far 520)');
+      const away = has('sisterAway'); if (away) drawn.push('sisterAway (her real ship moved out toward board (60, 0, 260), turned 25 deg)');
+      if (o.whirl) drawn.push(`whirlpool (the fixture's F11 funnel, board whirl ${o.whirl} not mapped)`);
+      for (const q of PR) if (!['hookArm', 'eyeGap', 'tentRope', 'tentPull', 'wedding', 'loose', 'lanternsFC', 'net', 'baby', 'washline', 'knotHand', 'bestKnot', 'classKnots', 'knife', 'fogwall', 'sisterAway'].includes(q)) notDrawn.push(q + (q === 'drifter' ? ' (a lit ship drifting away: no preset)' : ''));
+      // poses: the held poses from the existing acting library (VERB2); acting6 verbs get the key sampled after its settle, animlib clips run as a track; no idle stand-ins (a verb with no clip is REPORTED)
+      const acts = {}, tracks = {}, engine = {}, miss = []; sp.cast.forEach(c => { if (!c.id) return; engine[c.id] = 'acting6'; if (c.pose === 'stand') return; const v = VERB2[c.pose];
+        if (!v) { miss.push(`${c.who}: ${c.pose} has no mapped verb`); return; } const a = actingOf(v);
+        if (a?.src === 'acting6') (acts[c.id] ??= []).push({t: HELD.includes(c.pose) ? -1.4 : -.6, ...a, intensity: 1}); else if (a?.src === 'animlib') { engine[c.id] = 'animlib'; tracks[c.id] = [[0, a.clip]]; (R.clips ??= []).push(a.clip); } else miss.push(`${c.who}: ${c.pose} (${v}) has no clip`); });
+      for (const c of R.clips ?? []) if ((res.lib.missing ?? []).includes(c)) miss.push(`clip ${c} is MISSING from the library (the actor would stand)`);
       R.poseNotes = miss; R.cast = sp.cast.map(c => ({who: c.who, id: c.id, pose: c.pose, face: c.face}));
-      const sj = {id: 'C' + String(n0).padStart(2, '0'), t0: T0[n0], wordT: T0[n0], hide: ACTORS.filter(id => !ids.includes(id)), here: ids, subjects: ids.slice(0, 1), acts, tracks: {}, engine: Object.fromEntries(ids.map(id => [id, 'acting6'])), extras: exs, cam: null,
+      const sj = {id: 'C' + String(n0).padStart(2, '0'), t0: T0[n0], wordT: T0[n0], hide: ACTORS.filter(id => !ids.includes(id)), here: ids, subjects: ids.slice(0, 1), acts, tracks, engine: Object.fromEntries(ids.map(id => [id, engine[id] ?? 'acting6'])), extras: exs, cam: null,
         layout: sp, cuts: [{k: 0, id: `C${n0}c1`, f0: nF, f1: nF + 60, punch: 0, move: 'static', amount: 0, ins: null}], fg: null, dof: ({wide: 'two', medium: 'mcu', close: 'close', insert: 'ecu'})[SIZEOF[L.size] ?? 'wide']};
-      await p.evaluate(() => window.__A?.end?.()); await warm('dusk');
+      await p.evaluate(() => { window.__A?.end?.(); window.__A.nbAway(null); window.__A.lampsOn(false); window.__A.kstage(null); window.__A.fog = null; }); await warm('dusk');
       const En = await p.evaluate(([t, cast]) => window.__episode.sea.stage.enterLayout(t, cast).then(r => JSON.parse(JSON.stringify(r))), [BASE.t, sp.cast.filter(q => q.id).map(q => ({id: q.id, pos: q.pos, yaw: q.yaw, face: q.face}))]);
       const LF = En.F, rep = En.rep; if (rep.fails?.length) throw Error('layout: ' + rep.fails.join(' | ').slice(0, 300));
       R.placed = rep.placed; R.snap = await p.evaluate(ids => window.__A.snap(ids), ids);
@@ -110,13 +153,19 @@ async function run() {
       await p.evaluate(o => window.__episode.sea.camMod(o), {bloomK: LP.bloomK}); await p.evaluate(s => window.__A.swirl(s), o.whirl ? {at: WORLDSPIRAL, radius: 260, t0: 0, strength: .2} : null);
       const pre = await p.evaluate(([sj, F]) => window.__A.layPre(sj, F), [sj, LF]); const fade = await p.evaluate(poses => window.__episode.sea.stage.layoutDress(poses), pre.poses);   // NO layClear: the board camera is never moved
       const bg = await p.evaluate(([sj, F]) => window.__A.layBegin(sj, F), [sj, LF]); R.fade = {parts: fade.parts, dressing: fade.dressing};
+      if (kstage) R.kraken = await p.evaluate(d => window.__A.kstage(d), {...kstage, t0: T0[n0]}).catch(e => ({error: String(e.message).slice(0, 200)}));
+      if (fogWall) await p.evaluate(() => { window.__A.fog = {near: 150, far: 520}; });
+      if (away) R.away = await p.evaluate(() => window.__A.nbAway([60, 260], 25));
+      // night: the lanterns are the key light (practical PointLights, x1 .. x6), THEN the +-0.5 stop trim, THEN the character rig boost, until the luma floor
+      let lampK = 0; if (lamps && light === 'night') { for (const k of [1, 2, 3.5, 6]) { lampK = k; await p.evaluate(k2 => window.__A.lampsOn(true, k2), k); await p.evaluate(([n, l, v]) => { window.__A.stepOf(n, l); window.__episode.sea.stage.setExposure(v); }, [nF, light, ex]); await render(nF); if (lumaOf(await shoot()) >= LUMA_FLOOR) break; } }
       // exposure trim (+-0.5 stop) + the rig boost on the first frame, the same rule as the reel
       let f = 1; for (let it = 0; it < 3; it++) { await p.evaluate(([n, l, v]) => { window.__A.stepOf(n, l); window.__episode.sea.stage.setExposure(v); }, [nF, light, ex * f]); await render(nF); const Lm = lumaOf(await shoot()); if (Lm >= LUMA_FLOOR || f >= TRIM_MAX - 1e-6) break; f = Math.min(TRIM_MAX, f * Math.pow(LUMA_AIM / Math.max(.02, Lm), .8)); }
       await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex * f); let rigK = 1;
       for (const k of [1, 1.35, 1.75, LP.rigMax]) { rigK = k; await p.evaluate(r => window.__episode.sea.stage.setRig(r), rigOf(light, k)); await p.evaluate(([n, l]) => window.__A.stepOf(n, l), [nF, light]); await render(nF); if (lumaOf(await shoot()) >= LUMA_FLOOR) break; }
       const clear = await p.evaluate(p0 => window.__episode.sea.stage.clearAt(p0), bg.camWorld).catch(() => null);
       await p.evaluate(([n, l]) => window.__A.stepOf(n, l), [nF, light]); await render(nF); const img = await shoot(); writeFileSync(`${out}/C${String(n0).padStart(2, '0')}.png`, img); const st = statsOf(img);
-      R.luma = st.luma; R.std = st.std; R.trim = +f.toFixed(3); R.rigK = rigK; R.clear = clear; R.camera = L.camera; R.flip = LF.flip;
+      R.luma = st.luma; R.std = st.std; R.trim = +f.toFixed(3); R.rigK = rigK; R.lampK = lampK; R.clear = clear; R.camera = L.camera; R.flip = LF.flip;
+      if (kstage) { R.krakenErr = await p.evaluate(() => window.__episode.sea.krakenErr ?? null); if (R.krakenErr) R.flags.push('kraken staging FAILED: ' + R.krakenErr.slice(0, 160)); }
       if (clear != null && clear < .3) R.flags.push(`camera inside geometry (clearance ${clear} studs)`);
       // ---- the expect boxes: ID buffer visibility + the screen box of the actor against the board's
       R.expect = []; const used = new Set(); try {

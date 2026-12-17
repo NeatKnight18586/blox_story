@@ -109,7 +109,8 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
     let az = c.az; if (az == null && c.azOff != null) { const [P, G] = atOf(c); az = (Math.atan2(G[0] - P[0], G[2] - P[2]) / D + 180 + c.azOff + 720) % 360; }
     await C.useLight(c.light ?? 'dusk', c.fog ?? null, az != null ? {az} : {}); return az; };
   // spec.krakenAt [{t0, t1, tau0?, rate?, eye?: 'hero'|'nb'|'open', open?}]: the kraken's arm (the fixture's 'motion' sequence, arm clock = tau0 + (t - t0) x rate) or its eye, posed as a pure function of t; outside every window it is hidden
-  const krakenFrame = t => { const K = FX.kraken, ks = spec.krakenAt; if (!K?.place || !ks) return; const k = ks.find(q => t >= q.t0 && t < q.t1); if (!k) { K.place(null); return; }
+  const krakenFrame = t => { const K = FX.kraken, ks = SEA.krakenAt ?? spec.krakenAt; if (!K?.place || !ks) return; const k = ks.find(q => t >= q.t0 && t < q.t1); if (!k) { K.place(null); return; }   // opt-in SEA.krakenAt (set at run time, world coordinates) overrides spec.krakenAt; k.stage = a free staging object for kraken.js place()
+    if (k.stage) { try { K.place({...k.stage, tw: t}); SEA.krakenErr = null; } catch (e) { SEA.krakenErr = String(e?.stack ?? e).slice(0, 400); try { K.place(null); } catch (e2) { void e2; } } return; }   // a staging error is REPORTED (SEA.krakenErr), the frame still renders
     K.place(k.eye ? {eye: k.eye, tw: t, open: k.open, look: k.look} : {tau: Math.min(5.9, (k.tau0 ?? 0) + (t - k.t0) * (k.rate ?? 1)), tw: t}); };
   SEA.drawCamSync = (e, t, w, h) => { const C = FX.core, c = e.cam, cam = C.camera; renderer.setSize(w, h, false); cam.aspect = w / h;
     C.OC.setSwirl(null); C.OC.state.t = t; freshShadows(); krakenFrame(t);
