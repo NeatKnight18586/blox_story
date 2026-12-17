@@ -24,6 +24,9 @@ export const PAGE = {RT: 'lfbBase', SK: 'lfbTiers', TI: 'lfbTiers', LF: 'lfbSky'
 export const HOOK = {1: {tile: 'R1a', loc: 'lfbBase'}, 2: {tile: 'R2b', loc: 'lfbBase'}, 3: {tile: 'R3b', loc: 'lfbHigh'}};   // the approved hook frames (hook-shots.json), as they are
 export const sceneKind = s => s.startsWith('TI-') ? 'TI' : s;
 export const pageOf = (n, scene) => HOOK[n]?.loc ?? PAGE[sceneKind(scene)];
+// CLAY v2b (opt-in, layout v2 only): the BOOKEND 45 = the R1a set-up (the approved worm's-eye) with the board's rise; hookOf(n, v2) = the hook tile of a setup
+export const HOOK_V2 = {45: {tile: 'R1a', loc: 'lfbBase', bookend: true}};
+export const hookOf = (n, v2 = false) => HOOK[n] ?? (v2 ? HOOK_V2[n] : null) ?? null;
 // LIGHT BY RANK (REEL 2 TIERLIGHT, engine/presets/lastfloor.js): the place's trim + colour correction on the shared post
 export const lightOf = (scene, camY = 0) => scene === 'LF' ? 'sky' : scene.startsWith('TI-') ? scene.slice(3) : scene === 'SK' ? (camY > 845 ? 'gold' : camY > 625 ? 'white' : camY > 400 ? 'rain' : camY > 175 ? 'mist' : 'roots') : 'roots';
 // ---- board who / pose / face -> the real cast + clips (stories/last-floor/CAST.md; the giant = GIANT_V3D hug / wave on the giant page) ----
@@ -86,7 +89,7 @@ export function beatsOf(L, m, errors = []) { const out = []; let cam = camOf(L.c
     out.push({t: +m.words[i].t.toFixed(3), kind, name: `beat ${k + 1}${b.punch != null ? ' punch ' + Math.round(b.punch * 100) + '%' : ''}${b.camera ? ' camera' : ''}${b.cast ? ' cast' : ''}`, word: b.word.toUpperCase(), fovK, beat: k + 1, cam, cast, do: b.do, cut: !!(b.camera || b.punch != null)}); }
   return out; }
 // ---- the spec (pure): board + cues -> episode.json (one spec shot per CUT; `lay` carries the board data the page copies) ----
-export function layoutSpecLF(layout, cues, {slug = 'last-floor', fps = 30, end = null, clay = false} = {}) {   // clay (opt-in, BOARD v2 PREP): one base cut per board shot, the board camera even on 1-3 (scripts/v2/lf-clay.js)
+export function layoutSpecLF(layout, cues, {slug = 'last-floor', fps = 30, end = null, clay = false, clayHooks = false, hideNear = null} = {}) {   // clayHooks (opt-in, CLAY v2b): clay renders the hook tiles of 1-3 + the v2 bookend 45 (what the reel uses); hideNear (opt-in, v2): studs   // clay (opt-in, BOARD v2 PREP): one base cut per board shot, the board camera even on 1-3 (scripts/v2/lf-clay.js)
   const errors = [], soft = [], words = flatWords(cues), M = matchShots(layout.shots, words), end0 = end ?? +(cues.duration + .6).toFixed(3), cuts = [];
   for (const m of M) if (m.error) errors.push(`shot ${m.shot}: ${m.error}`);
   const ok = M.filter(m => !m.error), startOf = n => n === 1 ? 0 : +(ok.find(m => m.shot === n)?.start ?? NaN).toFixed(3);
@@ -100,10 +103,10 @@ export function layoutSpecLF(layout, cues, {slug = 'last-floor', fps = 30, end =
     const I = clay || B2 ? null : INS[L.shot]; if (I) { const t = wordT(I.word); if (t == null) errors.push(`shot ${L.shot}: insert word "${I.word}" not spoken`); else list.push({t, kind: I.punch ? 'punch' : 'ins', name: I.name, word: I.word.toUpperCase(), fovK: I.punch ? fovOfPunch(I.punch) : 1, ins: I.punch ? null : I, standin: I.standin ?? null}); }
     list.sort((a, b) => a.t - b.t);
     const tilt = !B2 && TILT[L.shot] ? {to: TILT[L.shot].to, uLand: Math.min(1, Math.max(.2, ((wordT(TILT[L.shot].word) ?? t1) - t0) / dur))} : null;
-    list.forEach((c, k) => { const id = `S${String(L.shot).padStart(2, '0')}${list.length > 1 ? 'abcdefgh'[k] : ''}`, hook = clay ? null : HOOK[L.shot]?.tile ?? null, scene = c.ins?.scene ?? L.scene;
-      const loc = c.ins?.scene ? PAGE[sceneKind(c.ins.scene)] : clay ? PAGE[sceneKind(L.scene)] : pageOf(L.shot, L.scene), cam = c.beat ? c.cam : c.ins?.cam ?? L.camera;
+    list.forEach((c, k) => { const id = `S${String(L.shot).padStart(2, '0')}${list.length > 1 ? 'abcdefgh'[k] : ''}`, HK = clay && !clayHooks ? null : hookOf(L.shot, !!layout.v2 && (clay ? clayHooks : true)), hook = HK?.tile ?? null, scene = c.ins?.scene ?? L.scene;
+      const loc = c.ins?.scene ? PAGE[sceneKind(c.ins.scene)] : HK && !(c.beat && c.kind === 'cam') ? HK.loc : clay ? PAGE[sceneKind(L.scene)] : pageOf(L.shot, L.scene), cam = c.beat ? c.cam : c.ins?.cam ?? L.camera;
       cuts.push({id, at: +c.t.toFixed(3), loc, size: L.size, move: c.ins?.move ?? L.move, vo: L.vo, why: `${id} board shot ${L.shot} ${scene} ${L.size} ${c.ins?.move ?? L.move} · ${c.name}${c.word ? ' on ' + c.word : ''}`.slice(0, 200), see: [L.note],
-        lay: {...base, ...(c.beat ? {cast: c.cast, beat: c.beat, beatDo: c.do ?? null, cut: c.cut} : {}), scene, kind: c.kind, name: c.name, word: c.word ?? null, fovK: +c.fovK.toFixed(4), hook: c.beat && c.kind === 'cam' ? null : hook, cam, insCast: c.ins?.cast ?? null, insPose: c.ins?.pose ?? null, standin: c.standin ?? null, tilt: c.ins ? null : tilt,
+        lay: {...base, ...(c.beat ? {cast: c.cast, beat: c.beat, beatDo: c.do ?? null, cut: c.cut} : {}), scene, kind: c.kind, name: c.name, word: c.word ?? null, fovK: +c.fovK.toFixed(4), hook: c.beat && c.kind === 'cam' ? null : hook, ...(HK?.bookend && !(c.beat && c.kind === 'cam') ? {bookend: true} : {}), ...((L.hideNear ?? layout.hideNear ?? hideNear) != null && (layout.v2 || clay) ? {hideNear: +(L.hideNear ?? layout.hideNear ?? hideNear)} : {}), cam, insCast: c.ins?.cast ?? null, insPose: c.ins?.pose ?? null, standin: c.standin ?? null, tilt: c.ins ? null : tilt,
           light: lightOf(scene, (c.ins?.cam ?? L.camera).pos[1] + (scene === 'SK' ? 0 : 0))}}); });
   });
   for (let k = 0; k < cuts.length; k++) { const nx = cuts[k + 1]?.at ?? end0; if (!(nx > cuts[k].at)) errors.push(`${cuts[k].id}: starts at ${cuts[k].at}, not before the next cut (${nx})`); if (nx - cuts[k].at < .3) soft.push(`${cuts[k].id}: cut ${(nx - cuts[k].at).toFixed(2)} s (< .3 s)`); }

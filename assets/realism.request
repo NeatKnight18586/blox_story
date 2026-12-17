@@ -1,1 +1,1 @@
-lfgeo lfclay2  # CLAY v2 (THE LAST FLOOR): world.json re-export (Roots square first, towns merged, LF walk) + clay of board v2 (45 setups + 37 beats = 82 frames), no reel
+lfgeo lfclay2 v2b shots=1,2,3,4,5,6,7,10,11,13,15,20,21,23,24,25,27,28,29,30,32,36,38,39,41,44,45  # CLAY v2b (THE LAST FLOOR): the fixed board v2 setups + beats, hook tiles 1-3 + bookend 45, hide-near 6, beat-camera MATCH rows; no reel

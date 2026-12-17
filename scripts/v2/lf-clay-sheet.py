@@ -29,6 +29,7 @@ if a.v2:   # LAYOUT v2 (opt-in): panels from <layout stem>-p<k>.png (layout2.py 
         hard = r.get('hard') or []; m = r.get('match'); l1 = ('HARD ' + hard[0][:28]) if hard else 'hard ok'
         if m and m.get('rows'): l2 = ' '.join(f"{q['id'][:6]} {'ok' if q['pass'] else 'x'} v{q.get('visible', 0):.2f}" for q in m['rows'][:2])
         else: l2 = 'no expect'
+        l2 = (f"[{r['hook']}] " if r.get('hook') else '') + l2 + (f" hid{len(r['hidden'])}" if r.get('hidden') else '')
         return l1, l2 + (f" fog{r['fogStd']:.2f}" if r.get('fogStd') is not None else ''), (180, 0, 0) if hard else (0, 90, 0)
     for pg in sorted({order.index(n) // 12 + 1 for n in done}):
         items = []   # (kind, row)
@@ -42,7 +43,7 @@ if a.v2:   # LAYOUT v2 (opt-in): panels from <layout stem>-p<k>.png (layout2.py 
         if curl: lines.append(curl)
         W = PER * (TW + G) + G; H = 30 + len(lines) * (TH + CAP + 8)
         im = Image.new('RGB', (W, H), (255, 255, 255)); d = ImageDraw.Draw(im)
-        d.text((G, 8), f"CLAY v2 · {L.get('version', '')} · page {pg} · setup = board panel | engine first frame (270x480) · beat = engine frame (12b)", fill=(0, 0, 0), font=FB)
+        d.text((G, 8), f"{os.path.basename(a.out).upper().replace('CLAY-', 'CLAY ')} · {L.get('version', '')} · page {pg} · setup = board panel | engine first frame (270x480) · beat = engine frame (12b)", fill=(0, 0, 0), font=FB)
         for li, line in enumerate(lines):
             x, y = G, 30 + li * (TH + CAP + 8)
             for r in line:

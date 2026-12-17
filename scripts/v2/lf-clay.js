@@ -3,19 +3,25 @@
 // review/last-floor/clay-<ver>-<page>.png (board panel | engine frame, <= 1600 px) + clay-<ver>.json (per shot: hard gates, MATCH GATE rows if the shot has `expect`, the log).
 // The owner approves real-engine pictures, not drawings (README "v2 contract"). Local if the page runs here (--dev = stand-ins, smoke test only), else on the farm (`lfgeo`).
 //   node scripts/v2/lf-clay.js [--layout stories/last-floor/board/layout.json] [--shots 1-12] [--ver v1] [--frames renders/clay] [--dev]
-import {mkdirSync, writeFileSync} from 'node:fs';
+// CLAY v2b (opt-in): --hooks = shots 1-3 (+ the v2 bookend 45) render the approved hook tiles the reel uses (hook-shots.json R1a / R2b / R3b), not the board cameras;
+//   --hide-near 6 = dressed extras within 6 studs of the lens or in front of a cast member hidden per cut (logged, rows `hidden`); --beat-expect = every beat's MATCH
+//   rows measured against boxes projected from THAT beat's own camera + cast (scripts/v2/lf-beat-expect.py: the board's own figures), not the setup's.
+import {mkdirSync, writeFileSync, readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {claySpec, withPage, arg} from './lfpage.js';
 
 const LAYOUT = arg('--layout', 'stories/last-floor/board/layout.json'), VER = arg('--ver', 'v1'), DEV = process.argv.includes('--dev'), FR = `${arg('--frames', 'renders/clay')}/${VER}`;
 const range = arg('--shots', null), only = range ? range.split(',').flatMap(t => { const [a, b] = t.split('-').map(Number); return b ? Array.from({length: b - a + 1}, (_, i) => a + i) : [a]; }) : null;
-const {layout, spec, segments} = claySpec(LAYOUT, {only}); mkdirSync(FR, {recursive: true});
+const HOOKS = process.argv.includes('--hooks'), HN = arg('--hide-near', null), BEX = process.argv.includes('--beat-expect');
+let BE = null; if (BEX) { const out = 'stories/last-floor/build/clay/beat-expect.json'; console.log(execFileSync('python3', ['scripts/v2/lf-beat-expect.py', '--layout', LAYOUT, '--out', out], {encoding: 'utf8'}).trim()); BE = JSON.parse(readFileSync(out, 'utf8')); }
+const patch = BE ? sp => { for (const s of sp.shots) { const e = s.lay.beat ? BE[`${s.lay.n}|${s.lay.beat}`] : null; if (e) { s.lay.expect = e; s.lay.expectFrom = 'beat'; } } } : null;
+const {layout, spec, segments} = claySpec(LAYOUT, {only, clayHooks: HOOKS, hideNear: HN != null ? +HN : null, patch}); mkdirSync(FR, {recursive: true});
 const V2B = !!(layout.v2 && layout.shots.some(s => Array.isArray(s.beats)));   // LAYOUT v2 (opt-in): beat frames (S12b.png), the MATCH rows reported beside the hard gates (the board is fixed in chat), fog std per frame
 const rows = [], pages = {};
 for (const seg of segments) {
   const got = await withPage(seg, async (page, info) => { pages[seg.loc] = {loadS: info.loadS, errors: info.errors}; const out = [];
     for (const s of spec.shots.filter(q => q.loc === seg.loc)) { const r = await page.evaluate(id => { const ep = window.__episode; return ep.clayShot(ep.index(id)); }, s.id).catch(e => ({id: s.id, shot: s.lay.n, error: e.message}));
-      const tag = V2B ? `${r.shot ?? s.lay.n}${s.lay.beat ? 'abcdefgh'[s.lay.beat] : ''}` : null; if (V2B) Object.assign(r, {tag, beat: s.lay.beat ?? 0, word: s.lay.word, kind: s.lay.kind, do: s.lay.beatDo ?? null, cut: s.lay.beat ? s.lay.cut : true, fogStd: r.luma?.std ?? null, fog: r.luma ? r.luma.std < .06 : null});
+      const tag = V2B ? `${r.shot ?? s.lay.n}${s.lay.beat ? 'abcdefgh'[s.lay.beat] : ''}` : null; if (V2B) Object.assign(r, {tag, beat: s.lay.beat ?? 0, word: s.lay.word, kind: s.lay.kind, do: s.lay.beatDo ?? null, cut: s.lay.beat ? s.lay.cut : true, fogStd: r.luma?.std ?? null, fog: r.luma ? r.luma.std < .06 : null, hook: s.lay.hook ?? null, expectFrom: s.lay.expectFrom ?? (s.lay.beat ? 'setup' : 'setup camera')});
       if (r.png) { writeFileSync(`${FR}/S${String(r.shot).padStart(2, '0')}${V2B && s.lay.beat ? 'abcdefgh'[s.lay.beat] : ''}.png`, Buffer.from(r.png.split(',')[1], 'base64')); delete r.png; }
       const hard = []; if (r.error) hard.push(r.error); if (r.luma && (r.luma.mean < .04 || r.luma.std < .012)) hard.push(`black / empty frame (luma ${r.luma.mean}, std ${r.luma.std})`); if (r.match && !r.match.pass) (V2B ? (r.matchFails = r.match.fails) : hard.push(...r.match.fails.map(f => 'MATCH: ' + f)));
       for (const l of r.log ?? []) if (/MISSING|RENDER ERROR/.test(l)) hard.push(l);

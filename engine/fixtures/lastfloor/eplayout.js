@@ -3,7 +3,7 @@
 // (pos / yaw / pose / face). Shots 1–3 = the approved hook tiles R1a / R2b / R3b as they are (+ the board's punch-in). Deviation ONLY to clear a hard gate
 // (an actor inside the bark: pushed out to the bark surface; the camera inside geometry: moved ≤ 1.5 studs) and logged per cut. Everything missing is a
 // logged STAND-IN (never silent). window.__episode = {ready, renderFrame, planShot, shots, layoutLog}
-import {toEngine, yawEngine, fromEngine, camAt, POSE, CROWD_POSE, FACE, GIANT_POSE, SCARF, D, faceOf2, CLEAR, matchShot} from '../../lflayout.js';
+import {toEngine, yawEngine, fromEngine, camAt, POSE, CROWD_POSE, FACE, GIANT_POSE, SCARF, D, faceOf2, CLEAR, matchShot, MOVE} from '../../lflayout.js';
 import {samplePose, applyPoseSample, PIVOTS} from '../../poses.js';
 import {setFace6} from '../../../avatar-style/faces6.js';
 import {TIERLIGHT} from '../../presets/lastfloor.js';
@@ -96,6 +96,29 @@ export async function installLayout(host, spec) {
       if (!tg[id]) log(z.idd ?? '', `MATCH: expect ${id} has no object on this page`); }
     return tg; }
   function matchNow(z, L0) { const m = W2.idMeasure(wctx, targetsOf(z)); return matchShot(z.expect, m, {std: L0.std, mean: L0.mean}); }
+  // ---- HIDE-NEAR (opt-in, layout v2: lay.hideNear = R studs; CLAY v2b): a DRESSED extra (the Roots square crowd, the tier crowds: dress-crowd-*, never the board's
+  // own townsfolk dress-crowd-board-*) within R studs of the lens, or standing between the lens and a cast member (chest / head), is hidden for the cut
+  // (its instances zero-scaled; restored on the next cut). cams = the lens at the cut's start and end of move. Logged per cut (never silent).
+  const cast0Who = b => b.who ?? 'cast';
+  const shownUp = o => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
+  function hideNearNow(id, R, cams, targets) { const out = {hidden: [], undo: []}, groups = []; scene.traverse(o => { if (o.isGroup && /^dress-crowd-(?!board-)/.test(o.name ?? '') && shownUp(o)) groups.push(o); });
+    const V = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), IM = new T.Matrix4(), W = new T.Matrix4(), Z = new T.Matrix4().makeScale(0, 0, 0), P = new T.Vector3();
+    for (const g of groups) { g.updateMatrixWorld(true); const heads = [];
+      g.traverse(m => { if (!m.isInstancedMesh || !/:head$/.test(m.name)) return; for (let k = 0; k < m.count; k++) { m.getMatrixAt(k, IM); W.multiplyMatrices(m.matrixWorld, IM); P.setFromMatrixPosition(W); if (W.getMaxScaleOnAxis() > 1e-6) heads.push(P.toArray()); } });
+      const hid = [];
+      for (const h of heads) { const axis = [0, 1, 2, 3, 4].map(k => [h[0], h[1] + .6 - k * 1.25, h[2]]); let why = null;
+        for (const c of cams) { const d = Math.min(...axis.map(a => V(a, c))); if (d < R) { why = `${d.toFixed(1)} studs from the lens`; break; } }
+        if (!why) search: for (const c of cams) for (const t of targets) { const ct = t.p.map((v, i) => v - c[i]), L2 = ct[0] ** 2 + ct[1] ** 2 + ct[2] ** 2, Lt = Math.sqrt(L2);
+          for (const a of axis) { const u = ((a[0] - c[0]) * ct[0] + (a[1] - c[1]) * ct[1] + (a[2] - c[2]) * ct[2]) / L2; if (!(u > 0 && u < 1) || V(a, c) > Lt - 1) continue;
+            const q = c.map((v, i) => v + ct[i] * u); if (V(a, q) < 1.5) { why = `between the lens and ${t.who}`; break search; } } }
+        if (why) hid.push({h, why}); }
+      if (!hid.length) continue;
+      g.traverse(m => { if (!m.isInstancedMesh) return; const saved = [];
+        for (let k = 0; k < m.count; k++) { m.getMatrixAt(k, IM); W.multiplyMatrices(m.matrixWorld, IM); P.setFromMatrixPosition(W);
+          if (hid.some(({h}) => Math.hypot(P.x - h[0], P.z - h[2]) < 2.2 && P.y > h[1] - 6 && P.y < h[1] + 1.5)) { saved.push([k, IM.clone()]); m.setMatrixAt(k, Z); } }
+        if (saved.length) { m.instanceMatrix.needsUpdate = true; out.undo.push(() => { for (const [k, M0] of saved) m.setMatrixAt(k, M0); m.instanceMatrix.needsUpdate = true; }); } });
+      for (const {h, why} of hid) { const b = fromEngine(cur?.A ?? {o: [0, 0, 0], az: 0}, h); out.hidden.push({crowd: g.name, board: b.map(v => +v.toFixed(1)), why}); } }
+    return out; }
   // ---- cut state ----
   let cur = null;
   const shotAt = f => shots.findLast(s => f >= s.start) ?? shots[0];
@@ -111,6 +134,7 @@ export async function installLayout(host, spec) {
       if (!cur || cur.id !== id) { close(); hideAll(); cur = {id, hook: true}; log(id, `hook tile ${z.hook} (approved), as it is` + (z.fovK < 1 ? `; punch ${Math.round((1 - z.fovK) * 100)} % on ${z.word}` : '') + (z.cam.roll ? `; board roll ${z.cam.roll}°` : '')); }
       for (const a of Object.values(roles)) a.root.visible = false;
       const r = TILES[z.hook].f(z.hook === 'R1a' ? undefined : uShot); cur.r = r; camera.fov = 2 * Math.atan(Math.tan(camera.fov * D / 2) * z.fovK) / D; if (z.cam.roll) camera.rotateZ(z.cam.roll * D);
+      if (V2 && z.bookend && z.move === 'rise') { const k = uShot * uShot * (3 - 2 * uShot); camera.position.y += MOVE.rise.rise * 220 * k; if (!cur.bookendLog) { cur.bookendLog = true; log(id, `bookend: the R1a set-up + the board's rise (${(MOVE.rise.rise * 220).toFixed(1)} studs up over the shot); the waving giant is on the Last Floor page, not on the base page (fix list)`); } }
       camera.aspect = w / h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); scene.updateMatrixWorld(true);
       return {r: {...r, focus: r.focus ?? 50}, post: {dofK: dofOfSize(SIZE[z.size] ?? 'ms'), focus: r.focus ?? 50, bloom: 1, ...(TIERLIGHT[z.light] ?? {})}}; }
     if (!cur || cur.id !== id) { close(); hideAll(); const A = anchorOf(z.scene), cast = z.insCast ?? z.cast, staged = [], devs = [];
@@ -125,7 +149,7 @@ export async function installLayout(host, spec) {
         const who = c.who === 'town' ? 'new13' : c.who, a = actorOf(who); if (!a) { errors.push(`${id}: cast ${c.who} missing`); log(id, `MISSING cast ${c.who}`); continue; }
         if (c.who === 'town') log(id, 'town kid = the NEW13 cast actor (stand-in: no crowd builder on the giant page)');
         const p = place(id, z.scene, c, (z.props ?? []).includes('firstleaf') && c.who === 'hero'); if (p.dev) devs.push({who: c.who, at: c.pos, dev: p.dev}); const verb = (z.insPose?.[c.who]) ?? POSE[c.pose] ?? 'idle';
-        a.root.visible = true; staged.push({a, pos: p.pos, yaw: p.yaw * D, verb, k: staged.length}); try { setFace6(a, V2 ? faceOf2(c.who === 'town' ? 'new13' : c.who, c.face) : FACE[c.face] ?? 'neutral'); } catch (e) { log(id, `face ${c.face}: ${e.message}`); }
+        a.root.visible = true; staged.push({a, pos: p.pos, yaw: p.yaw * D, verb, k: staged.length, who: c.who}); try { setFace6(a, V2 ? faceOf2(c.who === 'town' ? 'new13' : c.who, c.face) : FACE[c.face] ?? 'neutral'); } catch (e) { log(id, `face ${c.face}: ${e.message}`); }
         if (!POSE[c.pose]) log(id, `pose ${c.pose}: no clip (idle)`); }
       if (cast.some(c => c.who === 'town') && HW) log(id, `${cast.filter(c => c.who === 'town').length} townsfolk = the dressed crowd figures (look5 poses ${[...new Set(cast.filter(c => c.who === 'town').map(c => CROWD_POSE[c.pose] ?? 'idle'))].join('/')}; Face Pack mix, faces not set per person; ${SCARF(z.scene)} scarves)`);
       const undo2 = [...emptyUndo.splice(0)]; if (V2) props2(id, z, A, cast, undo2);
@@ -148,6 +172,10 @@ export async function installLayout(host, spec) {
           if (c2 === '>4' || c2 >= .3) { cur.camFix = d.toArray(); log(id, `camera inside geometry (${cl} stud): moved ${d.length().toFixed(2)} studs (${step[0] ? 'back along the view ray' : ''}${step[1] ? ' up' : ''})`); done = true; break; } }
         if (!done) log(id, `camera inside geometry (${cl} stud): no fix within 1.5 studs (left at the board mark)`);
         camera.position.set(...pos.map((v, i) => v + cur.camFix[i])); camera.lookAt(...look.map((v, i) => v + cur.camFix[i])); if (P.roll) camera.rotateZ(P.roll * D); camera.updateMatrixWorld(true); } }
+    if (V2 && z.hideNear != null && !cur.hideDone) { cur.hideDone = true; const P1 = camAt(z.cam, z.move, 1, {tiltTo: cur.tiltTo, uLand: cur.uLand, fovK: z.fovK}), end = toEngine(A, P1.pos).map((v, i) => v + sh[i] + cur.camFix[i]);
+      const targets = cur.staged.flatMap(b => { const k = b.a.root.scale?.y || 1, who = cast0Who(b); return [2.6, 4.4].map(y => ({who, p: [b.pos[0], b.pos[1] + y * k, b.pos[2]]})); });
+      const H = hideNearNow(id, z.hideNear, [camera.position.toArray(), end], targets); cur.undo2.push(...H.undo); cur.hidden = H.hidden;
+      log(id, H.hidden.length ? `hide-near (${z.hideNear} studs): ${H.hidden.length} dressed extra(s) hidden: ` + H.hidden.map(q => `${q.crowd.replace('dress-crowd-', '')} at board ${q.board.join(',')} (${q.why})`).join('; ') : `hide-near (${z.hideNear} studs): no dressed extra near the lens or in front of the cast`); }
     const focus = Math.hypot(...look.map((v, i) => v - pos[i]));
     if (V2 && cur.tub && z.state?.tubSlide) { const [k0, k1] = [].concat(z.state.tubSlide).length > 1 ? z.state.tubSlide : [0, +z.state.tubSlide]; P2.tubSlide(T, cur.tub.tub, k0 + (k1 - k0) * uShot, cur.tub.ctx); }
     if (cur.clear != null && !cur.cleared) { cur.cleared = true; const C = W2.cloudClear(wctx, {pos: camera.position.toArray(), look}, cur.clear); cur.undo2.push(C.undo); log(id, C.log);
@@ -181,7 +209,7 @@ export async function installLayout(host, spec) {
   function clayShot(i, w = 270, h = 480) { const s = shots[i]; let png = null, err = null, match = null, Lm = null;
     try { const {r, post} = setupCut(s, s.start, w, h); drawCut(w, h, r, post); png = renderer.domElement.toDataURL('image/png'); Lm = luma(90, 160); if (s.lay.expect?.length) match = matchNow({...s.lay, idd: s.id}, Lm);
       const cl = host.clearance?.()?.min; if (typeof cl === 'number' && cl < .3) err = `camera inside geometry (${cl} stud)`; }
-    catch (e) { err = e.message; } const out = {id: s.id, shot: s.lay.n, scene: s.lay.scene, png, error: err, luma: Lm, match, log: [...new Set(LOG[s.id] ?? [])], cam: camera.position.toArray().map(v => +v.toFixed(2)), fov: +camera.fov.toFixed(2)}; close(); return out; }
+    catch (e) { err = e.message; } const out = {id: s.id, shot: s.lay.n, scene: s.lay.scene, png, error: err, luma: Lm, match, log: [...new Set(LOG[s.id] ?? [])], cam: camera.position.toArray().map(v => +v.toFixed(2)), fov: +camera.fov.toFixed(2), ...(cur?.hidden ? {hidden: cur.hidden} : {})}; close(); return out; }
   function exportWorld(scenes) { const out = {}; L.setSun?.(); if (HW) { L.aerial?.set?.(1); L.showTownSide?.(0, 115); }
     for (const sc of scenes) { try { out[sc] = W2.exportScene(wctx, sc, anchorOf(sc)); } catch (e) { out[sc] = {error: e.message + ' ' + (e.stack ?? '').split('\n')[1]}; } } out.__notes = W2.registry(wctx).notes; return out; }
   // the engine's own pixel boxes of named units (rendered alone, no occlusion) at a board camera: [{scene, cam (board), names}] -> {name: box}

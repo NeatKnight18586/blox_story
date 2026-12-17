@@ -31,3 +31,15 @@ test('board v2 (layout2.json): 45 setups -> 82 clay frames, every beat word spok
   const v2 = JSON.parse(readFileSync('stories/last-floor/board/layout2.json', 'utf8')), c = JSON.parse(readFileSync('stories/last-floor/cues.json', 'utf8'));
   const {spec, errors} = layoutSpecLF(v2, c, {clay: true}); assert.deepEqual(errors, []); assert.equal(spec.shots.length, 82); assert.equal(new Set(spec.shots.map(s => s.lay.n)).size, 45);
 });
+// CLAY v2b (opt-in): clayHooks = clay renders the hook tiles 1-3 + the v2 bookend 45 (R1a); hideNear rides on every cut; v1 / default clay unchanged
+test('clayHooks: hook shots + the v2 bookend use the approved tiles on their pages; hideNear is opt-in', async () => {
+  const {hookOf, HOOK_V2} = await import('../../engine/lflayout.js');
+  assert.equal(hookOf(45, false), null); assert.equal(hookOf(45, true).tile, 'R1a'); assert.equal(hookOf(2, false).tile, 'R2b'); assert.equal(HOOK_V2[45].loc, 'lfbBase');
+  const c2 = {duration: 20, lines: [{words: 'one two three four five six seven eight nine ten'.split(' ').map((w, i) => ({w, start: i, end: i + .8}))}]};
+  const lay = {v2: true, shots: [shot(1, 'one two', [{word: 'two', punch: .15}]), shot(2, 'three four', [{word: 'four', camera: {pos: [1, 2, -6], look: [0, 2, 0], fov: 60}}]), shot(45, 'five six', [])]};
+  const off = layoutSpecLF(lay, c2, {clay: true}).spec, on = layoutSpecLF(lay, c2, {clay: true, clayHooks: true, hideNear: 6}).spec;
+  assert.ok(off.shots.every(s => !s.lay.hook && s.lay.hideNear == null));
+  assert.deepEqual(on.shots.map(s => [s.id, s.loc, s.lay.hook, !!s.lay.bookend]), [['S01a', 'lfbBase', 'R1a', false], ['S01b', 'lfbBase', 'R1a', false], ['S02a', 'lfbBase', 'R2b', false], ['S02b', 'lfbBase', null, false], ['S45', 'lfbBase', 'R1a', true]]);
+  assert.ok(on.shots.every(s => s.lay.hideNear === 6));
+  const reel1 = layoutSpecLF({shots: lay.shots}, c2, {}).spec; assert.ok(!reel1.shots.some(s => s.lay.bookend));   // v1 boards: no bookend mapping
+});

@@ -9,10 +9,11 @@ import {segmentPlan} from './segments.js';
 import {layoutSpecLF} from '../../engine/lflayout.js';
 
 export const PAGE_SCENES = {lfbBase: ['RT'], lfbTiers: ['SK', 'TI-mist', 'TI-rain', 'TI-white', 'TI-gold'], lfbSky: ['LF']};
-export function claySpec(layoutPath, {story = 'last-floor', only = null, cues: cues0 = null, name = 'clay'} = {}) {
+export function claySpec(layoutPath, {story = 'last-floor', only = null, cues: cues0 = null, name = 'clay', clayHooks = false, hideNear = null, patch = null} = {}) {   // CLAY v2b (opt-in): clayHooks / hideNear (engine/lflayout.js), patch(spec) before it is written
   const layout = typeof layoutPath === 'string' ? JSON.parse(readFileSync(layoutPath, 'utf8')) : layoutPath, cues = cues0 ?? JSON.parse(readFileSync(`stories/${story}/cues.json`, 'utf8'));
-  const {spec, errors} = layoutSpecLF(layout, cues, {slug: story, clay: true}); if (errors.length) throw new Error('clay spec: ' + errors.join('; '));
+  const {spec, errors} = layoutSpecLF(layout, cues, {slug: story, clay: true, clayHooks, hideNear}); if (errors.length) throw new Error('clay spec: ' + errors.join('; '));
   if (only) { const keep = new Set(only); spec.shots = spec.shots.filter(s => keep.has(s.lay.n)); spec.locations = [...new Set(spec.shots.map(s => s.loc))]; }
+  if (patch) patch(spec);
   const dir = `stories/${story}/build/${name}`; mkdirSync(dir, {recursive: true}); const p = `${dir}/${name}.json`; writeFileSync(p, JSON.stringify(spec, null, 1));
   return {layout, spec, specPath: p, segments: segmentPlan(p).segments};
 }
