@@ -1,0 +1,66 @@
+{
+ "frames": 1730,
+ "missing": {},
+ "sheets": [
+  {
+   "file": "review/last-floor/reel-v2-vs-p1.png",
+   "size": [
+    1182,
+    1568
+   ]
+  },
+  {
+   "file": "review/last-floor/reel-v2-vs-p2.png",
+   "size": [
+    1182,
+    1568
+   ]
+  },
+  {
+   "file": "review/last-floor/reel-v2-vs-p3.png",
+   "size": [
+    1182,
+    1568
+   ]
+  },
+  {
+   "file": "review/last-floor/reel-v2-vs-p4.png",
+   "size": [
+    1182,
+    1568
+   ]
+  },
+  {
+   "file": "review/last-floor/reel-v2-vs-p5.png",
+   "size": [
+    1182,
+    1568
+   ]
+  },
+  {
+   "file": "review/last-floor/reel-v2-vs-p6.png",
+   "size": [
+    1182,
+    1568
+   ]
+  },
+  {
+   "file": "review/last-floor/reel-v2-vs-p7.png",
+   "size": [
+    1182,
+    1568
+   ]
+  },
+  {
+   "file": "review/last-floor/reel-v2-vs-p8.png",
+   "size": [
+    1182,
+    401
+   ]
+  }
+ ],
+ "mp4": "review/last-floor/reel-v2.mp4",
+ "mb": 10.11,
+ "crf": 23,
+ "matches": 59
+}

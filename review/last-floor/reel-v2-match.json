@@ -1,0 +1,8042 @@
+{
+ "note": "MATCH GATE per cut (README v2 contract: centre <= 0.05, height \u00b120 %, visible >= minVisible, fog std >= 0.06), first + last frame, against the cut's own boxes; a cut without boxes on the board is checked for fog only (boxes: false). Never moved: misses go to the board.",
+ "run": "50130498950",
+ "cuts": 83,
+ "specShots": 86,
+ "matches": 59,
+ "withBoxes": 66,
+ "end": 115.33,
+ "voice": 114.729812,
+ "frames": 1730,
+ "grey": {},
+ "rows": [
+  {
+   "id": "S01a",
+   "shot": 1,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "In",
+   "start": 0,
+   "length": 1.367,
+   "size": "WS",
+   "move": "push in",
+   "hook": "R1a",
+   "expectFrom": null,
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.174,
+    0.175
+   ],
+   "hidden": [],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S01b",
+   "shot": 1,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "CLIMB",
+   "start": 1.36,
+   "length": 1.567,
+   "size": "WS",
+   "move": "push in",
+   "hook": "R1a",
+   "expectFrom": "beat",
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.2,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.176,
+    0.176
+   ],
+   "hidden": [],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S02",
+   "shot": 2,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "I've",
+   "start": 2.919,
+   "length": 2.0,
+   "size": "CU",
+   "move": "push in",
+   "hook": "R2b",
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.006,
+      0.117,
+      0.994,
+      0.883
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: hero: not in frame (no measured pixels)",
+    "last: hero: centre off by 0.148 of frame (> 0.05; board 0.50,0.56, render 0.57,0.43)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.4,
+   "first": {
+    "pass": false,
+    "fails": [
+     "hero: not in frame (no measured pixels)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: not in frame (no measured pixels)"
+      ],
+      "dc": null,
+      "dh": null,
+      "visible": 0
+     }
+    ],
+    "fog": {
+     "std": 0.085,
+     "mean": 0.403
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "hero: centre off by 0.148 of frame (> 0.05; board 0.50,0.56, render 0.57,0.43)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.148 of frame (> 0.05; board 0.50,0.56, render 0.57,0.43)"
+      ],
+      "dc": 0.1476,
+      "dh": -0.094,
+      "visible": 0.995,
+      "box": [
+       0.2,
+       0.0292,
+       0.7481,
+       0.8
+      ],
+      "expect": [
+       0.006,
+       0.117,
+       0.994,
+       0.883
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.158,
+     "mean": 0.413
+    }
+   },
+   "fogStd": [
+    0.085,
+    0.158
+   ],
+   "hidden": [],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S03a",
+   "shot": 3,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Our",
+   "start": 4.917,
+   "length": 1.533,
+   "size": "WS",
+   "move": "push in",
+   "hook": "R3b",
+   "expectFrom": null,
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.5,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.225,
+    0.193
+   ],
+   "hidden": [],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S03b",
+   "shot": 3,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "CLOUDS",
+   "start": 6.48,
+   "length": 0.767,
+   "size": "WS",
+   "move": "push in",
+   "hook": "R3b",
+   "expectFrom": "beat",
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.4,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.174,
+    0.16
+   ],
+   "hidden": [],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S04a",
+   "shot": 4,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "On",
+   "start": 7.233,
+   "length": 1.9,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "new13",
+     "box": [
+      0.427,
+      0.556,
+      0.158,
+      0.121
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.0,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0027,
+      "dh": -0.0702,
+      "visible": 1,
+      "box": [
+       0.4296,
+       0.5625,
+       0.1556,
+       0.1125
+      ],
+      "expect": [
+       0.427,
+       0.556,
+       0.158,
+       0.121
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.144,
+     "mean": 0.265
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0066,
+      "dh": -0.0702,
+      "visible": 1,
+      "box": [
+       0.4296,
+       0.5667,
+       0.1556,
+       0.1125
+      ],
+      "expect": [
+       0.427,
+       0.556,
+       0.158,
+       0.121
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.139,
+     "mean": 0.243
+    }
+   },
+   "fogStd": [
+    0.144,
+    0.139
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S04b",
+   "shot": 4,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "ONCE",
+   "start": 9.145,
+   "length": 0.633,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "new13",
+     "box": [
+      0.414,
+      0.566,
+      0.186,
+      0.142
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.3,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0068,
+      "dh": -0.0317,
+      "visible": 1,
+      "box": [
+       0.4148,
+       0.575,
+       0.1852,
+       0.1375
+      ],
+      "expect": [
+       0.414,
+       0.566,
+       0.186,
+       0.142
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.148,
+     "mean": 0.241
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0088,
+      "dh": -0.061,
+      "visible": 1,
+      "box": [
+       0.4148,
+       0.5792,
+       0.1852,
+       0.1333
+      ],
+      "expect": [
+       0.414,
+       0.566,
+       0.186,
+       0.142
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.149,
+     "mean": 0.241
+    }
+   },
+   "fogStd": [
+    0.148,
+    0.149
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S04c",
+   "shot": 4,
+   "beat": 2,
+   "kind": "punch",
+   "cut": true,
+   "word": "FRONT",
+   "start": 9.776,
+   "length": 0.367,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "new13",
+     "box": [
+      0.403,
+      0.574,
+      0.211,
+      0.161
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.7,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0101,
+      "dh": -0.0424,
+      "visible": 1,
+      "box": [
+       0.4,
+       0.5875,
+       0.2148,
+       0.1542
+      ],
+      "expect": [
+       0.403,
+       0.574,
+       0.211,
+       0.161
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.16,
+     "mean": 0.247
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0122,
+      "dh": -0.0166,
+      "visible": 1,
+      "box": [
+       0.4,
+       0.5875,
+       0.2148,
+       0.1583
+      ],
+      "expect": [
+       0.403,
+       0.574,
+       0.211,
+       0.161
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.155,
+     "mean": 0.235
+    }
+   },
+   "fogStd": [
+    0.16,
+    0.155
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S04d",
+   "shot": 4,
+   "beat": 3,
+   "kind": "punch",
+   "cut": true,
+   "word": "EVERYONE",
+   "start": 10.12,
+   "length": 0.8,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "new13",
+     "box": [
+      0.388,
+      0.586,
+      0.243,
+      0.186
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.4,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0148,
+      "dh": -0.0367,
+      "visible": 1,
+      "box": [
+       0.3852,
+       0.6042,
+       0.2519,
+       0.1792
+      ],
+      "expect": [
+       0.388,
+       0.586,
+       0.243,
+       0.186
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.153,
+     "mean": 0.222
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0169,
+      "dh": -0.0143,
+      "visible": 0.981,
+      "box": [
+       0.3852,
+       0.6042,
+       0.2519,
+       0.1833
+      ],
+      "expect": [
+       0.388,
+       0.586,
+       0.243,
+       0.186
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.158,
+     "mean": 0.23
+    }
+   },
+   "fogStd": [
+    0.153,
+    0.158
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S04e",
+   "shot": 4,
+   "beat": 4,
+   "kind": "punch",
+   "cut": true,
+   "word": "WHEREVER",
+   "start": 10.94,
+   "length": 2.833,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "new13",
+     "box": [
+      0.368,
+      0.601,
+      0.287,
+      0.22
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.2,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0223,
+      "dh": -0.0152,
+      "visible": 1,
+      "box": [
+       0.363,
+       0.625,
+       0.2963,
+       0.2167
+      ],
+      "expect": [
+       0.368,
+       0.601,
+       0.287,
+       0.22
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.157,
+     "mean": 0.218
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0307,
+      "dh": 0.0227,
+      "visible": 0.985,
+      "box": [
+       0.3556,
+       0.6292,
+       0.3111,
+       0.225
+      ],
+      "expect": [
+       0.368,
+       0.601,
+       0.287,
+       0.22
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.158,
+     "mean": 0.218
+    }
+   },
+   "fogStd": [
+    0.157,
+    0.158
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null,
+   "castBeats": [
+    "S04f"
+   ]
+  },
+  {
+   "id": "S04f",
+   "shot": 4,
+   "beat": 5,
+   "kind": "pose",
+   "cut": false,
+   "word": "LIFE",
+   "start": 12.84,
+   "length": 0.933,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "new13",
+     "box": [
+      0.368,
+      0.601,
+      0.287,
+      0.22
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.8,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0307,
+      "dh": 0.0227,
+      "visible": 0.985,
+      "box": [
+       0.3556,
+       0.6292,
+       0.3111,
+       0.225
+      ],
+      "expect": [
+       0.368,
+       0.601,
+       0.287,
+       0.22
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.158,
+     "mean": 0.218
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0307,
+      "dh": 0.0227,
+      "visible": 1,
+      "box": [
+       0.3556,
+       0.6292,
+       0.3111,
+       0.225
+      ],
+      "expect": [
+       0.368,
+       0.601,
+       0.287,
+       0.22
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.154,
+     "mean": 0.212
+    }
+   },
+   "fogStd": [
+    0.158,
+    0.154
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null,
+   "foldedInto": "S04e"
+  },
+  {
+   "id": "S05a",
+   "shot": 5,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Mist",
+   "start": 13.771,
+   "length": 1.3,
+   "size": "WS",
+   "move": "tilt up",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "town",
+     "box": [
+      0,
+      0.2458,
+      0.7407,
+      0.5292
+     ],
+     "minVisible": 0.6,
+     "fixed": "expectFix"
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.9,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "town",
+      "pass": true,
+      "fails": [],
+      "dc": 0,
+      "dh": -0.0001,
+      "visible": 1,
+      "box": [
+       0,
+       0.2458,
+       0.7407,
+       0.5292
+      ],
+      "expect": [
+       0,
+       0.2458,
+       0.7407,
+       0.5292
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.255,
+     "mean": 0.413
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "town",
+      "pass": true,
+      "fails": [],
+      "dc": 0,
+      "dh": -0.0001,
+      "visible": 1,
+      "box": [
+       0,
+       0.2458,
+       0.7407,
+       0.5292
+      ],
+      "expect": [
+       0,
+       0.2458,
+       0.7407,
+       0.5292
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.255,
+     "mean": 0.413
+    }
+   },
+   "fogStd": [
+    0.255,
+    0.255
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S05b",
+   "shot": 5,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "LEAVES",
+   "start": 15.08,
+   "length": 0.633,
+   "size": "WS",
+   "move": "tilt up",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "town",
+     "box": [
+      0,
+      0.2,
+      0.7778,
+      0.6208
+     ],
+     "minVisible": 0.6,
+     "fixed": "expectFix"
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.4,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "town",
+      "pass": true,
+      "fails": [],
+      "dc": 0,
+      "dh": 0.0001,
+      "visible": 1,
+      "box": [
+       0,
+       0.2,
+       0.7778,
+       0.6208
+      ],
+      "expect": [
+       0,
+       0.2,
+       0.7778,
+       0.6208
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.247,
+     "mean": 0.4
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "town",
+      "pass": true,
+      "fails": [],
+      "dc": 0,
+      "dh": 0.0001,
+      "visible": 1,
+      "box": [
+       0,
+       0.2,
+       0.7778,
+       0.6208
+      ],
+      "expect": [
+       0,
+       0.2,
+       0.7778,
+       0.6208
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.247,
+     "mean": 0.4
+    }
+   },
+   "fogStd": [
+    0.247,
+    0.247
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S06a",
+   "shot": 6,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Rain",
+   "start": 15.71,
+   "length": 0.867,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "town",
+     "box": [
+      0,
+      0.119,
+      0.756,
+      0.597
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.7,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "town",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0449,
+      "dh": -0.1904,
+      "visible": 1,
+      "box": [
+       0.0148,
+       0.2167,
+       0.6889,
+       0.4833
+      ],
+      "expect": [
+       0,
+       0.119,
+       0.756,
+       0.597
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.201,
+     "mean": 0.424
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "town",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0384,
+      "dh": -0.0927,
+      "visible": 1,
+      "box": [
+       0,
+       0.1833,
+       0.7333,
+       0.5417
+      ],
+      "expect": [
+       0,
+       0.119,
+       0.756,
+       0.597
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.2,
+     "mean": 0.42
+    }
+   },
+   "fogStd": [
+    0.201,
+    0.2
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S06b",
+   "shot": 6,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "SOCKS",
+   "start": 16.56,
+   "length": 1.033,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "town",
+     "box": [
+      0,
+      0.1042,
+      0.7926,
+      0.6833
+     ],
+     "minVisible": 0.6,
+     "fixed": "expectFix"
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "last: town: height 20 % vs the board (> \u00b120 %)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.2,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "town",
+      "pass": true,
+      "fails": [],
+      "dc": 0,
+      "dh": 0,
+      "visible": 1,
+      "box": [
+       0,
+       0.1042,
+       0.7926,
+       0.6833
+      ],
+      "expect": [
+       0,
+       0.1042,
+       0.7926,
+       0.6833
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.202,
+     "mean": 0.415
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "town: height 20 % vs the board (> \u00b120 %)"
+    ],
+    "rows": [
+     {
+      "id": "town",
+      "pass": false,
+      "fails": [
+       "town: height 20 % vs the board (> \u00b120 %)"
+      ],
+      "dc": 0.0303,
+      "dh": 0.2013,
+      "visible": 1,
+      "box": [
+       0,
+       0.0292,
+       0.8519,
+       0.8208
+      ],
+      "expect": [
+       0,
+       0.1042,
+       0.7926,
+       0.6833
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.195,
+     "mean": 0.407
+    }
+   },
+   "fogStd": [
+    0.202,
+    0.195
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S07",
+   "shot": 7,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "White",
+   "start": 17.61,
+   "length": 1.6,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "town",
+     "box": [
+      0.074,
+      0.138,
+      0.926,
+      0.744
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "last: town: centre off by 0.075 of frame (> 0.05; board 0.54,0.51, render 0.50,0.57)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.3,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "town",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0495,
+      "dh": -0.1263,
+      "visible": 1,
+      "box": [
+       0.1185,
+       0.2292,
+       0.8815,
+       0.65
+      ],
+      "expect": [
+       0.074,
+       0.138,
+       0.926,
+       0.744
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.255,
+     "mean": 0.445
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "town: centre off by 0.075 of frame (> 0.05; board 0.54,0.51, render 0.50,0.57)"
+    ],
+    "rows": [
+     {
+      "id": "town",
+      "pass": false,
+      "fails": [
+       "town: centre off by 0.075 of frame (> 0.05; board 0.54,0.51, render 0.50,0.57)"
+      ],
+      "dc": 0.0748,
+      "dh": 0.1425,
+      "visible": 1,
+      "box": [
+       0,
+       0.15,
+       1,
+       0.85
+      ],
+      "expect": [
+       0.074,
+       0.138,
+       0.926,
+       0.744
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.215,
+     "mean": 0.409
+    }
+   },
+   "fogStd": [
+    0.255,
+    0.215
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S08a",
+   "shot": 8,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Gold",
+   "start": 19.19,
+   "length": 0.967,
+   "size": "WS",
+   "move": "tilt up",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "goldkid",
+     "box": [
+      0.398,
+      0.578,
+      0.262,
+      0.204
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.3,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "goldkid",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0121,
+      "dh": -0.1013,
+      "visible": 0.925,
+      "box": [
+       0.4,
+       0.6,
+       0.2519,
+       0.1833
+      ],
+      "expect": [
+       0.398,
+       0.578,
+       0.262,
+       0.204
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.157,
+     "mean": 0.566
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "goldkid",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0117,
+      "dh": -0.1013,
+      "visible": 0.924,
+      "box": [
+       0.4,
+       0.6,
+       0.2593,
+       0.1833
+      ],
+      "expect": [
+       0.398,
+       0.578,
+       0.262,
+       0.204
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.157,
+     "mean": 0.566
+    }
+   },
+   "fogStd": [
+    0.157,
+    0.157
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S08b",
+   "shot": 8,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "SUN",
+   "start": 20.16,
+   "length": 0.567,
+   "size": "WS",
+   "move": "tilt up",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "goldkid",
+     "box": [
+      0.381,
+      0.592,
+      0.308,
+      0.24
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.2,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "goldkid",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0131,
+      "dh": -0.0972,
+      "visible": 0.936,
+      "box": [
+       0.3852,
+       0.6167,
+       0.2963,
+       0.2167
+      ],
+      "expect": [
+       0.381,
+       0.592,
+       0.308,
+       0.24
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.149,
+     "mean": 0.557
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "goldkid",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0131,
+      "dh": -0.0972,
+      "visible": 0.936,
+      "box": [
+       0.3852,
+       0.6167,
+       0.2963,
+       0.2167
+      ],
+      "expect": [
+       0.381,
+       0.592,
+       0.308,
+       0.24
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.149,
+     "mean": 0.557
+    }
+   },
+   "fogStd": [
+    0.149,
+    0.149
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S09a",
+   "shot": 9,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Root",
+   "start": 20.741,
+   "length": 1.9,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.143,
+      0.094,
+      0.715,
+      0.535
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.2,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0136,
+      "dh": 0.0358,
+      "visible": 1,
+      "box": [
+       0.1407,
+       0.0708,
+       0.7185,
+       0.5542
+      ],
+      "expect": [
+       0.143,
+       0.094,
+       0.715,
+       0.535
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.174,
+     "mean": 0.391
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0282,
+      "dh": 0.1215,
+      "visible": 1,
+      "box": [
+       0.1111,
+       0.0333,
+       0.7778,
+       0.6
+      ],
+      "expect": [
+       0.143,
+       0.094,
+       0.715,
+       0.535
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.18,
+     "mean": 0.396
+    }
+   },
+   "fogStd": [
+    0.174,
+    0.18
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S09b",
+   "shot": 9,
+   "beat": 1,
+   "kind": "cam",
+   "cut": true,
+   "word": "ME",
+   "start": 22.64,
+   "length": 0.633,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.149,
+      1,
+      0.851
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.8,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0068,
+      "dh": -0.0159,
+      "visible": 1,
+      "box": [
+       0,
+       0.1625,
+       1,
+       0.8375
+      ],
+      "expect": [
+       0,
+       0.149,
+       1,
+       0.851
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.173,
+     "mean": 0.489
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0026,
+      "dh": -0.0061,
+      "visible": 1,
+      "box": [
+       0,
+       0.1542,
+       1,
+       0.8458
+      ],
+      "expect": [
+       0,
+       0.149,
+       1,
+       0.851
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.173,
+     "mean": 0.489
+    }
+   },
+   "fogStd": [
+    0.173,
+    0.173
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S10a",
+   "shot": 10,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "On",
+   "start": 23.282,
+   "length": 2.5,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.13,
+      0.074,
+      0.719,
+      0.607
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.5,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0079,
+      "dh": 0.0159,
+      "visible": 1,
+      "box": [
+       0.1259,
+       0.0625,
+       0.7185,
+       0.6167
+      ],
+      "expect": [
+       0.13,
+       0.074,
+       0.719,
+       0.607
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.151,
+     "mean": 0.409
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0217,
+      "dh": 0.1052,
+      "visible": 1,
+      "box": [
+       0.0963,
+       0.0208,
+       0.7778,
+       0.6708
+      ],
+      "expect": [
+       0.13,
+       0.074,
+       0.719,
+       0.607
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.154,
+     "mean": 0.407
+    }
+   },
+   "fogStd": [
+    0.151,
+    0.154
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S10b",
+   "shot": 10,
+   "beat": 1,
+   "kind": "cam",
+   "cut": true,
+   "word": "DOWN",
+   "start": 25.76,
+   "length": 0.567,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.095,
+      0,
+      0.905,
+      0.476
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.2,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0365,
+      "dh": -0.0109,
+      "visible": 1,
+      "box": [
+       0.0222,
+       0,
+       0.9778,
+       0.4708
+      ],
+      "expect": [
+       0.095,
+       0,
+       0.905,
+       0.476
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.128,
+     "mean": 0.425
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0439,
+      "dh": -0.0109,
+      "visible": 1,
+      "box": [
+       0.0074,
+       0,
+       0.9926,
+       0.4708
+      ],
+      "expect": [
+       0.095,
+       0,
+       0.905,
+       0.476
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.129,
+     "mean": 0.426
+    }
+   },
+   "fogStd": [
+    0.128,
+    0.129
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S11a",
+   "shot": 11,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "My",
+   "start": 26.344,
+   "length": 1.433,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.27,
+      0.26,
+      0.164,
+      0.123
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mom",
+     "box": [
+      0.475,
+      0.404,
+      0.22,
+      0.163
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.3,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0068,
+      "dh": 0.1856,
+      "visible": 1,
+      "box": [
+       0.2667,
+       0.2542,
+       0.163,
+       0.1458
+      ],
+      "expect": [
+       0.27,
+       0.26,
+       0.164,
+       0.123
+      ]
+     },
+     {
+      "id": "mom",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0045,
+      "dh": 0.0225,
+      "visible": 0.754,
+      "box": [
+       0.4593,
+       0.4,
+       0.2593,
+       0.1667
+      ],
+      "expect": [
+       0.475,
+       0.404,
+       0.22,
+       0.163
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.2,
+     "mean": 0.331
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0116,
+      "dh": 0.1856,
+      "visible": 1,
+      "box": [
+       0.2519,
+       0.2458,
+       0.1778,
+       0.1458
+      ],
+      "expect": [
+       0.27,
+       0.26,
+       0.164,
+       0.123
+      ]
+     },
+     {
+      "id": "mom",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0045,
+      "dh": 0.0736,
+      "visible": 0.744,
+      "box": [
+       0.4519,
+       0.3958,
+       0.2741,
+       0.175
+      ],
+      "expect": [
+       0.475,
+       0.404,
+       0.22,
+       0.163
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.201,
+     "mean": 0.335
+    }
+   },
+   "fogStd": [
+    0.2,
+    0.201
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S11b",
+   "shot": 11,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "LADDER",
+   "start": 27.76,
+   "length": 0.833,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.213,
+      0.2,
+      0.205,
+      0.154
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mom",
+     "box": [
+      0.468,
+      0.38,
+      0.275,
+      0.203
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: hero: height 22 % vs the board (> \u00b120 %)",
+    "last: hero: height 22 % vs the board (> \u00b120 %)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.2,
+   "first": {
+    "pass": false,
+    "fails": [
+     "hero: height 22 % vs the board (> \u00b120 %)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: height 22 % vs the board (> \u00b120 %)"
+      ],
+      "dc": 0.016,
+      "dh": 0.2175,
+      "visible": 1,
+      "box": [
+       0.1926,
+       0.1792,
+       0.2148,
+       0.1875
+      ],
+      "expect": [
+       0.213,
+       0.2,
+       0.205,
+       0.154
+      ]
+     },
+     {
+      "id": "mom",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0096,
+      "dh": 0.0673,
+      "visible": 0.744,
+      "box": [
+       0.4444,
+       0.3708,
+       0.3407,
+       0.2167
+      ],
+      "expect": [
+       0.468,
+       0.38,
+       0.275,
+       0.203
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.228,
+     "mean": 0.367
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "hero: height 22 % vs the board (> \u00b120 %)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: height 22 % vs the board (> \u00b120 %)"
+      ],
+      "dc": 0.0209,
+      "dh": 0.2175,
+      "visible": 1,
+      "box": [
+       0.1852,
+       0.175,
+       0.2222,
+       0.1875
+      ],
+      "expect": [
+       0.213,
+       0.2,
+       0.205,
+       0.154
+      ]
+     },
+     {
+      "id": "mom",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0132,
+      "dh": 0.1084,
+      "visible": 0.741,
+      "box": [
+       0.4444,
+       0.3667,
+       0.3481,
+       0.225
+      ],
+      "expect": [
+       0.468,
+       0.38,
+       0.275,
+       0.203
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.201,
+     "mean": 0.339
+    }
+   },
+   "fogStd": [
+    0.228,
+    0.201
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S12a",
+   "shot": 12,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "But",
+   "start": 28.591,
+   "length": 0.867,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.119,
+      0.194,
+      0.71,
+      0.584
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: hero: centre off by 0.082 of frame (> 0.05; board 0.47,0.49, render 0.55,0.45)",
+    "last: hero: centre off by 0.077 of frame (> 0.05; board 0.47,0.49, render 0.54,0.45)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.3,
+   "first": {
+    "pass": false,
+    "fails": [
+     "hero: centre off by 0.082 of frame (> 0.05; board 0.47,0.49, render 0.55,0.45)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.082 of frame (> 0.05; board 0.47,0.49, render 0.55,0.45)"
+      ],
+      "dc": 0.0824,
+      "dh": -0.0011,
+      "visible": 0.991,
+      "box": [
+       0.0963,
+       0.1583,
+       0.9037,
+       0.5833
+      ],
+      "expect": [
+       0.119,
+       0.194,
+       0.71,
+       0.584
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.2,
+     "mean": 0.357
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "hero: centre off by 0.077 of frame (> 0.05; board 0.47,0.49, render 0.54,0.45)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.077 of frame (> 0.05; board 0.47,0.49, render 0.54,0.45)"
+      ],
+      "dc": 0.0768,
+      "dh": 0.0345,
+      "visible": 0.991,
+      "box": [
+       0.0815,
+       0.1458,
+       0.9185,
+       0.6042
+      ],
+      "expect": [
+       0.119,
+       0.194,
+       0.71,
+       0.584
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.23,
+     "mean": 0.384
+    }
+   },
+   "fogStd": [
+    0.2,
+    0.23
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S12b",
+   "shot": 12,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "NOTICE",
+   "start": 29.48,
+   "length": 1.067,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.024,
+      0.118,
+      0.887,
+      0.73
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: hero: centre off by 0.059 of frame (> 0.05; board 0.47,0.48, render 0.50,0.43)",
+    "last: hero: centre off by 0.061 of frame (> 0.05; board 0.47,0.48, render 0.50,0.43)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.4,
+   "first": {
+    "pass": false,
+    "fails": [
+     "hero: centre off by 0.059 of frame (> 0.05; board 0.47,0.48, render 0.50,0.43)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.059 of frame (> 0.05; board 0.47,0.48, render 0.50,0.43)"
+      ],
+      "dc": 0.0594,
+      "dh": 0.0388,
+      "visible": 0.99,
+      "box": [
+       0,
+       0.0542,
+       1,
+       0.7583
+      ],
+      "expect": [
+       0.024,
+       0.118,
+       0.887,
+       0.73
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.222,
+     "mean": 0.383
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "hero: centre off by 0.061 of frame (> 0.05; board 0.47,0.48, render 0.50,0.43)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.061 of frame (> 0.05; board 0.47,0.48, render 0.50,0.43)"
+      ],
+      "dc": 0.0611,
+      "dh": 0.1016,
+      "visible": 0.99,
+      "box": [
+       0,
+       0.0292,
+       1,
+       0.8042
+      ],
+      "expect": [
+       0.024,
+       0.118,
+       0.887,
+       0.73
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.198,
+     "mean": 0.359
+    }
+   },
+   "fogStd": [
+    0.222,
+    0.198
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S13a",
+   "shot": 13,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "The",
+   "start": 30.528,
+   "length": 0.4,
+   "size": "INSERT",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.247,
+      0.225,
+      0.753,
+      0.775
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.2,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.012,
+      "dh": 0.0215,
+      "visible": 1,
+      "box": [
+       0.2296,
+       0.2083,
+       0.7704,
+       0.7917
+      ],
+      "expect": [
+       0.247,
+       0.225,
+       0.753,
+       0.775
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.209,
+     "mean": 0.469
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0162,
+      "dh": 0.0269,
+      "visible": 1,
+      "box": [
+       0.2222,
+       0.2042,
+       0.7778,
+       0.7958
+      ],
+      "expect": [
+       0.247,
+       0.225,
+       0.753,
+       0.775
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.209,
+     "mean": 0.47
+    }
+   },
+   "fogStd": [
+    0.209,
+    0.209
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S13b",
+   "shot": 13,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "HUMS",
+   "start": 30.92,
+   "length": 1.2,
+   "size": "INSERT",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.203,
+      0.176,
+      0.797,
+      0.824
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.4,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0181,
+      "dh": 0.0316,
+      "visible": 1,
+      "box": [
+       0.1778,
+       0.15,
+       0.8222,
+       0.85
+      ],
+      "expect": [
+       0.203,
+       0.176,
+       0.797,
+       0.824
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.2,
+     "mean": 0.498
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0293,
+      "dh": 0.0518,
+      "visible": 1,
+      "box": [
+       0.163,
+       0.1333,
+       0.837,
+       0.8667
+      ],
+      "expect": [
+       0.203,
+       0.176,
+       0.797,
+       0.824
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.197,
+     "mean": 0.509
+    }
+   },
+   "fogStd": [
+    0.2,
+    0.197
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S14",
+   "shot": 14,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "The",
+   "start": 32.133,
+   "length": 2.3,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": null,
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.0,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.146,
+    0.148
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S15a",
+   "shot": 15,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "And",
+   "start": 34.438,
+   "length": 2.6,
+   "size": "OTS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.243,
+      0.893,
+      0.757
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: hero: visible 0.52 < 0.6",
+    "last: hero: visible 0.52 < 0.6"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.9,
+   "first": {
+    "pass": false,
+    "fails": [
+     "hero: visible 0.52 < 0.6"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: visible 0.52 < 0.6"
+      ],
+      "dc": 0.0153,
+      "dh": 0.0403,
+      "visible": 0.524,
+      "box": [
+       0,
+       0.2125,
+       0.8963,
+       0.7875
+      ],
+      "expect": [
+       0,
+       0.243,
+       0.893,
+       0.757
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.183,
+     "mean": 0.276
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "hero: visible 0.52 < 0.6"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: visible 0.52 < 0.6"
+      ],
+      "dc": 0.0287,
+      "dh": 0.0678,
+      "visible": 0.52,
+      "box": [
+       0,
+       0.1917,
+       0.9185,
+       0.8083
+      ],
+      "expect": [
+       0,
+       0.243,
+       0.893,
+       0.757
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.188,
+     "mean": 0.285
+    }
+   },
+   "fogStd": [
+    0.183,
+    0.188
+   ],
+   "hidden": [
+    "hide-near (6 studs): 4 dressed extra(s) hidden: roots at board 10.1,4.2,-242.1 (1.2 studs from the lens); roots at board 10.9,4.5,-241.3 (2.3 studs from the lens); roots at board 11.5,4.5,-247.8 (5.4 studs from the lens); roots at board 13.4,4.4,-240.2 (4.9 studs from the lens)"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S15b",
+   "shot": 15,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "LEANS",
+   "start": 37.04,
+   "length": 1.7,
+   "size": "OTS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.132,
+      1,
+      0.868
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: hero: visible 0.50 < 0.6",
+    "last: hero: visible 0.50 < 0.6"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.8,
+   "first": {
+    "pass": false,
+    "fails": [
+     "hero: visible 0.50 < 0.6"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: visible 0.50 < 0.6"
+      ],
+      "dc": 0.0389,
+      "dh": 0.0897,
+      "visible": 0.496,
+      "box": [
+       0,
+       0.0542,
+       1,
+       0.9458
+      ],
+      "expect": [
+       0,
+       0.132,
+       1,
+       0.868
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.203,
+     "mean": 0.359
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "hero: visible 0.50 < 0.6"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: visible 0.50 < 0.6"
+      ],
+      "dc": 0.0473,
+      "dh": 0.1089,
+      "visible": 0.497,
+      "box": [
+       0,
+       0.0375,
+       1,
+       0.9625
+      ],
+      "expect": [
+       0,
+       0.132,
+       1,
+       0.868
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.203,
+     "mean": 0.363
+    }
+   },
+   "fogStd": [
+    0.203,
+    0.203
+   ],
+   "hidden": [
+    "hide-near (6 studs): 4 dressed extra(s) hidden: roots at board 10.1,4.2,-242.1 (1.0 studs from the lens); roots at board 10.9,4.5,-241.3 (2.0 studs from the lens); roots at board 11.5,4.5,-247.8 (5.6 studs from the lens); roots at board 13.4,4.4,-240.2 (4.6 studs from the lens)"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S16",
+   "shot": 16,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Nobody",
+   "start": 38.717,
+   "length": 1.5,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "goldkid",
+     "box": [
+      0.689,
+      0.799,
+      0.311,
+      0.201
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "last: goldkid: height -40 % vs the board (> \u00b120 %)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.5,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "goldkid",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0176,
+      "dh": -0.1708,
+      "visible": 0.878,
+      "box": [
+       0.6963,
+       0.8333,
+       0.3037,
+       0.1667
+      ],
+      "expect": [
+       0.689,
+       0.799,
+       0.311,
+       0.201
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.084,
+     "mean": 0.489
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "goldkid: height -40 % vs the board (> \u00b120 %)"
+    ],
+    "rows": [
+     {
+      "id": "goldkid",
+      "pass": false,
+      "fails": [
+       "goldkid: height -40 % vs the board (> \u00b120 %)"
+      ],
+      "dc": 0.0441,
+      "dh": -0.3988,
+      "visible": 1,
+      "box": [
+       0.7259,
+       0.8792,
+       0.2741,
+       0.1208
+      ],
+      "expect": [
+       0.689,
+       0.799,
+       0.311,
+       0.201
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.083,
+     "mean": 0.492
+    }
+   },
+   "fogStd": [
+    0.084,
+    0.083
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S17a",
+   "shot": 17,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Above",
+   "start": 40.245,
+   "length": 2.767,
+   "size": "MCU",
+   "move": "tilt up",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "goldkid",
+     "box": [
+      0,
+      0.401,
+      0.988,
+      0.599
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.7,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "goldkid",
+      "pass": true,
+      "fails": [],
+      "dc": 0.032,
+      "dh": -0.1027,
+      "visible": 1,
+      "box": [
+       0,
+       0.4625,
+       0.9704,
+       0.5375
+      ],
+      "expect": [
+       0,
+       0.401,
+       0.988,
+       0.599
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.104,
+     "mean": 0.491
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "goldkid",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0313,
+      "dh": -0.0957,
+      "visible": 1,
+      "box": [
+       0,
+       0.4583,
+       0.963,
+       0.5417
+      ],
+      "expect": [
+       0,
+       0.401,
+       0.988,
+       0.599
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.104,
+     "mean": 0.492
+    }
+   },
+   "fogStd": [
+    0.104,
+    0.104
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S17b",
+   "shot": 17,
+   "beat": 1,
+   "kind": "cam",
+   "cut": true,
+   "word": "GIANT",
+   "start": 43,
+   "length": 0.767,
+   "size": "MCU",
+   "move": "tilt up",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.079,
+    0.079
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S18a",
+   "shot": 18,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Climb",
+   "start": 43.764,
+   "length": 1.833,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.515,
+      0.14,
+      0.268,
+      0.226
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.1,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0031,
+      "dh": -0.0044,
+      "visible": 0.871,
+      "box": [
+       0.5185,
+       0.1417,
+       0.2667,
+       0.225
+      ],
+      "expect": [
+       0.515,
+       0.14,
+       0.268,
+       0.226
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.191,
+     "mean": 0.413
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0097,
+      "dh": 0.0324,
+      "visible": 0.868,
+      "box": [
+       0.5185,
+       0.1292,
+       0.2741,
+       0.2333
+      ],
+      "expect": [
+       0.515,
+       0.14,
+       0.268,
+       0.226
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.19,
+     "mean": 0.407
+    }
+   },
+   "fogStd": [
+    0.191,
+    0.19
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S18b",
+   "shot": 18,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "BARN",
+   "start": 45.6,
+   "length": 1.6,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.519,
+      0.049,
+      0.335,
+      0.283
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.0,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0094,
+      "dh": 0.0306,
+      "visible": 0.869,
+      "box": [
+       0.5185,
+       0.0375,
+       0.3481,
+       0.2917
+      ],
+      "expect": [
+       0.519,
+       0.049,
+       0.335,
+       0.283
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.178,
+     "mean": 0.396
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0147,
+      "dh": 0.0453,
+      "visible": 0.868,
+      "box": [
+       0.5185,
+       0.0292,
+       0.3481,
+       0.2958
+      ],
+      "expect": [
+       0.519,
+       0.049,
+       0.335,
+       0.283
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.177,
+     "mean": 0.391
+    }
+   },
+   "fogStd": [
+    0.178,
+    0.177
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S19a",
+   "shot": 19,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "It",
+   "start": 47.184,
+   "length": 3.767,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.618,
+      0.211,
+      0.382,
+      0.651
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [
+    "length 3.77 s > 3.0 s (board timing)"
+   ],
+   "syncFrameDelta": 0.5,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0076,
+      "dh": -0.0271,
+      "visible": 1,
+      "box": [
+       0.6222,
+       0.2125,
+       0.3778,
+       0.6333
+      ],
+      "expect": [
+       0.618,
+       0.211,
+       0.382,
+       0.651
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.212,
+     "mean": 0.39
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0057,
+      "dh": -0.0079,
+      "visible": 1,
+      "box": [
+       0.6222,
+       0.2083,
+       0.3778,
+       0.6458
+      ],
+      "expect": [
+       0.618,
+       0.211,
+       0.382,
+       0.651
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.204,
+     "mean": 0.404
+    }
+   },
+   "fogStd": [
+    0.212,
+    0.204
+   ],
+   "hidden": [
+    "hide-near (6 studs): 2 dressed extra(s) hidden: roots at board 24.4,4.3,-231.7 (2.4 studs from the lens); roots at board 26.4,4,-232.7 (4.1 studs from the lens)",
+    "hide-near (6 studs): 2 dressed extra(s) hidden: roots at board 24.4,4.3,-231.7 (2.6 studs from the lens); roots at board 26.4,4,-232.7 (4.3 studs from the lens)"
+   ],
+   "grey": 0,
+   "standin": null,
+   "castBeats": [
+    "S19b"
+   ]
+  },
+  {
+   "id": "S19b",
+   "shot": 19,
+   "beat": 1,
+   "kind": "pose",
+   "cut": false,
+   "word": "ME",
+   "start": 49.36,
+   "length": 1.6,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.618,
+      0.168,
+      0.382,
+      0.694
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.2,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0143,
+      "dh": -0.0634,
+      "visible": 1,
+      "box": [
+       0.6148,
+       0.2042,
+       0.3852,
+       0.65
+      ],
+      "expect": [
+       0.618,
+       0.168,
+       0.382,
+       0.694
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.203,
+     "mean": 0.394
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0122,
+      "dh": -0.0334,
+      "visible": 1,
+      "box": [
+       0.6148,
+       0.1917,
+       0.3852,
+       0.6708
+      ],
+      "expect": [
+       0.618,
+       0.168,
+       0.382,
+       0.694
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.205,
+     "mean": 0.397
+    }
+   },
+   "fogStd": [
+    0.203,
+    0.205
+   ],
+   "hidden": [
+    "hide-near (6 studs): 2 dressed extra(s) hidden: roots at board 24.4,4.3,-231.7 (2.6 studs from the lens); roots at board 26.4,4,-232.7 (4.3 studs from the lens)"
+   ],
+   "grey": 0,
+   "standin": null,
+   "foldedInto": "S19a"
+  },
+  {
+   "id": "S19c",
+   "shot": 19,
+   "beat": 2,
+   "kind": "punch",
+   "cut": true,
+   "word": "DOWN",
+   "start": 50.96,
+   "length": 1.834,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.648,
+      0.085,
+      0.352,
+      0.867
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.2,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0067,
+      "dh": -0.0965,
+      "visible": 1,
+      "box": [
+       0.6444,
+       0.1333,
+       0.3556,
+       0.7833
+      ],
+      "expect": [
+       0.648,
+       0.085,
+       0.352,
+       0.867
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.209,
+     "mean": 0.393
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0108,
+      "dh": -0.0869,
+      "visible": 1,
+      "box": [
+       0.6444,
+       0.1333,
+       0.3556,
+       0.7917
+      ],
+      "expect": [
+       0.648,
+       0.085,
+       0.352,
+       0.867
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.21,
+     "mean": 0.393
+    }
+   },
+   "fogStd": [
+    0.209,
+    0.21
+   ],
+   "hidden": [
+    "hide-near (6 studs): 2 dressed extra(s) hidden: roots at board 24.4,4.3,-231.7 (2.8 studs from the lens); roots at board 26.4,4,-232.7 (4.5 studs from the lens)",
+    "hide-near (6 studs): 2 dressed extra(s) hidden: roots at board 24.4,4.3,-231.7 (3.0 studs from the lens); roots at board 26.4,4,-232.7 (4.5 studs from the lens)"
+   ],
+   "grey": 0,
+   "standin": null,
+   "castBeats": [
+    "S19d"
+   ]
+  },
+  {
+   "id": "S19d",
+   "shot": 19,
+   "beat": 3,
+   "kind": "pose",
+   "cut": false,
+   "word": "WORSE",
+   "start": 52.04,
+   "length": 0.767,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.648,
+      0.085,
+      0.352,
+      0.867
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.8,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0108,
+      "dh": -0.0869,
+      "visible": 1,
+      "box": [
+       0.6444,
+       0.1333,
+       0.3556,
+       0.7917
+      ],
+      "expect": [
+       0.648,
+       0.085,
+       0.352,
+       0.867
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.209,
+     "mean": 0.392
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0149,
+      "dh": -0.0869,
+      "visible": 1,
+      "box": [
+       0.6444,
+       0.1375,
+       0.3556,
+       0.7917
+      ],
+      "expect": [
+       0.648,
+       0.085,
+       0.352,
+       0.867
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.21,
+     "mean": 0.393
+    }
+   },
+   "fogStd": [
+    0.209,
+    0.21
+   ],
+   "hidden": [
+    "hide-near (6 studs): 2 dressed extra(s) hidden: roots at board 24.4,4.3,-231.7 (3.0 studs from the lens); roots at board 26.4,4,-232.7 (4.5 studs from the lens)"
+   ],
+   "grey": 0,
+   "standin": null,
+   "foldedInto": "S19c"
+  },
+  {
+   "id": "S20a",
+   "shot": 20,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Then",
+   "start": 52.812,
+   "length": 0.667,
+   "size": "MS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "crest",
+     "box": [
+      0.103,
+      0.225,
+      0.769,
+      0.719
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "last: crest: centre off by 0.055 of frame (> 0.05; board 0.49,0.58, render 0.49,0.64)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.4,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0489,
+      "dh": -0.1423,
+      "visible": 1,
+      "box": [
+       0.1037,
+       0.325,
+       0.763,
+       0.6167
+      ],
+      "expect": [
+       0.103,
+       0.225,
+       0.769,
+       0.719
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.175,
+     "mean": 0.548
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "crest: centre off by 0.055 of frame (> 0.05; board 0.49,0.58, render 0.49,0.64)"
+    ],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": false,
+      "fails": [
+       "crest: centre off by 0.055 of frame (> 0.05; board 0.49,0.58, render 0.49,0.64)"
+      ],
+      "dc": 0.0551,
+      "dh": -0.1018,
+      "visible": 1,
+      "box": [
+       0.0889,
+       0.3167,
+       0.8,
+       0.6458
+      ],
+      "expect": [
+       0.103,
+       0.225,
+       0.769,
+       0.719
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.176,
+     "mean": 0.543
+    }
+   },
+   "fogStd": [
+    0.175,
+    0.176
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S20b",
+   "shot": 20,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "CREST",
+   "start": 53.48,
+   "length": 0.733,
+   "size": "MS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "crest",
+     "box": [
+      0.034,
+      0.177,
+      0.905,
+      0.823
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: crest: centre off by 0.053 of frame (> 0.05; board 0.49,0.59, render 0.49,0.64)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.4,
+   "first": {
+    "pass": false,
+    "fails": [
+     "crest: centre off by 0.053 of frame (> 0.05; board 0.49,0.59, render 0.49,0.64)"
+    ],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": false,
+      "fails": [
+       "crest: centre off by 0.053 of frame (> 0.05; board 0.49,0.59, render 0.49,0.64)"
+      ],
+      "dc": 0.0532,
+      "dh": -0.1292,
+      "visible": 1,
+      "box": [
+       0.0148,
+       0.2833,
+       0.9407,
+       0.7167
+      ],
+      "expect": [
+       0.034,
+       0.177,
+       0.905,
+       0.823
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.177,
+     "mean": 0.52
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0491,
+      "dh": -0.1191,
+      "visible": 1,
+      "box": [
+       0,
+       0.275,
+       0.9778,
+       0.725
+      ],
+      "expect": [
+       0.034,
+       0.177,
+       0.905,
+       0.823
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.178,
+     "mean": 0.521
+    }
+   },
+   "fogStd": [
+    0.177,
+    0.178
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S21a",
+   "shot": 21,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Crest",
+   "start": 54.206,
+   "length": 2.2,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "crest",
+     "box": [
+      0.165,
+      0.207,
+      0.719,
+      0.618
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: crest: centre off by 0.054 of frame (> 0.05; board 0.52,0.52, render 0.47,0.52)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.2,
+   "first": {
+    "pass": false,
+    "fails": [
+     "crest: centre off by 0.054 of frame (> 0.05; board 0.52,0.52, render 0.47,0.52)"
+    ],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": false,
+      "fails": [
+       "crest: centre off by 0.054 of frame (> 0.05; board 0.52,0.52, render 0.47,0.52)"
+      ],
+      "dc": 0.0543,
+      "dh": -0.0156,
+      "visible": 1,
+      "box": [
+       0.0222,
+       0.2167,
+       0.8963,
+       0.6083
+      ],
+      "expect": [
+       0.165,
+       0.207,
+       0.719,
+       0.618
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.21,
+     "mean": 0.575
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0348,
+      "dh": 0.045,
+      "visible": 1,
+      "box": [
+       0,
+       0.1792,
+       0.9852,
+       0.6458
+      ],
+      "expect": [
+       0.165,
+       0.207,
+       0.719,
+       0.618
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.215,
+     "mean": 0.571
+    }
+   },
+   "fogStd": [
+    0.21,
+    0.215
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S21b",
+   "shot": 21,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "HUNDRED",
+   "start": 56.4,
+   "length": 0.9,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "crest",
+     "box": [
+      0.106,
+      0.155,
+      0.846,
+      0.728
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.0,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0296,
+      "dh": 0.0531,
+      "visible": 1,
+      "box": [
+       0,
+       0.1417,
+       1,
+       0.7667
+      ],
+      "expect": [
+       0.106,
+       0.155,
+       0.846,
+       0.728
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.222,
+     "mean": 0.547
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0347,
+      "dh": 0.0646,
+      "visible": 1,
+      "box": [
+       0,
+       0.1125,
+       1,
+       0.775
+      ],
+      "expect": [
+       0.106,
+       0.155,
+       0.846,
+       0.728
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.224,
+     "mean": 0.544
+    }
+   },
+   "fogStd": [
+    0.222,
+    0.224
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S22a",
+   "shot": 22,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "He",
+   "start": 57.305,
+   "length": 1.367,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": null,
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.8,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.172,
+    0.17
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S22b",
+   "shot": 22,
+   "beat": 1,
+   "kind": "cam",
+   "cut": true,
+   "word": "POOL",
+   "start": 58.68,
+   "length": 0.667,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.4,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.106,
+    0.106
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S23a",
+   "shot": 23,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Next",
+   "start": 59.333,
+   "length": 2.5,
+   "size": "MS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "crest",
+     "box": [
+      0.087,
+      0.257,
+      0.818,
+      0.743
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: crest: centre off by 0.053 of frame (> 0.05; board 0.50,0.63, render 0.49,0.68)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.0,
+   "first": {
+    "pass": false,
+    "fails": [
+     "crest: centre off by 0.053 of frame (> 0.05; board 0.50,0.63, render 0.49,0.68)"
+    ],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": false,
+      "fails": [
+       "crest: centre off by 0.053 of frame (> 0.05; board 0.50,0.63, render 0.49,0.68)"
+      ],
+      "dc": 0.0529,
+      "dh": -0.142,
+      "visible": 1,
+      "box": [
+       0.0667,
+       0.3625,
+       0.8519,
+       0.6375
+      ],
+      "expect": [
+       0.087,
+       0.257,
+       0.818,
+       0.743
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.159,
+     "mean": 0.523
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0467,
+      "dh": -0.1252,
+      "visible": 1,
+      "box": [
+       0.037,
+       0.35,
+       0.9259,
+       0.65
+      ],
+      "expect": [
+       0.087,
+       0.257,
+       0.818,
+       0.743
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.16,
+     "mean": 0.523
+    }
+   },
+   "fogStd": [
+    0.159,
+    0.16
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S23b",
+   "shot": 23,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "SKY",
+   "start": 61.84,
+   "length": 1.033,
+   "size": "MS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "crest",
+     "box": [
+      0,
+      0.197,
+      1,
+      0.803
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: crest: centre off by 0.058 of frame (> 0.05; board 0.50,0.60, render 0.50,0.66)",
+    "last: crest: centre off by 0.056 of frame (> 0.05; board 0.50,0.60, render 0.50,0.65)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.8,
+   "first": {
+    "pass": false,
+    "fails": [
+     "crest: centre off by 0.058 of frame (> 0.05; board 0.50,0.60, render 0.50,0.66)"
+    ],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": false,
+      "fails": [
+       "crest: centre off by 0.058 of frame (> 0.05; board 0.50,0.60, render 0.50,0.66)"
+      ],
+      "dc": 0.0577,
+      "dh": -0.1438,
+      "visible": 1,
+      "box": [
+       0,
+       0.3125,
+       1,
+       0.6875
+      ],
+      "expect": [
+       0,
+       0.197,
+       1,
+       0.803
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.161,
+     "mean": 0.508
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "crest: centre off by 0.056 of frame (> 0.05; board 0.50,0.60, render 0.50,0.65)"
+    ],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": false,
+      "fails": [
+       "crest: centre off by 0.056 of frame (> 0.05; board 0.50,0.60, render 0.50,0.65)"
+      ],
+      "dc": 0.0557,
+      "dh": -0.1386,
+      "visible": 1,
+      "box": [
+       0,
+       0.3083,
+       1,
+       0.6917
+      ],
+      "expect": [
+       0,
+       0.197,
+       1,
+       0.803
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.162,
+     "mean": 0.508
+    }
+   },
+   "fogStd": [
+    0.161,
+    0.162
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S24a",
+   "shot": 24,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Kids",
+   "start": 62.864,
+   "length": 2.5,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.236,
+      0.36,
+      0.561
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.1,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0105,
+      "dh": 0.0175,
+      "visible": 0.999,
+      "box": [
+       0,
+       0.2208,
+       0.3556,
+       0.5708
+      ],
+      "expect": [
+       0,
+       0.236,
+       0.36,
+       0.561
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.157,
+     "mean": 0.307
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0101,
+      "dh": 0.1141,
+      "visible": 1,
+      "box": [
+       0,
+       0.1958,
+       0.3481,
+       0.625
+      ],
+      "expect": [
+       0,
+       0.236,
+       0.36,
+       0.561
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.155,
+     "mean": 0.287
+    }
+   },
+   "fogStd": [
+    0.157,
+    0.155
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S24b",
+   "shot": 24,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "SON",
+   "start": 65.36,
+   "length": 0.467,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.19,
+      0.336,
+      0.66
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.2,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0108,
+      "dh": 0.1048,
+      "visible": 1,
+      "box": [
+       0,
+       0.1458,
+       0.3259,
+       0.7292
+      ],
+      "expect": [
+       0,
+       0.19,
+       0.336,
+       0.66
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.154,
+     "mean": 0.277
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0108,
+      "dh": 0.1174,
+      "visible": 1,
+      "box": [
+       0,
+       0.1417,
+       0.3259,
+       0.7375
+      ],
+      "expect": [
+       0,
+       0.19,
+       0.336,
+       0.66
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.154,
+     "mean": 0.276
+    }
+   },
+   "fogStd": [
+    0.154,
+    0.154
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S25a",
+   "shot": 25,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "I'm",
+   "start": 65.847,
+   "length": 1.233,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "dad",
+     "box": [
+      0.451,
+      0.391,
+      0.408,
+      0.314
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.31,
+      0.308,
+      0.485
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.6,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "dad",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0198,
+      "dh": 0.1014,
+      "visible": 0.995,
+      "box": [
+       0.4296,
+       0.3583,
+       0.4296,
+       0.3458
+      ],
+      "expect": [
+       0.451,
+       0.391,
+       0.408,
+       0.314
+      ]
+     },
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.009,
+      "dh": 0.0052,
+      "visible": 0.997,
+      "box": [
+       0,
+       0.3,
+       0.3037,
+       0.4875
+      ],
+      "expect": [
+       0,
+       0.31,
+       0.308,
+       0.485
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.218,
+     "mean": 0.361
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "dad",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0126,
+      "dh": 0.181,
+      "visible": 0.989,
+      "box": [
+       0.4222,
+       0.35,
+       0.4667,
+       0.3708
+      ],
+      "expect": [
+       0.451,
+       0.391,
+       0.408,
+       0.314
+      ]
+     },
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0096,
+      "dh": 0.0739,
+      "visible": 0.986,
+      "box": [
+       0,
+       0.2917,
+       0.2889,
+       0.5208
+      ],
+      "expect": [
+       0,
+       0.31,
+       0.308,
+       0.485
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.216,
+     "mean": 0.36
+    }
+   },
+   "fogStd": [
+    0.218,
+    0.216
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S25b",
+   "shot": 25,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "TURNIPS",
+   "start": 67.08,
+   "length": 0.9,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "dad",
+     "box": [
+      0.439,
+      0.364,
+      0.51,
+      0.393
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.262,
+      0.26,
+      0.606
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "last: dad: height 23 % vs the board (> \u00b120 %)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.4,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "dad",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0169,
+      "dh": 0.1768,
+      "visible": 0.997,
+      "box": [
+       0.4,
+       0.3125,
+       0.5926,
+       0.4625
+      ],
+      "expect": [
+       0.439,
+       0.364,
+       0.51,
+       0.393
+      ]
+     },
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0118,
+      "dh": 0.0039,
+      "visible": 0.998,
+      "box": [
+       0,
+       0.2583,
+       0.237,
+       0.6083
+      ],
+      "expect": [
+       0,
+       0.262,
+       0.26,
+       0.606
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.212,
+     "mean": 0.373
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "dad: height 23 % vs the board (> \u00b120 %)"
+    ],
+    "rows": [
+     {
+      "id": "dad",
+      "pass": false,
+      "fails": [
+       "dad: height 23 % vs the board (> \u00b120 %)"
+      ],
+      "dc": 0.0158,
+      "dh": 0.2299,
+      "visible": 1,
+      "box": [
+       0.4,
+       0.3042,
+       0.6,
+       0.4833
+      ],
+      "expect": [
+       0.439,
+       0.364,
+       0.51,
+       0.393
+      ]
+     },
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0256,
+      "dh": 0.0245,
+      "visible": 1,
+      "box": [
+       0,
+       0.2667,
+       0.2148,
+       0.6208
+      ],
+      "expect": [
+       0,
+       0.262,
+       0.26,
+       0.606
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.212,
+     "mean": 0.375
+    }
+   },
+   "fogStd": [
+    0.212,
+    0.212
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S26a",
+   "shot": 26,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "On",
+   "start": 67.96,
+   "length": 1.133,
+   "size": "WS",
+   "move": "tilt up",
+   "hook": null,
+   "expectFrom": null,
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.2,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.173,
+    0.173
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S26b",
+   "shot": 26,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "EVERYONE",
+   "start": 69.11,
+   "length": 1.5,
+   "size": "WS",
+   "move": "tilt up",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.7,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.13,
+    0.13
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S27a",
+   "shot": 27,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "I",
+   "start": 70.61,
+   "length": 1.733,
+   "size": "WS",
+   "move": "push out",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.201,
+      0.343,
+      0.552,
+      0.517
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.3,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0083,
+      "dh": 0.0074,
+      "visible": 1,
+      "box": [
+       0.2,
+       0.3333,
+       0.5481,
+       0.5208
+      ],
+      "expect": [
+       0.201,
+       0.343,
+       0.552,
+       0.517
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.186,
+     "mean": 0.437
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0167,
+      "dh": -0.0571,
+      "visible": 1,
+      "box": [
+       0.2222,
+       0.3417,
+       0.5185,
+       0.4875
+      ],
+      "expect": [
+       0.201,
+       0.343,
+       0.552,
+       0.517
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.21,
+     "mean": 0.411
+    }
+   },
+   "fogStd": [
+    0.186,
+    0.21
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S27b",
+   "shot": 27,
+   "beat": 1,
+   "kind": "cam",
+   "cut": true,
+   "word": "GROANING",
+   "start": 72.32,
+   "length": 0.667,
+   "size": "WS",
+   "move": "push out",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.47,
+      0.477,
+      0.052,
+      0.073
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.4,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0031,
+      "dh": -0.0297,
+      "visible": 1,
+      "box": [
+       0.4741,
+       0.475,
+       0.0444,
+       0.0708
+      ],
+      "expect": [
+       0.47,
+       0.477,
+       0.052,
+       0.073
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.132,
+     "mean": 0.42
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0031,
+      "dh": -0.0297,
+      "visible": 0.98,
+      "box": [
+       0.4741,
+       0.475,
+       0.0444,
+       0.0708
+      ],
+      "expect": [
+       0.47,
+       0.477,
+       0.052,
+       0.073
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.164,
+     "mean": 0.396
+    }
+   },
+   "fogStd": [
+    0.132,
+    0.164
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S28a",
+   "shot": 28,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "The",
+   "start": 73.011,
+   "length": 1.4,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": null,
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.3,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.124,
+    0.123
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S28b",
+   "shot": 28,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "TILTED",
+   "start": 74.4,
+   "length": 1.733,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.0,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.099,
+    0.096
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S28c",
+   "shot": 28,
+   "beat": 2,
+   "kind": "cam",
+   "cut": true,
+   "word": "OFF",
+   "start": 76.12,
+   "length": 0.467,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.4,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.151,
+    0.157
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S29",
+   "shot": 29,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Everybody",
+   "start": 76.606,
+   "length": 1.733,
+   "size": "WS",
+   "move": "tilt up",
+   "hook": null,
+   "expectFrom": null,
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.2,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.129,
+    0.129
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S30a",
+   "shot": 30,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "So",
+   "start": 78.347,
+   "length": 1.533,
+   "size": "CU",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.188,
+      1,
+      0.812
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.4,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0086,
+      "dh": 0.0211,
+      "visible": 1,
+      "box": [
+       0,
+       0.1708,
+       1,
+       0.8292
+      ],
+      "expect": [
+       0,
+       0.188,
+       1,
+       0.812
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.193,
+     "mean": 0.375
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0211,
+      "dh": 0.0519,
+      "visible": 1,
+      "box": [
+       0,
+       0.1458,
+       1,
+       0.8542
+      ],
+      "expect": [
+       0,
+       0.188,
+       1,
+       0.812
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.192,
+     "mean": 0.381
+    }
+   },
+   "fogStd": [
+    0.193,
+    0.192
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S30b",
+   "shot": 30,
+   "beat": 1,
+   "kind": "cam",
+   "cut": true,
+   "word": "CLIMBED",
+   "start": 79.88,
+   "length": 0.7,
+   "size": "CU",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.376,
+      0.628,
+      0.483,
+      0.372
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: hero: centre off by 0.103 of frame (> 0.05; board 0.62,0.81, render 0.52,0.79)",
+    "last: hero: centre off by 0.094 of frame (> 0.05; board 0.62,0.81, render 0.53,0.79)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.4,
+   "first": {
+    "pass": false,
+    "fails": [
+     "hero: centre off by 0.103 of frame (> 0.05; board 0.62,0.81, render 0.52,0.79)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.103 of frame (> 0.05; board 0.62,0.81, render 0.52,0.79)"
+      ],
+      "dc": 0.103,
+      "dh": 0.1537,
+      "visible": 1,
+      "box": [
+       0.3037,
+       0.5708,
+       0.4296,
+       0.4292
+      ],
+      "expect": [
+       0.376,
+       0.628,
+       0.483,
+       0.372
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.157,
+     "mean": 0.175
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "hero: centre off by 0.094 of frame (> 0.05; board 0.62,0.81, render 0.53,0.79)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.094 of frame (> 0.05; board 0.62,0.81, render 0.53,0.79)"
+      ],
+      "dc": 0.0943,
+      "dh": 0.1201,
+      "visible": 1,
+      "box": [
+       0.2963,
+       0.5833,
+       0.4593,
+       0.4167
+      ],
+      "expect": [
+       0.376,
+       0.628,
+       0.483,
+       0.372
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.159,
+     "mean": 0.178
+    }
+   },
+   "fogStd": [
+    0.157,
+    0.159
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S31a",
+   "shot": 31,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Past",
+   "start": 80.571,
+   "length": 1.1,
+   "size": "WS",
+   "move": "tilt up",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.256,
+      0.573,
+      0.368,
+      0.427
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.9,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0122,
+      "dh": -0.0144,
+      "visible": 0.924,
+      "box": [
+       0.2667,
+       0.5792,
+       0.3704,
+       0.4208
+      ],
+      "expect": [
+       0.256,
+       0.573,
+       0.368,
+       0.427
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.166,
+     "mean": 0.361
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.043,
+      "dh": 0.0539,
+      "visible": 0.955,
+      "box": [
+       0.3259,
+       0.55,
+       0.3111,
+       0.45
+      ],
+      "expect": [
+       0.256,
+       0.573,
+       0.368,
+       0.427
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.167,
+     "mean": 0.363
+    }
+   },
+   "fogStd": [
+    0.166,
+    0.167
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S31b",
+   "shot": 31,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "RAIN",
+   "start": 81.68,
+   "length": 1.9,
+   "size": "WS",
+   "move": "tilt up",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.194,
+      0.591,
+      0.46,
+      0.409
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "last: hero: centre off by 0.052 of frame (> 0.05; board 0.42,0.80, render 0.47,0.78)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.4,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0138,
+      "dh": -0.022,
+      "visible": 0.9,
+      "box": [
+       0.2074,
+       0.6,
+       0.4593,
+       0.4
+      ],
+      "expect": [
+       0.194,
+       0.591,
+       0.46,
+       0.409
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.162,
+     "mean": 0.358
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "hero: centre off by 0.052 of frame (> 0.05; board 0.42,0.80, render 0.47,0.78)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.052 of frame (> 0.05; board 0.42,0.80, render 0.47,0.78)"
+      ],
+      "dc": 0.0521,
+      "dh": 0.0697,
+      "visible": 0.957,
+      "box": [
+       0.2815,
+       0.5625,
+       0.3852,
+       0.4375
+      ],
+      "expect": [
+       0.194,
+       0.591,
+       0.46,
+       0.409
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.164,
+     "mean": 0.36
+    }
+   },
+   "fogStd": [
+    0.162,
+    0.164
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S32",
+   "shot": 32,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Okay",
+   "start": 83.559,
+   "length": 1.267,
+   "size": "TOP",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": null,
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.2,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.173,
+    0.22
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S33",
+   "shot": 33,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "At",
+   "start": 84.835,
+   "length": 2.067,
+   "size": "OTS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.785,
+      0.479,
+      0.215
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "giant.head",
+     "box": [
+      0.331,
+      0.33,
+      0.316,
+      0.252
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: hero: height 24 % vs the board (> \u00b120 %)",
+    "last: hero: not in frame (no measured pixels)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.0,
+   "first": {
+    "pass": false,
+    "fails": [
+     "hero: height 24 % vs the board (> \u00b120 %)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: height 24 % vs the board (> \u00b120 %)"
+      ],
+      "dc": 0.0259,
+      "dh": 0.2403,
+      "visible": 1,
+      "box": [
+       0,
+       0.7333,
+       0.4815,
+       0.2667
+      ],
+      "expect": [
+       0,
+       0.785,
+       0.479,
+       0.215
+      ]
+     },
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0003,
+      "dh": 0.0086,
+      "visible": 0.696,
+      "box": [
+       0.3333,
+       0.3292,
+       0.3111,
+       0.2542
+      ],
+      "expect": [
+       0.331,
+       0.33,
+       0.316,
+       0.252
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.216,
+     "mean": 0.415
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "hero: not in frame (no measured pixels)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: not in frame (no measured pixels)"
+      ],
+      "dc": null,
+      "dh": null,
+      "visible": 0
+     },
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0039,
+      "dh": 0.0747,
+      "visible": 0.691,
+      "box": [
+       0.3185,
+       0.3167,
+       0.3407,
+       0.2708
+      ],
+      "expect": [
+       0.331,
+       0.33,
+       0.316,
+       0.252
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.231,
+     "mean": 0.375
+    }
+   },
+   "fogStd": [
+    0.216,
+    0.231
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S34a",
+   "shot": 34,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "An",
+   "start": 86.914,
+   "length": 2.5,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.416,
+      0.259,
+      0.212,
+      0.139
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.6,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0007,
+      "dh": 0.0192,
+      "visible": 1,
+      "box": [
+       0.4148,
+       0.2583,
+       0.2148,
+       0.1417
+      ],
+      "expect": [
+       0.416,
+       0.259,
+       0.212,
+       0.139
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.187,
+     "mean": 0.462
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0118,
+      "dh": 0.0791,
+      "visible": 1,
+      "box": [
+       0.4074,
+       0.2417,
+       0.2296,
+       0.15
+      ],
+      "expect": [
+       0.416,
+       0.259,
+       0.212,
+       0.139
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.192,
+     "mean": 0.454
+    }
+   },
+   "fogStd": [
+    0.187,
+    0.192
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S34b",
+   "shot": 34,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "SHAKING",
+   "start": 89.4,
+   "length": 0.8,
+   "size": "WS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.401,
+      0.217,
+      0.25,
+      0.164
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.0,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0136,
+      "dh": 0.0925,
+      "visible": 1,
+      "box": [
+       0.3926,
+       0.1958,
+       0.2667,
+       0.1792
+      ],
+      "expect": [
+       0.401,
+       0.217,
+       0.25,
+       0.164
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.198,
+     "mean": 0.423
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0178,
+      "dh": 0.0925,
+      "visible": 1,
+      "box": [
+       0.3926,
+       0.1917,
+       0.2667,
+       0.1792
+      ],
+      "expect": [
+       0.401,
+       0.217,
+       0.25,
+       0.164
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.198,
+     "mean": 0.42
+    }
+   },
+   "fogStd": [
+    0.198,
+    0.198
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S35",
+   "shot": 35,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "He",
+   "start": 90.184,
+   "length": 1.367,
+   "size": "CU",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.322,
+      0.39,
+      0.33,
+      0.228
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.5,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0019,
+      "dh": -0.0132,
+      "visible": 1,
+      "box": [
+       0.3259,
+       0.3917,
+       0.3259,
+       0.225
+      ],
+      "expect": [
+       0.322,
+       0.39,
+       0.33,
+       0.228
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.202,
+     "mean": 0.445
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0018,
+      "dh": 0.0965,
+      "visible": 1,
+      "box": [
+       0.3037,
+       0.3792,
+       0.363,
+       0.25
+      ],
+      "expect": [
+       0.322,
+       0.39,
+       0.33,
+       0.228
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.204,
+     "mean": 0.433
+    }
+   },
+   "fogStd": [
+    0.202,
+    0.204
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S36a",
+   "shot": 36,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "He",
+   "start": 91.567,
+   "length": 2.167,
+   "size": "INSERT",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": null,
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.0,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.137,
+    0.134
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S36b",
+   "shot": 36,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "HEAVIER",
+   "start": 93.72,
+   "length": 0.633,
+   "size": "INSERT",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.4,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.126,
+    0.126
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S37a",
+   "shot": 37,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "So",
+   "start": 94.366,
+   "length": 2.867,
+   "size": "CU",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.206,
+      1,
+      0.794
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "last: hero: centre off by 0.059 of frame (> 0.05; board 0.50,0.60, render 0.50,0.54)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.0,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0426,
+      "dh": 0.1073,
+      "visible": 1,
+      "box": [
+       0,
+       0.1208,
+       1,
+       0.8792
+      ],
+      "expect": [
+       0,
+       0.206,
+       1,
+       0.794
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.162,
+     "mean": 0.512
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "hero: centre off by 0.059 of frame (> 0.05; board 0.50,0.60, render 0.50,0.54)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.059 of frame (> 0.05; board 0.50,0.60, render 0.50,0.54)"
+      ],
+      "dc": 0.0593,
+      "dh": 0.1492,
+      "visible": 1,
+      "box": [
+       0,
+       0.0875,
+       1,
+       0.9125
+      ],
+      "expect": [
+       0,
+       0.206,
+       1,
+       0.794
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.168,
+     "mean": 0.507
+    }
+   },
+   "fogStd": [
+    0.162,
+    0.168
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S37b",
+   "shot": 37,
+   "beat": 1,
+   "kind": "cam",
+   "cut": true,
+   "word": "YELLED",
+   "start": 97.24,
+   "length": 0.567,
+   "size": "CU",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.156,
+      0.451,
+      0.688,
+      0.549
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.8,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0016,
+      "dh": -0.0058,
+      "visible": 1,
+      "box": [
+       0.0667,
+       0.4542,
+       0.8667,
+       0.5458
+      ],
+      "expect": [
+       0.156,
+       0.451,
+       0.688,
+       0.549
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.215,
+     "mean": 0.423
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0005,
+      "dh": 0.0018,
+      "visible": 1,
+      "box": [
+       0.0444,
+       0.45,
+       0.9111,
+       0.55
+      ],
+      "expect": [
+       0.156,
+       0.451,
+       0.688,
+       0.549
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.216,
+     "mean": 0.422
+    }
+   },
+   "fogStd": [
+    0.215,
+    0.216
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S38a",
+   "shot": 38,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Everybody",
+   "start": 97.795,
+   "length": 2.767,
+   "size": "MS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "goldkid",
+     "box": [
+      0.015,
+      0.331,
+      0.91,
+      0.669
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.2,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "goldkid",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0327,
+      "dh": -0.0969,
+      "visible": 1,
+      "box": [
+       0.037,
+       0.3958,
+       0.8741,
+       0.6042
+      ],
+      "expect": [
+       0.015,
+       0.331,
+       0.91,
+       0.669
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.207,
+     "mean": 0.511
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "goldkid",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0262,
+      "dh": -0.0782,
+      "visible": 1,
+      "box": [
+       0,
+       0.3833,
+       0.9407,
+       0.6167
+      ],
+      "expect": [
+       0.015,
+       0.331,
+       0.91,
+       0.669
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.208,
+     "mean": 0.485
+    }
+   },
+   "fogStd": [
+    0.207,
+    0.208
+   ],
+   "hidden": [
+    "hide-near (6 studs): 1 dressed extra(s) hidden: gold at board -5.3,5.8,-171.2 (4.4 studs from the lens)"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S38b",
+   "shot": 38,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "BELIEVED",
+   "start": 100.56,
+   "length": 0.8,
+   "size": "MS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "goldkid",
+     "box": [
+      0,
+      0.288,
+      1,
+      0.712
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.2,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "goldkid",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0331,
+      "dh": -0.0929,
+      "visible": 1,
+      "box": [
+       0,
+       0.3542,
+       1,
+       0.6458
+      ],
+      "expect": [
+       0,
+       0.288,
+       1,
+       0.712
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.207,
+     "mean": 0.43
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "goldkid",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0331,
+      "dh": -0.0929,
+      "visible": 1,
+      "box": [
+       0,
+       0.3542,
+       1,
+       0.6458
+      ],
+      "expect": [
+       0,
+       0.288,
+       1,
+       0.712
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.207,
+     "mean": 0.429
+    }
+   },
+   "fogStd": [
+    0.207,
+    0.207
+   ],
+   "hidden": [
+    "hide-near (6 studs): 1 dressed extra(s) hidden: gold at board -5.3,5.8,-171.2 (4.1 studs from the lens)"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S39",
+   "shot": 39,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "The",
+   "start": 101.372,
+   "length": 1.533,
+   "size": "WS",
+   "move": "tilt up",
+   "hook": null,
+   "expectFrom": null,
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.8,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.184,
+    0.184
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S40",
+   "shot": 40,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Everyone",
+   "start": 102.916,
+   "length": 1.167,
+   "size": "WS",
+   "move": "push out",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "crest",
+     "box": [
+      0.41,
+      0.459,
+      0.178,
+      0.156
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "last: crest: height -23 % vs the board (> \u00b120 %)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.5,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0153,
+      "dh": -0.172,
+      "visible": 1,
+      "box": [
+       0.4074,
+       0.4875,
+       0.1778,
+       0.1292
+      ],
+      "expect": [
+       0.41,
+       0.459,
+       0.178,
+       0.156
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.142,
+     "mean": 0.659
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "crest: height -23 % vs the board (> \u00b120 %)"
+    ],
+    "rows": [
+     {
+      "id": "crest",
+      "pass": false,
+      "fails": [
+       "crest: height -23 % vs the board (> \u00b120 %)"
+      ],
+      "dc": 0.011,
+      "dh": -0.2254,
+      "visible": 1,
+      "box": [
+       0.4148,
+       0.4875,
+       0.1704,
+       0.1208
+      ],
+      "expect": [
+       0.41,
+       0.459,
+       0.178,
+       0.156
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.143,
+     "mean": 0.659
+    }
+   },
+   "fogStd": [
+    0.142,
+    0.143
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S41a",
+   "shot": 41,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "I",
+   "start": 104.051,
+   "length": 1.4,
+   "size": "OTS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.194,
+      0.286,
+      0.306,
+      0.46
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "crest",
+     "box": [
+      0.656,
+      0.225,
+      0.233,
+      0.548
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [],
+   "hard": [
+    "camera inside geometry at 3163 (nearest surface 0.2 stud)"
+   ],
+   "timing": [],
+   "syncFrameDelta": 0.5,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0182,
+      "dh": 0.0236,
+      "visible": 1,
+      "box": [
+       0.163,
+       0.275,
+       0.3333,
+       0.4708
+      ],
+      "expect": [
+       0.194,
+       0.286,
+       0.306,
+       0.46
+      ]
+     },
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0385,
+      "dh": -0.1484,
+      "visible": 0.996,
+      "box": [
+       0.6667,
+       0.3042,
+       0.2148,
+       0.4667
+      ],
+      "expect": [
+       0.656,
+       0.225,
+       0.233,
+       0.548
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.18,
+     "mean": 0.598
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0214,
+      "dh": 0.0507,
+      "visible": 1,
+      "box": [
+       0.1556,
+       0.2708,
+       0.3407,
+       0.4833
+      ],
+      "expect": [
+       0.194,
+       0.286,
+       0.306,
+       0.46
+      ]
+     },
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0453,
+      "dh": -0.1104,
+      "visible": 0.996,
+      "box": [
+       0.6815,
+       0.2958,
+       0.2222,
+       0.4875
+      ],
+      "expect": [
+       0.656,
+       0.225,
+       0.233,
+       0.548
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.183,
+     "mean": 0.594
+    }
+   },
+   "fogStd": [
+    0.18,
+    0.183
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S41b",
+   "shot": 41,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "FIRST",
+   "start": 105.48,
+   "length": 1.4,
+   "size": "OTS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.14,
+      0.248,
+      0.361,
+      0.541
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "crest",
+     "box": [
+      0.683,
+      0.177,
+      0.274,
+      0.645
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "last: crest: centre off by 0.053 of frame (> 0.05; board 0.82,0.50, render 0.84,0.55)"
+   ],
+   "hard": [
+    "camera inside geometry at 3205 (nearest surface 0.13 stud)"
+   ],
+   "timing": [],
+   "syncFrameDelta": -0.4,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0214,
+      "dh": 0.0012,
+      "visible": 1,
+      "box": [
+       0.1111,
+       0.2417,
+       0.3778,
+       0.5417
+      ],
+      "expect": [
+       0.14,
+       0.248,
+       0.361,
+       0.541
+      ]
+     },
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0464,
+      "dh": -0.1602,
+      "visible": 0.997,
+      "box": [
+       0.6963,
+       0.275,
+       0.2519,
+       0.5417
+      ],
+      "expect": [
+       0.683,
+       0.177,
+       0.274,
+       0.645
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.19,
+     "mean": 0.582
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "crest: centre off by 0.053 of frame (> 0.05; board 0.82,0.50, render 0.84,0.55)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0322,
+      "dh": 0.0628,
+      "visible": 1,
+      "box": [
+       0.0889,
+       0.225,
+       0.4,
+       0.575
+      ],
+      "expect": [
+       0.14,
+       0.248,
+       0.361,
+       0.541
+      ]
+     },
+     {
+      "id": "crest",
+      "pass": false,
+      "fails": [
+       "crest: centre off by 0.053 of frame (> 0.05; board 0.82,0.50, render 0.84,0.55)"
+      ],
+      "dc": 0.0527,
+      "dh": -0.1021,
+      "visible": 0.996,
+      "box": [
+       0.7037,
+       0.2583,
+       0.2741,
+       0.5792
+      ],
+      "expect": [
+       0.683,
+       0.177,
+       0.274,
+       0.645
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.193,
+     "mean": 0.574
+    }
+   },
+   "fogStd": [
+    0.19,
+    0.193
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S41c",
+   "shot": 41,
+   "beat": 2,
+   "kind": "punch",
+   "cut": true,
+   "word": "TOOK",
+   "start": 106.88,
+   "length": 0.633,
+   "size": "OTS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.152,
+      0.257,
+      0.348,
+      0.522
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "crest",
+     "box": [
+      0.412,
+      0.188,
+      0.53,
+      0.623
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.4,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0201,
+      "dh": 0.0137,
+      "visible": 0.965,
+      "box": [
+       0.1259,
+       0.2458,
+       0.363,
+       0.5292
+      ],
+      "expect": [
+       0.152,
+       0.257,
+       0.348,
+       0.522
+      ]
+     },
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0463,
+      "dh": -0.1573,
+      "visible": 0.984,
+      "box": [
+       0.4222,
+       0.2833,
+       0.5111,
+       0.525
+      ],
+      "expect": [
+       0.412,
+       0.188,
+       0.53,
+       0.623
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.189,
+     "mean": 0.582
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.023,
+      "dh": 0.0217,
+      "visible": 0.966,
+      "box": [
+       0.1185,
+       0.2458,
+       0.3704,
+       0.5333
+      ],
+      "expect": [
+       0.152,
+       0.257,
+       0.348,
+       0.522
+      ]
+     },
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0465,
+      "dh": -0.1439,
+      "visible": 0.987,
+      "box": [
+       0.4222,
+       0.2792,
+       0.5185,
+       0.5333
+      ],
+      "expect": [
+       0.412,
+       0.188,
+       0.53,
+       0.623
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.188,
+     "mean": 0.581
+    }
+   },
+   "fogStd": [
+    0.189,
+    0.188
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S42",
+   "shot": 42,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "The",
+   "start": 107.512,
+   "length": 1.067,
+   "size": "WS",
+   "move": "tilt up",
+   "hook": null,
+   "expectFrom": null,
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.6,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.141,
+    0.141
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S43a",
+   "shot": 43,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "The",
+   "start": 108.562,
+   "length": 1.767,
+   "size": "OTS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.124,
+      0.826,
+      0.774,
+      0.174
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "giant.head",
+     "box": [
+      0.623,
+      0.373,
+      0.3,
+      0.216
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: hero: centre off by 0.106 of frame (> 0.05; board 0.51,0.91, render 0.41,0.89)",
+    "first: hero: height 27 % vs the board (> \u00b120 %)",
+    "last: hero: not in frame (no measured pixels)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.1,
+   "first": {
+    "pass": false,
+    "fails": [
+     "hero: centre off by 0.106 of frame (> 0.05; board 0.51,0.91, render 0.41,0.89)",
+     "hero: height 27 % vs the board (> \u00b120 %)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.106 of frame (> 0.05; board 0.51,0.91, render 0.41,0.89)",
+       "hero: height 27 % vs the board (> \u00b120 %)"
+      ],
+      "dc": 0.1062,
+      "dh": 0.2692,
+      "visible": 1,
+      "box": [
+       0,
+       0.7792,
+       0.8148,
+       0.2208
+      ],
+      "expect": [
+       0.124,
+       0.826,
+       0.774,
+       0.174
+      ]
+     },
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0011,
+      "dh": -0.0162,
+      "visible": 0.616,
+      "box": [
+       0.6222,
+       0.375,
+       0.3037,
+       0.2125
+      ],
+      "expect": [
+       0.623,
+       0.373,
+       0.3,
+       0.216
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.192,
+     "mean": 0.45
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "hero: not in frame (no measured pixels)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": false,
+      "fails": [
+       "hero: not in frame (no measured pixels)"
+      ],
+      "dc": null,
+      "dh": null,
+      "visible": 0
+     },
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.016,
+      "dh": 0.0417,
+      "visible": 0.576,
+      "box": [
+       0.6296,
+       0.3667,
+       0.3185,
+       0.225
+      ],
+      "expect": [
+       0.623,
+       0.373,
+       0.3,
+       0.216
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.223,
+     "mean": 0.394
+    }
+   },
+   "fogStd": [
+    0.192,
+    0.223
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S43b",
+   "shot": 43,
+   "beat": 1,
+   "kind": "cam",
+   "cut": true,
+   "word": "WAVED",
+   "start": 110.32,
+   "length": 0.8,
+   "size": "OTS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.335,
+      0.375,
+      0.321,
+      0.22
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.4,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0018,
+      "dh": 0.0606,
+      "visible": 1,
+      "box": [
+       0.3259,
+       0.3667,
+       0.3407,
+       0.2333
+      ],
+      "expect": [
+       0.335,
+       0.375,
+       0.321,
+       0.22
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.208,
+     "mean": 0.422
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "giant.head",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0018,
+      "dh": 0.0985,
+      "visible": 1,
+      "box": [
+       0.3185,
+       0.3625,
+       0.3556,
+       0.2417
+      ],
+      "expect": [
+       0.335,
+       0.375,
+       0.321,
+       0.22
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.208,
+     "mean": 0.421
+    }
+   },
+   "fogStd": [
+    0.208,
+    0.208
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S44a",
+   "shot": 44,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Now",
+   "start": 111.149,
+   "length": 1.233,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "setup",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.39,
+      0.36,
+      0.265,
+      0.214
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "new13",
+     "box": [
+      0.808,
+      0.387,
+      0.192,
+      0.243
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": -0.5,
+   "first": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0057,
+      "dh": 0.0125,
+      "visible": 1,
+      "box": [
+       0.3926,
+       0.3542,
+       0.2667,
+       0.2167
+      ],
+      "expect": [
+       0.39,
+       0.36,
+       0.265,
+       0.214
+      ]
+     },
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0148,
+      "dh": -0.1255,
+      "visible": 0.997,
+      "box": [
+       0.8148,
+       0.4167,
+       0.1852,
+       0.2125
+      ],
+      "expect": [
+       0.808,
+       0.387,
+       0.192,
+       0.243
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.154,
+     "mean": 0.233
+    }
+   },
+   "last": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0074,
+      "dh": 0.0709,
+      "visible": 1,
+      "box": [
+       0.3852,
+       0.3458,
+       0.2815,
+       0.2292
+      ],
+      "expect": [
+       0.39,
+       0.36,
+       0.265,
+       0.214
+      ]
+     },
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0197,
+      "dh": -0.1084,
+      "visible": 1,
+      "box": [
+       0.8296,
+       0.4167,
+       0.1704,
+       0.2167
+      ],
+      "expect": [
+       0.808,
+       0.387,
+       0.192,
+       0.243
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.155,
+     "mean": 0.295
+    }
+   },
+   "fogStd": [
+    0.154,
+    0.155
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S44b",
+   "shot": 44,
+   "beat": 1,
+   "kind": "punch",
+   "cut": true,
+   "word": "ROOTS",
+   "start": 112.36,
+   "length": 0.567,
+   "size": "MWS",
+   "move": "push in",
+   "hook": null,
+   "expectFrom": "beat",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.371,
+      0.335,
+      0.312,
+      0.251
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "new13",
+     "box": [
+      0.862,
+      0.367,
+      0.138,
+      0.286
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "boxes": true,
+   "match": false,
+   "fails": [
+    "first: new13: height -26 % vs the board (> \u00b120 %)",
+    "last: new13: height -24 % vs the board (> \u00b120 %)"
+   ],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 1.2,
+   "first": {
+    "pass": false,
+    "fails": [
+     "new13: height -26 % vs the board (> \u00b120 %)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0088,
+      "dh": 0.079,
+      "visible": 1,
+      "box": [
+       0.363,
+       0.3167,
+       0.3333,
+       0.2708
+      ],
+      "expect": [
+       0.371,
+       0.335,
+       0.312,
+       0.251
+      ]
+     },
+     {
+      "id": "new13",
+      "pass": false,
+      "fails": [
+       "new13: height -26 % vs the board (> \u00b120 %)"
+      ],
+      "dc": 0.0402,
+      "dh": -0.257,
+      "visible": 1,
+      "box": [
+       0.8889,
+       0.4417,
+       0.1111,
+       0.2125
+      ],
+      "expect": [
+       0.862,
+       0.367,
+       0.138,
+       0.286
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.152,
+     "mean": 0.239
+    }
+   },
+   "last": {
+    "pass": false,
+    "fails": [
+     "new13: height -24 % vs the board (> \u00b120 %)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0088,
+      "dh": 0.1122,
+      "visible": 0.988,
+      "box": [
+       0.363,
+       0.3125,
+       0.3333,
+       0.2792
+      ],
+      "expect": [
+       0.371,
+       0.335,
+       0.312,
+       0.251
+      ]
+     },
+     {
+      "id": "new13",
+      "pass": false,
+      "fails": [
+       "new13: height -24 % vs the board (> \u00b120 %)"
+      ],
+      "dc": 0.0397,
+      "dh": -0.2424,
+      "visible": 0.991,
+      "box": [
+       0.8963,
+       0.4375,
+       0.1037,
+       0.2167
+      ],
+      "expect": [
+       0.862,
+       0.367,
+       0.138,
+       0.286
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.151,
+     "mean": 0.239
+    }
+   },
+   "fogStd": [
+    0.152,
+    0.151
+   ],
+   "hidden": [
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast"
+   ],
+   "grey": 0,
+   "standin": null
+  },
+  {
+   "id": "S45",
+   "shot": 45,
+   "beat": 0,
+   "kind": "base",
+   "cut": true,
+   "word": "Someone",
+   "start": 112.929,
+   "length": 2.4,
+   "size": "WS",
+   "move": "rise",
+   "hook": "R1a",
+   "expectFrom": null,
+   "expect": [],
+   "boxes": false,
+   "match": true,
+   "fails": [],
+   "hard": [],
+   "timing": [],
+   "syncFrameDelta": 0.1,
+   "first": null,
+   "last": null,
+   "fogStd": [
+    0.176,
+    0.178
+   ],
+   "hidden": [],
+   "grey": 0,
+   "standin": null
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+stories/last-floor/episode.json: 3460 frames; 35 cached, 91 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":91,"cached":35,"linked":91,"wallSeconds":2018.9,"msPerFrame":6582}
+stories/last-floor/episode.json: 3460 frames; 104 cached, 91 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":91,"cached":104,"linked":91,"wallSeconds":534.8,"msPerFrame":609}
+stories/last-floor/episode.json: 3460 frames; 0 cached, 91 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":91,"cached":0,"linked":91,"wallSeconds":415.2,"msPerFrame":440}
+stories/last-floor/episode.json: 3460 frames; 0 cached, 91 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":91,"cached":0,"linked":91,"wallSeconds":291.9,"msPerFrame":380}
+stories/last-floor/episode.json: 3460 frames; 127 cached, 91 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":91,"cached":127,"linked":91,"wallSeconds":649.2,"msPerFrame":567}
+stories/last-floor/episode.json: 3460 frames; 151 cached, 91 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":91,"cached":151,"linked":91,"wallSeconds":351.4,"msPerFrame":359}
+stories/last-floor/episode.json: 3460 frames; 0 cached, 91 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":91,"cached":0,"linked":91,"wallSeconds":487.2,"msPerFrame":479}
+stories/last-floor/episode.json: 3460 frames; 125 cached, 91 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":91,"cached":125,"linked":91,"wallSeconds":643.5,"msPerFrame":815}
+stories/last-floor/episode.json: 3460 frames; 371 cached, 89 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":89,"cached":371,"linked":89,"wallSeconds":971.9,"msPerFrame":1693}
+stories/last-floor/episode.json: 3460 frames; 0 cached, 35 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":35,"cached":0,"linked":35,"wallSeconds":525.1,"msPerFrame":3913}
+stories/last-floor/episode.json: 3460 frames; 565 cached, 95 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":95,"cached":565,"linked":95,"wallSeconds":173,"msPerFrame":377}
+stories/last-floor/episode.json: 3460 frames; 0 cached, 95 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":95,"cached":0,"linked":95,"wallSeconds":172.2,"msPerFrame":371}
+stories/last-floor/episode.json: 3460 frames; 162 cached, 93 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":93,"cached":162,"linked":93,"wallSeconds":161.2,"msPerFrame":396}
+stories/last-floor/episode.json: 3460 frames; 0 cached, 85 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":85,"cached":0,"linked":85,"wallSeconds":1092.8,"msPerFrame":1393}
+stories/last-floor/episode.json: 3460 frames; 270 cached, 85 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":85,"cached":270,"linked":85,"wallSeconds":1124.1,"msPerFrame":1338}
+stories/last-floor/episode.json: 3460 frames; 135 cached, 85 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":85,"cached":135,"linked":85,"wallSeconds":592.7,"msPerFrame":874}
+stories/last-floor/episode.json: 3460 frames; 152 cached, 85 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":85,"cached":152,"linked":85,"wallSeconds":914.8,"msPerFrame":1124}
+stories/last-floor/episode.json: 3460 frames; 34 cached, 85 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":85,"cached":34,"linked":85,"wallSeconds":1178,"msPerFrame":1417}
+stories/last-floor/episode.json: 3460 frames; 213 cached, 85 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":85,"cached":213,"linked":85,"wallSeconds":741.2,"msPerFrame":840}
+stories/last-floor/episode.json: 3460 frames; 0 cached, 85 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":85,"cached":0,"linked":85,"wallSeconds":854.1,"msPerFrame":1045}

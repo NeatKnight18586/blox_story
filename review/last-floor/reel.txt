@@ -1,57 +1,88 @@
-# reel.txt — BOARD REEL (camera: layout = the board copied). One line per CUT: id · board shot · start · length · size · move · cut · deviation / notes (plan.json log) — deviations/notes from a local re-plan of every cut (run 49776412984 plan.json dropped the per-shot log; scripts/v2/planlf.js now keeps it)
-S01a  · shot  1 ·    0.00s · len 1.37 · WS     · push in   · base base · deviation none
-S01b  · shot  1 ·    1.36s · len 1.57 · WS     · push in   · punch punch 15% on CLIMB · deviation none
-S02   · shot  2 ·    2.92s · len 2.00 · CU     · push in   · base base · deviation none
-S03a  · shot  3 ·    4.92s · len 1.53 · WS     · drift     · base base · deviation none
-S03b  · shot  3 ·    6.48s · len 0.77 · WS     · drift     · punch punch 15% on CLOUDS · deviation none
-S04a  · shot  4 ·    7.23s · len 4.13 · WS     · push in   · base base · deviation none · notes: 1 townsfolk = the dressed crowd figures (look5 poses cheer; Face Pack mix, faces not set per person; ROOTS scarves) | STAND-IN prop: birthday balloons (no balloon prop in the kit)
-S04b  · shot  4 ·   11.36s · len 2.40 · WS     · push in   · punch hand-standin on STOP · deviation none · STAND-IN: insert "a kid's hand stops on a leaf, scarf round the wrist": no hand / leaf insert in the kit; a 35 % punch on the board camera at STOP (fix list) · notes: 1 townsfolk = the dressed crowd figures (look5 poses cheer; Face Pack mix, faces not set per person; ROOTS scarves) | STAND-IN prop: birthday balloons (no balloon prop in the kit)
-S05   · shot  5 ·   13.77s · len 1.93 · WS     · push in   · base base · deviation none · notes: town stands off the walkable deck (board mark kept) | 1 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; MIST scarves)
-S06   · shot  6 ·   15.71s · len 1.90 · MS     · push in   · base base · deviation none · notes: town feet on the cloud top (0.88 stud) | 1 townsfolk = the dressed crowd figures (look5 poses hips; Face Pack mix, faces not set per person; RAIN scarves)
-S07   · shot  7 ·   17.61s · len 3.13 · WS     · tilt up   · base base · deviation none
-S08   · shot  8 ·   20.74s · len 1.73 · TOP    · push in   · base base · deviation none
-S09   · shot  9 ·   22.45s · len 0.80 · CU     · push in   · base base · deviation none
-S10   · shot 10 ·   23.28s · len 3.07 · MS     · push in   · base base · deviation none · notes: 3 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; ROOTS scarves)
-S11a  · shot 11 ·   26.34s · len 1.43 · WS     · push in   · base base · deviation none · notes: 2 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; ROOTS scarves)
-S11b  · shot 11 ·   27.76s · len 0.83 · WS     · push in   · punch punch 15% on LADDER · deviation none · notes: 2 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; ROOTS scarves)
-S12   · shot 12 ·   28.59s · len 1.93 · MCU    · push out  · base base · deviation none
-S13   · shot 13 ·   30.53s · len 1.60 · INSERT · push in   · base base · deviation none
-S14   · shot 14 ·   32.13s · len 2.30 · MS     · push in   · base base · DEVIATION: town inside the bark: moved 1.63 studs radially to the bark surface (OVER the 1.5 limit) · notes: 1 townsfolk = the dressed crowd figures (look5 poses cheer; Face Pack mix, faces not set per person; ROOTS scarves)
-S15   · shot 15 ·   34.44s · len 4.30 · MS     · pan       · base base · deviation none
-S16   · shot 16 ·   38.72s · len 1.50 · WS     · push in   · base base · deviation none · notes: town feet on the cloud top (0.10 stud) | goldkid stands off the walkable deck (board mark kept) | 1 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; GOLD scarves)
-S17   · shot 17 ·   40.24s · len 3.53 · MCU    · push in   · base base · deviation none · notes: goldkid stands off the walkable deck (board mark kept)
-S18   · shot 18 ·   43.76s · len 3.43 · WS     · push in   · base base · DEVIATION: town inside the bark: moved 16.37 studs radially to the bark surface (OVER the 1.5 limit) · notes: the giant's open hand stands in (openHand pose) | town kid = the NEW13 cast actor (stand-in: no crowd builder on the giant page) | giant: the locked hug stays where the page stands him (board mark 3 studs away horizontally, 31 vertically); pose hugLow; face: the giant's own (no face set) | STAND-IN prop: the giant's open hand stands in (openHand pose)
-S19a  · shot 19 ·   47.18s · len 1.17 · WS     · push in   · base base · deviation none · notes: 1 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; ROOTS scarves)
-S19b  · shot 19 ·   48.36s · len 4.43 · WS     · push in   · punch punch 15% on DOWN · deviation none · notes: 1 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; ROOTS scarves)
-S20   · shot 20 ·   52.81s · len 1.40 · MCU    · push in   · base base · deviation none
-S21   · shot 21 ·   54.21s · len 3.10 · INSERT · push in   · base base · deviation none · notes: STAND-IN prop: climb notches on the bark (not in the kit)
-S22   · shot 22 ·   57.30s · len 2.03 · WS     · push in   · base base · deviation none · notes: town feet on the cloud top (-0.83 stud) | 1 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; GOLD scarves)
-S23   · shot 23 ·   59.33s · len 3.53 · MS     · push in   · base base · DEVIATION: camera moved 0.43 studs with crest (rigid: the framing kept) · notes: crest feet on the cloud top (0.43 stud)
-S24   · shot 24 ·   62.86s · len 2.97 · MS     · push in   · base base · deviation none · notes: 2 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; ROOTS scarves)
-S25a  · shot 25 ·   65.85s · len 1.23 · MCU    · push in   · base base · deviation none
-S25b  · shot 25 ·   67.08s · len 0.90 · MCU    · push in   · punch punch 15% on TURNIPS · deviation none
-S26   · shot 26 ·   67.96s · len 2.63 · WS     · push in   · base base · DEVIATION: town inside the bark: moved 17.46 studs radially to the bark surface (OVER the 1.5 limit) | town inside the bark: moved 8.06 studs radially to the bark surface (OVER the 1.5 limit) | town inside the bark: moved 22.15 studs radially to the bark surface (OVER the 1.5 limit) | town inside the bark: moved 32.96 studs radially to the bark surface (OVER the 1.5 limit) | town inside the bark: moved 12.68 studs radially to the bark surface (OVER the 1.5 limit) | town inside the bark: moved 15.71 studs radially to the bark surface (OVER the 1.5 limit) | town inside the bark: moved 23.96 studs radially to the bark surface (OVER the 1.5 limit) | town inside the bark: moved 13.07 studs radially to the bark surface (OVER the 1.5 limit) · notes: 8 townsfolk = the dressed crowd figures (look5 poses cheer; Face Pack mix, faces not set per person; ROOTS scarves)
-S27   · shot 27 ·   70.61s · len 2.40 · MS     · push in   · base base · deviation none · notes: the square emptied (the dressed Roots crowd hidden), as the board
-S28a  · shot 28 ·   73.01s · len 1.40 · WS     · push in   · base base · deviation none · notes: crest feet on the cloud top (-0.67 stud) | STAND-IN prop: the roof tub does not slide off (static on the palace roof, scaled up)
-S28b  · shot 28 ·   74.40s · len 1.73 · WS     · push in   · punch punch 15% on TILTED · deviation none · notes: crest feet on the cloud top (-0.67 stud) | STAND-IN prop: the roof tub does not slide off (static on the palace roof, scaled up)
-S28c  · shot 28 ·   76.12s · len 0.47 · WS     · push in   · punch punch 30% on OFF · deviation none · notes: crest feet on the cloud top (-0.67 stud) | STAND-IN prop: the roof tub does not slide off (static on the palace roof, scaled up)
-S29   · shot 29 ·   76.61s · len 1.73 · MS     · push in   · base base · DEVIATION: town inside the bark: moved 26.32 studs radially to the bark surface (OVER the 1.5 limit) | town inside the bark: moved 7.90 studs radially to the bark surface (OVER the 1.5 limit) | town inside the bark: moved 39.75 studs radially to the bark surface (OVER the 1.5 limit) · notes: 3 townsfolk = the dressed crowd figures (look5 poses cheer; Face Pack mix, faces not set per person; ROOTS scarves)
-S30   · shot 30 ·   78.35s · len 2.23 · CU     · push in   · base base · deviation none
-S31   · shot 31 ·   80.57s · len 3.00 · WS     · rise      · base base · DEVIATION: hero inside the bark: moved 28.97 studs radially to the bark surface (OVER the 1.5 limit) | camera moved 28.97 studs with hero (rigid: the framing kept) (OVER the 1.5 limit)
-S32   · shot 32 ·   83.56s · len 1.27 · TOP    · push in   · base base · DEVIATION: hero inside the bark: moved 15.43 studs radially to the bark surface (OVER the 1.5 limit)
-S33   · shot 33 ·   84.83s · len 2.07 · MCU    · push in   · base base · deviation none
-S34   · shot 34 ·   86.91s · len 3.30 · WS     · push out  · base base · deviation none · notes: giant: the locked hug stays where the page stands him (board mark 26 studs away horizontally, 11 vertically); pose hugLow; face: the giant's own (no face set)
-S35   · shot 35 ·   90.18s · len 1.37 · CU     · push in   · base base · deviation none · notes: giant: the locked hug stays where the page stands him (board mark 26 studs away horizontally, 11 vertically); pose hugLow; face: the giant's own (no face set)
-S36a  · shot 36 ·   91.57s · len 2.17 · INSERT · push in   · base base · deviation none · notes: giant: the locked hug stays where the page stands him (board mark 26 studs away horizontally, 11 vertically); pose hugLow; face: the giant's own (no face set)
-S36b  · shot 36 ·   93.72s · len 0.63 · INSERT · push in   · ins topdown on HEAVIER · deviation none · STAND-IN: TOP-DOWN down the stalk: the giant page has no tier crowds and no bend; the camera looks down the stalk from the Last Floor rim (fix list) · notes: giant: the locked hug stays where the page stands him (board mark 26 studs away horizontally, 11 vertically); pose hugLow; face: the giant's own (no face set)
-S37   · shot 37 ·   94.37s · len 3.43 · CU     · push in   · base base · deviation none
-S38a  · shot 38 ·   97.80s · len 2.77 · OTS    · push in   · base base · deviation none
-S38b  · shot 38 ·  100.56s · len 0.80 · OTS    · push in   · ins goldkid-up on BELIEVED · deviation none · STAND-IN: the Gold kid looks up and smiles (no nod / start-down clip); she stands at Gold height on the giant page (no Gold island there)
-S39a  · shot 39 ·  101.37s · len 2.07 · WS     · push in   · base base · deviation none · notes: 4 townsfolk = the dressed crowd figures (look5 poses cheer; Face Pack mix, faces not set per person; ROOTS scarves)
-S39b  · shot 39 ·  103.44s · len 0.63 · WS     · push in   · ins crest-balcony on CREST · deviation none
-S40a  · shot 40 ·  104.05s · len 2.80 · OTS    · push in   · base base · DEVIATION: camera moved 0.83 studs with crest (rigid: the framing kept) · notes: hero feet on the cloud top (-1.05 stud) | crest feet on the cloud top (-0.83 stud)
-S40b  · shot 40 ·  106.88s · len 0.63 · OTS    · push in   · ins hands on TOOK · DEVIATION: camera moved 1.07 studs with hero (rigid: the framing kept) · notes: hero feet on the cloud top (-1.07 stud) | crest feet on the cloud top (-0.96 stud)
-S41   · shot 41 ·  107.51s · len 1.07 · WS     · push out  · base base · deviation none
-S42   · shot 42 ·  108.56s · len 2.57 · CU     · push in   · base base · deviation none · notes: giant: the locked hug stays where the page stands him (board mark 3 studs away horizontally, 31 vertically); pose waveLow; face: the giant's own (no face set)
-S43   · shot 43 ·  111.15s · len 1.80 · MS     · push in   · base base · deviation none · notes: 1 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; ROOTS scarves)
-S44   · shot 44 ·  112.93s · len 2.40 · WS     · rise      · base base · deviation none
+# reel.txt — REEL v2 (board v2 = layout2.json copied; run 50130498950). One line per CUT: id · shot/beat · word · start · length · size · move · match · hidden extras (hide-near 6)
+# cuts 83 (spec shots 86: cast-only beats fold into the cut before) · matches 59/83 · end 115.33 s · voice 114.729812 s
+S01a  · shot  1    · "In" ·    0.00s · len 1.37 · WS     · push in   · MATCH · hook R1a · hidden: none
+S01b  · shot  1/b1 · "CLIMB" ·    1.36s · len 1.57 · WS     · push in   · MATCH · hook R1a · hidden: none
+S02   · shot  2    · "I've" ·    2.92s · len 2.00 · CU     · push in   · MISS · hook R2b · hidden: none
+S03a  · shot  3    · "Our" ·    4.92s · len 1.53 · WS     · push in   · MATCH · hook R3b · hidden: none
+S03b  · shot  3/b1 · "CLOUDS" ·    6.48s · len 0.77 · WS     · push in   · MATCH · hook R3b · hidden: none
+S04a  · shot  4    · "On" ·    7.23s · len 1.90 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S04b  · shot  4/b1 · "ONCE" ·    9.14s · len 0.63 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S04c  · shot  4/b2 · "FRONT" ·    9.78s · len 0.37 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S04d  · shot  4/b3 · "EVERYONE" ·   10.12s · len 0.80 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S04e  · shot  4/b4 · "WHEREVER" ·   10.94s · len 2.83 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast | no dressed extra near the lens or in front of the cast
+S04f  · shot  4/b5 · "LIFE" ·   12.84s · len 0.93 · WS     · push in   · MATCH · (no cut: cast only, in S04e) · hidden: no dressed extra near the lens or in front of the cast
+S05a  · shot  5    · "Mist" ·   13.77s · len 1.30 · WS     · tilt up   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S05b  · shot  5/b1 · "LEAVES" ·   15.08s · len 0.63 · WS     · tilt up   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S06a  · shot  6    · "Rain" ·   15.71s · len 0.87 · MWS    · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S06b  · shot  6/b1 · "SOCKS" ·   16.56s · len 1.03 · MWS    · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S07   · shot  7    · "White" ·   17.61s · len 1.60 · WS     · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S08a  · shot  8    · "Gold" ·   19.19s · len 0.97 · WS     · tilt up   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S08b  · shot  8/b1 · "SUN" ·   20.16s · len 0.57 · WS     · tilt up   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S09a  · shot  9    · "Root" ·   20.74s · len 1.90 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S09b  · shot  9/b1 · "ME" ·   22.64s · len 0.63 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S10a  · shot 10    · "On" ·   23.28s · len 2.50 · MWS    · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S10b  · shot 10/b1 · "DOWN" ·   25.76s · len 0.57 · MWS    · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S11a  · shot 11    · "My" ·   26.34s · len 1.43 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S11b  · shot 11/b1 · "LADDER" ·   27.76s · len 0.83 · WS     · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S12a  · shot 12    · "But" ·   28.59s · len 0.87 · MWS    · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S12b  · shot 12/b1 · "NOTICE" ·   29.48s · len 1.07 · MWS    · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S13a  · shot 13    · "The" ·   30.53s · len 0.40 · INSERT · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S13b  · shot 13/b1 · "HUMS" ·   30.92s · len 1.20 · INSERT · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S14   · shot 14    · "The" ·   32.13s · len 2.30 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S15a  · shot 15    · "And" ·   34.44s · len 2.60 · OTS    · push in   · MISS · hidden: 4 dressed extra(s) hidden: roots at board 10.1,4.2,-242.1 (1.2 studs from the lens); roots at board 10.9,4.5,-241.3 (2.3 studs from the lens); roots at board 11.5,4.5,-247.8 (5.4 studs from the lens); roots at board 13.4,4.4,-240.2 (4.9 studs from the lens)
+S15b  · shot 15/b1 · "LEANS" ·   37.04s · len 1.70 · OTS    · push in   · MISS · hidden: 4 dressed extra(s) hidden: roots at board 10.1,4.2,-242.1 (1.0 studs from the lens); roots at board 10.9,4.5,-241.3 (2.0 studs from the lens); roots at board 11.5,4.5,-247.8 (5.6 studs from the lens); roots at board 13.4,4.4,-240.2 (4.6 studs from the lens)
+S16   · shot 16    · "Nobody" ·   38.72s · len 1.50 · WS     · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S17a  · shot 17    · "Above" ·   40.24s · len 2.77 · MCU    · tilt up   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S17b  · shot 17/b1 · "GIANT" ·   43.00s · len 0.77 · MCU    · tilt up   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S18a  · shot 18    · "Climb" ·   43.76s · len 1.83 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S18b  · shot 18/b1 · "BARN" ·   45.60s · len 1.60 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S19a  · shot 19    · "It" ·   47.18s · len 3.77 · WS     · push in   · MATCH · timing: length 3.77 s > 3.0 s (board timing) · hidden: 2 dressed extra(s) hidden: roots at board 24.4,4.3,-231.7 (2.4 studs from the lens); roots at board 26.4,4,-232.7 (4.1 studs from the lens) | 2 dressed extra(s) hidden: roots at board 24.4,4.3,-231.7 (2.6 studs from the lens); roots at board 26.4,4,-232.7 (4.3 studs from the lens)
+S19b  · shot 19/b1 · "ME" ·   49.36s · len 1.60 · WS     · push in   · MATCH · (no cut: cast only, in S19a) · hidden: 2 dressed extra(s) hidden: roots at board 24.4,4.3,-231.7 (2.6 studs from the lens); roots at board 26.4,4,-232.7 (4.3 studs from the lens)
+S19c  · shot 19/b2 · "DOWN" ·   50.96s · len 1.83 · WS     · push in   · MATCH · hidden: 2 dressed extra(s) hidden: roots at board 24.4,4.3,-231.7 (2.8 studs from the lens); roots at board 26.4,4,-232.7 (4.5 studs from the lens) | 2 dressed extra(s) hidden: roots at board 24.4,4.3,-231.7 (3.0 studs from the lens); roots at board 26.4,4,-232.7 (4.5 studs from the lens)
+S19d  · shot 19/b3 · "WORSE" ·   52.04s · len 0.77 · WS     · push in   · MATCH · (no cut: cast only, in S19c) · hidden: 2 dressed extra(s) hidden: roots at board 24.4,4.3,-231.7 (3.0 studs from the lens); roots at board 26.4,4,-232.7 (4.5 studs from the lens)
+S20a  · shot 20    · "Then" ·   52.81s · len 0.67 · MS     · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S20b  · shot 20/b1 · "CREST" ·   53.48s · len 0.73 · MS     · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S21a  · shot 21    · "Crest" ·   54.21s · len 2.20 · MWS    · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S21b  · shot 21/b1 · "HUNDRED" ·   56.40s · len 0.90 · MWS    · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S22a  · shot 22    · "He" ·   57.30s · len 1.37 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S22b  · shot 22/b1 · "POOL" ·   58.68s · len 0.67 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S23a  · shot 23    · "Next" ·   59.33s · len 2.50 · MS     · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S23b  · shot 23/b1 · "SKY" ·   61.84s · len 1.03 · MS     · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S24a  · shot 24    · "Kids" ·   62.86s · len 2.50 · MWS    · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S24b  · shot 24/b1 · "SON" ·   65.36s · len 0.47 · MWS    · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S25a  · shot 25    · "I'm" ·   65.85s · len 1.23 · MWS    · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S25b  · shot 25/b1 · "TURNIPS" ·   67.08s · len 0.90 · MWS    · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S26a  · shot 26    · "On" ·   67.96s · len 1.13 · WS     · tilt up   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S26b  · shot 26/b1 · "EVERYONE" ·   69.11s · len 1.50 · WS     · tilt up   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S27a  · shot 27    · "I" ·   70.61s · len 1.73 · WS     · push out  · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S27b  · shot 27/b1 · "GROANING" ·   72.32s · len 0.67 · WS     · push out  · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S28a  · shot 28    · "The" ·   73.01s · len 1.40 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S28b  · shot 28/b1 · "TILTED" ·   74.40s · len 1.73 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S28c  · shot 28/b2 · "OFF" ·   76.12s · len 0.47 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S29   · shot 29    · "Everybody" ·   76.61s · len 1.73 · WS     · tilt up   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S30a  · shot 30    · "So" ·   78.35s · len 1.53 · CU     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S30b  · shot 30/b1 · "CLIMBED" ·   79.88s · len 0.70 · CU     · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S31a  · shot 31    · "Past" ·   80.57s · len 1.10 · WS     · tilt up   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S31b  · shot 31/b1 · "RAIN" ·   81.68s · len 1.90 · WS     · tilt up   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S32   · shot 32    · "Okay" ·   83.56s · len 1.27 · TOP    · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S33   · shot 33    · "At" ·   84.83s · len 2.07 · OTS    · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S34a  · shot 34    · "An" ·   86.91s · len 2.50 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S34b  · shot 34/b1 · "SHAKING" ·   89.40s · len 0.80 · WS     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S35   · shot 35    · "He" ·   90.18s · len 1.37 · CU     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S36a  · shot 36    · "He" ·   91.57s · len 2.17 · INSERT · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S36b  · shot 36/b1 · "HEAVIER" ·   93.72s · len 0.63 · INSERT · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S37a  · shot 37    · "So" ·   94.37s · len 2.87 · CU     · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S37b  · shot 37/b1 · "YELLED" ·   97.24s · len 0.57 · CU     · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S38a  · shot 38    · "Everybody" ·   97.80s · len 2.77 · MS     · push in   · MATCH · hidden: 1 dressed extra(s) hidden: gold at board -5.3,5.8,-171.2 (4.4 studs from the lens)
+S38b  · shot 38/b1 · "BELIEVED" ·  100.56s · len 0.80 · MS     · push in   · MATCH · hidden: 1 dressed extra(s) hidden: gold at board -5.3,5.8,-171.2 (4.1 studs from the lens)
+S39   · shot 39    · "The" ·  101.37s · len 1.53 · WS     · tilt up   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S40   · shot 40    · "Everyone" ·  102.92s · len 1.17 · WS     · push out  · MISS · hidden: no dressed extra near the lens or in front of the cast
+S41a  · shot 41    · "I" ·  104.05s · len 1.40 · OTS    · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S41b  · shot 41/b1 · "FIRST" ·  105.48s · len 1.40 · OTS    · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S41c  · shot 41/b2 · "TOOK" ·  106.88s · len 0.63 · OTS    · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S42   · shot 42    · "The" ·  107.51s · len 1.07 · WS     · tilt up   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S43a  · shot 43    · "The" ·  108.56s · len 1.77 · OTS    · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S43b  · shot 43/b1 · "WAVED" ·  110.32s · len 0.80 · OTS    · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S44a  · shot 44    · "Now" ·  111.15s · len 1.23 · MWS    · push in   · MATCH · hidden: no dressed extra near the lens or in front of the cast
+S44b  · shot 44/b1 · "ROOTS" ·  112.36s · len 0.57 · MWS    · push in   · MISS · hidden: no dressed extra near the lens or in front of the cast
+S45   · shot 45    · "Someone" ·  112.93s · len 2.40 · WS     · rise      · MATCH · hook R1a · hidden: none
