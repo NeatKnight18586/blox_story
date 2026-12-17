@@ -23,21 +23,21 @@ shot(4, '4+5', 'On your thirteenth birthday, you climb it. Once. In front of eve
      [T('new13', NEW13, 'cam', 'stand', 'scared'), T('town', (-9, 0, -168), 20, 'wave', 'smile'), T('town', (13, 0, -170), 340, 'stand', 'smile'),
       T('town', (-12, 0, -176), 20, 'armsUp', 'smile'), T('town', (15, 0, -179), 340, 'stand', 'smile')],
      C((3, 3.0, -178), (2, 9, -140), 72), 'WS', 'push in',
-     beats=[B('once', 'punch 15 %', punch=0.15), B('everyone', 'REVERSE over the birthday kid\'s shoulder to the crowd\'s faces', camera=C((0.5, 4.8, -149), (0, 2.6, -235), 62))],
+     beats=[B('once', 'punch 15 %', punch=0.15), B('everyone', 'REVERSE over the birthday kid\'s shoulder to the crowd\'s faces', camera=C((1, 4.8, -152), (0, 3.2, -173), 62))],
      props=[{'kind': 'balloons', 'pos': [3.4, 0, -146]}],
      note='ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind.')
 shot(5, '6', 'Mist kids live in shacks on the leaves.', 'TI-mist',
      [T('town', (-40, MIST, -156), 'cam+20', 'stand', 'sad'), T('town', (-46, MIST, -160), 'cam-15', 'stand', 'open')],
-     C((-39, 2.4, -165), (-45, 12, -130), 72), 'WS', 'tilt up', beats=[B('leaves', 'punch 15 %', punch=0.15)], key=['town'],
+     C((-39.5, 2.6, -162), (-42, 5.5, -148), 72), 'WS', 'tilt up', beats=[B('leaves', 'punch 15 %', punch=0.15)], key=['town'],
      note='MIST ESTABLISH: two mist kids in front, both shacks up on their leaves behind them, grey mist, the stalk. clear 40.')
 shot(6, '7', 'Rain kids have wet socks forever.', 'TI-rain',
-     [T('town', (-6, RAIN, -142), 'cam+15', 'stand', 'sad')],
+     [T('town', (-6, RAIN, -142), 'cam', 'stand', 'sad')],
      C((-8, 2.2, -148.5), (-4, 5, -128), 70), 'MWS', 'push in',
-     beats=[B('socks', 'INSERT low at his soaked shoes, the house behind', camera=C((-6.8, 1.4, -146), (-6, 0.7, -142), 66))], key=['town'],
+     beats=[B('socks', 'punch 20 %', punch=0.2)], key=['town'],
      note='Gneef lens: a rain kid full figure, a rain house + the rain crowd packed behind, grey light. Rain + puddles (stand-in: wet grade).')
 shot(7, '8', 'White cloud gets real houses.', 'TI-white',
      [T('town', (2, WHITE, -110), 'cam', 'stand', 'smile')],
-     C((4, 2.6, -119), (-2, 10, -60), 70), 'WS', 'push in', key=['town'],
+     C((3, 2.6, -115.5), (1, 5.5, -100), 70), 'WS', 'push in', key=['town'],
      note='WHITE ESTABLISH: low on the white deck, the ring of real houses round the stalk, a white kid in front smiling.')
 shot(8, '9', 'Gold cloud gets the sun.', 'TI-gold',
      [T('goldkid', (4, GOLD, -178), 'cam+15', 'stand', 'smile'), T('town', (-6, GOLD, -172), 'cam-20', 'stand', 'smile')],
@@ -52,8 +52,8 @@ shot(9, '10+11', "Root kids get the mud. That's me.", 'RT',
 # ---------- THE FIRST LEAF ----------
 shot(10, '12', 'On my birthday, I climbed one leaf. Then I looked down.', 'RT',
      [T('hero', FL, 'cam+20', 'crouch', 'smile')],
-     G((FL[0], FL[1] + 2.0, FL[2]), 7.5, 215, 14, 72, 0, -1.0), 'MWS', 'push in',
-     beats=[B('down', 'HIGH ANGLE over his shoulder straight down to the square (vertigo)', camera=G((FL[0] - 1, FL[1] + 1, FL[2] - 2), 6, 20, 52, 76, 8, -14), cast={'hero': {'face': 'scared'}})],
+     G((FL[0], FL[1] + 2.4, FL[2]), 7.5, 205, 14, 72, 0, -0.6), 'MWS', 'push in',
+     beats=[B('down', 'HIGH ANGLE over his shoulder straight down to the square (vertigo)', camera=G((FL[0], FL[1] + 2, FL[2]), 7, 205, 48, 74, 8, -4), cast={'hero': {'face': 'scared'}})],
      note='Younger birthday: he crouches on the first leaf, proud; the town + square below behind him. DOWN = the drop.')
 shot(11, '13', 'My mom had to come get me. With a ladder.', 'RT',
      [T('hero', FL, 200, 'crouch', 'scared'), T('mom', (84, 9, -156), 60, 'reach', 'worried'),
@@ -148,12 +148,11 @@ shot(28, '31', "The stalk bent. The clouds tilted. Crest's pool slid off.", 'TI-
      C((44, 8, -180), (60, 34, -112), 66, 10), 'WS', 'push in', state={'tubSlide': [0, 1]},
      beats=[B('tilted', 'roll 18°, punch 15 %', punch=0.15), B('off', 'the tub tips off the roof edge', camera=C((76, 30, -140), (66, 38, -110), 70, 12))],
      note='DUTCH: the castle tilts, the roof tub slides (state tubSlide 0 -> 1), Crest stares.')
-shot(29, '32', 'Everybody panicked and climbed higher.', 'SK',
-     [T('town', bark('SK', y, a), 0, 'climb', 'scared') for y, a in ((254, 176), (259, 186), (265, 170), (271, 190), (278, 180))],
-     C(polar(124, 183, 247.5), bark('SK', 266, 180, 0), 74), 'WS', 'push in', key=[],
-     note='LOW on the bark looking UP: panicked climbers above the Mist deck edge, the stalk bending away.')
-
-# ---------- THE CLIMB ----------
+shot(29, '32', 'Everybody panicked and climbed higher.', 'TI-gold',
+     [T('town', bark('TI-gold', y, a), 0, 'climb', 'scared') for y, a in ((6, 176), (11, 186), (16, 170), (22, 190))] +
+     [T('town', (-8, GOLD, -150), 0, 'armsUp', 'scared'), T('town', (6, GOLD, -152), 350, 'armsUp', 'scared')],
+     C((2, 2.6, -168), bark('TI-gold', 22, 180, 0), 74), 'WS', 'tilt up', key=[],
+     note='Gold panics: kids run for the bark and climb HIGHER, past the castle corner; low from the Gold deck.')
 shot(30, '33', 'So for the first time in my life, I climbed.', 'RT',
      [T('hero', bark('RT', 0, 180, 2.0), 'cam+35', 'reach', 'determined')],
      G(add(bark('RT', 0, 180, 2.0), (0, 4.4, 0)), 4.4, 250, 2, 62, 0, 0), 'CU', 'push in',
@@ -164,10 +163,10 @@ shot(31, '34', "Past Mist. Past Rain. I didn't look down once.", 'SK',
      G(add(bark('SK', 250, 182), (0, 2.5, 0)), 11, 120, -10, 74, 0, 6), 'WS', 'tilt up',
      beats=[B('rain', 'punch 20 %', punch=0.2)],
      note='He climbs past the Mist deck rim (shack legs, mist kids looking up) — the deck edge + the drop in frame.')
-shot(32, '35', 'Okay, twice.', 'SK',
-     [T('hero', bark('SK', 300, 182), 0, 'climb', 'scared')],
-     C(add(bark('SK', 300, 182, 4.0), (0, 7, 0)), add(bark('SK', 245, 182, 40), (0, 0, 0)), 78, 6), 'TOP', 'push in',
-     note='TOP-DOWN over him: the bark falls away to the Mist deck far below (vertigo); below the Rain cloud so no fog.')
+shot(32, '35', 'Okay, twice.', 'RT',
+     [T('hero', bark('RT', 22, 182), 0, 'climb', 'scared')],
+     C(add(bark('RT', 22, 192, 5.0), (0, 8, 0)), bark('RT', 0, 180, 60), 76, 6), 'TOP', 'push in',
+     note='HIGH ANGLE over him, low on the stalk (below the leaves): the drop to the square under his feet (vertigo).')
 
 # ---------- THE LAST FLOOR ----------
 HL = (-4, 0, -44)
@@ -198,7 +197,7 @@ shot(38, '42+43', 'Everybody, down! A root kid at the top? They believed me.', '
      beats=[B('believed', 'the gold kid smiles and nods; the crowd turns to go down', punch=0.2, cast={'goldkid': {'face': 'smile'}})],
      note='The Gold crowd looks UP at the voice (low angle), the gold kid in front; BELIEVED = her smile.')
 shot(39, '44a', 'The whole town climbed down.', 'RT',
-     [T('town', bark('RT', y, a), 180, 'climb', 'smile') for y, a in ((40, 176), (52, 188), (64, 170), (78, 184), (92, 178))],
+     [T('town', bark('RT', y, a), 0, 'climb', 'smile') for y, a in ((10, 175), (18, 186), (26, 170), (34, 192), (44, 180))],
      C((2, 2.2, -176), (0, 46, -128), 74), 'WS', 'tilt up', key=[],
      note='From the square: the whole town coming DOWN the bark, the bent stalk easing.')
 shot(40, '44b', 'Everyone but Crest.', 'TI-gold',
@@ -208,7 +207,7 @@ shot(41, '45+46', 'I held out my hand. You can be first on the way down. He took
      [T('hero', (3, GOLD, -160), 285, 'reach', 'smile'), T('crest', (-3, GOLD, -160), 75, 'stand', 'sad')],
      C((1, 4.2, -171), (0, 4.4, -158), 62), 'OTS', 'push in', props=['empty'],
      beats=[B('first', 'reverse over the hero\'s shoulder onto Crest', camera=C((5.6, 4.6, -164.5), (-3, 4.4, -159), 62)),
-            B('took', 'INSERT: the two hands clasp', camera=C((0.6, 3.4, -164.5), (0, 3.1, -160), 58), cast={'crest': {'pose': 'reach', 'face': 'smile'}})],
+            B('took', 'INSERT: the two hands clasp', camera=C((0.4, 3.8, -166), (0, 3.2, -160), 66), cast={'crest': {'pose': 'reach', 'face': 'smile'}})],
      note='The standoff on the empty Gold deck: hero screen-left, the castle behind Crest. FIRST = reverse; TOOK = the hands.')
 
 # ---------- THE ENDING ----------
@@ -226,4 +225,4 @@ shot(44, '49', 'Now every kid starts at the roots.', 'RT',
      G((0, 3, -150), 16, 185, 14, 70, 0, 0), 'MWS', 'push in', beats=[B('roots', 'punch 15 %', punch=0.15)], key=['hero', 'new13'],
      note='The kids gathered at the stalk foot round the hero, hands on the bark; the square behind.')
 shot(45, '50', "Someone has to listen to what's holding us up.", 'RT', [T('hero', (245.75, 0, -172.07), 250, 'stand', 'smile')],
-     C((249.31, 1.1, -189.24), (179.0, 57.02, -145.31), 60), 'WS', 'rise', note='BOOKEND of R1a: the rise up the straight stalk to the waving giant.')
+     C((249.31, 1.1, -189.24), (179.0, 57.02, -145.31), 60), 'WS', 'rise', note='BOOKEND of R1a: the rise up the straight stalk into the clouds (the giant\'s wave is already 43).')
