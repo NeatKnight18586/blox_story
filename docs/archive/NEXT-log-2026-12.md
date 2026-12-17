@@ -108,3 +108,8 @@ See NEXT.md Where we are; presets in parts/sealine.js, engine/seapresets.js, scr
 - Kit: engine/camrecipe.js + tests/v2/camrecipe.test.js; world.js CAMMOD (opt-in lens push / roll / bloomK); seawire SEA.camMod; reel2spec gneef cuts; searope-reel per-cut poses, fg layer, light pass, per-cut stats; join per-cut reel.txt.
 - BRIEF 45 setups / 101 cuts (calm 33 @1.61 s, story 48 @1.02 s, action 20 @0.59 s). Run 49719358763: hard FAIL S29c3 clearance 0.22; fg layer unusable as rendered (sharp, huge); HANDF framing misses faces on 21/35/45.
 - Could not preview locally: the deck needs the Roblox cast cache + renders/cache/ships|ocean (farm only).
+
+## 2026-12-17 clay check (sea-rope board v2) — session notes
+- scripts/v2/searope-clay.js (+ searope-clay-join.py, farm keyword `clay`, tests/v2/searope-clay.test.js): reel layout path, PAGE extracted from searope-reel.js; first frame of each of the 45 setups, 270x480, same exposure calibration + trim + rig boost as the reel, layClear NOT called.
+- Run 1: renderFrameSea is on window.__episode (not .sea). Run 2: Raycaster vs Sprite (meshes only). Run 3: the 4.5-stud raycast sank Minnow 3.2 studs onto a hull floor -> window 1 stud; engine walk-raster grounding (enterLayout, y <= 0.5 marks) is what moves the actors; castle tops keep the board y.
+- Run 4 result: 16/45 match, 36 flagged (see review/sea-rope/clay.txt). Pre-existing: tests/v2/sealayout.test.js case 33 fails on the new layout.json (shot 38 has props.sisterAway, not opts.sisterGone): not touched.
