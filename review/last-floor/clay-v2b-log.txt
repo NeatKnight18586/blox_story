@@ -1,0 +1,57 @@
+beat expect: 37 beats
+clay S01a (board 1, RT): ok | luma 0.425/0.175
+clay S01b (board 1, RT): ok | luma 0.413/0.177
+clay S02 (board 2, SK): ok | luma 0.404/0.087
+clay S04a (board 4, RT): ok | luma 0.245/0.142
+clay S04b (board 4, RT): ok | luma 0.241/0.151
+clay S04c (board 4, RT): ok | luma 0.418/0.157
+clay S10a (board 10, RT): ok | luma 0.42/0.149
+clay S10b (board 10, RT): ok | luma 0.481/0.215
+clay S11a (board 11, RT): ok | luma 0.33/0.201
+clay S11b (board 11, RT): ok | luma 0.367/0.231
+clay S13a (board 13, RT): ok | luma 0.481/0.194
+clay S13b (board 13, RT): ok | luma 0.507/0.188
+clay S15a (board 15, RT): ok | luma 0.282/0.185
+clay S15b (board 15, RT): ok | luma 0.358/0.206
+clay S24a (board 24, RT): ok | luma 0.333/0.154
+clay S24b (board 24, RT): ok | luma 0.306/0.154
+clay S25a (board 25, RT): ok | luma 0.36/0.224
+clay S25b (board 25, RT): ok | luma 0.373/0.216
+clay S27a (board 27, RT): ok | luma 0.414/0.216
+clay S27b (board 27, RT): ok | luma 0.418/0.133
+clay S30a (board 30, RT): ok | luma 0.375/0.187
+clay S30b (board 30, RT): ok | luma 0.184/0.158
+clay S39 (board 39, RT): ok | luma 0.223/0.186
+clay S44a (board 44, RT): ok | luma 0.286/0.149
+clay S44b (board 44, RT): ok | luma 0.295/0.152
+clay S45 (board 45, RT): ok | luma 0.416/0.178
+clay S03a (board 3, SK): ok | luma 0.522/0.226
+clay S03b (board 3, SK): ok | luma 0.554/0.178
+clay S05a (board 5, TI-mist): ok | luma 0.419/0.246
+clay S05b (board 5, TI-mist): ok | luma 0.409/0.24
+clay S06a (board 6, TI-rain): ok | luma 0.424/0.201
+clay S06b (board 6, TI-rain): ok | luma 0.466/0.22
+clay S07 (board 7, TI-white): ok | luma 0.468/0.287
+clay S20a (board 20, TI-gold): ok | luma 0.548/0.178
+clay S20b (board 20, TI-gold): ok | luma 0.52/0.179
+clay S21a (board 21, TI-gold): ok | luma 0.579/0.207
+clay S21b (board 21, TI-gold): ok | luma 0.552/0.218
+clay S23a (board 23, TI-gold): ok | luma 0.523/0.162
+clay S23b (board 23, TI-gold): ok | luma 0.508/0.164
+clay S28a (board 28, TI-gold): ok | luma 0.515/0.126
+clay S28b (board 28, TI-gold): ok | luma 0.508/0.102
+clay S28c (board 28, TI-gold): ok | luma 0.439/0.152
+clay S29 (board 29, SK): ok | luma 0.368/0.193
+clay S32 (board 32, SK): ok | luma 0.54/0.139
+clay S38a (board 38, TI-gold): ok | luma 0.511/0.21
+clay S38b (board 38, TI-gold): ok | luma 0.43/0.21
+clay S41a (board 41, TI-gold): ok | luma 0.601/0.175
+clay S41b (board 41, TI-gold): ok | luma 0.547/0.21
+clay S41c (board 41, TI-gold): ok | luma 0.65/0.111
+clay S36a (board 36, LF): ok | luma 0.347/0.139
+clay S36b (board 36, LF): ok | luma 0.307/0.128
+sheet review/last-floor/clay-v2b-p1.png (1254, 1290)
+sheet review/last-floor/clay-v2b-p2.png (1254, 975)
+sheet review/last-floor/clay-v2b-p3.png (1254, 975)
+sheet review/last-floor/clay-v2b-p4.png (1254, 660)
+clay v2b: 51 shots, hard gates PASS
