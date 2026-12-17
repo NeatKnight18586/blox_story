@@ -29,8 +29,8 @@ const p = await browser.newPage({viewport: {width: 360, height: 640}});
 p.on('pageerror', e => errors.push(e.message));
 await p.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(rel)}&aa=0`); await p.waitForFunction(() => window.__episode, null, {timeout: 900000});
 const T0 = BASE.t;
-const DR0 = await p.evaluate(() => globalThis.__dockRep ?? null), B0 = await p.evaluate(() => window.__episode.sea.FX.core.hero.B);
-const {MARKS, CAMS, heroEdge, sisterEdge} = boardNumbers(DR0, B0);
+const DR0 = await p.evaluate(() => globalThis.__dockRep ?? null);
+const {MARKS, CAMS, heroEdge, sisterEdge} = boardNumbers(DR0, DR0?.B ?? 0);
 // ---------- raw export inside the page (world space + ship-local, converted to board coords below in node: pure maths)
 const RAW = await p.evaluate(async ([t, marks, stages]) => {
   const S = window.__episode.sea, st = S.stage, FX = S.FX, C = FX.core, T = await import('three'), SS = await import('/parts/seastage.js'), FL = await import('/parts/fleet.js'), WH = await import('/parts/whirlpool.js');
