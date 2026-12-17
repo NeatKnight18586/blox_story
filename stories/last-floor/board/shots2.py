@@ -24,8 +24,8 @@ shot(4, '4+5', "On your thirteenth birthday, you climb it. Once. In front of eve
       T('town', (-12, 0, -176), 20, 'armsUp', 'smile'), T('town', (15, 0, -179), 340, 'stand', 'smile')],
      C((3, 3.0, -178), (2, 9, -140), 72), 'WS', 'push in',
      beats=[B('once', 'punch 15 %', punch=0.15), B('front', 'punch 25 %', punch=0.25), B('everyone', 'punch 35 % on the kid + balloons', punch=0.35),
-            B('wherever', 'LOW up the stalk from the square: the five clouds stacked above (rank = height)', camera=C((2, 2.2, -176), (0, 90, -128), 74), key=[]),
-            B('life', 'punch 20 %', punch=0.2, key=[])],
+            B('wherever', 'punch 45 %: the birthday kid looks up the stalk, scared', punch=0.45, cast={'new13': {'face': 'scared'}}),
+            B('life', 'her face drops (no cut)', cast={'new13': {'face': 'sad'}})],
      props=[{'kind': 'balloons', 'pos': [3.4, 0, -146]}],
      note='ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind.')
 shot(5, '6', 'Mist kids live in shacks on the leaves.', 'TI-mist',
@@ -209,8 +209,8 @@ shot(40, '44b', 'Everyone but Crest.', 'TI-gold',
 shot(41, '45+46', 'I held out my hand. You can be first on the way down. He took it.', 'TI-gold',
      [T('hero', (1.7, GOLD, -160), 285, 'reach', 'smile'), T('crest', (-1.7, GOLD, -160), 75, 'stand', 'sad')],
      C((1, 4.2, -171), (0, 4.4, -158), 62), 'OTS', 'push in', props=['empty'],
-     beats=[B('first', 'reverse over the hero\'s shoulder onto Crest', camera=C((5.6, 4.6, -164.5), (-3, 4.4, -159), 62), key=['crest']),
-            B('took', 'back to the two-shot, punch 25 %: Crest reaches back and takes the hand', camera=C((1, 4.2, -171), (0, 4.4, -158), 62), punch=0.25, cast={'crest': {'pose': 'reach', 'face': 'smile'}})],
+     beats=[B('first', 'punch 15 % on the two-shot', punch=0.15),
+            B('took', 'punch 25 %: Crest reaches back and takes the hand', punch=0.25, cast={'crest': {'pose': 'reach', 'face': 'smile'}})],
      note='The standoff on the empty Gold deck: hero screen-left, the castle behind Crest. FIRST = reverse; TOOK = the hands.')
 
 # ---------- THE ENDING ----------

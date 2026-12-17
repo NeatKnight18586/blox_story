@@ -277,7 +277,7 @@ def main():
             move=p['move'], beats=p['beats'], cuts='', note=p['note'], expect=p['expect'], clear=p['clear'],
             **({'giant': p['giant']} if p['scene'] == 'LF' else {}), **({'state': p['state']} if p['state'] else {})))
     json.dump(out, open(os.path.join(HERE, 'layout2.json'), 'w'), indent=1)
-    print(len(PANELS), 'setups,', sum(1 + len(p['beats']) for p in PANELS), 'cuts')
+    print(len(PANELS), 'setups,', sum(1 + sum(1 for b in p['beats'] if 'punch' in b or 'camera' in b) for p in PANELS), 'cuts')
 
 def check():
     for p in PANELS:

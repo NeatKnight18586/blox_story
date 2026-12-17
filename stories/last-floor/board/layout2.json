@@ -281,28 +281,22 @@
     },
     {
      "word": "wherever",
-     "do": "LOW up the stalk from the square: the five clouds stacked above (rank = height)",
-     "camera": {
-      "pos": [
-       2,
-       2.2,
-       -176
-      ],
-      "look": [
-       0,
-       90,
-       -128
-      ],
-      "fov": 74,
-      "roll": 0
-     },
-     "key": []
+     "do": "punch 45 %: the birthday kid looks up the stalk, scared",
+     "punch": 0.45,
+     "cast": {
+      "new13": {
+       "face": "scared"
+      }
+     }
     },
     {
      "word": "life",
-     "do": "punch 20 %",
-     "punch": 0.2,
-     "key": []
+     "do": "her face drops (no cut)",
+     "cast": {
+      "new13": {
+       "face": "sad"
+      }
+     }
     }
    ],
    "cuts": "",
@@ -3002,42 +2996,12 @@
    "beats": [
     {
      "word": "first",
-     "do": "reverse over the hero's shoulder onto Crest",
-     "camera": {
-      "pos": [
-       5.6,
-       4.6,
-       -164.5
-      ],
-      "look": [
-       -3,
-       4.4,
-       -159
-      ],
-      "fov": 62,
-      "roll": 0
-     },
-     "key": [
-      "crest"
-     ]
+     "do": "punch 15 % on the two-shot",
+     "punch": 0.15
     },
     {
      "word": "took",
-     "do": "back to the two-shot, punch 25 %: Crest reaches back and takes the hand",
-     "camera": {
-      "pos": [
-       1,
-       4.2,
-       -171
-      ],
-      "look": [
-       0,
-       4.4,
-       -158
-      ],
-      "fov": 62,
-      "roll": 0
-     },
+     "do": "punch 25 %: Crest reaches back and takes the hand",
      "punch": 0.25,
      "cast": {
       "crest": {
