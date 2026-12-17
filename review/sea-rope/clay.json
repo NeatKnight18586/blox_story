@@ -1,29 +1,2498 @@
 {
- "rendered": [],
- "matching": [],
- "lowLuma": [],
+ "rendered": [
+  17,
+  23,
+  24,
+  26,
+  27,
+  43
+ ],
+ "matching": [
+  17,
+  23,
+  24,
+  26,
+  27,
+  43
+ ],
+ "lowLuma": [
+  23,
+  26,
+  27
+ ],
  "yChanged": [],
- "setups": {},
+ "setups": {
+  "1": {
+   "shot": 1,
+   "scene": "DK",
+   "size": "ESTABLISH",
+   "vo": "Every night, the sea takes one ROPE.",
+   "light": "dusk",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node"
+   ],
+   "props": {
+    "drawn": [
+     "hookArm"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -10.2,
+      22.17,
+      42
+     ],
+     "hull": [
+      -10.2,
+      22.17,
+      42
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node"
+  },
+  "2": {
+   "shot": 2,
+   "scene": "DK",
+   "size": "WIDE",
+   "vo": "Whoever's on the other end is GONE.",
+   "light": "dusk",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": [
+     "drifter"
+    ]
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "mom",
+     "id": "CREW01",
+     "pose": "hold",
+     "face": "sad"
+    }
+   ],
+   "placed": {
+    "CREW01": {
+     "kind": "nb deck",
+     "host": "nb",
+     "local": [
+      5.74,
+      13.32,
+      23.99
+     ],
+     "hull": [
+      -29.2,
+      17.19,
+      24
+     ],
+     "dy": -3.87
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node"
+  },
+  "3": {
+   "shot": 3,
+   "scene": "DK",
+   "size": "MEDIUM",
+   "vo": "Tonight, it's my little SISTER'S rope.",
+   "light": "dusk",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46433/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46433/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "stand",
+     "face": "open"
+    },
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "hold",
+     "face": "smile"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    },
+    "SISTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "hull": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "dy": null
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46433/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46433/node"
+  },
+  "4": {
+   "shot": 4,
+   "scene": "DK",
+   "size": "ESTABLISH",
+   "vo": "Our whole town is SHIPS, roped together in a SPIRAL.",
+   "light": "dusk",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37995/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "stand",
+     "face": "open"
+    },
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    },
+    "SISTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "hull": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "dy": null
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37995/node"
+  },
+  "5": {
+   "shot": 5,
+   "scene": "DK",
+   "size": "MEDIUM",
+   "vo": "Babies sleep in NETS. Their first word is \"TIGHT.\"",
+   "light": "dusk",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node"
+   ],
+   "props": {
+    "drawn": [
+     "net"
+    ],
+    "notDrawn": [
+     "baby",
+     "baby (the net hangs empty)"
+    ]
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "kid",
+     "id": "TODDLER",
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "placed": {
+    "TODDLER": {
+     "kind": "nb deck",
+     "host": "nb",
+     "local": [
+      -0.76,
+      13.85,
+      26.49
+     ],
+     "hull": [
+      -35.7,
+      17.19,
+      26.5
+     ],
+     "dy": -3.34
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node"
+  },
+  "6": {
+   "shot": 6,
+   "scene": "DK",
+   "size": "MEDIUM",
+   "vo": "A wedding is two families tying their ships TOGETHER.",
+   "light": "dusk",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38725/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38725/node"
+   ],
+   "props": {
+    "drawn": [
+     "wedding"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "crew",
+     "id": "CREW01",
+     "pose": "tie",
+     "face": "smile"
+    },
+    {
+     "who": "mom",
+     "id": "KNOTMASTER",
+     "pose": "tie",
+     "face": "smile"
+    },
+    {
+     "who": "kid2",
+     "id": "KID03",
+     "pose": "cheer",
+     "face": "smile"
+    }
+   ],
+   "placed": {
+    "CREW01": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -11.2,
+      22.17,
+      25
+     ],
+     "hull": [
+      -11.2,
+      22.17,
+      25
+     ],
+     "dy": null
+    },
+    "KNOTMASTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -24.8,
+      17.19,
+      24.5
+     ],
+     "hull": [
+      -24.8,
+      17.19,
+      24.5
+     ],
+     "dy": null
+    },
+    "KID03": {
+     "kind": "nb deck",
+     "host": "nb",
+     "local": [
+      7.74,
+      13.66,
+      27.49
+     ],
+     "hull": [
+      -27.2,
+      17.19,
+      27.5
+     ],
+     "dy": -3.53
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38725/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38725/node"
+  },
+  "7": {
+   "shot": 7,
+   "scene": "DK",
+   "size": "MEDIUM",
+   "vo": "Dinner comes ship to ship on the washing LINE.",
+   "light": "dusk",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35577/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35577/node"
+   ],
+   "props": {
+    "drawn": [
+     "washline"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "reach",
+     "face": "smile"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -10.7,
+      22.17,
+      32
+     ],
+     "hull": [
+      -10.7,
+      22.17,
+      32
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35577/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35577/node"
+  },
+  "8": {
+   "shot": 8,
+   "scene": "DK",
+   "size": "MEDIUM",
+   "vo": "School is knot CLASS. Every kid ties perfect knots BLINDFOLDED.",
+   "light": "dusk",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33387/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": [
+     "classKnots"
+    ]
+   },
+   "poseNotes": [
+    "kid: kneel = idle (no kneel clip)",
+    "kid2: kneel = idle (no kneel clip)",
+    "kid: kneel = idle (no kneel clip)"
+   ],
+   "cast": [
+    {
+     "who": "kid",
+     "id": "KID03",
+     "pose": "kneel",
+     "face": "blind"
+    },
+    {
+     "who": "kid2",
+     "id": "KID02",
+     "pose": "kneel",
+     "face": "blind"
+    },
+    {
+     "who": "kid",
+     "id": "KID01",
+     "pose": "kneel",
+     "face": "blind"
+    },
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "KID03": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -2,
+      29.68,
+      -52.5
+     ],
+     "hull": [
+      -2,
+      29.68,
+      -52.5
+     ],
+     "dy": 0
+    },
+    "KID02": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -0.7,
+      29.68,
+      -51
+     ],
+     "hull": [
+      -0.7,
+      29.68,
+      -51
+     ],
+     "dy": 0
+    },
+    "KID01": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      0.6,
+      29.68,
+      -49.5
+     ],
+     "hull": [
+      0.6,
+      29.68,
+      -49.5
+     ],
+     "dy": 0
+    },
+    "KNOTMASTER": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      0.3,
+      29.68,
+      -55
+     ],
+     "hull": [
+      0.3,
+      29.68,
+      -55
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33387/node"
+  },
+  "9": {
+   "shot": 9,
+   "scene": "DK",
+   "size": "CLOSE",
+   "vo": "I tie the WORST knot on the whole sea. Mine always SLIPS.",
+   "light": "dusk",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46425/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": [
+     "knotHand"
+    ]
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "hold",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46425/node"
+  },
+  "10": {
+   "shot": 10,
+   "scene": "DK",
+   "size": "MEDIUM",
+   "vo": "My little sister ties the BEST one. We call her MINNOW.",
+   "light": "dusk",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45637/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": [
+     "bestKnot"
+    ]
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "hold",
+     "face": "smile"
+    }
+   ],
+   "placed": {
+    "SISTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "hull": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "dy": null
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45637/node"
+  },
+  "11": {
+   "shot": 11,
+   "scene": "DKN",
+   "size": "WIDE",
+   "vo": "Every night, she tugs our rope TWICE.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33371/node"
+   ],
+   "props": {
+    "drawn": [
+     "lanternsFC"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "stand",
+     "face": "smile"
+    },
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "pull",
+     "face": "smile"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    },
+    "SISTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "hull": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "dy": null
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33371/node"
+  },
+  "12": {
+   "shot": 12,
+   "scene": "DKN",
+   "size": "MEDIUM",
+   "vo": "\"Still HERE?\" I tug back twice. \"Still TIED.\"",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:36949/node"
+   ],
+   "props": {
+    "drawn": [
+     "lanternsFC"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "pull",
+     "face": "smile"
+    },
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    },
+    "SISTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "hull": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "dy": null
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:36949/node"
+  },
+  "13": {
+   "shot": 13,
+   "scene": "DK",
+   "size": "CLOSE",
+   "vo": "Minnow has one WISH.",
+   "light": "dusk",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42401/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "SISTER": {
+     "kind": "nb deck",
+     "host": "nb",
+     "local": [
+      -6.76,
+      13.67,
+      26.99
+     ],
+     "hull": [
+      -41.7,
+      17.19,
+      27
+     ],
+     "dy": -3.52
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42401/node"
+  },
+  "14": {
+   "shot": 14,
+   "scene": "DK",
+   "size": "WIDE",
+   "vo": "To see what's past the FOG.",
+   "light": "dusk",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:43583/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": [
+     "fogwall",
+     "fogwall: the real fleet fog only"
+    ]
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "SISTER": {
+     "kind": "nb deck",
+     "host": "nb",
+     "local": [
+      -7.76,
+      13.59,
+      26.99
+     ],
+     "hull": [
+      -42.7,
+      17.19,
+      27
+     ],
+     "dy": -3.61
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:43583/node"
+  },
+  "15": {
+   "shot": 15,
+   "scene": "DK",
+   "size": "MEDIUM",
+   "vo": "Every dusk, the Knotmaster checks every KNOT. \"Tight knots, SAFE ships,\" he says.",
+   "light": "dusk",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38621/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "pose": "tie",
+     "face": "open"
+    },
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "KNOTMASTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -12.2,
+      22.17,
+      31.5
+     ],
+     "hull": [
+      -12.2,
+      22.17,
+      31.5
+     ],
+     "dy": null
+    },
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -9.7,
+      22.17,
+      27
+     ],
+     "hull": [
+      -9.7,
+      22.17,
+      27
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38621/node"
+  },
+  "16": {
+   "shot": 16,
+   "scene": "DKN",
+   "size": "MEDIUM",
+   "vo": "Nobody looks over the SIDE at night.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33755/node"
+   ],
+   "props": {
+    "drawn": [
+     "lanternsFC"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "crew",
+     "id": "CREW01",
+     "pose": "cross",
+     "face": "open"
+    },
+    {
+     "who": "kid",
+     "id": "KID03",
+     "pose": "stand",
+     "face": "scared"
+    },
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "stand",
+     "face": "open"
+    },
+    {
+     "who": "crew2",
+     "id": "KNOTMASTER",
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "CREW01": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -12.5,
+      22.17,
+      28.5
+     ],
+     "hull": [
+      -12.5,
+      22.17,
+      28.5
+     ],
+     "dy": null
+    },
+    "KID03": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    },
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -10.9,
+      22.17,
+      31.5
+     ],
+     "hull": [
+      -10.9,
+      22.17,
+      31.5
+     ],
+     "dy": 0
+    },
+    "KNOTMASTER": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -10.1,
+      22.17,
+      33
+     ],
+     "hull": [
+      -10.1,
+      22.17,
+      33
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33755/node"
+  },
+  "17": {
+   "shot": 17,
+   "scene": "DKM",
+   "size": "INSERT",
+   "vo": "Some mornings, one rope hangs LOOSE.",
+   "light": "morning",
+   "flags": [],
+   "props": {
+    "drawn": [
+     "loose"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [],
+   "placed": {},
+   "snap": {},
+   "fade": {
+    "parts": 7,
+    "dressing": 0
+   },
+   "luma": 0.4557,
+   "std": 0.1471,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 2.24,
+   "camera": {
+    "pos": [
+     37.72,
+     3.66,
+     -1.7
+    ],
+    "look": [
+     44.5,
+     0,
+     -0.5
+    ],
+    "vfov": 60,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": []
+  },
+  "18": {
+   "shot": 18,
+   "scene": "DKM",
+   "size": "MEDIUM",
+   "vo": "A ship is GONE. We say it sailed ON.",
+   "light": "morning",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:41095/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "mom",
+     "id": "CREW01",
+     "pose": "stand",
+     "face": "sad"
+    },
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "pose": "handUp",
+     "face": "smile"
+    }
+   ],
+   "placed": {
+    "CREW01": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -12,
+      22.17,
+      43
+     ],
+     "hull": [
+      -12,
+      22.17,
+      43
+     ],
+     "dy": null
+    },
+    "KNOTMASTER": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -9.7,
+      22.17,
+      40
+     ],
+     "hull": [
+      -9.7,
+      22.17,
+      40
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:41095/node"
+  },
+  "19": {
+   "shot": 19,
+   "scene": "DKN",
+   "size": "WIDE",
+   "vo": "On clear nights, a new star BLINKS on the horizon. Nobody COUNTS them.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42877/node"
+   ],
+   "props": {
+    "drawn": [
+     "lanternsFC"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [
+    "hero: sit = idle (no sit clip)"
+   ],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "sit",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -7.2,
+      22.17,
+      38
+     ],
+     "hull": [
+      -7.2,
+      22.17,
+      38
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42877/node"
+  },
+  "20": {
+   "shot": 20,
+   "scene": "DKN",
+   "size": "CLOSE",
+   "vo": "I DO. One star for every SHIP.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37313/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "point",
+     "face": "smile"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -7.2,
+      22.17,
+      38
+     ],
+     "hull": [
+      -7.2,
+      22.17,
+      38
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37313/node"
+  },
+  "21": {
+   "shot": 21,
+   "scene": "DKM",
+   "size": "MEDIUM",
+   "vo": "This morning, Minnow's knot was picked half OPEN. The Knotmaster tied it TIGHTER.",
+   "light": "morning",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "pose": "tie",
+     "face": "open"
+    },
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "stand",
+     "face": "scared"
+    }
+   ],
+   "placed": {
+    "KNOTMASTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -12.2,
+      22.17,
+      31
+     ],
+     "hull": [
+      -12.2,
+      22.17,
+      31
+     ],
+     "dy": null
+    },
+    "SISTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "hull": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "dy": null
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node"
+  },
+  "22": {
+   "shot": 22,
+   "scene": "DKN",
+   "size": "MEDIUM",
+   "vo": "So tonight, I do the one thing NOBODY does. I look over the SIDE.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "lean",
+     "face": "scared"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -12.3,
+      22.17,
+      29.5
+     ],
+     "hull": [
+      -12.3,
+      22.17,
+      29.5
+     ],
+     "dy": null
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node"
+  },
+  "23": {
+   "shot": 23,
+   "scene": "DKN",
+   "size": "CLOSE",
+   "vo": "An EYE looks back.",
+   "light": "night",
+   "flags": [
+    "luma 0.1522 < 0.38"
+   ],
+   "props": {
+    "drawn": [
+     "eyeGap"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [],
+   "placed": {},
+   "snap": {},
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.1522,
+   "std": 0.0941,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     29.5,
+     8.98,
+     1
+    ],
+    "look": [
+     29.5,
+     -20.23,
+     2.7
+    ],
+    "vfov": 46,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": []
+  },
+  "24": {
+   "shot": 24,
+   "scene": "UW",
+   "size": "ESTABLISH",
+   "vo": "It's bigger than our whole TOWN.",
+   "light": "dusk",
+   "flags": [],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [],
+   "placed": {},
+   "snap": {},
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.522,
+   "std": 0.0549,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     70,
+     -140,
+     70
+    ],
+    "look": [
+     0,
+     -20,
+     0
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": []
+  },
+  "25": {
+   "shot": 25,
+   "scene": "DKN",
+   "size": "MEDIUM",
+   "vo": "A tentacle curls around Minnow's ROPE. It isn't PULLING. It's UNTYING.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node"
+   ],
+   "props": {
+    "drawn": [
+     "tentRope",
+     "lanternsFC"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "stand",
+     "face": "scared"
+    },
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "stand",
+     "face": "scared"
+    }
+   ],
+   "placed": {
+    "SISTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "hull": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "dy": null
+    },
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node"
+  },
+  "26": {
+   "shot": 26,
+   "scene": "DKN",
+   "size": "ESTABLISH",
+   "vo": "Under us, the water is TURNING. At midnight, the middle of our spiral starts to SINK.",
+   "light": "night",
+   "flags": [
+    "luma 0.2592 < 0.38"
+   ],
+   "props": {
+    "drawn": [
+     "whirlpool (the fixture's F11 funnel, board whirl 120 not mapped)"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [],
+   "placed": {},
+   "snap": {},
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.2592,
+   "std": 0.1541,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     -78,
+     18.490000000000002,
+     -15
+    ],
+    "look": [
+     -237,
+     -40,
+     -15
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": []
+  },
+  "27": {
+   "shot": 27,
+   "scene": "DKN",
+   "size": "ESTABLISH",
+   "vo": "A whirlpool OPENS under the oldest ships. We circle down, ROPE by ROPE.",
+   "light": "night",
+   "flags": [
+    "luma 0.1356 < 0.38"
+   ],
+   "props": {
+    "drawn": [
+     "whirlpool (the fixture's F11 funnel, board whirl 200 not mapped)"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [],
+   "placed": {},
+   "snap": {},
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.1356,
+   "std": 0.0923,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     -220,
+     420,
+     40
+    ],
+    "look": [
+     -237,
+     -15,
+     -15
+    ],
+    "vfov": 64,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": []
+  },
+  "28": {
+   "shot": 28,
+   "scene": "DKN",
+   "size": "CLOSE",
+   "vo": "\"TIGHTER!\" the Knotmaster shouts.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33387/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "pose": "pull",
+     "face": "yell"
+    }
+   ],
+   "placed": {
+    "KNOTMASTER": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -10.2,
+      22.17,
+      33
+     ],
+     "hull": [
+      -10.2,
+      22.17,
+      33
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33387/node"
+  },
+  "29": {
+   "shot": 29,
+   "scene": "DKN",
+   "size": "MEDIUM",
+   "vo": "The tentacle TUGS at Minnow's knot. It won't OPEN.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46425/node"
+   ],
+   "props": {
+    "drawn": [
+     "tentPull",
+     "lanternsFC"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "hold",
+     "face": "scared"
+    }
+   ],
+   "placed": {
+    "SISTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "hull": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "dy": null
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46425/node"
+  },
+  "30": {
+   "shot": 30,
+   "scene": "DKN",
+   "size": "MEDIUM",
+   "vo": "She ties the BEST knot on the sea.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45637/node"
+   ],
+   "props": {
+    "drawn": [
+     "lanternsFC"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "hold",
+     "face": "scared"
+    }
+   ],
+   "placed": {
+    "SISTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "hull": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "dy": null
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45637/node"
+  },
+  "31": {
+   "shot": 31,
+   "scene": "DKN",
+   "size": "WIDE",
+   "vo": "Her ship tips toward the MIDDLE.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33371/node"
+   ],
+   "props": {
+    "drawn": [
+     "lanternsFC"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "hold",
+     "face": "scared"
+    },
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "reach",
+     "face": "yell"
+    }
+   ],
+   "placed": {
+    "SISTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "hull": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "dy": null
+    },
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33371/node"
+  },
+  "32": {
+   "shot": 32,
+   "scene": "DKN",
+   "size": "MEDIUM",
+   "vo": "I count the STARS one more time.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:36949/node"
+   ],
+   "props": {
+    "drawn": [
+     "lanternsFC"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "point",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:36949/node"
+  },
+  "33": {
+   "shot": 33,
+   "scene": "DKN",
+   "size": "ESTABLISH",
+   "vo": "FORTY-ONE. Forty-one ships. All LIT.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42401/node"
+   ],
+   "props": {
+    "drawn": [
+     "whirlpool (the fixture's F11 funnel, board whirl 200 not mapped)"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42401/node"
+  },
+  "34": {
+   "shot": 34,
+   "scene": "DKN",
+   "size": "CLOSE",
+   "vo": "The sea never took a SHIP. It only ever took the ROPE.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:43583/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:43583/node"
+  },
+  "35": {
+   "shot": 35,
+   "scene": "DKN",
+   "size": "INSERT",
+   "vo": "I CUT Minnow's knot. I tie MINE instead. The WORST knot on the whole sea.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38621/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": [
+     "knife"
+    ]
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "tie",
+     "face": "determined"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38621/node"
+  },
+  "36": {
+   "shot": 36,
+   "scene": "DKN",
+   "size": "MEDIUM",
+   "vo": "\"PULL!\"",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33755/node"
+   ],
+   "props": {
+    "drawn": [
+     "lanternsFC"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "reach",
+     "face": "yell"
+    },
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "hold",
+     "face": "scared"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    },
+    "SISTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "hull": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "dy": null
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33755/node"
+  },
+  "37": {
+   "shot": 37,
+   "scene": "DKN",
+   "size": "MEDIUM",
+   "vo": "She PULLS. It SLIPS.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45603/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45603/node"
+   ],
+   "props": {
+    "drawn": [
+     "lanternsFC"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "pose": "pull",
+     "face": "determined"
+    },
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "SISTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "hull": [
+      -25.2,
+      17.19,
+      29
+     ],
+     "dy": null
+    },
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45603/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45603/node"
+  },
+  "38": {
+   "shot": 38,
+   "scene": "DKN",
+   "size": "WIDE",
+   "vo": "Her ship spins FREE, past the whirlpool, into the FOG.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:41095/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": [
+     "fogwall",
+     "sisterAway",
+     "fogwall: the real fleet fog only"
+    ]
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "reach",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:41095/node"
+  },
+  "39": {
+   "shot": 39,
+   "scene": "DKN",
+   "size": "CLOSE",
+   "vo": "Two TUGS. Then the rope goes SLACK.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42877/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": [
+     "knotHand"
+    ]
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "hold",
+     "face": "sad"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42877/node"
+  },
+  "40": {
+   "shot": 40,
+   "scene": "DKN",
+   "size": "MEDIUM",
+   "vo": "I run ship to ship, tying my knot on every ROPE.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37313/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "tie",
+     "face": "determined"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -1.2,
+      22.17,
+      40
+     ],
+     "hull": [
+      -1.2,
+      22.17,
+      40
+     ],
+     "dy": null
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37313/node"
+  },
+  "41": {
+   "shot": 41,
+   "scene": "DKN",
+   "size": "WIDE",
+   "vo": "\"PULL!\" The whole town lets GO.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "crew",
+     "id": "CREW01",
+     "pose": "pull",
+     "face": "yell"
+    },
+    {
+     "who": "crew2",
+     "id": "KNOTMASTER",
+     "pose": "pull",
+     "face": "yell"
+    },
+    {
+     "who": "kid",
+     "id": "KID03",
+     "pose": "pull",
+     "face": "smile"
+    },
+    {
+     "who": "mom",
+     "id": "SISTER",
+     "pose": "pull",
+     "face": "yell"
+    }
+   ],
+   "placed": {
+    "CREW01": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -10.2,
+      22.17,
+      29
+     ],
+     "hull": [
+      -10.2,
+      22.17,
+      29
+     ],
+     "dy": 0
+    },
+    "KNOTMASTER": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -7.2,
+      22.17,
+      33
+     ],
+     "hull": [
+      -7.2,
+      22.17,
+      33
+     ],
+     "dy": 0
+    },
+    "KID03": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -4.2,
+      22.17,
+      37
+     ],
+     "hull": [
+      -4.2,
+      22.17,
+      37
+     ],
+     "dy": 0
+    },
+    "SISTER": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -1.2,
+      22.17,
+      41
+     ],
+     "hull": [
+      -1.2,
+      22.17,
+      41
+     ],
+     "dy": null
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node"
+  },
+  "42": {
+   "shot": 42,
+   "scene": "DKN",
+   "size": "MEDIUM",
+   "vo": "EXCEPT the Knotmaster. His knot is too GOOD. I tie him a BAD one.",
+   "light": "night",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "pose": "cross",
+     "face": "open"
+    },
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "tie",
+     "face": "smile"
+    }
+   ],
+   "placed": {
+    "KNOTMASTER": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.2,
+      22.17,
+      33
+     ],
+     "hull": [
+      -11.2,
+      22.17,
+      33
+     ],
+     "dy": 0
+    },
+    "HERO": {
+     "kind": "floating",
+     "host": "hero",
+     "local": [
+      -12.4,
+      22.17,
+      31
+     ],
+     "hull": [
+      -12.4,
+      22.17,
+      31
+     ],
+     "dy": null
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node"
+  },
+  "43": {
+   "shot": 43,
+   "scene": "DKD",
+   "size": "ESTABLISH",
+   "vo": "Our spiral opens like a FLOWER.",
+   "light": "morning",
+   "flags": [],
+   "props": {
+    "drawn": [
+     "whirlpool (the fixture's F11 funnel, board whirl 60 not mapped)"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [],
+   "placed": {},
+   "snap": {},
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.4451,
+   "std": 0.121,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     -220,
+     520,
+     40
+    ],
+    "look": [
+     -237,
+     -15,
+     -15
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": []
+  },
+  "44": {
+   "shot": 44,
+   "scene": "DKD",
+   "size": "MEDIUM",
+   "vo": "The whirlpool CLOSES behind us.",
+   "light": "morning",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37995/node"
+   ],
+   "props": {
+    "drawn": [
+     "whirlpool (the fixture's F11 funnel, board whirl 40 not mapped)"
+    ],
+    "notDrawn": []
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "stand",
+     "face": "smile"
+    },
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -3.2,
+      29.68,
+      -50
+     ],
+     "hull": [
+      -3.2,
+      29.68,
+      -50
+     ],
+     "dy": 0
+    },
+    "KNOTMASTER": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      1.3,
+      29.68,
+      -51.5
+     ],
+     "hull": [
+      1.3,
+      29.68,
+      -51.5
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37995/node"
+  },
+  "45": {
+   "shot": 45,
+   "scene": "DKD",
+   "size": "CLOSE",
+   "vo": "Every night, the sea took one ROPE. Tonight, we gave it all of THEM.",
+   "light": "morning",
+   "flags": [
+    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node"
+   ],
+   "props": {
+    "drawn": [],
+    "notDrawn": [
+     "knotHand"
+    ]
+   },
+   "poseNotes": [],
+   "cast": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "pose": "hold",
+     "face": "smile"
+    }
+   ],
+   "placed": {
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "hull": [
+      -11.7,
+      22.17,
+      30
+     ],
+     "dy": 0
+    }
+   },
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node"
+  }
+ },
  "errors": [
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80",
-  "page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function\n    at eval (eval at evaluate (:290:30), <anonymous>:1:37)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)\n    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)\n    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)\n    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80"
+  "setup 1: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node",
+  "setup 21: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node",
+  "setup 41: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node",
+  "setup 2: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node",
+  "setup 22: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node",
+  "setup 42: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node",
+  "setup 11: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33371/node",
+  "setup 31: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33371/node",
+  "setup 12: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:36949/node",
+  "setup 32: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:36949/node",
+  "setup 13: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42401/node",
+  "setup 33: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42401/node",
+  "setup 14: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:43583/node",
+  "setup 34: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:43583/node",
+  "setup 15: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38621/node",
+  "setup 35: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38621/node",
+  "setup 16: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33755/node",
+  "setup 36: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33755/node",
+  "setup 37: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45603/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45603/node",
+  "setup 18: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:41095/node",
+  "setup 38: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:41095/node",
+  "setup 19: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42877/node",
+  "setup 39: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42877/node",
+  "setup 20: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37313/node",
+  "setup 40: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37313/node",
+  "setup 3: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46433/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46433/node",
+  "setup 4: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37995/node",
+  "setup 44: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37995/node",
+  "setup 5: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node",
+  "setup 25: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node",
+  "setup 45: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node",
+  "setup 6: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38725/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38725/node",
+  "setup 7: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35577/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35577/node",
+  "setup 8: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33387/node",
+  "setup 28: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33387/node",
+  "setup 9: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46425/node",
+  "setup 29: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46425/node",
+  "setup 10: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45637/node",
+  "setup 30: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45637/node"
  ]
 }

@@ -1,169 +1,318 @@
-CLAY CHECK (sea-rope, layout.json, real engine, 270x480 first frames): rendered 0/45, matching their panel 0/45 (no camera-inside-geometry / visibility / centre / not-in-frame flag), luma < 0.38: 0
+CLAY CHECK (sea-rope, layout.json, real engine, 270x480 first frames): rendered 6/45, matching their panel 6/45 (no camera-inside-geometry / visibility / centre / not-in-frame flag), luma < 0.38: 3
 
 FLAGGED SETUPS:
+   1 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:44461/node
+   2 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:40009/node
+   3 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:46433/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:46433/node
+   4 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:37995/node
+   5 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:35549/node
+   6 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:38725/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:38725/node
+   7 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:35577/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:35577/node
+   8 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:33387/node
+   9 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:46425/node
+  10 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:45637/node
+  11 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:33371/node
+  12 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:36949/node
+  13 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:42401/node
+  14 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:43583/node
+  15 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:38621/node
+  16 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:33755/node
+  18 DKM       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:41095/node
+  19 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:42877/node
+  20 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:37313/node
+  21 DKM       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:44461/node
+  22 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:40009/node
+  23 DKN       luma 0.1522 < 0.38
+  25 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:35549/node
+  26 DKN       luma 0.2592 < 0.38
+  27 DKN       luma 0.1356 < 0.38
+  28 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:33387/node
+  29 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:46425/node
+  30 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:45637/node
+  31 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:33371/node
+  32 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:36949/node
+  33 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:42401/node
+  34 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:43583/node
+  35 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:38621/node
+  36 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:33755/node
+  37 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:45603/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:45603/node
+  38 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:41095/node
+  39 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:42877/node
+  40 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:37313/node
+  41 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:44461/node
+  42 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:40009/node
+  44 DKD       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:37995/node
+  45 DKD       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:35549/node
 
 Y CHANGED > 0.5 stud (board y -> the real floor under the mark): none
 
 PROPS NOT DRAWN / SUBSTITUTED:
+   2 drifter
+   5 baby; baby (the net hangs empty)
+   8 classKnots; kid: kneel = idle (no kneel clip); kid2: kneel = idle (no kneel clip); kid: kneel = idle (no kneel clip)
+   9 knotHand
+  10 bestKnot
+  14 fogwall; fogwall: the real fleet fog only
+  19 hero: sit = idle (no sit clip)
+  35 knife
+  38 fogwall; sisterAway; fogwall: the real fleet fog only
+  39 knotHand
+  45 knotHand
 
 ERRORS:
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
-  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
-    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
-    at UtilityScript.evaluate (<anonymous>:292:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
-    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
-    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
-    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  setup 1: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:44461/node
+  setup 21: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:44461/node
+  setup 41: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:44461/node
+  setup 2: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:40009/node
+  setup 22: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:40009/node
+  setup 42: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:40009/node
+  setup 11: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:33371/node
+  setup 31: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:33371/node
+  setup 12: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:36949/node
+  setup 32: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:36949/node
+  setup 13: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:42401/node
+  setup 33: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:42401/node
+  setup 14: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:43583/node
+  setup 34: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:43583/node
+  setup 15: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:38621/node
+  setup 35: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:38621/node
+  setup 16: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:33755/node
+  setup 36: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:33755/node
+  setup 37: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:45603/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:45603/node
+  setup 18: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)
+    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)
+    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)
+    at intersect (http://127.0.0.1:41095/node
