@@ -27,3 +27,10 @@
 - S41b (board 41, beat 1, "FIRST"): camera inside geometry at 3205 (nearest surface 0.13 stud) | last: crest: centre off by 0.053 of frame (> 0.05; board 0.82,0.50, render 0.84,0.55)
 - S43a (board 43, "The"): first: hero: centre off by 0.106 of frame (> 0.05; board 0.51,0.91, render 0.41,0.89) | first: hero: height 27 % vs the board (> ±20 %) | last: hero: not in frame (no measured pixels)
 - S44b (board 44, beat 1, "ROOTS"): first: new13: height -26 % vs the board (> ±20 %) | last: new13: height -24 % vs the board (> ±20 %)
+
+## Opened by eye (REEL v2E session): not caught by the gate, or why
+- S41c TOOK passes in the reel (Crest centre .046); clay v2g had it at .056. Crest's arm is in front and the hands meet. S41a/b "camera inside geometry" = the Gold wall 0.1-0.2 stud from the lens (frame-left edge); nothing shows in the picture.
+- S11a/S11b (board 11, "My"/"LADDER"): the gate measures the hero up the ladder, but in the dark under the leaf he reads as an empty box (no silhouette at 270x480).
+- S02 (hook R2b, "I've"): the sync frame is bark + a leaf; the hero CU of the tile is not on its word.
+- S33 / S43a: the hero (bottom, OTS) leaves the frame by the last frame (push in); the giant reads.
+- S19a: 3.77 s (> 3.0 s) is a board timing (one setup over "It ... ME"), not a render miss.
