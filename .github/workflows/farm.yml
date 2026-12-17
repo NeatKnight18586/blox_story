@@ -55,6 +55,7 @@ jobs:
       run_anim: ${{ steps.p.outputs.run_anim }}
       run_reel: ${{ steps.p.outputs.run_reel }}
       run_world: ${{ steps.p.outputs.run_world }}
+      run_clay: ${{ steps.p.outputs.run_clay }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -592,7 +593,7 @@ jobs:
   # saves the cache under the exact farm key; 20 shards render the lineup frames on the REAL hero deck + every numbered candidate on an R6 + the character audits; the join builds review/cast/*.
   castprep:
     needs: [plan, gates]
-    if: needs.plan.outputs.run_cast == 'true' || needs.plan.outputs.run_anim == 'true' || needs.plan.outputs.run_reel == 'true' || needs.plan.outputs.run_world == 'true'
+    if: needs.plan.outputs.run_cast == 'true' || needs.plan.outputs.run_anim == 'true' || needs.plan.outputs.run_reel == 'true' || needs.plan.outputs.run_world == 'true' || needs.plan.outputs.run_clay == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -1226,6 +1227,86 @@ jobs:
         if: always()
         with: {name: reel-out, path: out, retention-days: 3}
 
+  # SEA-ROPE CLAY CHECK (keyword `clay`, docs/STORYBOARD.md): every setup of stories/sea-rope/board/layout.json, FIRST frame only, 270x480, in the REAL engine (the reel's layout path, board camera exactly, cast snapped to the real deck by raycast),
+  # 20 shards (45 setups); the join (scripts/v2/searope-clay-join.py) builds review/sea-rope/clay-1..4.png (<= 1600 px, board panel beside the engine frame + flags) + clay.json + clay.txt. Reports; blocks nothing but a missing frame.
+  clayshard:
+    needs: [plan, castprep]
+    if: always() && !cancelled() && needs.plan.outputs.run_clay == 'true' && needs.castprep.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: s0, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 0/20'}
+          - {name: s1, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 1/20'}
+          - {name: s2, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 2/20'}
+          - {name: s3, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 3/20'}
+          - {name: s4, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 4/20'}
+          - {name: s5, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 5/20'}
+          - {name: s6, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 6/20'}
+          - {name: s7, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 7/20'}
+          - {name: s8, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 8/20'}
+          - {name: s9, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 9/20'}
+          - {name: s10, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 10/20'}
+          - {name: s11, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 11/20'}
+          - {name: s12, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 12/20'}
+          - {name: s13, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 13/20'}
+          - {name: s14, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 14/20'}
+          - {name: s15, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 15/20'}
+          - {name: s16, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 16/20'}
+          - {name: s17, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 17/20'}
+          - {name: s18, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 18/20'}
+          - {name: s19, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 19/20'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: Restore EXACTLY the castprep cache of this run (hard fail on a miss)
+        uses: actions/cache/restore@v4
+        with:
+          path: assets/roblox
+          key: roblox-cast-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with: {name: castprep-out, path: art-cp}
+      - name: Cast data into the tree; ship cache + ocean bake; render this shard's setups
+        run: |
+          cp -a art-cp/cast/. cast/ ; mkdir -p renders/cl
+          node scripts/v2/ship-real-prep.js --json renders/cl/ships-real.json > renders/cl/ships-real.txt
+          python3 scripts/v2/ocean-bake.py
+          ${{ matrix.cmd }} | tee renders/cl/${{ matrix.name }}.txt
+          N=$(ls renders/cl/C*.png 2>/dev/null | wc -l); echo "setups rendered in this shard: $N"; [ "$N" -ge 1 ] || { echo "::error::no frames rendered"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'clayshard-${{ matrix.name }}', path: renders/cl, retention-days: 2}
+
+  clay:
+    needs: [plan, castprep, clayshard]
+    if: always() && !cancelled() && needs.plan.outputs.run_clay == 'true' && needs.castprep.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - uses: actions/download-artifact@v4
+        with: {path: art-cl, pattern: 'clayshard-*'}
+      - name: Join the shards; clay-1..4.png + clay.json + clay.txt
+        run: |
+          mkdir -p renders/clayj review/sea-rope; rc=0
+          for d in art-cl/clayshard-*/; do cp -n "$d"C*.png renders/clayj/ 2>/dev/null || true; cp "$d"clay-*.json renders/clayj/ 2>/dev/null || true; done
+          echo "frames joined: $(ls renders/clayj/C*.png 2>/dev/null | wc -l) of 45"
+          python3 scripts/v2/searope-clay-join.py --frames renders/clayj --out review/sea-rope | tee review/sea-rope/clay-join.txt || rc=1
+          node scripts/v2/farminputs.js stamp clay || true
+          exit $rc
+      - name: Stage the results (artifact root = the repo root)
+        if: always()
+        run: mkdir -p out && cp --parents review/sea-rope/clay-*.png review/sea-rope/clay.json review/sea-rope/clay.txt review/sea-rope/clay-join.txt review/sea-rope/.inputs-clay out/ 2>/dev/null || true; ls -R out | head -14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: clay-out, path: out, retention-days: 3}
+
   # SEA-ROPE WORLD EXPORT (keyword `world`, ONE job, needs castprep; docs/STORYBOARD.md "Draw the board ON THE REAL WORLD"): scripts/v2/searope-world.js reads the REAL hero ship + sister + fleet + kraken + whirlpool + cast from the live
   # layout page (same code as the reel), searope-world-build.js converts to BOARD studs -> stories/sea-rope/board/world.json, searope-world-sheet.py -> review/sea-rope/world-sheet.png (<= 1600 px) with 3 engine frames beside world.json drawings.
   world:
@@ -1292,7 +1373,7 @@ jobs:
         with: {name: shipcache, path: shipcache, retention-days: 1}
 
   collect:
-    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2, searope, searopeanim, cast, hookprevis, stagemarks, deckset, anim, reel, world]
+    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2, searope, searopeanim, cast, hookprevis, stagemarks, deckset, anim, reel, world, clay]
     if: always() && !cancelled() && needs.plan.outputs.collect == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -1307,7 +1388,7 @@ jobs:
       - name: Put the artifacts back in the tree; encode the flight
         run: |
           ls art 2>/dev/null || true
-          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*|art/krakenshard-*|art/sea2shard-*|art/searopeshard-*|art/searopeanimshard-*|art/castshard-*|art/castprep-out/|art/hookprevisshard-*|art/stagemarksshard-*|art/decksetshard-*|art/animshard-*|art/reelshard-*|art/reelplan-out/) ;; *) cp -a "$d." ./ ;; esac; done
+          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*|art/krakenshard-*|art/sea2shard-*|art/searopeshard-*|art/searopeanimshard-*|art/castshard-*|art/castprep-out/|art/hookprevisshard-*|art/stagemarksshard-*|art/decksetshard-*|art/animshard-*|art/reelshard-*|art/reelplan-out/|art/clayshard-*) ;; *) cp -a "$d." ./ ;; esac; done
           if ls art/flight-*/ >/dev/null 2>&1; then mkdir -p renders/golden-flight; for d in art/flight-*/; do cp -a "$d." renders/golden-flight/; done
             ls renders/golden-flight | wc -l
             ffmpeg -y -loglevel error -framerate 60 -i renders/golden-flight/F%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart review/golden/S2-flight.mp4; fi
@@ -1343,5 +1424,5 @@ jobs:
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "farm: review results (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git stash -u -q || true; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); [ $i -lt 4 ] || exit 1; done; }   # P1: the branch may have moved during the run (a push while the farm renders): stash the artifact copies, rebase onto it, retry the push
       - name: Red when any job failed
-        if: needs.world.result == 'failure' || needs.reel.result == 'failure' || needs.anim.result == 'failure' || needs.deckset.result == 'failure' || needs.stagemarks.result == 'failure' || needs.hookprevis.result == 'failure' || needs.cast.result == 'failure' || needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure' || needs.sea2.result == 'failure' || needs.searope.result == 'failure' || needs.searopeanim.result == 'failure'
+        if: needs.clay.result == 'failure' || needs.world.result == 'failure' || needs.reel.result == 'failure' || needs.anim.result == 'failure' || needs.deckset.result == 'failure' || needs.stagemarks.result == 'failure' || needs.hookprevis.result == 'failure' || needs.cast.result == 'failure' || needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure' || needs.sea2.result == 'failure' || needs.searope.result == 'failure' || needs.searopeanim.result == 'failure'
         run: echo "a farm job failed - see its log and the committed review files" && exit 1
