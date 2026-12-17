@@ -36,11 +36,11 @@ const PAGE_SRC = '(' + reelSrc.slice(m0 + 'const PAGE = '.length, m1 + 'window._
 const CLAYPAGE = async () => {
   const T3 = await import('three'), S = window.__episode.sea, Q = window.__A, C = S.FX.core;
   const mineOf = (o, roots) => { for (let p = o; p; p = p.parent) if (roots.has(p)) return true; return false; }, vis = o => { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; };
-  // downward ray from 1.2 studs above the board mark: the first visible non-actor mesh within 4.5 studs = the real floor (deck, castle top) -> the actor stands on it
+  // downward ray from 1.2 studs above the mark (after the engine's own walk-raster grounding in enterLayout): the first visible non-actor mesh within 1 stud below = the real floor (deck, castle top) -> the actor stands on it (a mesh deeper than that is a hull floor, not the deck)
   Q.snap = ids => { const rc = new T3.Raycaster(), roots = new Set(Object.values(S.cast.actors).map(a => a.root)), log = {}; C.scene.updateMatrixWorld(true); rc.camera = C.camera; const cand = []; C.scene.traverse(o => { if (o.isMesh && !o.isSprite && !o.isSkinnedMesh && vis(o) && !mineOf(o, roots) && !((o.geometry?.boundingSphere?.radius ?? 0) * Math.max(o.scale.x, o.scale.y, o.scale.z) > 1500)) cand.push(o); });   // meshes only (a Sprite needs a raycaster camera; the huge sea / sky domes are no floor)
-    for (const id of ids) { const a = S.cast.actors[id]; if (!a) continue; const w0 = a.root.getWorldPosition(new T3.Vector3()), o = w0.clone(); o.y += 1.2; rc.set(o, new T3.Vector3(0, -1, 0)); rc.near = 0; rc.far = 4.5;
+    for (const id of ids) { const a = S.cast.actors[id]; if (!a) continue; const w0 = a.root.getWorldPosition(new T3.Vector3()), o = w0.clone(); o.y += 1.2; rc.set(o, new T3.Vector3(0, -1, 0)); rc.near = 0; rc.far = 2.2;
       const hit = rc.intersectObjects(cand, false).find(h => !mineOf(h.object, roots));
-      if (!hit) { log[id] = {dy: null, note: 'no floor within 3.3 studs under the mark: left on the board y'}; continue; }
+      if (!hit) { log[id] = {dy: null, note: 'no mesh floor within 1 stud under the mark: left on the engine / board y'}; continue; }
       const wn = new T3.Vector3(w0.x, hit.point.y, w0.z), par = a.root.parent, ln = par.worldToLocal(wn.clone()); a.root.position.y = ln.y; a.root.updateMatrixWorld(true); log[id] = {dy: +(hit.point.y - w0.y).toFixed(3), on: hit.object.name || hit.object.parent?.name || 'mesh'}; }
     return log; };
   // the screen box of an actor (union of its visible mesh boxes' 8 corners, camera space z > 0.05), unclipped + clipped to the frame, in render pixels / frame size
@@ -89,8 +89,12 @@ async function run() {
       // ---- extras: the board rope (CH -> CS of the docked world), no rope when noRope, the tentacle / nets / wedding / washline / loose line the layout path already draws
       const exs = {...sp.extras}; if (exs.ropes) { exs.ropes = exs.ropes.map(r => r.id === 'r1' ? {...r, from: CH, to: CS, states: [[0, (o.sag ?? .6) >= .5 ? 'slack' : 'taut', {}]]} : r); if (o.noRope) exs.ropes = exs.ropes.filter(r => r.id !== 'r1'); if (!exs.ropes.length) delete exs.ropes; }
       if (exs.tentacle && !exs.ropes?.some(r => r.id === 'r1') && !(L.props ?? []).some(q => /^tent/.test(q))) delete exs.tentacle;
-      for (const q of L.props ?? []) { if (['hookArm', 'eyeGap', 'tentRope', 'tentPull', 'net', 'wedding', 'washline', 'loose', 'lanternsFC'].includes(q)) R.props.drawn.push(q); else R.props.notDrawn.push(q); }
-      if ((L.props ?? []).includes('net') && !(L.props ?? []).includes('baby')) R.props.drawn.push('(net: closest piece)'); if ((L.props ?? []).includes('baby')) R.props.notDrawn.push('baby (the net hangs empty)');
+      // the v2 board's own numbers (extra2.py, board x / y / z -> sealine [a = x, b = z, y]): the wedding rope, the loose rope; the old-board net / washline are NOT drawn (their positions belong to the old board)
+      delete exs.nets; delete exs.soup; exs.ropes = (exs.ropes ?? []).filter(r => !['r2', 'r3'].includes(r.id));
+      if ((L.props ?? []).includes('wedding')) exs.ropes.push({id: 'r2', from: [25, -2.3, 5.9], to: [25, 7.8, 1.0], r: .3, states: [[0, 'taut', {}]], ...(sp.cast.find(c => c.who === 'crew')?.id ? {holdA: {actor: sp.cast.find(c => c.who === 'crew').id, side: 'right'}} : {}), ...(sp.cast.find(c => c.who === 'mom')?.id ? {holdB: {actor: sp.cast.find(c => c.who === 'mom').id, side: 'left'}} : {})});
+      if ((L.props ?? []).includes('loose')) exs.ropes.push({id: 'r3', from: [44, -2.3, 5.9], to: [45, 2, -17.23], r: .3, states: [[0, 'slack', {}]]});
+      if (!exs.ropes.length) delete exs.ropes;
+      for (const q of L.props ?? []) { if (['hookArm', 'eyeGap'].includes(q)) R.props.drawn.push(q + ' (the real kraken arm / eye at its pinned world spot, NOT at the board position)'); else if (['tentRope', 'tentPull'].includes(q)) R.props.drawn.push(q + ' (the rope tentacle)'); else if (['wedding', 'loose'].includes(q)) R.props.drawn.push(q + ' (board rope numbers)'); else if (q === 'lanternsFC') R.props.drawn.push('lanternsFC (the ships\' own lanterns)'); else R.props.notDrawn.push(q); }
       if ((L.props ?? []).includes('fogwall')) R.props.notDrawn.push('fogwall: the real fleet fog only'); if (o.whirl) R.props.drawn.push(`whirlpool (the fixture's F11 funnel, board whirl ${o.whirl} not mapped)`);
       const acts = {}, miss = []; sp.cast.forEach(c => { if (!c.id) return; const v = VERB[c.pose]; if (v) { const a = actingOf(v); if (a?.src === 'acting6') (acts[c.id] ??= []).push({t: -.6, ...a, intensity: 1}); else miss.push(`${c.who}: ${c.pose} (${v}) has no acting6 verb`); } else if (NO_POSE.includes(c.pose)) miss.push(`${c.who}: ${c.pose} = idle (no ${c.pose} clip)`); });
       R.poseNotes = miss; R.cast = sp.cast.map(c => ({who: c.who, id: c.id, pose: c.pose, face: c.face}));
@@ -100,7 +104,8 @@ async function run() {
       const En = await p.evaluate(([t, cast]) => window.__episode.sea.stage.enterLayout(t, cast).then(r => JSON.parse(JSON.stringify(r))), [BASE.t, sp.cast.filter(q => q.id).map(q => ({id: q.id, pos: q.pos, yaw: q.yaw, face: q.face}))]);
       const LF = En.F, rep = En.rep; if (rep.fails?.length) throw Error('layout: ' + rep.fails.join(' | ').slice(0, 300));
       R.placed = rep.placed; R.snap = await p.evaluate(ids => window.__A.snap(ids), ids);
-      for (const [id, s] of Object.entries(R.snap)) { const who = sp.cast.find(c => c.id === id)?.who; if (s.dy == null) R.flags.push(`${who}: ${s.note}`); else if (Math.abs(s.dy) > .5) R.flags.push(`y changed ${s.dy > 0 ? '+' : ''}${s.dy} studs: ${who} (${id}) on ${s.on}`); }
+      R.notes = []; for (const [id, s] of Object.entries(R.snap)) { const who = sp.cast.find(c => c.id === id)?.who, pl = rep.placed[id]; if (pl?.kind === 'floating') R.notes.push(`${who}: no engine ground under the mark (floating on the board y)`); if (pl?.dy) { s.engineDy = pl.dy; if (Math.abs(pl.dy) > .5) R.flags.push(`y changed ${pl.dy > 0 ? '+' : ''}${pl.dy} studs (engine deck): ${who} (${id})`); }
+        if (s.dy == null) R.notes.push(`${who}: ${s.note}`); else if (Math.abs(s.dy) > .5) R.flags.push(`y changed ${s.dy > 0 ? '+' : ''}${s.dy} studs (mesh floor): ${who} (${id}) on ${s.on}`); }
       await p.evaluate(() => window.__A.reset()); await p.evaluate(r => window.__episode.sea.stage.setRig(r), rigOf(light)); await p.evaluate(f => { window.__flipX = !!f; }, LF.flip); await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex);
       await p.evaluate(o => window.__episode.sea.camMod(o), {bloomK: LP.bloomK}); await p.evaluate(s => window.__A.swirl(s), o.whirl ? {at: WORLDSPIRAL, radius: 260, t0: 0, strength: .2} : null);
       const pre = await p.evaluate(([sj, F]) => window.__A.layPre(sj, F), [sj, LF]); const fade = await p.evaluate(poses => window.__episode.sea.stage.layoutDress(poses), pre.poses);   // NO layClear: the board camera is never moved

@@ -68,15 +68,18 @@ for sh in range(4):
 done = [n for n in range(1, 46) if os.path.exists(os.path.join(a.frames, 'C%02d.png' % n))]
 okm = [n for n in range(1, 46) if matches(S.get(n))]; fl = {n: S[n]['flags'] for n in sorted(S) if S[n].get('flags')}
 low = [n for n in sorted(S) if S[n].get('luma') is not None and S[n]['luma'] < .38]
-ych = [(n, id_, v['dy']) for n in sorted(S) for id_, v in (S[n].get('snap') or {}).items() if v.get('dy') is not None and abs(v['dy']) > .5]
+ych = [(n, id_, v.get('dy') if v.get('dy') is not None and abs(v['dy']) > .5 else v['engineDy']) for n in sorted(S) for id_, v in (S[n].get('snap') or {}).items() if (v.get('dy') is not None and abs(v['dy']) > .5) or (v.get('engineDy') is not None and abs(v['engineDy']) > .5)]
 lines = ['CLAY CHECK (sea-rope, layout.json, real engine, 270x480 first frames): rendered %d/45, matching their panel %d/45 (no camera-inside-geometry / visibility / centre / not-in-frame flag), luma < 0.38: %d' % (len(done), len(okm), len(low)), '']
 lines.append('FLAGGED SETUPS:')
 for n, fs in fl.items(): lines.append('  %2d %-9s ' % (n, S[n].get('scene', '')) + ' | '.join(short(f) for f in fs))
 lines += ['', 'Y CHANGED > 0.5 stud (board y -> the real floor under the mark): ' + (', '.join('#%d %s %+.2f' % t for t in ych) or 'none')]
+lines += ['', 'PLACEMENT NOTES (not flags): marks with no engine ground / no mesh floor within 1 stud (the board y is kept):']
+for n in sorted(S):
+    if S[n].get('notes'): lines.append('  %2d %s' % (n, '; '.join(S[n]['notes'])))
 lines += ['', 'PROPS NOT DRAWN / SUBSTITUTED:']
 for n in sorted(S):
-    nd = S[n].get('props', {}).get('notDrawn', []); pn = S[n].get('poseNotes', [])
-    if nd or pn: lines.append('  %2d %s' % (n, '; '.join(nd + pn)))
+    nd = S[n].get('props', {}).get('notDrawn', []); dr = [x for x in S[n].get('props', {}).get('drawn', []) if 'NOT at' in x or 'tentacle' in x]; pn = S[n].get('poseNotes', [])
+    if nd or pn or dr: lines.append('  %2d %s' % (n, '; '.join(['not drawn: ' + x for x in nd] + ['substitute: ' + x for x in dr] + pn)))
 if errs: lines += ['', 'ERRORS:'] + ['  ' + e for e in errs[:20]]
 open(os.path.join(a.out, 'clay.txt'), 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines))
 json.dump({'rendered': done, 'matching': okm, 'lowLuma': low, 'yChanged': ych, 'setups': {str(k): v for k, v in sorted(S.items())}, 'errors': errs}, open(os.path.join(a.out, 'clay.json'), 'w'), indent=1)
