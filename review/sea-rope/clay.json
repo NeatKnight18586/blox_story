@@ -1,26 +1,203 @@
 {
  "rendered": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
   17,
+  18,
+  19,
+  20,
+  21,
+  22,
   23,
   24,
+  25,
   26,
   27,
-  43
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45
  ],
  "matching": [
+  1,
+  7,
+  9,
   17,
   23,
   24,
   26,
   27,
-  43
+  32,
+  43,
+  45
  ],
  "lowLuma": [
+  11,
+  12,
+  16,
+  19,
+  22,
   23,
+  25,
   26,
-  27
+  27,
+  28,
+  29,
+  30,
+  31,
+  36,
+  41
  ],
- "yChanged": [],
+ "yChanged": [
+  [
+   3,
+   "SISTER",
+   -3.204
+  ],
+  [
+   4,
+   "SISTER",
+   -3.204
+  ],
+  [
+   6,
+   "KNOTMASTER",
+   -3.087
+  ],
+  [
+   8,
+   "KID03",
+   -0.611
+  ],
+  [
+   8,
+   "KID02",
+   -0.779
+  ],
+  [
+   8,
+   "KID01",
+   -0.994
+  ],
+  [
+   10,
+   "SISTER",
+   -3.204
+  ],
+  [
+   11,
+   "SISTER",
+   -3.204
+  ],
+  [
+   12,
+   "SISTER",
+   -3.204
+  ],
+  [
+   15,
+   "KNOTMASTER",
+   -2.461
+  ],
+  [
+   16,
+   "CREW01",
+   -2.576
+  ],
+  [
+   18,
+   "CREW01",
+   -1.808
+  ],
+  [
+   21,
+   "KNOTMASTER",
+   -2.472
+  ],
+  [
+   21,
+   "SISTER",
+   -3.204
+  ],
+  [
+   22,
+   "HERO",
+   -2.505
+  ],
+  [
+   25,
+   "SISTER",
+   -3.204
+  ],
+  [
+   29,
+   "SISTER",
+   -3.204
+  ],
+  [
+   30,
+   "SISTER",
+   -3.204
+  ],
+  [
+   31,
+   "SISTER",
+   -3.204
+  ],
+  [
+   36,
+   "SISTER",
+   -3.204
+  ],
+  [
+   37,
+   "SISTER",
+   -3.204
+  ],
+  [
+   42,
+   "HERO",
+   -2.472
+  ],
+  [
+   44,
+   "HERO",
+   -1.05
+  ],
+  [
+   44,
+   "KNOTMASTER",
+   -0.724
+  ]
+ ],
  "setups": {
   "1": {
    "shot": 1,
@@ -29,7 +206,7 @@
    "vo": "Every night, the sea takes one ROPE.",
    "light": "dusk",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y"
    ],
    "props": {
     "drawn": [
@@ -63,7 +240,61 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.5146,
+   "std": 0.2179,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     36.6,
+     6,
+     -9.5
+    ],
+    "look": [
+     63.45,
+     26.34,
+     27.45
+    ],
+    "vfov": 80,
+    "roll": -8
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.097,
+      0.351,
+      0.382,
+      0.566
+     ],
+     "box": [
+      0,
+      0.3559,
+      0.6027,
+      0.5819
+     ],
+     "visible": 1,
+     "minVisible": 0.6,
+     "dx": 0.013,
+     "dy": 0.013,
+     "heightK": 1.03,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "2": {
    "shot": 2,
@@ -72,7 +303,7 @@
    "vo": "Whoever's on the other end is GONE.",
    "light": "dusk",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node"
+    "mom centre off by 0.15 (dx 0.01, dy 0.15)"
    ],
    "props": {
     "drawn": [],
@@ -106,7 +337,61 @@
      "dy": -3.87
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node"
+   "snap": {
+    "CREW01": {
+     "dy": 0,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 2,
+    "dressing": 0
+   },
+   "luma": 0.4587,
+   "std": 0.2566,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 3.28,
+   "camera": {
+    "pos": [
+     21.78,
+     2.4,
+     7.89
+    ],
+    "look": [
+     24,
+     3.3,
+     14
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "mom",
+     "id": "CREW01",
+     "expect": [
+      0.264,
+      0.197,
+      0.462,
+      0.728
+     ],
+     "box": [
+      0,
+      0.4199,
+      1,
+      0.5801
+     ],
+     "visible": 0.7273,
+     "minVisible": 0.6,
+     "dx": 0.005,
+     "dy": 0.149,
+     "heightK": 0.8,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "3": {
    "shot": 3,
@@ -115,7 +400,10 @@
    "vo": "Tonight, it's my little SISTER'S rope.",
    "light": "dusk",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46433/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46433/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "y changed -3.204 studs: minnow (SISTER) on mesh",
+    "hero centre off by 0.10 (dx 0.10, dy -0.02)",
+    "minnow centre off by 0.17 (dx 0.01, dy 0.17)"
    ],
    "props": {
     "drawn": [],
@@ -168,7 +456,88 @@
      "dy": null
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46433/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46433/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    },
+    "SISTER": {
+     "dy": -3.204,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 2,
+    "dressing": 0
+   },
+   "luma": 0.3834,
+   "std": 0.2542,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 2.22,
+   "camera": {
+    "pos": [
+     26.5,
+     11.6,
+     -13.51
+    ],
+    "look": [
+     33.57,
+     -3.02,
+     33.78
+    ],
+    "vfov": 40,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0,
+      0.189,
+      0.317,
+      0.734
+     ],
+     "box": [
+      0,
+      0.1571,
+      0.5221,
+      0.7606
+     ],
+     "visible": 1,
+     "minVisible": 0.6,
+     "dx": 0.103,
+     "dy": -0.019,
+     "heightK": 1.04,
+     "face": 0,
+     "behind": 0
+    },
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "expect": [
+      0.51,
+      0.462,
+      0.178,
+      0.272
+     ],
+     "box": [
+      0.4217,
+      0.6483,
+      0.3663,
+      0.2345
+     ],
+     "visible": 0.7778,
+     "minVisible": 0.6,
+     "dx": 0.006,
+     "dy": 0.168,
+     "heightK": 0.86,
+     "face": 0.2222,
+     "behind": 0
+    }
+   ]
   },
   "4": {
    "shot": 4,
@@ -177,7 +546,9 @@
    "vo": "Our whole town is SHIPS, roped together in a SPIRAL.",
    "light": "dusk",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37995/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "y changed -3.204 studs: minnow (SISTER) on mesh",
+    "hero centre off by 0.13 (dx 0.13, dy -0.01)"
    ],
    "props": {
     "drawn": [],
@@ -230,7 +601,65 @@
      "dy": null
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37995/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    },
+    "SISTER": {
+     "dy": -3.204,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 4,
+    "dressing": 0
+   },
+   "luma": 0.3839,
+   "std": 0.2395,
+   "trim": 1.085,
+   "rigK": 1,
+   "clear": 1.19,
+   "camera": {
+    "pos": [
+     35.5,
+     12.78,
+     -5.21
+    ],
+    "look": [
+     -13.17,
+     1.53,
+     -3.09
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.018,
+      0.545,
+      0.348,
+      0.455
+     ],
+     "box": [
+      0,
+      0.5286,
+      0.6427,
+      0.4714
+     ],
+     "visible": 0.9711,
+     "minVisible": 0.6,
+     "dx": 0.129,
+     "dy": -0.008,
+     "heightK": 1.04,
+     "face": 0,
+     "behind": 0
+    }
+   ]
   },
   "5": {
    "shot": 5,
@@ -239,7 +668,7 @@
    "vo": "Babies sleep in NETS. Their first word is \"TIGHT.\"",
    "light": "dusk",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node"
+    "kid centre off by 0.22 (dx 0.09, dy 0.22)"
    ],
    "props": {
     "drawn": [
@@ -276,7 +705,61 @@
      "dy": -3.34
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node"
+   "snap": {
+    "TODDLER": {
+     "dy": 0,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 1
+   },
+   "luma": 0.539,
+   "std": 0.2319,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 1.31,
+   "camera": {
+    "pos": [
+     23.09,
+     1.77,
+     18.29
+    ],
+    "look": [
+     26,
+     2.2,
+     21.2
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "kid",
+     "id": "TODDLER",
+     "expect": [
+      0.026,
+      0.224,
+      0.405,
+      0.756
+     ],
+     "box": [
+      0,
+      0.6349,
+      0.6386,
+      0.3651
+     ],
+     "visible": 1,
+     "minVisible": 0.6,
+     "dx": 0.091,
+     "dy": 0.215,
+     "heightK": 0.48,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "6": {
    "shot": 6,
@@ -285,7 +768,11 @@
    "vo": "A wedding is two families tying their ships TOGETHER.",
    "light": "dusk",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38725/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38725/node"
+    "crew: no floor within 3.3 studs under the mark: left on the board y",
+    "y changed -3.087 studs: mom (KNOTMASTER) on mesh",
+    "crew centre off by 0.07 (dx 0.07, dy -0.00)",
+    "mom centre off by 0.09 (dx -0.01, dy 0.09)",
+    "kid2 visible 40% < 60% (ID buffer)"
    ],
    "props": {
     "drawn": [
@@ -361,7 +848,115 @@
      "dy": -3.53
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38725/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38725/node"
+   "snap": {
+    "CREW01": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    },
+    "KNOTMASTER": {
+     "dy": -3.087,
+     "on": "mesh"
+    },
+    "KID03": {
+     "dy": -0.166,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 1,
+    "dressing": 0
+   },
+   "luma": 0.3846,
+   "std": 0.2313,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     12.9,
+     9,
+     -19.62
+    ],
+    "look": [
+     35.51,
+     4.64,
+     24.76
+    ],
+    "vfov": 44,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "crew",
+     "id": "CREW01",
+     "expect": [
+      0,
+      0.271,
+      0.212,
+      0.387
+     ],
+     "box": [
+      0,
+      0.2758,
+      0.3438,
+      0.3703
+     ],
+     "visible": 1,
+     "minVisible": 0.6,
+     "dx": 0.066,
+     "dy": -0.004,
+     "heightK": 0.96,
+     "face": 0,
+     "behind": 0
+    },
+    {
+     "who": "mom",
+     "id": "KNOTMASTER",
+     "expect": [
+      0.625,
+      0.515,
+      0.158,
+      0.237
+     ],
+     "box": [
+      0.5266,
+      0.5778,
+      0.3387,
+      0.2871
+     ],
+     "visible": 0.9434,
+     "minVisible": 0.6,
+     "dx": -0.008,
+     "dy": 0.088,
+     "heightK": 1.21,
+     "face": 1,
+     "behind": 0
+    },
+    {
+     "who": "kid2",
+     "id": "KID03",
+     "expect": [
+      0.535,
+      0.563,
+      0.098,
+      0.149
+     ],
+     "box": [
+      0.4836,
+      0.5945,
+      0.191,
+      0.1761
+     ],
+     "visible": 0.3974,
+     "minVisible": 0.6,
+     "dx": -0.005,
+     "dy": 0.045,
+     "heightK": 1.18,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "7": {
    "shot": 7,
@@ -370,7 +965,7 @@
    "vo": "Dinner comes ship to ship on the washing LINE.",
    "light": "dusk",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35577/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35577/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y"
    ],
    "props": {
     "drawn": [
@@ -404,7 +999,61 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35577/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35577/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.5128,
+   "std": 0.2088,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 3.16,
+   "camera": {
+    "pos": [
+     28.11,
+     6.38,
+     -8.39
+    ],
+    "look": [
+     32,
+     9.48,
+     -4.5
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.217,
+      0.318,
+      0.613,
+      0.682
+     ],
+     "box": [
+      0,
+      0.2897,
+      1,
+      0.7103
+     ],
+     "visible": 1,
+     "minVisible": 0.3,
+     "dx": -0.023,
+     "dy": -0.014,
+     "heightK": 1.04,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "8": {
    "shot": 8,
@@ -413,7 +1062,13 @@
    "vo": "School is knot CLASS. Every kid ties perfect knots BLINDFOLDED.",
    "light": "dusk",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33387/node"
+    "y changed -0.611 studs: kid (KID03) on mesh",
+    "y changed -0.779 studs: kid2 (KID02) on mesh",
+    "y changed -0.994 studs: kid (KID01) on mesh",
+    "kid visible 60% < 60% (ID buffer)",
+    "kid centre off by 0.06 (dx 0.06, dy -0.02)",
+    "kid centre off by 0.09 (dx -0.09, dy 0.03)",
+    "knot visible 32% < 60% (ID buffer)"
    ],
    "props": {
     "drawn": [],
@@ -514,7 +1169,142 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33387/node"
+   "snap": {
+    "KID03": {
+     "dy": -0.611,
+     "on": "mesh"
+    },
+    "KID02": {
+     "dy": -0.779,
+     "on": "mesh"
+    },
+    "KID01": {
+     "dy": -0.994,
+     "on": "mesh"
+    },
+    "KNOTMASTER": {
+     "dy": -0.135,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.4057,
+   "std": 0.2849,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 3.81,
+   "camera": {
+    "pos": [
+     -45.75,
+     15.33,
+     -11.46
+    ],
+    "look": [
+     -51.2,
+     14.89,
+     -14.6
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "kid",
+     "id": "KID03",
+     "expect": [
+      0.082,
+      0.395,
+      0.197,
+      0.367
+     ],
+     "box": [
+      0,
+      0.3044,
+      0.4861,
+      0.5122
+     ],
+     "visible": 0.5963,
+     "minVisible": 0.6,
+     "dx": 0.063,
+     "dy": -0.018,
+     "heightK": 1.4,
+     "face": 0,
+     "behind": 0
+    },
+    {
+     "who": "kid2",
+     "id": "KID02",
+     "expect": [
+      0.383,
+      0.388,
+      0.258,
+      0.411
+     ],
+     "box": [
+      0.1704,
+      0.3577,
+      0.6559,
+      0.5188
+     ],
+     "visible": 0.7394,
+     "minVisible": 0.6,
+     "dx": -0.014,
+     "dy": 0.024,
+     "heightK": 1.26,
+     "face": 0,
+     "behind": 0
+    },
+    {
+     "who": "kid",
+     "id": "KID01",
+     "expect": [
+      0.742,
+      0.378,
+      0.258,
+      0.467
+     ],
+     "box": [
+      0.5551,
+      0.342,
+      0.4449,
+      0.6043
+     ],
+     "visible": 0.9329,
+     "minVisible": 0.6,
+     "dx": -0.093,
+     "dy": 0.033,
+     "heightK": 1.29,
+     "face": 0,
+     "behind": 0
+    },
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "expect": [
+      0.263,
+      0.203,
+      0.22,
+      0.46
+     ],
+     "box": [
+      0.0941,
+      0.1278,
+      0.5517,
+      0.5352
+     ],
+     "visible": 0.3204,
+     "minVisible": 0.6,
+     "dx": -0.003,
+     "dy": -0.038,
+     "heightK": 1.16,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "9": {
    "shot": 9,
@@ -523,7 +1313,7 @@
    "vo": "I tie the WORST knot on the whole sea. Mine always SLIPS.",
    "light": "dusk",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46425/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y"
    ],
    "props": {
     "drawn": [],
@@ -557,7 +1347,61 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46425/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.6293,
+   "std": 0.2085,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 3.69,
+   "camera": {
+    "pos": [
+     26.81,
+     9.08,
+     -0.31
+    ],
+    "look": [
+     30,
+     9.08,
+     -3.5
+    ],
+    "vfov": 54,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.055,
+      0.017,
+      0.825,
+      0.983
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "visible": 0.9878,
+     "minVisible": 0.3,
+     "dx": 0.033,
+     "dy": -0.008,
+     "heightK": 1.02,
+     "face": 0.7778,
+     "behind": 0
+    }
+   ]
   },
   "10": {
    "shot": 10,
@@ -566,7 +1410,8 @@
    "vo": "My little sister ties the BEST one. We call her MINNOW.",
    "light": "dusk",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45637/node"
+    "y changed -3.204 studs: minnow (SISTER) on mesh",
+    "minnow centre off by 0.23 (dx -0.02, dy 0.23)"
    ],
    "props": {
     "drawn": [],
@@ -600,7 +1445,61 @@
      "dy": null
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45637/node"
+   "snap": {
+    "SISTER": {
+     "dy": -3.204,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.4001,
+   "std": 0.2212,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 3.84,
+   "camera": {
+    "pos": [
+     25.61,
+     1,
+     6.61
+    ],
+    "look": [
+     29,
+     2.94,
+     10
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "expect": [
+      0.246,
+      0.204,
+      0.545,
+      0.796
+     ],
+     "box": [
+      0,
+      0.6576,
+      1,
+      0.3424
+     ],
+     "visible": 0.9509,
+     "minVisible": 0.6,
+     "dx": -0.018,
+     "dy": 0.227,
+     "heightK": 0.43,
+     "face": 0.8889,
+     "behind": 0
+    }
+   ]
   },
   "11": {
    "shot": 11,
@@ -609,7 +1508,11 @@
    "vo": "Every night, she tugs our rope TWICE.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33371/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "y changed -3.204 studs: minnow (SISTER) on mesh",
+    "minnow visible 54% < 60% (ID buffer)",
+    "minnow centre off by 0.11 (dx 0.00, dy 0.11)",
+    "luma 0.3121 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -664,7 +1567,88 @@
      "dy": null
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33371/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    },
+    "SISTER": {
+     "dy": -3.204,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 4,
+    "dressing": 0
+   },
+   "luma": 0.3121,
+   "std": 0.1622,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     9,
+     6.5,
+     3.2
+    ],
+    "look": [
+     29.5,
+     5.8,
+     3.2
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.072,
+      0.334,
+      0.096,
+      0.194
+     ],
+     "box": [
+      0.0411,
+      0.3265,
+      0.1415,
+      0.2009
+     ],
+     "visible": 0.9623,
+     "minVisible": 0.6,
+     "dx": -0.008,
+     "dy": -0.004,
+     "heightK": 1.04,
+     "face": 0.8889,
+     "behind": 0
+    },
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "expect": [
+      0.857,
+      0.527,
+      0.087,
+      0.173
+     ],
+     "box": [
+      0.8062,
+      0.6326,
+      0.1938,
+      0.1761
+     ],
+     "visible": 0.5411,
+     "minVisible": 0.6,
+     "dx": 0.003,
+     "dy": 0.107,
+     "heightK": 1.02,
+     "face": 0.2222,
+     "behind": 0
+    }
+   ]
   },
   "12": {
    "shot": 12,
@@ -673,7 +1657,11 @@
    "vo": "\"Still HERE?\" I tug back twice. \"Still TIED.\"",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:36949/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "y changed -3.204 studs: minnow (SISTER) on mesh",
+    "minnow visible 0% < 60% (ID buffer)",
+    "minnow centre off by 0.25 (dx -0.16, dy 0.25)",
+    "luma 0.3337 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -728,7 +1716,88 @@
      "dy": null
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:36949/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    },
+    "SISTER": {
+     "dy": -3.204,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 4,
+    "dressing": 0
+   },
+   "luma": 0.3337,
+   "std": 0.2064,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 3.83,
+   "camera": {
+    "pos": [
+     26.35,
+     3.8,
+     17.18
+    ],
+    "look": [
+     36.19,
+     12.05,
+     -31.14
+    ],
+    "vfov": 40,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.312,
+      0.271,
+      0.251,
+      0.383
+     ],
+     "box": [
+      0.1901,
+      0.2888,
+      0.459,
+      0.3625
+     ],
+     "visible": 0.9027,
+     "minVisible": 0.6,
+     "dx": -0.018,
+     "dy": 0.008,
+     "heightK": 0.95,
+     "face": 1,
+     "behind": 0
+    },
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "expect": [
+      0.576,
+      0.507,
+      0.424,
+      0.493
+     ],
+     "box": [
+      0.2602,
+      1,
+      0.7398,
+      0
+     ],
+     "visible": 0,
+     "minVisible": 0.6,
+     "dx": -0.158,
+     "dy": 0.246,
+     "heightK": 0,
+     "face": 0,
+     "behind": 0
+    }
+   ]
   },
   "13": {
    "shot": 13,
@@ -737,7 +1806,7 @@
    "vo": "Minnow has one WISH.",
    "light": "dusk",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42401/node"
+    "minnow centre off by 0.22 (dx -0.02, dy 0.22)"
    ],
    "props": {
     "drawn": [],
@@ -769,7 +1838,61 @@
      "dy": -3.52
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42401/node"
+   "snap": {
+    "SISTER": {
+     "dy": -0.065,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.6024,
+   "std": 0.1926,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     24.24,
+     3.75,
+     23.22
+    ],
+    "look": [
+     27,
+     3.9,
+     26.5
+    ],
+    "vfov": 50,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "expect": [
+      0.098,
+      0.171,
+      0.85,
+      0.829
+     ],
+     "box": [
+      0,
+      0.6032,
+      1,
+      0.3968
+     ],
+     "visible": 1,
+     "minVisible": 0.3,
+     "dx": -0.023,
+     "dy": 0.216,
+     "heightK": 0.48,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "14": {
    "shot": 14,
@@ -778,7 +1901,7 @@
    "vo": "To see what's past the FOG.",
    "light": "dusk",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:43583/node"
+    "minnow centre off by 0.20 (dx -0.09, dy 0.20)"
    ],
    "props": {
     "drawn": [],
@@ -813,7 +1936,61 @@
      "dy": -3.61
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:43583/node"
+   "snap": {
+    "SISTER": {
+     "dy": -0.169,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 1
+   },
+   "luma": 0.4405,
+   "std": 0.2634,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     27.6,
+     2.6,
+     22.5
+    ],
+    "look": [
+     40,
+     18,
+     420
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "expect": [
+      0.471,
+      0.179,
+      0.469,
+      0.753
+     ],
+     "box": [
+      0.2354,
+      0.5028,
+      0.7646,
+      0.4972
+     ],
+     "visible": 1,
+     "minVisible": 0.6,
+     "dx": -0.088,
+     "dy": 0.196,
+     "heightK": 0.66,
+     "face": 0,
+     "behind": 0
+    }
+   ]
   },
   "15": {
    "shot": 15,
@@ -822,7 +1999,11 @@
    "vo": "Every dusk, the Knotmaster checks every KNOT. \"Tight knots, SAFE ships,\" he says.",
    "light": "dusk",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38621/node"
+    "y changed -2.461 studs: knot (KNOTMASTER) on mesh",
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "knot visible 49% < 60% (ID buffer)",
+    "knot centre off by 0.11 (dx 0.04, dy 0.11)",
+    "hero centre off by 0.08 (dx 0.08, dy -0.03)"
    ],
    "props": {
     "drawn": [],
@@ -875,7 +2056,88 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38621/node"
+   "snap": {
+    "KNOTMASTER": {
+     "dy": -2.461,
+     "on": "mesh"
+    },
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 3,
+    "dressing": 0
+   },
+   "luma": 0.4084,
+   "std": 0.2245,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     21.21,
+     9.58,
+     -5.33
+    ],
+    "look": [
+     69.7,
+     0.9,
+     3.22
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "expect": [
+      0.479,
+      0.263,
+      0.182,
+      0.435
+     ],
+     "box": [
+      0.3125,
+      0.3333,
+      0.5883,
+      0.515
+     ],
+     "visible": 0.4881,
+     "minVisible": 0.6,
+     "dx": 0.037,
+     "dy": 0.11,
+     "heightK": 1.18,
+     "face": 1,
+     "behind": 0
+    },
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.078,
+      0.185,
+      0.309,
+      0.797
+     ],
+     "box": [
+      0,
+      0.1411,
+      0.6184,
+      0.8328
+     ],
+     "visible": 1,
+     "minVisible": 0.6,
+     "dx": 0.077,
+     "dy": -0.026,
+     "heightK": 1.04,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "16": {
    "shot": 16,
@@ -884,7 +2146,16 @@
    "vo": "Nobody looks over the SIDE at night.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33755/node"
+    "y changed -2.576 studs: crew (CREW01) on mesh",
+    "kid: no floor within 3.3 studs under the mark: left on the board y",
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "crew2: no floor within 3.3 studs under the mark: left on the board y",
+    "crew visible 0% < 60% (ID buffer)",
+    "crew centre off by 0.19 (dx 0.03, dy 0.19)",
+    "kid visible 2% < 60% (ID buffer)",
+    "hero visible 6% < 60% (ID buffer)",
+    "crew2 centre off by 0.21 (dx -0.21, dy -0.01)",
+    "luma 0.2991 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -981,7 +2252,142 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33755/node"
+   "snap": {
+    "CREW01": {
+     "dy": -2.576,
+     "on": "mesh"
+    },
+    "KID03": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    },
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    },
+    "KNOTMASTER": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 39,
+    "dressing": 0
+   },
+   "luma": 0.2991,
+   "std": 0.2129,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 2.83,
+   "camera": {
+    "pos": [
+     37.12,
+     9.58,
+     -5.17
+    ],
+    "look": [
+     -10.65,
+     -2.52,
+     3.26
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "crew",
+     "id": "CREW01",
+     "expect": [
+      0.248,
+      0.222,
+      0.222,
+      0.473
+     ],
+     "box": [
+      0.1935,
+      0.4408,
+      0.3986,
+      0.4211
+     ],
+     "visible": 0,
+     "minVisible": 0.6,
+     "dx": 0.034,
+     "dy": 0.193,
+     "heightK": 0.89,
+     "face": 0,
+     "behind": 0
+    },
+    {
+     "who": "kid",
+     "id": "KID03",
+     "expect": [
+      0.344,
+      0.381,
+      0.165,
+      0.375
+     ],
+     "box": [
+      0.1727,
+      0.3212,
+      0.4729,
+      0.4404
+     ],
+     "visible": 0.0176,
+     "minVisible": 0.6,
+     "dx": -0.017,
+     "dy": -0.027,
+     "heightK": 1.17,
+     "face": 0,
+     "behind": 0
+    },
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.352,
+      0.138,
+      0.3,
+      0.759
+     ],
+     "box": [
+      0.1217,
+      0.098,
+      0.6963,
+      0.7955
+     ],
+     "visible": 0.0621,
+     "minVisible": 0.6,
+     "dx": -0.032,
+     "dy": -0.022,
+     "heightK": 1.05,
+     "face": 0,
+     "behind": 0
+    },
+    {
+     "who": "crew2",
+     "id": "KNOTMASTER",
+     "expect": [
+      0.492,
+      0.021,
+      0.443,
+      0.979
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "visible": 0.9018,
+     "minVisible": 0.6,
+     "dx": -0.214,
+     "dy": -0.01,
+     "heightK": 1.02,
+     "face": 0.8889,
+     "behind": 0
+    }
+   ]
   },
   "17": {
    "shot": 17,
@@ -1033,7 +2439,11 @@
    "vo": "A ship is GONE. We say it sailed ON.",
    "light": "morning",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:41095/node"
+    "y changed -1.808 studs: mom (CREW01) on mesh",
+    "knot: no floor within 3.3 studs under the mark: left on the board y",
+    "mom visible 24% < 60% (ID buffer)",
+    "mom centre off by 0.16 (dx 0.01, dy 0.16)",
+    "knot centre off by 0.11 (dx -0.11, dy -0.05)"
    ],
    "props": {
     "drawn": [],
@@ -1086,7 +2496,88 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:41095/node"
+   "snap": {
+    "CREW01": {
+     "dy": -1.808,
+     "on": "mesh"
+    },
+    "KNOTMASTER": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.3803,
+   "std": 0.2436,
+   "trim": 1.096,
+   "rigK": 1,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     37.2,
+     6.98,
+     -10.44
+    ],
+    "look": [
+     41.5,
+     8.28,
+     -4.3
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "mom",
+     "id": "CREW01",
+     "expect": [
+      0.267,
+      0.318,
+      0.305,
+      0.48
+     ],
+     "box": [
+      0.1386,
+      0.4773,
+      0.5841,
+      0.4852
+     ],
+     "visible": 0.2398,
+     "minVisible": 0.6,
+     "dx": 0.011,
+     "dy": 0.162,
+     "heightK": 1.01,
+     "face": 0,
+     "behind": 0
+    },
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "expect": [
+      0.359,
+      0.075,
+      0.552,
+      0.876
+     ],
+     "box": [
+      0.0583,
+      0,
+      0.9417,
+      0.9272
+     ],
+     "visible": 1,
+     "minVisible": 0.6,
+     "dx": -0.106,
+     "dy": -0.049,
+     "heightK": 1.06,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "19": {
    "shot": 19,
@@ -1095,7 +2586,9 @@
    "vo": "On clear nights, a new star BLINKS on the horizon. Nobody COUNTS them.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42877/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "hero centre off by 0.06 (dx 0.06, dy -0.05)",
+    "luma 0.3478 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -1131,7 +2624,61 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42877/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 2,
+    "dressing": 0
+   },
+   "luma": 0.3478,
+   "std": 0.2763,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 2.57,
+   "camera": {
+    "pos": [
+     42.5,
+     6.380000000000001,
+     -3.5
+    ],
+    "look": [
+     36,
+     10.98,
+     -12
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.079,
+      0.39,
+      0.481,
+      0.61
+     ],
+     "box": [
+      0,
+      0.2917,
+      0.7667,
+      0.7076
+     ],
+     "visible": 1,
+     "minVisible": 0.6,
+     "dx": 0.064,
+     "dy": -0.05,
+     "heightK": 1.16,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "20": {
    "shot": 20,
@@ -1140,7 +2687,8 @@
    "vo": "I DO. One star for every SHIP.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37313/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "hero centre off by 0.07 (dx 0.07, dy 0.00)"
    ],
    "props": {
     "drawn": [],
@@ -1172,7 +2720,61 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37313/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.5017,
+   "std": 0.2304,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     33.63,
+     7.76,
+     -6.41
+    ],
+    "look": [
+     38,
+     8.58,
+     -8
+    ],
+    "vfov": 50,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.037,
+      0,
+      0.782,
+      1
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "visible": 1,
+     "minVisible": 0.3,
+     "dx": 0.072,
+     "dy": 0,
+     "heightK": 1,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "21": {
    "shot": 21,
@@ -1181,7 +2783,11 @@
    "vo": "This morning, Minnow's knot was picked half OPEN. The Knotmaster tied it TIGHTER.",
    "light": "morning",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node"
+    "y changed -2.472 studs: knot (KNOTMASTER) on mesh",
+    "y changed -3.204 studs: minnow (SISTER) on mesh",
+    "knot centre off by 0.14 (dx 0.05, dy 0.14)",
+    "minnow visible 37% < 60% (ID buffer)",
+    "minnow centre off by 0.12 (dx 0.01, dy 0.12)"
    ],
    "props": {
     "drawn": [],
@@ -1234,7 +2840,88 @@
      "dy": null
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node"
+   "snap": {
+    "KNOTMASTER": {
+     "dy": -2.472,
+     "on": "mesh"
+    },
+    "SISTER": {
+     "dy": -3.204,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 7,
+    "dressing": 0
+   },
+   "luma": 0.4143,
+   "std": 0.2588,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 2.72,
+   "camera": {
+    "pos": [
+     28.14,
+     5.78,
+     -12.1
+    ],
+    "look": [
+     38.42,
+     13.17,
+     36.27
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "expect": [
+      0.211,
+      0.203,
+      0.319,
+      0.472
+     ],
+     "box": [
+      0.0932,
+      0.2618,
+      0.6614,
+      0.6409
+     ],
+     "visible": 0.982,
+     "minVisible": 0.6,
+     "dx": 0.053,
+     "dy": 0.143,
+     "heightK": 1.36,
+     "face": 1,
+     "behind": 0
+    },
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "expect": [
+      0.67,
+      0.635,
+      0.114,
+      0.18
+     ],
+     "box": [
+      0.6237,
+      0.747,
+      0.2275,
+      0.187
+     ],
+     "visible": 0.3674,
+     "minVisible": 0.6,
+     "dx": 0.01,
+     "dy": 0.116,
+     "heightK": 1.04,
+     "face": 0,
+     "behind": 0
+    }
+   ]
   },
   "22": {
    "shot": 22,
@@ -1243,7 +2930,9 @@
    "vo": "So tonight, I do the one thing NOBODY does. I look over the SIDE.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node"
+    "y changed -2.505 studs: hero (HERO) on mesh",
+    "hero centre off by 0.13 (dx 0.10, dy 0.13)",
+    "luma 0.2626 < 0.38"
    ],
    "props": {
     "drawn": [],
@@ -1275,7 +2964,61 @@
      "dy": null
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node"
+   "snap": {
+    "HERO": {
+     "dy": -2.505,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 1,
+    "dressing": 0
+   },
+   "luma": 0.2626,
+   "std": 0.1974,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     25.39,
+     14.18,
+     -8.4
+    ],
+    "look": [
+     40.73,
+     -22.68,
+     21.7
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.091,
+      0.188,
+      0.404,
+      0.437
+     ],
+     "box": [
+      0.1331,
+      0.3497,
+      0.5128,
+      0.374
+     ],
+     "visible": 0.994,
+     "minVisible": 0.6,
+     "dx": 0.096,
+     "dy": 0.13,
+     "heightK": 0.86,
+     "face": 0,
+     "behind": 0
+    }
+   ]
   },
   "23": {
    "shot": 23,
@@ -1370,7 +3113,11 @@
    "vo": "A tentacle curls around Minnow's ROPE. It isn't PULLING. It's UNTYING.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node"
+    "y changed -3.204 studs: minnow (SISTER) on mesh",
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "minnow visible 50% < 60% (ID buffer)",
+    "minnow centre off by 0.10 (dx -0.00, dy 0.10)",
+    "luma 0.3096 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -1426,7 +3173,88 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node"
+   "snap": {
+    "SISTER": {
+     "dy": -3.204,
+     "on": "mesh"
+    },
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 1,
+    "dressing": 0
+   },
+   "luma": 0.3096,
+   "std": 0.1604,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     8,
+     5.5,
+     3
+    ],
+    "look": [
+     29.5,
+     5,
+     3
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "expect": [
+      0.853,
+      0.502,
+      0.081,
+      0.163
+     ],
+     "box": [
+      0.8084,
+      0.6049,
+      0.1666,
+      0.1656
+     ],
+     "visible": 0.5,
+     "minVisible": 0.6,
+     "dx": -0.002,
+     "dy": 0.104,
+     "heightK": 1.02,
+     "face": 0.5556,
+     "behind": 0
+    },
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.104,
+      0.317,
+      0.088,
+      0.184
+     ],
+     "box": [
+      0.0936,
+      0.3068,
+      0.1029,
+      0.1922
+     ],
+     "visible": 0.9825,
+     "minVisible": 0.6,
+     "dx": -0.003,
+     "dy": -0.006,
+     "heightK": 1.04,
+     "face": 0,
+     "behind": 0
+    }
+   ]
   },
   "26": {
    "shot": 26,
@@ -1525,7 +3353,9 @@
    "vo": "\"TIGHTER!\" the Knotmaster shouts.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33387/node"
+    "knot: no floor within 3.3 studs under the mark: left on the board y",
+    "knot centre off by 0.09 (dx 0.09, dy 0.01)",
+    "luma 0.3139 < 0.38"
    ],
    "props": {
     "drawn": [],
@@ -1557,7 +3387,61 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33387/node"
+   "snap": {
+    "KNOTMASTER": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.3139,
+   "std": 0.2807,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 1.46,
+   "camera": {
+    "pos": [
+     28.24,
+     9.09,
+     -3.27
+    ],
+    "look": [
+     33,
+     9.98,
+     -5
+    ],
+    "vfov": 50,
+    "roll": 10
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "expect": [
+      0,
+      0.183,
+      0.811,
+      0.817
+     ],
+     "box": [
+      0,
+      0.204,
+      1,
+      0.796
+     ],
+     "visible": 0.9379,
+     "minVisible": 0.3,
+     "dx": 0.094,
+     "dy": 0.011,
+     "heightK": 0.97,
+     "face": 0.5556,
+     "behind": 0
+    }
+   ]
   },
   "29": {
    "shot": 29,
@@ -1566,7 +3450,9 @@
    "vo": "The tentacle TUGS at Minnow's knot. It won't OPEN.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46425/node"
+    "y changed -3.204 studs: minnow (SISTER) on mesh",
+    "minnow centre off by 0.32 (dx 0.07, dy 0.32)",
+    "luma 0.3589 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -1601,7 +3487,61 @@
      "dy": null
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46425/node"
+   "snap": {
+    "SISTER": {
+     "dy": -3.204,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 2,
+    "dressing": 0
+   },
+   "luma": 0.3589,
+   "std": 0.1932,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     24.09,
+     4,
+     6.56
+    ],
+    "look": [
+     29,
+     2.21,
+     10
+    ],
+    "vfov": 72,
+    "roll": -10
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "expect": [
+      0.231,
+      0.147,
+      0.498,
+      0.62
+     ],
+     "box": [
+      0.2168,
+      0.5689,
+      0.6667,
+      0.4255
+     ],
+     "visible": 0.8177,
+     "minVisible": 0.6,
+     "dx": 0.07,
+     "dy": 0.325,
+     "heightK": 0.69,
+     "face": 0,
+     "behind": 0
+    }
+   ]
   },
   "30": {
    "shot": 30,
@@ -1610,7 +3550,9 @@
    "vo": "She ties the BEST knot on the sea.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45637/node"
+    "y changed -3.204 studs: minnow (SISTER) on mesh",
+    "minnow centre off by 0.23 (dx -0.01, dy 0.23)",
+    "luma 0.3799 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -1644,7 +3586,61 @@
      "dy": null
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45637/node"
+   "snap": {
+    "SISTER": {
+     "dy": -3.204,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.3799,
+   "std": 0.1995,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     26.13,
+     1.2,
+     5.9
+    ],
+    "look": [
+     29,
+     2.94,
+     10
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "expect": [
+      0.233,
+      0.202,
+      0.551,
+      0.798
+     ],
+     "box": [
+      0,
+      0.6677,
+      1,
+      0.3323
+     ],
+     "visible": 0.791,
+     "minVisible": 0.6,
+     "dx": -0.009,
+     "dy": 0.233,
+     "heightK": 0.42,
+     "face": 0.8889,
+     "behind": 0
+    }
+   ]
   },
   "31": {
    "shot": 31,
@@ -1653,7 +3649,10 @@
    "vo": "Her ship tips toward the MIDDLE.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33371/node"
+    "y changed -3.204 studs: minnow (SISTER) on mesh",
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "minnow centre off by 0.08 (dx -0.02, dy 0.08)",
+    "luma 0.2861 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -1708,7 +3707,88 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33371/node"
+   "snap": {
+    "SISTER": {
+     "dy": -3.204,
+     "on": "mesh"
+    },
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 2,
+    "dressing": 0
+   },
+   "luma": 0.2861,
+   "std": 0.1584,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     4,
+     9,
+     3.5
+    ],
+    "look": [
+     29.5,
+     4,
+     3.5
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "expect": [
+      0.764,
+      0.475,
+      0.069,
+      0.134
+     ],
+     "box": [
+      0.7115,
+      0.5584,
+      0.1328,
+      0.1306
+     ],
+     "visible": 0.6104,
+     "minVisible": 0.6,
+     "dx": -0.021,
+     "dy": 0.082,
+     "heightK": 0.97,
+     "face": 0.1111,
+     "behind": 0
+    },
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.134,
+      0.32,
+      0.085,
+      0.157
+     ],
+     "box": [
+      0.1198,
+      0.3127,
+      0.1397,
+      0.1624
+     ],
+     "visible": 0.9896,
+     "minVisible": 0.6,
+     "dx": 0.013,
+     "dy": -0.005,
+     "heightK": 1.03,
+     "face": 0,
+     "behind": 0
+    }
+   ]
   },
   "32": {
    "shot": 32,
@@ -1717,7 +3797,7 @@
    "vo": "I count the STARS one more time.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:36949/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y"
    ],
    "props": {
     "drawn": [
@@ -1751,7 +3831,61 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:36949/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 2,
+    "dressing": 0
+   },
+   "luma": 0.386,
+   "std": 0.294,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     25.67,
+     5.98,
+     -1
+    ],
+    "look": [
+     30,
+     9.18,
+     -3.5
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.138,
+      0.271,
+      0.634,
+      0.729
+     ],
+     "box": [
+      0,
+      0.2411,
+      1,
+      0.7589
+     ],
+     "visible": 0.9461,
+     "minVisible": 0.3,
+     "dx": 0.045,
+     "dy": -0.015,
+     "heightK": 1.04,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "33": {
    "shot": 33,
@@ -1760,7 +3894,8 @@
    "vo": "FORTY-ONE. Forty-one ships. All LIT.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42401/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "hero centre off by 0.20 (dx 0.20, dy -0.02)"
    ],
    "props": {
     "drawn": [
@@ -1794,7 +3929,61 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42401/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 2,
+    "dressing": 0
+   },
+   "luma": 0.383,
+   "std": 0.2306,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     34.56,
+     11.88,
+     -4.87
+    ],
+    "look": [
+     -14.88,
+     4.49,
+     -3.57
+    ],
+    "vfov": 66,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0,
+      0.535,
+      0.349,
+      0.465
+     ],
+     "box": [
+      0,
+      0.4989,
+      0.7436,
+      0.5011
+     ],
+     "visible": 1,
+     "minVisible": 0.6,
+     "dx": 0.197,
+     "dy": -0.018,
+     "heightK": 1.08,
+     "face": 0,
+     "behind": 0
+    }
+   ]
   },
   "34": {
    "shot": 34,
@@ -1803,7 +3992,8 @@
    "vo": "The sea never took a SHIP. It only ever took the ROPE.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:43583/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "hero centre off by 0.06 (dx 0.06, dy -0.01)"
    ],
    "props": {
     "drawn": [],
@@ -1835,7 +4025,61 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:43583/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 2,
+    "dressing": 0
+   },
+   "luma": 0.4763,
+   "std": 0.281,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     25.74,
+     8.86,
+     -1.04
+    ],
+    "look": [
+     30,
+     9.38,
+     -3.5
+    ],
+    "vfov": 46,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0,
+      0.054,
+      0.883,
+      0.946
+     ],
+     "box": [
+      0,
+      0.0302,
+      1,
+      0.9698
+     ],
+     "visible": 0.9879,
+     "minVisible": 0.3,
+     "dx": 0.058,
+     "dy": -0.012,
+     "heightK": 1.03,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "35": {
    "shot": 35,
@@ -1844,7 +4088,8 @@
    "vo": "I CUT Minnow's knot. I tie MINE instead. The WORST knot on the whole sea.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38621/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "hero centre off by 0.12 (dx 0.12, dy -0.02)"
    ],
    "props": {
     "drawn": [],
@@ -1878,7 +4123,61 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38621/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 2,
+    "dressing": 0
+   },
+   "luma": 0.3902,
+   "std": 0.2267,
+   "trim": 1.064,
+   "rigK": 1,
+   "clear": 3.29,
+   "camera": {
+    "pos": [
+     27.5,
+     9.18,
+     0.83
+    ],
+    "look": [
+     54.24,
+     -5.44,
+     -38.81
+    ],
+    "vfov": 66,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.021,
+      0,
+      0.713,
+      0.932
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      0.8903
+     ],
+     "visible": 0.9506,
+     "minVisible": 0.3,
+     "dx": 0.122,
+     "dy": -0.021,
+     "heightK": 0.96,
+     "face": 0.7778,
+     "behind": 0
+    }
+   ]
   },
   "36": {
    "shot": 36,
@@ -1887,7 +4186,11 @@
    "vo": "\"PULL!\"",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33755/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "y changed -3.204 studs: minnow (SISTER) on mesh",
+    "minnow visible 0% < 60% (ID buffer)",
+    "minnow centre off by 0.26 (dx -0.21, dy 0.26)",
+    "luma 0.3399 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -1942,7 +4245,88 @@
      "dy": null
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33755/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    },
+    "SISTER": {
+     "dy": -3.204,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.3399,
+   "std": 0.2251,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     26.35,
+     3.5,
+     17.18
+    ],
+    "look": [
+     36.57,
+     12.61,
+     -30.91
+    ],
+    "vfov": 36,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.266,
+      0.25,
+      0.281,
+      0.428
+     ],
+     "box": [
+      0.0729,
+      0.2106,
+      0.681,
+      0.4647
+     ],
+     "visible": 0.8306,
+     "minVisible": 0.6,
+     "dx": 0.007,
+     "dy": -0.021,
+     "heightK": 1.09,
+     "face": 1,
+     "behind": 0
+    },
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "expect": [
+      0.562,
+      0.471,
+      0.438,
+      0.529
+     ],
+     "box": [
+      0.1456,
+      1,
+      0.8544,
+      0
+     ],
+     "visible": 0,
+     "minVisible": 0.6,
+     "dx": -0.208,
+     "dy": 0.264,
+     "heightK": 0,
+     "face": 0,
+     "behind": 0
+    }
+   ]
   },
   "37": {
    "shot": 37,
@@ -1951,7 +4335,10 @@
    "vo": "She PULLS. It SLIPS.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45603/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45603/node"
+    "y changed -3.204 studs: minnow (SISTER) on mesh",
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "minnow centre off by 0.18 (dx -0.00, dy 0.18)",
+    "hero centre off by 0.13 (dx 0.13, dy -0.02)"
    ],
    "props": {
     "drawn": [
@@ -2006,7 +4393,88 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45603/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45603/node"
+   "snap": {
+    "SISTER": {
+     "dy": -3.204,
+     "on": "mesh"
+    },
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 9,
+    "dressing": 0
+   },
+   "luma": 0.3895,
+   "std": 0.2451,
+   "trim": 1.37,
+   "rigK": 1,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     27.3,
+     11,
+     -12.71
+    ],
+    "look": [
+     32.77,
+     -1.94,
+     35.27
+    ],
+    "vfov": 36,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "minnow",
+     "id": "SISTER",
+     "expect": [
+      0.499,
+      0.49,
+      0.205,
+      0.318
+     ],
+     "box": [
+      0.411,
+      0.6802,
+      0.381,
+      0.3037
+     ],
+     "visible": 0.6404,
+     "minVisible": 0.6,
+     "dx": 0,
+     "dy": 0.183,
+     "heightK": 0.96,
+     "face": 0,
+     "behind": 0
+    },
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0,
+      0.123,
+      0.354,
+      0.877
+     ],
+     "box": [
+      0,
+      0.0776,
+      0.6082,
+      0.9224
+     ],
+     "visible": 1,
+     "minVisible": 0.6,
+     "dx": 0.127,
+     "dy": -0.023,
+     "heightK": 1.05,
+     "face": 0,
+     "behind": 0
+    }
+   ]
   },
   "38": {
    "shot": 38,
@@ -2015,7 +4483,8 @@
    "vo": "Her ship spins FREE, past the whirlpool, into the FOG.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:41095/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "hero centre off by 0.06 (dx 0.04, dy -0.06)"
    ],
    "props": {
     "drawn": [],
@@ -2051,7 +4520,61 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:41095/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.3959,
+   "std": 0.1844,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 0.92,
+   "camera": {
+    "pos": [
+     29.15,
+     10.48,
+     -5.31
+    ],
+    "look": [
+     37.79,
+     5.25,
+     43.66
+    ],
+    "vfov": 66,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0,
+      0.23,
+      0.919,
+      0.77
+     ],
+     "box": [
+      0,
+      0.1022,
+      1,
+      0.8978
+     ],
+     "visible": 1,
+     "minVisible": 0.3,
+     "dx": 0.04,
+     "dy": -0.064,
+     "heightK": 1.17,
+     "face": 0,
+     "behind": 0
+    }
+   ]
   },
   "39": {
    "shot": 39,
@@ -2060,7 +4583,8 @@
    "vo": "Two TUGS. Then the rope goes SLACK.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42877/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "hero centre off by 0.09 (dx 0.09, dy -0.01)"
    ],
    "props": {
     "drawn": [],
@@ -2094,7 +4618,61 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42877/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.4557,
+   "std": 0.2042,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     26.98,
+     9.31,
+     0.4
+    ],
+    "look": [
+     30,
+     8.98,
+     -3.2
+    ],
+    "vfov": 52,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0,
+      0.029,
+      0.821,
+      0.971
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "visible": 0.9815,
+     "minVisible": 0.3,
+     "dx": 0.09,
+     "dy": -0.014,
+     "heightK": 1.03,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "40": {
    "shot": 40,
@@ -2103,7 +4681,8 @@
    "vo": "I run ship to ship, tying my knot on every ROPE.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37313/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y",
+    "hero centre off by 0.05 (dx -0.02, dy -0.05)"
    ],
    "props": {
     "drawn": [],
@@ -2135,7 +4714,61 @@
      "dy": null
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37313/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 4,
+    "dressing": 0
+   },
+   "luma": 0.3865,
+   "std": 0.2119,
+   "trim": 1.414,
+   "rigK": 1,
+   "clear": 1.47,
+   "camera": {
+    "pos": [
+     34.36,
+     6.78,
+     -16.05
+    ],
+    "look": [
+     40,
+     8.28,
+     -14
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.344,
+      0.187,
+      0.362,
+      0.765
+     ],
+     "box": [
+      0,
+      0.1246,
+      1,
+      0.7852
+     ],
+     "visible": 1,
+     "minVisible": 0.6,
+     "dx": -0.025,
+     "dy": -0.052,
+     "heightK": 1.03,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "41": {
    "shot": 41,
@@ -2144,7 +4777,12 @@
    "vo": "\"PULL!\" The whole town lets GO.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node"
+    "crew: no floor within 3.3 studs under the mark: left on the board y",
+    "crew2: no floor within 3.3 studs under the mark: left on the board y",
+    "kid: no floor within 3.3 studs under the mark: left on the board y",
+    "mom: no floor within 3.3 studs under the mark: left on the board y",
+    "kid visible 53% < 60% (ID buffer)",
+    "luma 0.2599 < 0.38"
    ],
    "props": {
     "drawn": [],
@@ -2239,7 +4877,142 @@
      "dy": null
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node"
+   "snap": {
+    "CREW01": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    },
+    "KNOTMASTER": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    },
+    "KID03": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    },
+    "SISTER": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.2599,
+   "std": 0.2009,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     17,
+     10.08,
+     -4.53
+    ],
+    "look": [
+     63.96,
+     -2.86,
+     -15.8
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "crew",
+     "id": "CREW01",
+     "expect": [
+      0.661,
+      0.275,
+      0.141,
+      0.348
+     ],
+     "box": [
+      0.5444,
+      0.294,
+      0.4321,
+      0.3228
+     ],
+     "visible": 1,
+     "minVisible": 0.6,
+     "dx": 0.029,
+     "dy": 0.006,
+     "heightK": 0.93,
+     "face": 1,
+     "behind": 0
+    },
+    {
+     "who": "crew2",
+     "id": "KNOTMASTER",
+     "expect": [
+      0.471,
+      0.289,
+      0.106,
+      0.251
+     ],
+     "box": [
+      0.3842,
+      0.2362,
+      0.3741,
+      0.3001
+     ],
+     "visible": 0.8586,
+     "minVisible": 0.6,
+     "dx": 0.047,
+     "dy": -0.028,
+     "heightK": 1.2,
+     "face": 1,
+     "behind": 0
+    },
+    {
+     "who": "kid",
+     "id": "KID03",
+     "expect": [
+      0.374,
+      0.356,
+      0.066,
+      0.135
+     ],
+     "box": [
+      0.3289,
+      0.327,
+      0.2046,
+      0.161
+     ],
+     "visible": 0.5328,
+     "minVisible": 0.6,
+     "dx": 0.024,
+     "dy": -0.016,
+     "heightK": 1.19,
+     "face": 0,
+     "behind": 0
+    },
+    {
+     "who": "mom",
+     "id": "SISTER",
+     "expect": [
+      0.284,
+      0.302,
+      0.089,
+      0.161
+     ],
+     "box": [
+      0.2641,
+      0.3287,
+      0.1649,
+      0.1296
+     ],
+     "visible": 0.7033,
+     "minVisible": 0.6,
+     "dx": 0.018,
+     "dy": 0.011,
+     "heightK": 0.8,
+     "face": 0.3333,
+     "behind": 0
+    }
+   ]
   },
   "42": {
    "shot": 42,
@@ -2248,7 +5021,10 @@
    "vo": "EXCEPT the Knotmaster. His knot is too GOOD. I tie him a BAD one.",
    "light": "night",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node"
+    "knot: no floor within 3.3 studs under the mark: left on the board y",
+    "y changed -2.472 studs: hero (HERO) on mesh",
+    "knot centre off by 0.11 (dx 0.11, dy -0.07)",
+    "hero centre off by 0.27 (dx -0.24, dy 0.27)"
    ],
    "props": {
     "drawn": [],
@@ -2301,7 +5077,88 @@
      "dy": null
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node"
+   "snap": {
+    "KNOTMASTER": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    },
+    "HERO": {
+     "dy": -2.472,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 5,
+    "dressing": 0
+   },
+   "luma": 0.3847,
+   "std": 0.2233,
+   "trim": 1.414,
+   "rigK": 1.35,
+   "clear": 99,
+   "camera": {
+    "pos": [
+     27.6,
+     9.18,
+     -3.4
+    ],
+    "look": [
+     77.46,
+     6.13,
+     -1.22
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "expect": [
+      0.1,
+      0.132,
+      0.332,
+      0.868
+     ],
+     "box": [
+      0,
+      0,
+      0.7602,
+      1
+     ],
+     "visible": 0.9939,
+     "minVisible": 0.6,
+     "dx": 0.114,
+     "dy": -0.066,
+     "heightK": 1.15,
+     "face": 1,
+     "behind": 0
+    },
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.473,
+      0,
+      0.527,
+      1
+     ],
+     "box": [
+      0,
+      0.5372,
+      1,
+      0.4628
+     ],
+     "visible": 1,
+     "minVisible": 0.6,
+     "dx": -0.236,
+     "dy": 0.269,
+     "heightK": 0.46,
+     "face": 0,
+     "behind": 0
+    }
+   ]
   },
   "43": {
    "shot": 43,
@@ -2353,7 +5210,10 @@
    "vo": "The whirlpool CLOSES behind us.",
    "light": "morning",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37995/node"
+    "y changed -1.05 studs: hero (HERO) on mesh",
+    "y changed -0.724 studs: knot (KNOTMASTER) on mesh",
+    "hero centre off by 0.11 (dx 0.11, dy 0.09)",
+    "knot centre off by 0.09 (dx -0.09, dy 0.01)"
    ],
    "props": {
     "drawn": [
@@ -2408,7 +5268,88 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37995/node"
+   "snap": {
+    "HERO": {
+     "dy": -1.05,
+     "on": "mesh"
+    },
+    "KNOTMASTER": {
+     "dy": -0.724,
+     "on": "mesh"
+    }
+   },
+   "fade": {
+    "parts": 0,
+    "dressing": 0
+   },
+   "luma": 0.4605,
+   "std": 0.2782,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 3.86,
+   "camera": {
+    "pos": [
+     -42.5,
+     14.89,
+     -14
+    ],
+    "look": [
+     -50.5,
+     15.79,
+     -14
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.006,
+      0.233,
+      0.286,
+      0.613
+     ],
+     "box": [
+      0,
+      0.322,
+      0.5243,
+      0.6194
+     ],
+     "visible": 0.9752,
+     "minVisible": 0.6,
+     "dx": 0.113,
+     "dy": 0.092,
+     "heightK": 1.01,
+     "face": 1,
+     "behind": 0
+    },
+    {
+     "who": "knot",
+     "id": "KNOTMASTER",
+     "expect": [
+      0.732,
+      0.27,
+      0.253,
+      0.525
+     ],
+     "box": [
+      0.5273,
+      0.2367,
+      0.4727,
+      0.6088
+     ],
+     "visible": 0.9753,
+     "minVisible": 0.6,
+     "dx": -0.095,
+     "dy": 0.009,
+     "heightK": 1.16,
+     "face": 1,
+     "behind": 0
+    }
+   ]
   },
   "45": {
    "shot": 45,
@@ -2417,7 +5358,7 @@
    "vo": "Every night, the sea took one ROPE. Tonight, we gave it all of THEM.",
    "light": "morning",
    "flags": [
-    "NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node"
+    "hero: no floor within 3.3 studs under the mark: left on the board y"
    ],
    "props": {
     "drawn": [],
@@ -2451,48 +5392,62 @@
      "dy": 0
     }
    },
-   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node"
+   "snap": {
+    "HERO": {
+     "dy": null,
+     "note": "no floor within 3.3 studs under the mark: left on the board y"
+    }
+   },
+   "fade": {
+    "parts": 2,
+    "dressing": 0
+   },
+   "luma": 0.5407,
+   "std": 0.2044,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 3.46,
+   "camera": {
+    "pos": [
+     26.97,
+     9.24,
+     0.11
+    ],
+    "look": [
+     30,
+     9.08,
+     -3.5
+    ],
+    "vfov": 52,
+    "roll": 0
+   },
+   "flip": false,
+   "expect": [
+    {
+     "who": "hero",
+     "id": "HERO",
+     "expect": [
+      0.05,
+      0.03,
+      0.853,
+      0.97
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "visible": 1,
+     "minVisible": 0.3,
+     "dx": 0.024,
+     "dy": -0.015,
+     "heightK": 1.03,
+     "face": 0.8889,
+     "behind": 0
+    }
+   ]
   }
  },
- "errors": [
-  "setup 1: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node",
-  "setup 21: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node",
-  "setup 41: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:44461/node",
-  "setup 2: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node",
-  "setup 22: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node",
-  "setup 42: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:40009/node",
-  "setup 11: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33371/node",
-  "setup 31: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33371/node",
-  "setup 12: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:36949/node",
-  "setup 32: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:36949/node",
-  "setup 13: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42401/node",
-  "setup 33: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42401/node",
-  "setup 14: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:43583/node",
-  "setup 34: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:43583/node",
-  "setup 15: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38621/node",
-  "setup 35: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38621/node",
-  "setup 16: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33755/node",
-  "setup 36: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33755/node",
-  "setup 37: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45603/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45603/node",
-  "setup 18: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:41095/node",
-  "setup 38: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:41095/node",
-  "setup 19: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42877/node",
-  "setup 39: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:42877/node",
-  "setup 20: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37313/node",
-  "setup 40: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37313/node",
-  "setup 3: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46433/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46433/node",
-  "setup 4: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37995/node",
-  "setup 44: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:37995/node",
-  "setup 5: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node",
-  "setup 25: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node",
-  "setup 45: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35549/node",
-  "setup 6: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:38725/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:38725/node",
-  "setup 7: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:35577/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:35577/node",
-  "setup 8: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33387/node",
-  "setup 28: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:33387/node",
-  "setup 9: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46425/node",
-  "setup 29: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:46425/node",
-  "setup 10: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45637/node",
-  "setup 30: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)\n    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)\n    at intersect (http://127.0.0.1:45637/node"
- ]
+ "errors": []
 }

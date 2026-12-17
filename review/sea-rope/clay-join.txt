@@ -1,206 +1,50 @@
-CLAY CHECK (sea-rope, layout.json, real engine, 270x480 first frames): rendered 6/45, matching their panel 6/45 (no camera-inside-geometry / visibility / centre / not-in-frame flag), luma < 0.38: 3
+CLAY CHECK (sea-rope, layout.json, real engine, 270x480 first frames): rendered 45/45, matching their panel 11/45 (no camera-inside-geometry / visibility / centre / not-in-frame flag), luma < 0.38: 15
 
 FLAGGED SETUPS:
-   1 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:44461/node
-   2 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:40009/node
-   3 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:46433/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:46433/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:46433/node
-   4 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:37995/node
-   5 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:35549/node
-   6 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:38725/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:38725/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:38725/node
-   7 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:35577/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:35577/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:35577/node
-   8 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:33387/node
-   9 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:46425/node
-  10 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:45637/node
-  11 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:33371/node
-  12 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:36949/node
-  13 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:42401/node
-  14 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:43583/node
-  15 DK        NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:38621/node
-  16 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:33755/node
-  18 DKM       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:41095/node
-  19 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:42877/node
-  20 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:37313/node
-  21 DKM       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:44461/node
-  22 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:40009/node
+   1 DK        hero: no floor within 3.3 studs under the mark: left on the board y
+   2 DK        mom off 0.15
+   3 DK        hero: no floor within 3.3 studs under the mark: left on the board y | y -3.204 minnow | hero off 0.10 | minnow off 0.17
+   4 DK        hero: no floor within 3.3 studs under the mark: left on the board y | y -3.204 minnow | hero off 0.13
+   5 DK        kid off 0.22
+   6 DK        crew: no floor within 3.3 studs under the mark: left on the board y | y -3.087 mom | crew off 0.07 | mom off 0.09 | kid2 visible 40%<60%
+   7 DK        hero: no floor within 3.3 studs under the mark: left on the board y
+   8 DK        y -0.611 kid | y -0.779 kid2 | y -0.994 kid | kid visible 60%<60% | kid off 0.06 | kid off 0.09 | knot visible 32%<60%
+   9 DK        hero: no floor within 3.3 studs under the mark: left on the board y
+  10 DK        y -3.204 minnow | minnow off 0.23
+  11 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | y -3.204 minnow | minnow visible 54%<60% | minnow off 0.11 | luma 0.3121 < 0.38
+  12 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | y -3.204 minnow | minnow visible 0%<60% | minnow off 0.25 | luma 0.3337 < 0.38
+  13 DK        minnow off 0.22
+  14 DK        minnow off 0.20
+  15 DK        y -2.461 knot | hero: no floor within 3.3 studs under the mark: left on the board y | knot visible 49%<60% | knot off 0.11 | hero off 0.08
+  16 DKN       y -2.576 crew | kid: no floor within 3.3 studs under the mark: left on the board y | hero: no floor within 3.3 studs under the mark: left on the board y | crew2: no floor within 3.3 studs under the mark: left on the board y | crew visible 0%<60% | crew off 0.19 | kid visible 2%<60% | hero visible 6%<60% | crew2 off 0.21 | luma 0.2991 < 0.38
+  18 DKM       y -1.808 mom | knot: no floor within 3.3 studs under the mark: left on the board y | mom visible 24%<60% | mom off 0.16 | knot off 0.11
+  19 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.06 | luma 0.3478 < 0.38
+  20 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.07
+  21 DKM       y -2.472 knot | y -3.204 minnow | knot off 0.14 | minnow visible 37%<60% | minnow off 0.12
+  22 DKN       y -2.505 hero | hero off 0.13 | luma 0.2626 < 0.38
   23 DKN       luma 0.1522 < 0.38
-  25 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:35549/node
+  25 DKN       y -3.204 minnow | hero: no floor within 3.3 studs under the mark: left on the board y | minnow visible 50%<60% | minnow off 0.10 | luma 0.3096 < 0.38
   26 DKN       luma 0.2592 < 0.38
   27 DKN       luma 0.1356 < 0.38
-  28 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:33387/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:33387/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:33387/node
-  29 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:46425/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:46425/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:46425/node
-  30 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:45637/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:45637/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:45637/node
-  31 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:33371/node
-  32 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:36949/node
-  33 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:42401/node
-  34 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:43583/node
-  35 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:38621/node
-  36 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:33755/node
-  37 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:45603/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:45603/node
-  38 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:41095/node
-  39 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:42877/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:42877/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:42877/node
-  40 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:37313/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:37313/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:37313/node
-  41 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:44461/node
-  42 DKN       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:40009/node
-  44 DKD       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:37995/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:37995/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:37995/node
-  45 DKD       NOT RENDERED: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:35549/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:35549/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:35549/node
+  28 DKN       knot: no floor within 3.3 studs under the mark: left on the board y | knot off 0.09 | luma 0.3139 < 0.38
+  29 DKN       y -3.204 minnow | minnow off 0.32 | luma 0.3589 < 0.38
+  30 DKN       y -3.204 minnow | minnow off 0.23 | luma 0.3799 < 0.38
+  31 DKN       y -3.204 minnow | hero: no floor within 3.3 studs under the mark: left on the board y | minnow off 0.08 | luma 0.2861 < 0.38
+  32 DKN       hero: no floor within 3.3 studs under the mark: left on the board y
+  33 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.20
+  34 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.06
+  35 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.12
+  36 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | y -3.204 minnow | minnow visible 0%<60% | minnow off 0.26 | luma 0.3399 < 0.38
+  37 DKN       y -3.204 minnow | hero: no floor within 3.3 studs under the mark: left on the board y | minnow off 0.18 | hero off 0.13
+  38 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.06
+  39 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.09
+  40 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.05
+  41 DKN       crew: no floor within 3.3 studs under the mark: left on the board y | crew2: no floor within 3.3 studs under the mark: left on the board y | kid: no floor within 3.3 studs under the mark: left on the board y | mom: no floor within 3.3 studs under the mark: left on the board y | kid visible 53%<60% | luma 0.2599 < 0.38
+  42 DKN       knot: no floor within 3.3 studs under the mark: left on the board y | y -2.472 hero | knot off 0.11 | hero off 0.27
+  44 DKD       y -1.05 hero | y -0.724 knot | hero off 0.11 | knot off 0.09
+  45 DKD       hero: no floor within 3.3 studs under the mark: left on the board y
 
-Y CHANGED > 0.5 stud (board y -> the real floor under the mark): none
+Y CHANGED > 0.5 stud (board y -> the real floor under the mark): #3 SISTER -3.20, #4 SISTER -3.20, #6 KNOTMASTER -3.09, #8 KID03 -0.61, #8 KID02 -0.78, #8 KID01 -0.99, #10 SISTER -3.20, #11 SISTER -3.20, #12 SISTER -3.20, #15 KNOTMASTER -2.46, #16 CREW01 -2.58, #18 CREW01 -1.81, #21 KNOTMASTER -2.47, #21 SISTER -3.20, #22 HERO -2.50, #25 SISTER -3.20, #29 SISTER -3.20, #30 SISTER -3.20, #31 SISTER -3.20, #36 SISTER -3.20, #37 SISTER -3.20, #42 HERO -2.47, #44 HERO -1.05, #44 KNOTMASTER -0.72
 
 PROPS NOT DRAWN / SUBSTITUTED:
    2 drifter
@@ -214,105 +58,3 @@ PROPS NOT DRAWN / SUBSTITUTED:
   38 fogwall; sisterAway; fogwall: the real fleet fog only
   39 knotHand
   45 knotHand
-
-ERRORS:
-  setup 1: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:44461/node
-  setup 21: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:44461/node
-  setup 41: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:44461/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:44461/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:44461/node
-  setup 2: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:40009/node
-  setup 22: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:40009/node
-  setup 42: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:40009/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:40009/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:40009/node
-  setup 11: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:33371/node
-  setup 31: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:33371/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:33371/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:33371/node
-  setup 12: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:36949/node
-  setup 32: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:36949/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:36949/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:36949/node
-  setup 13: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:42401/node
-  setup 33: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:42401/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:42401/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:42401/node
-  setup 14: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:43583/node
-  setup 34: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:43583/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:43583/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:43583/node
-  setup 15: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:38621/node
-  setup 35: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:38621/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:38621/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:38621/node
-  setup 16: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:33755/node
-  setup 36: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:33755/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:33755/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:33755/node
-  setup 37: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:45603/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:45603/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:45603/node
-  setup 18: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
-    at Sprite.raycast (http://127.0.0.1:41095/node_modules/three/build/three.core.js:22667:43)
-    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57332:25)
-    at intersect (http://127.0.0.1:41095/node_modules/three/build/three.core.js:57344:4)
-    at intersect (http://127.0.0.1:41095/node
