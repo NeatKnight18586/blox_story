@@ -267,6 +267,8 @@ def main():
            'units': 'studs, BOARD scene-local (world.json units; yaw 0 = facing +z, three Ry)',
            'anchors': 'world.json scenes[*].anchor (the same as v1 / engine/lflayout.js)',
            'beatsSchema': 'beats[k] = {word (spoken, case-insensitive), do (human note), punch (0..0.3, same camera, fov narrowed), camera (optional NEW camera on the same marks), cast (optional {who: {pose, face}} changes from that word)}; the shot camera = the cut on the shot\'s first VO word',
+           'expectFix': {'note': 'chat looked at clay v2d: these frames read as the board (full-figure sad kid, place behind); the board drawing was off by a hair, so the board takes the engine box (camera unchanged)',
+                         'S05a': {'town': [0, 0.2458, 0.7407, 0.5292]}, 'S05b': {'town': [0, 0.2, 0.7778, 0.6208]}, 'S06b': {'town': [0, 0.1042, 0.7926, 0.6833]}},
            'shots': []}
     for p in PANELS:
         out['shots'].append(dict(shot=p['n'], rows=p['rows'], vo=p['vo'], size=p['size'], scene=p['scene'],

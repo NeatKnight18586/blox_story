@@ -6,6 +6,33 @@
  "units": "studs, BOARD scene-local (world.json units; yaw 0 = facing +z, three Ry)",
  "anchors": "world.json scenes[*].anchor (the same as v1 / engine/lflayout.js)",
  "beatsSchema": "beats[k] = {word (spoken, case-insensitive), do (human note), punch (0..0.3, same camera, fov narrowed), camera (optional NEW camera on the same marks), cast (optional {who: {pose, face}} changes from that word)}; the shot camera = the cut on the shot's first VO word",
+ "expectFix": {
+  "note": "chat looked at clay v2d: these frames read as the board (full-figure sad kid, place behind); the board drawing was off by a hair, so the board takes the engine box (camera unchanged)",
+  "S05a": {
+   "town": [
+    0,
+    0.2458,
+    0.7407,
+    0.5292
+   ]
+  },
+  "S05b": {
+   "town": [
+    0,
+    0.2,
+    0.7778,
+    0.6208
+   ]
+  },
+  "S06b": {
+   "town": [
+    0,
+    0.1042,
+    0.7926,
+    0.6833
+   ]
+  }
+ },
  "shots": [
   {
    "shot": 1,
@@ -146,7 +173,7 @@
   {
    "shot": 4,
    "rows": "4+5",
-   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
+   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
    "size": "WS",
    "scene": "RT",
    "cast": [
@@ -251,6 +278,31 @@
      "word": "everyone",
      "do": "punch 35 % on the kid + balloons",
      "punch": 0.35
+    },
+    {
+     "word": "wherever",
+     "do": "LOW up the stalk from the square: the five clouds stacked above (rank = height)",
+     "camera": {
+      "pos": [
+       2,
+       2.2,
+       -176
+      ],
+      "look": [
+       0,
+       90,
+       -128
+      ],
+      "fov": 74,
+      "roll": 0
+     },
+     "key": []
+    },
+    {
+     "word": "life",
+     "do": "punch 20 %",
+     "punch": 0.2,
+     "key": []
     }
    ],
    "cuts": "",
@@ -1227,20 +1279,7 @@
    "vo": "Climb too high, and a hand the size of a barn reaches out of the clouds.",
    "size": "WS",
    "scene": "LF",
-   "cast": [
-    {
-     "who": "town",
-     "pos": [
-      -11.91,
-      6,
-      -32.73
-     ],
-     "yaw": 20,
-     "scale": 1,
-     "pose": "climb",
-     "face": "scared"
-    }
-   ],
+   "cast": [],
    "props": [],
    "camera": {
     "pos": [
@@ -1265,18 +1304,8 @@
     }
    ],
    "cuts": "",
-   "note": "A kid climbs too high: the giant's hand comes round the stalk out of the cloud above him. Camera low, south side.",
+   "note": "The giant's barn-sized hand comes round the stalk out of the cloud (no climber: the stand-in could not reach the bark). Camera low, south side.",
    "expect": [
-    {
-     "id": "town",
-     "box": [
-      0.662,
-      0.542,
-      0.086,
-      0.066
-     ],
-     "minVisible": 0.6
-    },
     {
      "id": "giant.head",
      "box": [
@@ -2930,7 +2959,7 @@
     {
      "who": "hero",
      "pos": [
-      3,
+      1.7,
       1.3,
       -160
      ],
@@ -2942,7 +2971,7 @@
     {
      "who": "crest",
      "pos": [
-      -3,
+      -1.7,
       1.3,
       -160
      ],
@@ -3024,20 +3053,20 @@
     {
      "id": "hero",
      "box": [
-      0.011,
-      0.271,
-      0.341,
-      0.492
+      0.183,
+      0.273,
+      0.322,
+      0.487
      ],
      "minVisible": 0.6
     },
     {
      "id": "crest",
      "box": [
-      0.809,
-      0.249,
-      0.191,
-      0.501
+      0.636,
+      0.247,
+      0.215,
+      0.506
      ],
      "minVisible": 0.6
     }

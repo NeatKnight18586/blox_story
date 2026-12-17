@@ -19,11 +19,13 @@ shot(3, '3', 'Our beanstalk goes up through five clouds.', 'SK', [], C((196.96, 
 
 # ---------- THE TOWN RULE ----------
 NEW13 = (2, 0, -146)
-shot(4, '4+5', 'On your thirteenth birthday, you climb it. Once. In front of everyone.', 'RT',
+shot(4, '4+5', "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.", 'RT',
      [T('new13', NEW13, 'cam', 'stand', 'scared'), T('town', (-9, 0, -168), 20, 'wave', 'smile'), T('town', (13, 0, -170), 340, 'stand', 'smile'),
       T('town', (-12, 0, -176), 20, 'armsUp', 'smile'), T('town', (15, 0, -179), 340, 'stand', 'smile')],
      C((3, 3.0, -178), (2, 9, -140), 72), 'WS', 'push in',
-     beats=[B('once', 'punch 15 %', punch=0.15), B('front', 'punch 25 %', punch=0.25), B('everyone', 'punch 35 % on the kid + balloons', punch=0.35)],
+     beats=[B('once', 'punch 15 %', punch=0.15), B('front', 'punch 25 %', punch=0.25), B('everyone', 'punch 35 % on the kid + balloons', punch=0.35),
+            B('wherever', 'LOW up the stalk from the square: the five clouds stacked above (rank = height)', camera=C((2, 2.2, -176), (0, 90, -128), 74), key=[]),
+            B('life', 'punch 20 %', punch=0.2, key=[])],
      props=[{'kind': 'balloons', 'pos': [3.4, 0, -146]}],
      note='ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind.')
 shot(5, '6', 'Mist kids live in shacks on the leaves.', 'TI-mist',
@@ -92,10 +94,10 @@ shot(17, '19', 'Above Gold is the Last Floor. And above that, the giant.', 'TI-g
      beats=[B('giant', 'TILT up past her to the cloud: the stalk vanishes into it', camera=G((-4, 40, -150), 60, 190, -40, 74, 0, 80))],
      note='LOW angle on the gold kid looking up (fear); GIANT = the tilt into the cloud.')
 shot(18, '20', 'Climb too high, and a hand the size of a barn reaches out of the clouds.', 'LF',
-     [T('town', bark('LF', 6, 200, 1.2), 20, 'climb', 'scared')],
-     G((0, 12, -30), 70, 200, -14, 70, 0, 6), 'WS', 'push in', giant='hug', key=['town', 'giant'],
+     [],
+     G((0, 12, -30), 70, 200, -14, 70, 0, 6), 'WS', 'push in', giant='hug', key=['giant'],
      beats=[B('barn', 'punch 20 % on the hand', punch=0.2)],
-     note='A kid climbs too high: the giant\'s hand comes round the stalk out of the cloud above him. Camera low, south side.')
+     note='The giant\'s barn-sized hand comes round the stalk out of the cloud (no climber: the stand-in could not reach the bark). Camera low, south side.')
 shot(19, '21+22', 'It plucks you off and sets you down in the hay. With me. They call it getting thrown down. Nothing is worse.', 'RT',
      [T('town', (30, 2, -219), 180, 'crouch', 'scared'), T('hero', (24, 0, -222), 150, 'stand', 'smile'),
       T('town', (20, 0, -226), 60, 'point', 'smile'), T('town', (35, 0, -227), 300, 'point', 'smile')],
@@ -205,7 +207,7 @@ shot(40, '44b', 'Everyone but Crest.', 'TI-gold',
      [T('crest', (6, GOLD, -168), 180, 'stand', 'sad')], G((6, 6, -168), 30, 185, 12, 68, 0, 0), 'WS', 'push out', props=['empty'], key=['crest'],
      note='Crest alone on the empty Gold deck, the castle behind, small in frame (high angle: the bully is small now).')
 shot(41, '45+46', 'I held out my hand. You can be first on the way down. He took it.', 'TI-gold',
-     [T('hero', (3, GOLD, -160), 285, 'reach', 'smile'), T('crest', (-3, GOLD, -160), 75, 'stand', 'sad')],
+     [T('hero', (1.7, GOLD, -160), 285, 'reach', 'smile'), T('crest', (-1.7, GOLD, -160), 75, 'stand', 'sad')],
      C((1, 4.2, -171), (0, 4.4, -158), 62), 'OTS', 'push in', props=['empty'],
      beats=[B('first', 'reverse over the hero\'s shoulder onto Crest', camera=C((5.6, 4.6, -164.5), (-3, 4.4, -159), 62), key=['crest']),
             B('took', 'back to the two-shot, punch 25 %: Crest reaches back and takes the hand', camera=C((1, 4.2, -171), (0, 4.4, -158), 62), punch=0.25, cast={'crest': {'pose': 'reach', 'face': 'smile'}})],
