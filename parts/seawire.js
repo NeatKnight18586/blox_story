@@ -20,7 +20,7 @@ export const needsFleet = spec => !!(spec.fleet || spec.kraken || spec.under || 
 export async function mountWorld(T, renderer, spec, base) {
   const {mountFleet} = await import('../engine/fixtures/fleet/world.js'), QS = new URLSearchParams();
   if (spec.kraken) QS.set('kraken', ''); if (spec.under || spec.whirl) QS.set('sea2', ''); if (spec.tod) QS.set('tod', typeof spec.tod === 'string' ? spec.tod : spec.tod.preset ?? 'use');
-  const FX = await mountFleet({QS, renderer}); return {OC: FX.core.OC, FX, core: FX.core, QS};
+  const FX = await mountFleet({QS, renderer, ...(spec.fleet?.dock ? {dock: spec.fleet.dock} : {})});   // opt-in spec.fleet.dock {gap, lockDeck}: the sister's ship docks beside the hero's (engine/fixtures/fleet/world.js DOCK) return {OC: FX.core.OC, FX, core: FX.core, QS};
 }
 
 export async function createSea(T, scene, renderer, OC, spec, {base, world = null} = {}) {

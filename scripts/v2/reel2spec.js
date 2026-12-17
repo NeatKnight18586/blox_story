@@ -146,7 +146,7 @@ export function reelSpec(brief, cues, {slug, root = '.', words, golden, setFrame
     brief: {title: brief.meta.title, ruleLine: brief.premise['rule line'], palette: brief.world.palette, colourScript: brief.world['colour script'], setting: brief.world.setting},
     cast: {}, emphasis6: shots.flatMap(s => s.words.map(w => ({word: w.word, t: w.t, shot: s.id}))), effects: [],
     shots: shots.map(s => ({id: s.id, at: s.t0, move: 'static-drift', duration: s.dur, size: s.size === 'ecu' ? 'close' : s.size, sea: true, mood: s.mood, see: [s.vo], vo: s.vo, cue: [s.c0, s.c1], rows: s.rows, why: `${s.id} ${s.camera}: ${s.vo}`.slice(0, 200), from: PLAN_FROM})),
-    ocean: staging.ocean, clue: staging.clue, krakenAt: staging.krakenAt, deck: staging.deck, knots: staging.knots, fleet: {}, kraken: {}, under: {}, whirl: {}, tod: 'dusk', sea: true,
+    ocean: staging.ocean, clue: staging.clue, krakenAt: staging.krakenAt, deck: staging.deck, knots: staging.knots, fleet: staging.fleet ?? {}, kraken: {}, under: {}, whirl: {}, tod: 'dusk', sea: true,
     seaCast: {kit: 'store6', strict: true, open: true, yaw: 180, hideStandIns: true, extras: ['TODDLER', 'KID01', 'KID02', 'KID03']}, seaStages: {file: `stories/${slug}/stages.json`, sets: `stories/${slug}/sets.json`},
     seaReel: {fps: 60, set: DECK.set, shots}};
   return {spec, errors, soft, covered: [...seen].sort((a, b) => a - b)};

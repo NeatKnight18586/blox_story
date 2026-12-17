@@ -216,6 +216,7 @@ export async function mountStages(T, FX, SEA, spec, base) {
     // the NEIGHBOUR FLAT: a cut section of a hull side + rail, `gap` studs across the gap from our rail, wood of the neighbour ship; it reaches down toward the sea so a high camera sees a hull, not a floating panel
     const bf = rb + (set.gap ?? 6), flatMat = mk(woodNb, [4, 1], .78);
     const fT = frame?.flatH ? frame.flatH : 4, nbm = [];   // the top of the neighbour flat (4 = the old rail height); frame.flatH is read by every frame (the golden frames carry none); nbm = the flat's meshes (REEL: the sister's ship drifts off, parts/sealine.js)
+    if (sets?.nbFlat !== false) {   // opt-in sets.json nbFlat:false (sea-rope, owner 2026-12-17): the REAL sister's ship stands across the gap, no neighbour-flat cheat
     for (let y = -13.5, i = 0; y < fT - 1; y += 1.5, i++) { nbm.push(box(-ra, ra, bf - .25, bf + .25, y, y + 1.5, mk(woodNb, [4, 1], .72 + .12 * rnd(i, 5)))); cnt.flatStrakes++; }
     for (let a = -ra; a <= ra + 1e-6; a += 2) { nbm.push(box(a - .15, a + .15, bf - .25, bf + .1, fT - 1, fT, flatMat)); cnt.posts++; }
     nbm.push(box(-ra, ra, bf - .3, bf + .15, fT - .1, fT + .2, flatMat)); cnt.rails++;
@@ -223,6 +224,7 @@ export async function mountStages(T, FX, SEA, spec, base) {
     if (frame?.nbDeck) { const dp = frame.nbDeck.depth ?? 8; for (let i = 0; i < dp; i++) nbm.push(box(-ra, ra, bf + .3 + i, bf + 1.28 + i, -.6, 0, mk(woodNb, [3, 1], .8 + .1 * rnd(i, 3)))); cnt.nbDeck = dp; }
     if (fT > 6) { const dk = mk(woodNb, [1, 1], .35); for (let y = 2; y < fT - 2; y += 3.2) for (let a = -ra + 1.5; a < ra; a += 3) box(a - .45, a + .45, bf - .4, bf - .22, y, y + .9, dk);   // gun ports / dark wales: the hull reads as a hull
       box(-ra, ra, bf - .38, bf - .2, fT * .5, fT * .5 + .35, dk); }
+    }
     // the mast base at the back (stage-left, beside the rail): a stump with a collar
     { const g = new T.Mesh(new T.CylinderGeometry(.85, .95, 8.5, 14), mk(woodHero, [2, 2], .95)); g.position.set(X(set.mast?.b ?? 3.4), F + 4.25, Z(set.mast?.a ?? -4.2)); put(g); const c = new T.Mesh(new T.CylinderGeometry(1.15, 1.15, .35, 14), railMat); c.position.set(g.position.x, F + .2, g.position.z); put(c); cnt.mast++; }
     // barrels + crates: the existing deck-prop materials (the fixture's own barrelMat / crateMat)

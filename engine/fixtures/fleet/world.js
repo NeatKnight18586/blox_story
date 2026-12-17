@@ -5,7 +5,7 @@
 import * as T from 'three';
 import {createOcean, floatPose, OCEAN} from '../../../parts/ocean.js';
 import {FLEET} from '../../../parts/fleet.js';
-import {SHIPKIT, shipFleet, hullFrame, clusterDecimate, lodNear, bobAt, FLAGS, rectCorners, distinctColours, SAIL_TINTS, isSailMaterial} from '../../../parts/shipkit.js';
+import {SHIPKIT, shipFleet, hullFrame, clusterDecimate, lodNear, bobAt, FLAGS, rectCorners, obbOverlap, distinctColours, SAIL_TINTS, isSailMaterial} from '../../../parts/shipkit.js';
 import {loadItem, robloxTexture} from '../../roblox.js';
 import {halo} from '../../look4.js';
 import {createPost} from '../../lookv3.js';
@@ -274,6 +274,24 @@ const ships = FL.ships.map((s, i) => { const md = models[FL.models[i]], full = m
   const sh = {i, at: s.at, yaw: s.yaw, model: FL.models[i], md, full, lod, group: g, L: md.dims.L, B: md.dims.B, draft: md.dims.draft, free: md.dims.free, speed: 0, crew: []};
   g.add(dressShip(sh, md, FL.dress[i])); scene.add(g); return sh; });
 const hero = ships[P.heroShip];
+// SEA-ROPE DOCK (opt-in X.dock = {gap, lockDeck}; owner 2026-12-17: ONE world, the real sister's ship moves next to ours). The ship after the hero (the sister's) is re-placed PARALLEL to the hero (same yaw, keels parallel),
+// beam to beam on the side it already lies on, its u = 0 abeam the hero's u = 0, the rail-to-rail gap = `gap` studs (rail = the outermost non-sail vertex in the rail band, deck + .8 .. + 3.5, over the mid-ship third);
+// lockDeck: her deck top follows ours in placeShips (same heave / pitch / roll, y adjusted by the model deck heights). Ships the move makes touch (oriented hull boxes) are pushed outward, listed in DOCKREP. Without X.dock nothing changes.
+const DOCK = X.dock ?? null, DOCKREP = {on: !!DOCK};
+if (DOCK) {
+  const D0 = Math.PI / 180, nbD = ships[hero.i + 1] ?? ships[hero.i - 1], th = hero.yaw * D0, c = Math.cos(th), sn = Math.sin(th), W = (x, z) => [x * c + z * sn, -x * sn + z * c];
+  const lxz = [nbD.at[0] - hero.at[0], nbD.at[1] - hero.at[1]], side = Math.sign(lxz[0] * c - lxz[1] * sn) || 1;
+  const edge = (sh, sg) => { sh.group.updateMatrixWorld(true); const md = sh.md, dy = md.deckY, oL = md.dims.overallL, v = new T.Vector3(); let m = 0;   // the RAIL line on side sg: the outermost non-sail vertex in the rail band (deck + .8 .. + 3.5) over the mid-ship third (the ship group is still at the origin here: world = ship-local)
+    sh.full.traverse(o => { if (!o.isMesh) return; for (let q = o; q; q = q.parent) if (q.userData?.sail) return; const pa = o.geometry.attributes.position; for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(o.matrixWorld); if (v.y > dy + .8 && v.y < dy + 3.5 && Math.abs(v.z) < oL * .3 && v.x * sg > m) m = v.x * sg; } }); return m; };
+  const hwH = edge(hero, side), hwN = edge(nbD, -side), gap = DOCK.gap ?? 8, z0h = hero.md.xz(0, 0)[1], z0n = nbD.md.xz(0, 0)[1], off = W(side * (hwH + gap + hwN), z0h - z0n);
+  DOCKREP.old = {at: nbD.at.slice(), yaw: nbD.yaw}; nbD.at = [hero.at[0] + off[0], hero.at[1] + off[1]]; nbD.yaw = hero.yaw; DOCKREP.nb = nbD.i; DOCKREP.side = side; DOCKREP.hwHero = +hwH.toFixed(2); DOCKREP.hwNb = +hwN.toFixed(2); DOCKREP.gap = gap; DOCKREP.at = nbD.at.map(v => +v.toFixed(3)); DOCKREP.yaw = nbD.yaw;
+  const box = s => ({at: s.at, yaw: s.yaw, L: s.md.dims.overallL, B: s.md.dims.overallB}), moved = []; DOCKREP.moved = moved;
+  for (let it = 0; it < 40; it++) { const hit = ships.filter(q => q !== nbD && q !== hero && obbOverlap(box(nbD), box(q))); if (!hit.length) break;
+    for (const q of hit) { const d = [q.at[0] - nbD.at[0], q.at[1] - nbD.at[1]], l = Math.hypot(...d) || 1; for (const r of ships.filter(x => x.i >= q.i && x.i !== hero.i)) { r.at = [r.at[0] + 2 * d[0] / l, r.at[1] + 2 * d[1] / l]; if (!moved.includes(r.i)) moved.push(r.i); } } }
+  DOCKREP.movedAt = Object.fromEntries(moved.map(i => [i, ships[i].at.map(v => +v.toFixed(2))]));
+  globalThis.__dockRep = DOCKREP;
+  DOCKREP.hullOverlaps = ships.flatMap((a, i) => ships.slice(i + 1).filter(b => obbOverlap(box(a), box(b))).map(b => [a.i, b.i]));
+}
 // crew: figures only where figFits (both feet on a deck hit, body clear), ≥ 2.4 studs apart. Hero: a cluster of 6 mid-deck (the DECK subject) + 6 spread;
 // the two arm neighbours: 5 spread each
 async function crewOn(sh, plan, seed, cap = 99) { const md = sh.md; let k = seed;
@@ -303,7 +321,8 @@ function placeShips(t, o = {}) {
   const cp = camera.position; st.centre = [Math.round(cp.x / 2) * 2, Math.round(cp.z / 2) * 2];
   const near = lodNear(ships, [cp.x, cp.y, cp.z], S.lodNear ?? SHIPKIT.lod.near, 0), lan = [];   // round 2 (owner): the 3–5 nearest always full
   OC.setHullRefl(o.hullRefl !== false); OC.setHullContact(!(REAL && S.real?.hullContact === false)); OC.setCheapRefl(!!o.cheapRefl); OC.setReach(o.reach?.[0], o.reach?.[1]);
-  for (const sh of ships) { const p = floatPose(st, sh, t), b = bobAt(sh.i, t); sh.pose = {y: p.y + b.heave, pitch: p.pitch + b.pitch, roll: p.roll + b.roll + (RB?.life ? sway(t, sh.i).roll : 0)}; sh.yawNow = sh.yaw;
+  for (const sh of DOCK?.lockDeck ? [hero, ...ships.filter(q => q !== hero)] : ships) { const p = floatPose(st, sh, t), b = bobAt(sh.i, t); sh.pose = {y: p.y + b.heave, pitch: p.pitch + b.pitch, roll: p.roll + b.roll + (RB?.life ? sway(t, sh.i).roll : 0)}; sh.yawNow = sh.yaw;
+    if (DOCK?.lockDeck && sh.i === DOCKREP.nb) sh.pose = {y: hero.pose.y + hero.md.deckY - sh.md.deckY, pitch: hero.pose.pitch, roll: hero.pose.roll};   // the sister's deck top = ours (same heave / pitch / roll)
     sh.group.position.set(sh.at[0], sh.pose.y, sh.at[1]); E.set(-sh.pose.pitch, sh.yaw * Math.PI / 180, sh.pose.roll, 'YXZ'); sh.group.rotation.copy(E);
     const f = near.has(sh.i); sh.full.visible = f; sh.lod.visible = !f; }
   scene.updateMatrixWorld(true);

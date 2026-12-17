@@ -1399,5 +1399,12 @@
     ]
    ]
   }
- ]
+ ],
+ "fleet": {
+  "dock": {
+   "gap": 8,
+   "lockDeck": true,
+   "_doc": "owner 2026-12-17: the REAL sister ship docks beside the hero ship (parallel, rail-to-rail gap, deck height locked); engine/fixtures/fleet/world.js DOCK"
+  }
+ }
 }
