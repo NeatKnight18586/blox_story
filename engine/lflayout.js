@@ -81,10 +81,10 @@ export const punchesOf = cuts => { const out = []; for (const m of (cuts ?? '').
 // (fov key `fov` or `vfov`); `cast` = changes from that word, cumulative through the shot (a cast-only beat keeps the camera: `cut: false`, same picture, new acting).
 export const camOf = c => c ? {pos: c.pos, look: c.look, vfov: c.vfov ?? c.fov, roll: c.roll ?? 0} : c;
 export function applyCast(cast, ch) { if (!ch) return cast; return cast.map(c => ch[c.who] ? {...c, ...Object.fromEntries(Object.entries(ch[c.who]).filter(([k]) => ['pose', 'face', 'yaw', 'pos'].includes(k)))} : c); }
-export function beatsOf(L, m, errors = []) { const out = []; let cam = camOf(L.camera), cast = L.cast, from = 1;
+export function beatsOf(L, m, errors = []) { const out = []; let cam = camOf(L.camera), cast = L.cast, from = 1, held = 1;   // REEL v2D: `held` = the punch in force; a cast-only beat (no cut) keeps it, a new camera resets it
   for (const [k, b] of (L.beats ?? []).entries()) { const n = norm(b.word), i = m.words.findIndex((w, j) => j >= from && w.n === n);
     if (i < 0) { errors.push(`shot ${L.shot}: beat word "${b.word}" not spoken in its VO (after word ${from})`); continue; } from = i + 1;
-    let fovK = 1, kind = 'pose'; if (b.camera) { cam = camOf(b.camera); kind = 'cam'; } if (b.punch != null) { fovK = fovOfPunch(+b.punch); kind = b.camera ? 'cam' : 'punch'; }
+    let fovK = held, kind = 'pose'; if (b.camera) { cam = camOf(b.camera); kind = 'cam'; fovK = 1; } if (b.punch != null) { fovK = fovOfPunch(+b.punch); kind = b.camera ? 'cam' : 'punch'; } held = fovK;
     if (b.cast) { for (const w of Object.keys(b.cast)) if (!cast.some(c => c.who === w)) errors.push(`shot ${L.shot}: beat "${b.word}" changes ${w}, who is not in the shot's cast`); cast = applyCast(cast, b.cast); }
     out.push({t: +m.words[i].t.toFixed(3), kind, name: `beat ${k + 1}${b.punch != null ? ' punch ' + Math.round(b.punch * 100) + '%' : ''}${b.camera ? ' camera' : ''}${b.cast ? ' cast' : ''}`, word: b.word.toUpperCase(), fovK, beat: k + 1, cam, cast, do: b.do, cut: !!(b.camera || b.punch != null)}); }
   return out; }

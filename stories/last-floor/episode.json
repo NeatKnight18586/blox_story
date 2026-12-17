@@ -915,7 +915,7 @@
    "size": "WS",
    "move": "push in",
    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
-   "why": "S04e board shot 4 RT WS push in · beat 4 camera on WHEREVER",
+   "why": "S04e board shot 4 RT WS push in · beat 4 punch 45% cast on WHEREVER",
    "see": [
     "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind."
    ],
@@ -930,16 +930,16 @@
     "shotDur": 6.538,
     "cam": {
      "pos": [
-      2,
-      2.2,
-      -176
+      3,
+      3,
+      -178
      ],
      "look": [
-      0,
-      90,
-      -128
+      2,
+      9,
+      -140
      ],
-     "vfov": 74,
+     "vfov": 72,
      "roll": 0
     },
     "cast": [
@@ -1015,16 +1015,27 @@
      }
     ],
     "note": "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind.",
-    "expect": [],
+    "expect": [
+     {
+      "id": "new13",
+      "box": [
+       0.368,
+       0.601,
+       0.287,
+       0.22
+      ],
+      "minVisible": 0.6
+     }
+    ],
     "clear": 40,
     "caps": [],
     "beat": 4,
-    "beatDo": "LOW up the stalk from the square: the five clouds stacked above (rank = height)",
+    "beatDo": "punch 45 %: the birthday kid looks up the stalk, scared",
     "cut": true,
-    "kind": "cam",
-    "name": "beat 4 camera",
+    "kind": "punch",
+    "name": "beat 4 punch 45% cast",
     "word": "WHEREVER",
-    "fovK": 1,
+    "fovK": 0.55,
     "hook": null,
     "hideNear": 6,
     "townFaces": true,
@@ -1043,7 +1054,7 @@
    "size": "WS",
    "move": "push in",
    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
-   "why": "S04f board shot 4 RT WS push in · beat 5 punch 20% on LIFE",
+   "why": "S04f board shot 4 RT WS push in · beat 5 cast on LIFE",
    "see": [
     "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind."
    ],
@@ -1058,16 +1069,16 @@
     "shotDur": 6.538,
     "cam": {
      "pos": [
-      2,
-      2.2,
-      -176
+      3,
+      3,
+      -178
      ],
      "look": [
-      0,
-      90,
-      -128
+      2,
+      9,
+      -140
      ],
-     "vfov": 74,
+     "vfov": 72,
      "roll": 0
     },
     "cast": [
@@ -1081,7 +1092,7 @@
       "yaw": 178.2,
       "scale": 1,
       "pose": "stand",
-      "face": "scared"
+      "face": "sad"
      },
      {
       "who": "town",
@@ -1143,16 +1154,27 @@
      }
     ],
     "note": "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind.",
-    "expect": [],
+    "expect": [
+     {
+      "id": "new13",
+      "box": [
+       0.368,
+       0.601,
+       0.287,
+       0.22
+      ],
+      "minVisible": 0.6
+     }
+    ],
     "clear": 40,
     "caps": [],
     "beat": 5,
-    "beatDo": "punch 20 %",
-    "cut": true,
-    "kind": "punch",
-    "name": "beat 5 punch 20%",
+    "beatDo": "her face drops (no cut)",
+    "cut": false,
+    "kind": "pose",
+    "name": "beat 5 cast",
     "word": "LIFE",
-    "fovK": 0.8,
+    "fovK": 0.55,
     "hook": null,
     "hideNear": 6,
     "townFaces": true,
@@ -3847,10 +3869,10 @@
      {
       "id": "hero",
       "box": [
-       0.618,
-       0.168,
-       0.382,
-       0.694
+       0.648,
+       0.085,
+       0.352,
+       0.867
       ],
       "minVisible": 0.6
      }
@@ -3863,7 +3885,7 @@
     "kind": "pose",
     "name": "beat 3 cast",
     "word": "WORSE",
-    "fovK": 1,
+    "fovK": 0.8,
     "hook": null,
     "hideNear": 6,
     "townFaces": true,
@@ -7305,7 +7327,7 @@
    "size": "OTS",
    "move": "push in",
    "vo": "I held out my hand. You can be first on the way down. He took it.",
-   "why": "S41b board shot 41 TI-gold OTS push in · beat 1 camera on FIRST",
+   "why": "S41b board shot 41 TI-gold OTS push in · beat 1 punch 15% on FIRST",
    "see": [
     "The standoff on the empty Gold deck: hero screen-left, the castle behind Crest. FIRST = reverse; TOOK = the hands."
    ],
@@ -7320,14 +7342,14 @@
     "shotDur": 3.461,
     "cam": {
      "pos": [
-      5.6,
-      4.6,
-      -164.5
+      1,
+      4.2,
+      -171
      ],
      "look": [
-      -3,
+      0,
       4.4,
-      -159
+      -158
      ],
      "vfov": 62,
      "roll": 0
@@ -7364,12 +7386,22 @@
     "note": "The standoff on the empty Gold deck: hero screen-left, the castle behind Crest. FIRST = reverse; TOOK = the hands.",
     "expect": [
      {
+      "id": "hero",
+      "box": [
+       0.128,
+       0.233,
+       0.379,
+       0.573
+      ],
+      "minVisible": 0.6
+     },
+     {
       "id": "crest",
       "box": [
-       0.26,
-       0.164,
-       0.611,
-       0.683
+       0.66,
+       0.202,
+       0.253,
+       0.595
       ],
       "minVisible": 0.6
      }
@@ -7377,12 +7409,12 @@
     "clear": 40,
     "caps": [],
     "beat": 1,
-    "beatDo": "reverse over the hero's shoulder onto Crest",
+    "beatDo": "punch 15 % on the two-shot",
     "cut": true,
-    "kind": "cam",
-    "name": "beat 1 camera",
+    "kind": "punch",
+    "name": "beat 1 punch 15%",
     "word": "FIRST",
-    "fovK": 1,
+    "fovK": 0.85,
     "hook": null,
     "hideNear": 6,
     "townFaces": true,
@@ -7401,7 +7433,7 @@
    "size": "OTS",
    "move": "push in",
    "vo": "I held out my hand. You can be first on the way down. He took it.",
-   "why": "S41c board shot 41 TI-gold OTS push in · beat 2 punch 25% camera cast on TOOK",
+   "why": "S41c board shot 41 TI-gold OTS push in · beat 2 punch 25% cast on TOOK",
    "see": [
     "The standoff on the empty Gold deck: hero screen-left, the castle behind Crest. FIRST = reverse; TOOK = the hands."
    ],
@@ -7483,10 +7515,10 @@
     "clear": 40,
     "caps": [],
     "beat": 2,
-    "beatDo": "back to the two-shot, punch 25 %: Crest reaches back and takes the hand",
+    "beatDo": "punch 25 %: Crest reaches back and takes the hand",
     "cut": true,
-    "kind": "cam",
-    "name": "beat 2 punch 25% camera cast",
+    "kind": "punch",
+    "name": "beat 2 punch 25% cast",
     "word": "TOOK",
     "fovK": 0.75,
     "hook": null,

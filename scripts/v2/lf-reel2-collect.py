@@ -70,9 +70,22 @@ for s in shots:
                  'size': z['size'], 'move': s['move'], 'hook': z.get('hook'), 'expectFrom': z.get('expectFrom', 'setup' if ex else None), 'expect': ex,
                  'boxes': bool(ex), 'match': (not fails) and not hard, 'fails': fails, 'hard': hard, 'timing': timing, 'syncFrameDelta': round(dframes, 1),
                  'first': m0, 'last': m1, 'fogStd': [f0, f1], 'hidden': hid, 'grey': len(missing.get(s['id'], [])), 'standin': z.get('standin')})
-nm = sum(r['match'] for r in rows)
+# REEL v2D: a beat with only `cast` (lay.cut false) is NOT a cut: the actors change on its word, same camera. Its frames + match rows fold into the cut before it
+# (length, timing and the match of that cut cover both); the cut count = setups + beats with punch / camera (board v2 = 83).
+for k, r in enumerate(rows):
+    if r['cut'] or k == 0: continue
+    par = next(q for q in reversed(rows[:k]) if q['cut']); par.setdefault('castBeats', []).append(r['id']); r['foldedInto'] = par['id']
+    par['length'] = round(par['length'] + r['length'], 3); par['fails'] += [f"{r['id']} ({r['word']}, cast only): {x}" for x in r['fails']]; par['hard'] += r['hard']; par['grey'] += r['grey']; par['hidden'] += r['hidden']
+for r in rows:
+    if not r['cut']: r['timing'] = []; continue
+    r['timing'] = [x for x in r['timing'] if not x.startswith('length')]
+    if r['length'] > 3.0 + 1e-6: r['timing'].append(f"length {r['length']:.2f} s > 3.0 s (board timing)")
+    if r['length'] < .3 - 1e-6: r['timing'].append(f"length {r['length']:.2f} s < 0.3 s")
+for r in rows: r['match'] = (not r['fails']) and not r['hard']
+cutRows = [r for r in rows if r['cut']]; NC = len(cutRows)
+nm = sum(r['match'] for r in cutRows)
 json.dump({'note': 'MATCH GATE per cut (README v2 contract: centre <= 0.05, height ±20 %, visible >= minVisible, fog std >= 0.06), first + last frame, against the cut\'s own boxes; a cut without boxes on the board is checked for fog only (boxes: false). Never moved: misses go to the board.',
-           'run': o.run, 'cuts': len(shots), 'matches': nm, 'withBoxes': sum(r['boxes'] for r in rows), 'end': end, 'voice': vdur, 'frames': n, 'grey': {k: len(v) for k, v in missing.items()}, 'rows': rows},
+           'run': o.run, 'cuts': NC, 'specShots': len(shots), 'matches': nm, 'withBoxes': sum(r['boxes'] for r in rows), 'end': end, 'voice': vdur, 'frames': n, 'grey': {k: len(v) for k, v in missing.items()}, 'rows': rows},
           open(os.path.join(o.out, 'reel-v2-match.json'), 'w'), indent=1)
 # ---- vs-board sheets: board setup panel | reel frame at the sync word (+ the cut's expect boxes) ----
 lay = json.load(open(os.path.join(o.board, f'{stem}.json'))); order = [s['shot'] for s in lay['shots']]
@@ -101,16 +114,16 @@ for sh in range(math.ceil(len(shots) / per)):
     fn = os.path.join(o.out, f'reel-v2-vs-p{sh + 1}.png'); img.save(fn); sheets.append({'file': fn, 'size': img.size})
 # ---- reel.txt + fix list (misses only) ----
 L = [f'# reel.txt — REEL v2 (board v2 = {stem}.json copied; run {o.run}). One line per CUT: id · shot/beat · word · start · length · size · move · match · hidden extras (hide-near 6)',
-     f'# cuts {len(shots)} · matches {nm}/{len(shots)} · end {end} s · voice {vdur} s']
+     f'# cuts {NC} (spec shots {len(shots)}: cast-only beats fold into the cut before) · matches {nm}/{NC} · end {end} s · voice {vdur} s']
 for r in rows:
     L.append(f"{r['id']:<5} · shot {r['shot']:>2}{('/b' + str(r['beat'])) if r['beat'] else '   '} · \"{r['word']}\" · {r['start']:7.2f}s · len {r['length']:4.2f} · {r['size']:<6} · {r['move']:<9} · {'MATCH' if r['match'] else 'MISS'}"
-             + (f" · hook {r['hook']}" if r['hook'] else '') + (f" · timing: {'; '.join(r['timing'])}" if r['timing'] else '') + f" · hidden: {' | '.join(h.split(': ', 1)[-1] for h in r['hidden']) or 'none'}")
+             + (f" · (no cut: cast only, in {r['foldedInto']})" if not r['cut'] else '') + (f" · hook {r['hook']}" if r['hook'] else '') + (f" · timing: {'; '.join(r['timing'])}" if r['timing'] else '') + f" · hidden: {' | '.join(h.split(': ', 1)[-1] for h in r['hidden']) or 'none'}")
 fix = [f'# REEL v2 fix list (THE LAST FLOOR, board v2, run {o.run}) — the MISSES only (match gate, timing, grey, hard). Nothing was moved: each is fixed in the board.', '',
-       f'- matches {nm}/{len(shots)}; cuts {len(shots)}; reel {end} s vs voice {vdur} s; grey cuts: {", ".join(missing) or "none"}', '']
+       f'- matches {nm}/{NC}; cuts {NC}; reel {end} s vs voice {vdur} s; grey cuts: {", ".join(missing) or "none"}', '']
 for r in rows:
     why = r['hard'] + r['fails'] + r['timing'] + ([f"{r['grey']} grey frames"] if r['grey'] else [])
-    if why: fix.append(f"- {r['id']} (board {r['shot']}{', beat ' + str(r['beat']) if r['beat'] else ''}, \"{r['word']}\"): " + ' | '.join(dict.fromkeys(why)))
+    if why and r['cut']: fix.append(f"- {r['id']} (board {r['shot']}{', beat ' + str(r['beat']) if r['beat'] else ''}, \"{r['word']}\"): " + ' | '.join(dict.fromkeys(why)))
 open(os.path.join(o.out, 'reel.txt'), 'w').write('\n'.join(L) + '\n'); open(os.path.join(o.out, 'reel-v2-fixlist.md'), 'w').write('\n'.join(fix) + '\n')
 json.dump({'frames': n, 'missing': {k: len(v) for k, v in missing.items()}, 'sheets': sheets, 'mp4': mp4, 'mb': round(mb, 2) if mb else None, 'crf': crf, 'matches': nm},
           open(os.path.join(o.out, 'reel-v2-collect.json'), 'w'), indent=1)
-print(json.dumps({'frames': n, 'grey': list(missing), 'matches': f'{nm}/{len(shots)}', 'sheets': [s['file'] for s in sheets], 'mb': round(mb, 2) if mb else None}))
+print(json.dumps({'frames': n, 'grey': list(missing), 'matches': f'{nm}/{NC}', 'sheets': [s['file'] for s in sheets], 'mb': round(mb, 2) if mb else None}))

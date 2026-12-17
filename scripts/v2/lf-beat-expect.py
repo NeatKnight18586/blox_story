@@ -15,13 +15,15 @@ for s in J['shots']:
     if not p0 or not s.get('beats'): continue
     cam = dict(pos=tuple(s['camera']['pos']), look=tuple(s['camera']['look']), fov=s['camera']['vfov'], roll=s['camera'].get('roll', 0))
     cast = [(c['who'], tuple(c['pos']), c['yaw'], c['scale'], c['pose'], c['face']) for c in s['cast']]
+    held = None   # REEL v2D: the punch in force (a cast-only beat keeps it, a new camera resets it), as engine/lflayout.js beatsOf
     for k, b in enumerate(s['beats']):
         if b.get('camera'):
-            c = b['camera']; cam = dict(pos=tuple(c['pos']), look=tuple(c['look']), fov=c.get('vfov', c.get('fov')), roll=c.get('roll', 0))
+            c = b['camera']; cam = dict(pos=tuple(c['pos']), look=tuple(c['look']), fov=c.get('vfov', c.get('fov')), roll=c.get('roll', 0)); held = None
+        if b.get('punch') is not None: held = float(b['punch'])
         if b.get('cast'):
             cast = [(w, tuple(ch.get('pos', pos)), ch.get('yaw', yaw), sc, ch.get('pose', pose), ch.get('face', face)) if (ch := b['cast'].get(w)) else (w, pos, yaw, sc, pose, face) for (w, pos, yaw, sc, pose, face) in cast]
         c2 = dict(cam)
-        if b.get('punch') is not None: c2['fov'] = 2 * math.degrees(math.atan(math.tan(math.radians(cam['fov']) / 2) * (1 - float(b['punch']))))
+        if held is not None: c2['fov'] = 2 * math.degrees(math.atan(math.tan(math.radians(cam['fov']) / 2) * (1 - held)))
         p = dict(p0, cam=c2, cast=cast)
         e = L2.expect_of(p)
         if b.get('key') is not None: e = [x for x in e if x['id'] in b['key']]   # REEL v2B (opt-in beat `key: [ids]`): only those ids are gated on that beat (41 FIRST: the hero is only the OTS shoulder)
