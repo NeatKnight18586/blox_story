@@ -69,7 +69,7 @@ const CLAYPAGE = async () => {
 
 const ACTORS = ['HERO', 'SISTER', 'KNOTMASTER', 'CREW01', 'TODDLER', 'KID01', 'KID02', 'KID03'], KIDS = ACTORS.slice(4);
 const LUMA_FLOOR = .38, LUMA_AIM = .41, TRIM_MAX = Math.SQRT2, LP = {bloomK: 1.6, rigMax: 2.2, keyCol: {dusk: [1.0, 0.82, 0.55], night: [1.0, 0.74, 0.45]}, fillCol: {night: 1.25}};
-const T = Date.now(), WATER = -17.23;   // the board's water level
+const T = Date.now(), WATER = -17.23, LAMP_K = 3;   // the one night lantern multiplier (owner: pick the one that lights most night setups, cap x3; more light = more luma, so the cap)   // the board's water level
 async function run() {
   if (!mine.length) return;
   const SET = {...BASE, actors: [...BASE.actors, {actor: 'CREW01', a: -10.5, b: 0}, ...KIDS.map(id => ({actor: id, a: -30, b: 0}))], frames: [...BASE.frames]};
@@ -111,8 +111,8 @@ async function run() {
       if (has('loose')) { exs.ropes.push({id: 'r3', from: [44, -2.3, 5.9], to: [45, 2, -17.23], r: .3, states: [[0, 'slack', {}]]}); drawn.push('loose (rope end down the hull, board numbers)'); }
       // 1 hookArm: the existing arm rises from board (76, -17, 54), its tip on (70, 34, 50), ONE rope from (58, 1.5, 28) over the tip to (90, 2.4, 66) (board x, y, z)
       if (has('hookArm')) { kstage = {reach: [{at: [76, 54], tip: [70, 34, 50]}]}; exs.ropes.push({id: 'hA', from: [58, 28, 1.5], to: [70, 50, 34], r: 1.1, ...NOCL}, {id: 'hB', from: [70, 50, 34], to: [90, 66, 2.4], r: 1.1, ...NOCL}); drawn.push('hookArm (the real kraken arm from (76,-17,54) to its tip (70,34,50) holding one rope)'); }
-      // 23 eyeGap: the existing eye in the gap water, centre (29.5, -20, 2.7), half size so it fits the 8-stud gap, looking up at the camera (the hero's POV)
-      if (has('eyeGap')) { kstage = {eyeAt: {at: [29.5, 2.7], y: -20, scale: .5, face: 'cam'}}; drawn.push('eyeGap (the real kraken eye at (29.5,-20,2.7), half size, looking up)'); }
+      // 23 eyeGap (owner): the existing eye at FULL size or bigger (x1.25, r ~9.4 vs the 8-stud gap), centre (29.5, -20, 2.7), looking up at the camera: the iris fills the gap edge to edge, both hulls cut it off
+      if (has('eyeGap')) { kstage = {eyeAt: {at: [29.5, 2.7], y: -20, scale: 1.25, face: 'cam'}}; drawn.push('eyeGap (the real kraken eye FULL SIZE x1.25 centred under the gap at (29.5,-20,2.7), looking up: the gap shows a slice, both hulls cut it off)'); }
       // 24 UW establish: the eye + 2 arms below both hulls
       if (L.shot === 24) { kstage = {eyeAt: {at: [29.5, 2.7], y: -45, scale: 2.4, face: 'cam'}, reach: [{at: [-8, -70], tip: [6, -36, -10], wlY: -80}, {at: [-4, 80], tip: [14, -36, 18], wlY: -80}]}; drawn.push('kraken (UW): the real eye + 2 arms below the hero hull and Minnow\'s'); }
       // 25 / 29: a slim arm from the gap water to the rope / to her cleat (the sealine rope tentacle at the board's base point; t0 -3: already curled at the first frame)
@@ -156,8 +156,8 @@ async function run() {
       if (kstage) R.kraken = await p.evaluate(d => window.__A.kstage(d), {...kstage, t0: T0[n0]}).catch(e => ({error: String(e.message).slice(0, 200)}));
       if (fogWall) await p.evaluate(() => { window.__A.fog = {near: 150, far: 520}; });
       if (away) R.away = await p.evaluate(() => window.__A.nbAway([60, 260], 25));
-      // night: the lanterns are the key light (practical PointLights, x1 .. x6), THEN the +-0.5 stop trim, THEN the character rig boost, until the luma floor
-      let lampK = 0; if (lamps && light === 'night') { for (const k of [1, 2, 3.5, 6]) { lampK = k; await p.evaluate(k2 => window.__A.lampsOn(true, k2), k); await p.evaluate(([n, l, v]) => { window.__A.stepOf(n, l); window.__episode.sea.stage.setExposure(v); }, [nF, light, ex]); await render(nF); if (lumaOf(await shoot()) >= LUMA_FLOOR) break; } }
+      // night (owner): ONE lantern intensity for every DKN setup (LAMP_K, cap x3, no per-setup scaling), plus the approved character rig; the +-0.5 stop trim as before; setups still under 0.38 are REPORTED, not chased
+      const lampK = lamps && light === 'night' ? LAMP_K : 0; if (lampK) { await p.evaluate(k2 => window.__A.lampsOn(true, k2), lampK); }
       // exposure trim (+-0.5 stop) + the rig boost on the first frame, the same rule as the reel
       let f = 1; for (let it = 0; it < 3; it++) { await p.evaluate(([n, l, v]) => { window.__A.stepOf(n, l); window.__episode.sea.stage.setExposure(v); }, [nF, light, ex * f]); await render(nF); const Lm = lumaOf(await shoot()); if (Lm >= LUMA_FLOOR || f >= TRIM_MAX - 1e-6) break; f = Math.min(TRIM_MAX, f * Math.pow(LUMA_AIM / Math.max(.02, Lm), .8)); }
       await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex * f); let rigK = 1;
