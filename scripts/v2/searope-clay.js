@@ -37,9 +37,9 @@ const CLAYPAGE = async () => {
   const T3 = await import('three'), S = window.__episode.sea, Q = window.__A, C = S.FX.core;
   const mineOf = (o, roots) => { for (let p = o; p; p = p.parent) if (roots.has(p)) return true; return false; }, vis = o => { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; };
   // downward ray from 1.2 studs above the board mark: the first visible non-actor mesh within 4.5 studs = the real floor (deck, castle top) -> the actor stands on it
-  Q.snap = ids => { const rc = new T3.Raycaster(), roots = new Set(Object.values(S.cast.actors).map(a => a.root)), log = {}; C.scene.updateMatrixWorld(true);
+  Q.snap = ids => { const rc = new T3.Raycaster(), roots = new Set(Object.values(S.cast.actors).map(a => a.root)), log = {}; C.scene.updateMatrixWorld(true); rc.camera = C.camera; const cand = []; C.scene.traverse(o => { if (o.isMesh && !o.isSprite && !o.isSkinnedMesh && vis(o) && !mineOf(o, roots) && !((o.geometry?.boundingSphere?.radius ?? 0) * Math.max(o.scale.x, o.scale.y, o.scale.z) > 1500)) cand.push(o); });   // meshes only (a Sprite needs a raycaster camera; the huge sea / sky domes are no floor)
     for (const id of ids) { const a = S.cast.actors[id]; if (!a) continue; const w0 = a.root.getWorldPosition(new T3.Vector3()), o = w0.clone(); o.y += 1.2; rc.set(o, new T3.Vector3(0, -1, 0)); rc.near = 0; rc.far = 4.5;
-      const hit = rc.intersectObject(C.scene, true).find(h => h.object.isMesh && vis(h.object) && !mineOf(h.object, roots) && !((h.object.geometry.boundingSphere?.radius ?? 0) * Math.max(h.object.scale.x, h.object.scale.y, h.object.scale.z) > 1500));
+      const hit = rc.intersectObjects(cand, false).find(h => !mineOf(h.object, roots));
       if (!hit) { log[id] = {dy: null, note: 'no floor within 3.3 studs under the mark: left on the board y'}; continue; }
       const wn = new T3.Vector3(w0.x, hit.point.y, w0.z), par = a.root.parent, ln = par.worldToLocal(wn.clone()); a.root.position.y = ln.y; a.root.updateMatrixWorld(true); log[id] = {dy: +(hit.point.y - w0.y).toFixed(3), on: hit.object.name || hit.object.parent?.name || 'mesh'}; }
     return log; };
@@ -114,7 +114,7 @@ async function run() {
       R.luma = st.luma; R.std = st.std; R.trim = +f.toFixed(3); R.rigK = rigK; R.clear = clear; R.camera = L.camera; R.flip = LF.flip;
       if (clear != null && clear < .3) R.flags.push(`camera inside geometry (clearance ${clear} studs)`);
       // ---- the expect boxes: ID buffer visibility + the screen box of the actor against the board's
-      R.expect = []; const used = new Set();
+      R.expect = []; const used = new Set(); try {
       for (const x of L.expect ?? []) { const k = sp.cast.findIndex((c, i) => c.who === x.id && !used.has(i)); if (k < 0) continue; used.add(k); const id = sp.cast[k].id; if (!id) continue;
         const mv = await p.evaluate(([ids, w, h]) => window.__episode.sea.stage.measureView(ids, w, h), [[id], W, H]).catch(e2 => ({error: String(e2.message).slice(0, 160)})), bx = await p.evaluate(id => window.__A.boxOf(id), id);
         let box = bx?.box ?? null; if (box && LF.flip) box = [+(1 - box[0] - box[2]).toFixed(4), box[1], box[2], box[3]];   // the renderer flips the finished frame (the world is the board's mirror image): the box is in the board's frame
@@ -122,6 +122,7 @@ async function run() {
         const q = {who: x.id, id, expect: eb, box, visible: vis, minVisible: x.minVisible ?? .6, dx: dx == null ? null : +dx.toFixed(3), dy: dy == null ? null : +dy.toFixed(3), heightK: hk == null ? null : +hk.toFixed(2), face: Array.isArray(mv) ? mv[0]?.face ?? null : null, behind: bx?.behind ?? 0}; R.expect.push(q);
         if (vis != null && vis < q.minVisible) R.flags.push(`${x.id} visible ${(vis * 100).toFixed(0)}% < ${(q.minVisible * 100).toFixed(0)}% (ID buffer)`);
         if (box == null) R.flags.push(`${x.id} not in frame`); else if (Math.max(Math.abs(dx), Math.abs(dy)) > .05) R.flags.push(`${x.id} centre off by ${Math.max(Math.abs(dx), Math.abs(dy)).toFixed(2)} (dx ${dx.toFixed(2)}, dy ${dy.toFixed(2)})`); }
+      } catch (e3) { R.flags.push('measure failed (the frame is rendered): ' + String(e3.message).slice(0, 160)); errors.push(`setup ${n0} measure: ${String(e3.message).slice(0, 160)}`); }
       if (st.luma < LUMA_FLOOR) R.flags.push(`luma ${st.luma} < 0.38`);
     } catch (e) { R.error = String(e.message).slice(0, 400); R.flags.push('NOT RENDERED: ' + R.error); errors.push(`setup ${n0}: ${R.error}`); } }
   await p.close(); rmSync(rel, {force: true}); rmSync(setsRel, {force: true});

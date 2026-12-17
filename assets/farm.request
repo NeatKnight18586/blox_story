@@ -1,2 +1,2 @@
 clay
-# CLAY CHECK run 2 (fix: window.__episode.renderFrameSea)
+# CLAY CHECK run 3 (fix: snap raycast on meshes only)
