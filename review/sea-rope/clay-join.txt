@@ -1,0 +1,169 @@
+CLAY CHECK (sea-rope, layout.json, real engine, 270x480 first frames): rendered 0/45, matching their panel 0/45 (no camera-inside-geometry / visibility / centre / not-in-frame flag), luma < 0.38: 0
+
+FLAGGED SETUPS:
+
+Y CHANGED > 0.5 stud (board y -> the real floor under the mark): none
+
+PROPS NOT DRAWN / SUBSTITUTED:
+
+ERRORS:
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
+  page: page.evaluate: TypeError: window.__episode.sea.renderFrameSea is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at render (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:70:67)
+    at warm (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:71:183)
+    at async enter (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:77:31)
+    at async run (/home/runner/work/blox_story/blox_story/scripts/v2/searope-clay.js:80
