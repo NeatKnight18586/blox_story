@@ -1,1 +1,1 @@
-lfgeo lfclay2 v2d townfaces shots=4,5,6,7,10,18,41  # CLAY v2d (THE LAST FLOOR, REEL v2B): 4, 5, 6, 7, 10, 18, 41 + beats; extras measured whole (untinted ID mask) + board faces; beat key (41 FIRST = Crest)
+lfgeo lfclay2 v2e townfaces shots=4,18,41  # CLAY v2e (THE LAST FLOOR, REEL v2C): 4 (+ WHEREVER low up the stalk, LIFE punch), 18 (hand only, key giant), 41 (marks 3.4 apart) + beats

@@ -10,12 +10,13 @@
 import {mkdirSync, writeFileSync, readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {claySpec, withPage, arg} from './lfpage.js';
+import {applyExpectFix} from '../../engine/lflayout.js';
 
 const LAYOUT = arg('--layout', 'stories/last-floor/board/layout.json'), VER = arg('--ver', 'v1'), DEV = process.argv.includes('--dev'), FR = `${arg('--frames', 'renders/clay')}/${VER}`;
 const range = arg('--shots', null), only = range ? range.split(',').flatMap(t => { const [a, b] = t.split('-').map(Number); return b ? Array.from({length: b - a + 1}, (_, i) => a + i) : [a]; }) : null;
 const HOOKS = process.argv.includes('--hooks'), TF = process.argv.includes('--town-faces'), HN = arg('--hide-near', null), BEX = process.argv.includes('--beat-expect');
 let BE = null; if (BEX) { const out = 'stories/last-floor/build/clay/beat-expect.json'; console.log(execFileSync('python3', ['scripts/v2/lf-beat-expect.py', '--layout', LAYOUT, '--out', out], {encoding: 'utf8'}).trim()); BE = JSON.parse(readFileSync(out, 'utf8')); }
-const patch = BE ? sp => { for (const s of sp.shots) { const e = s.lay.beat ? BE[`${s.lay.n}|${s.lay.beat}`] : null; if (e) { s.lay.expect = e; s.lay.expectFrom = 'beat'; } } } : null;
+const patch = BE ? sp => { for (const s of sp.shots) { const e = s.lay.beat ? BE[`${s.lay.n}|${s.lay.beat}`] : null; if (e) { s.lay.expect = e; s.lay.expectFrom = 'beat'; } } applyExpectFix(JSON.parse(readFileSync(LAYOUT, 'utf8')), sp.shots); } : null;   // REEL v2C: + layout expectFix
 const {layout, spec, segments} = claySpec(LAYOUT, {only, clayHooks: HOOKS, hideNear: HN != null ? +HN : null, townFaces: TF, patch}); mkdirSync(FR, {recursive: true});
 const V2B = !!(layout.v2 && layout.shots.some(s => Array.isArray(s.beats)));   // LAYOUT v2 (opt-in): beat frames (S12b.png), the MATCH rows reported beside the hard gates (the board is fixed in chat), fog std per frame
 const rows = [], pages = {};

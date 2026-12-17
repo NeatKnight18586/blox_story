@@ -24,7 +24,7 @@ for s in J['shots']:
         if b.get('punch') is not None: c2['fov'] = 2 * math.degrees(math.atan(math.tan(math.radians(cam['fov']) / 2) * (1 - float(b['punch']))))
         p = dict(p0, cam=c2, cast=cast)
         e = L2.expect_of(p)
-        if b.get('key'): e = [x for x in e if x['id'] in b['key']]   # REEL v2B (opt-in beat `key: [ids]`): only those ids are gated on that beat (41 FIRST: the hero is only the OTS shoulder)
+        if b.get('key') is not None: e = [x for x in e if x['id'] in b['key']]   # REEL v2B (opt-in beat `key: [ids]`): only those ids are gated on that beat (41 FIRST: the hero is only the OTS shoulder)
         out[f"{s['shot']}|{k + 1}"] = e
 os.makedirs(os.path.dirname(a.out), exist_ok=True)
 json.dump(out, open(a.out, 'w'), indent=1); print(f'beat expect: {len(out)} beats')

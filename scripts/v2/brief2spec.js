@@ -17,7 +17,7 @@ import {KINDS as CREATURE_KINDS} from '../../parts/creatures.js';
 import {keyArt, anchor as cityAnchor} from '../../parts/city/plan.js';
 import {GOV_VERBS, FB_VERBS} from '../../engine/acting6.js';
 import {briefToSpecLF} from '../../engine/presets/lastfloor.js';
-import {layoutSpecLF} from '../../engine/lflayout.js';   // BOARD REEL (opt-in SPEC FLAGS `preset: lastfloor` + `camera: layout`): the spec IS stories/<slug>/board/layout.json, copied   // REEL 1 (opt-in SPEC FLAGS `preset: lastfloor`): THE LAST FLOOR's locations / setups / giant / stalk time
+import {layoutSpecLF, applyExpectFix} from '../../engine/lflayout.js';   // BOARD REEL (opt-in SPEC FLAGS `preset: lastfloor` + `camera: layout`): the spec IS stories/<slug>/board/layout.json, copied   // REEL 1 (opt-in SPEC FLAGS `preset: lastfloor`): THE LAST FLOOR's locations / setups / giant / stalk time
 import {POSE_NAMES} from '../../engine/poses.js';
 // fearbell pass 2 (owner A4, format ≥ 7 + a WORLD setting naming parts/city): Brief locations resolve to the city sets (parts/locations/city.json anchors,
 // heroHouse, cityClassroom, cityDining, the diner counter and bus stop kits); first matching keyword wins ([location file, city anchor]).
@@ -145,6 +145,7 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
     const r = layoutSpecLF(JSON.parse(readFileSync(f, 'utf8')), cues, {slug, ...(brief.flags.hideNear != null ? {hideNear: +brief.flags.hideNear} : {}), ...(brief.flags.townFaces != null && String(brief.flags.townFaces) !== 'false' ? {townFaces: true} : {})});
     const bx = `${root}/stories/${slug}/board/${B}-beat-expect.json`;   // REEL v2 (opt-in `board:`): every beat held to ITS OWN boxes (scripts/v2/lf-beat-expect.py, as CLAY v2b --beat-expect)
     if (brief.flags.board && r.spec && existsSync(bx)) { const BE = JSON.parse(readFileSync(bx, 'utf8')); r.spec.board = `${B}.json`; for (const s of r.spec.shots) { const e = s.lay.beat ? BE[`${s.lay.n}|${s.lay.beat}`] : null; if (e) { s.lay.expect = e; s.lay.expectFrom = 'beat'; } } }
+    if (brief.flags.board && r.spec) applyExpectFix(JSON.parse(readFileSync(f, 'utf8')), r.spec.shots);   // REEL v2C (opt-in layout expectFix)
     return {spec: r.spec, errors: r.errors, missing: {locations: [], props: []}, tplLog: r.soft}; }   // opt-in (engine/lflayout.js)
   if (brief.flags?.preset === 'lastfloor') return briefToSpecLF(brief, cues, {moods: MOOD_NAMES, poses: POSE_NAMES, sizes: SIZES6, words: cueWords(cues)}, {slug});   // opt-in preset (engine/presets/lastfloor.js)
   if (brief.flags?.preset) return {spec: null, errors: [`SPEC FLAGS: unknown preset "${brief.flags.preset}" (lastfloor)`], missing: {locations: [], props: []}, tplLog: []};

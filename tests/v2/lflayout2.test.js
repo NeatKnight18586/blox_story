@@ -27,9 +27,9 @@ test('v1 boards are unchanged (no v2 flag: no beats, the v1 cut list)', () => {
   const v1 = JSON.parse(readFileSync('stories/last-floor/board/layout.json', 'utf8')), c = JSON.parse(readFileSync('stories/last-floor/cues.json', 'utf8'));
   const {spec, errors} = layoutSpecLF(v1, c); assert.deepEqual(errors, []); assert.equal(spec.shots.length, 56); assert.ok(!spec.shots.some(s => s.lay.beat));
 });
-test('board v2 (layout2.json): 45 setups -> 84 clay frames, every beat word spoken', () => {
+test('board v2 (layout2.json): 45 setups -> 86 clay frames, every beat word spoken', () => {
   const v2 = JSON.parse(readFileSync('stories/last-floor/board/layout2.json', 'utf8')), c = JSON.parse(readFileSync('stories/last-floor/cues.json', 'utf8'));
-  const {spec, errors} = layoutSpecLF(v2, c, {clay: true}); assert.deepEqual(errors, []); assert.equal(spec.shots.length, 84); assert.equal(new Set(spec.shots.map(s => s.lay.n)).size, 45);
+  const {spec, errors} = layoutSpecLF(v2, c, {clay: true}); assert.deepEqual(errors, []); assert.equal(spec.shots.length, 86); assert.equal(new Set(spec.shots.map(s => s.lay.n)).size, 45);
 });
 // CLAY v2b (opt-in): clayHooks = clay renders the hook tiles 1-3 + the v2 bookend 45 (R1a); hideNear rides on every cut; v1 / default clay unchanged
 test('clayHooks: hook shots + the v2 bookend use the approved tiles on their pages; hideNear is opt-in', async () => {
@@ -44,11 +44,11 @@ test('clayHooks: hook shots + the v2 bookend use the approved tiles on their pag
   const reel1 = layoutSpecLF({shots: lay.shots}, c2, {}).spec; assert.ok(!reel1.shots.some(s => s.lay.bookend));   // v1 boards: no bookend mapping
 });
 // REEL v2 (opt-in BRIEF flags `board: layout2`, `hideNear: 6`): brief2spec reads board/layout2.json, hide-near on every cut, each beat held to its own boxes
-test('brief2spec board: layout2 = 84 cuts, hideNear 6, beat expects from layout2-beat-expect.json; default stays layout.json', async () => {
+test('brief2spec board: layout2 = 86 cuts, hideNear 6, beat expects from layout2-beat-expect.json; default stays layout.json', async () => {
   const {briefToSpec} = await import('../../scripts/v2/brief2spec.js');
   const c = JSON.parse(readFileSync('stories/last-floor/cues.json', 'utf8')), BE = JSON.parse(readFileSync('stories/last-floor/board/layout2-beat-expect.json', 'utf8'));
   const r = briefToSpec({flags: {preset: 'lastfloor', camera: 'layout', board: 'layout2', hideNear: 6}}, c, {}, {slug: 'last-floor'});
-  assert.deepEqual(r.errors, []); assert.equal(r.spec.shots.length, 84); assert.ok(r.spec.shots.every(s => s.lay.hideNear === 6 && s.lay.clear === 40));
+  assert.deepEqual(r.errors, []); assert.equal(r.spec.shots.length, 86); assert.ok(r.spec.shots.every(s => s.lay.hideNear === 6 && s.lay.clear === 40));
   const b = r.spec.shots.find(s => s.id === 'S04c'); assert.equal(b.lay.expectFrom, 'beat'); assert.deepEqual(b.lay.expect, BE['4|2']);
   const v1 = briefToSpec({flags: {preset: 'lastfloor', camera: 'layout'}}, c, {}, {slug: 'last-floor'}); assert.ok(v1.spec.shots.length > 0 && !v1.spec.board); assert.ok(v1.spec.shots.every(s => s.lay.hideNear == null));
 });
@@ -59,4 +59,13 @@ test('townFaces flag + beat key in layout2-beat-expect.json', async () => {
   const on = briefToSpec({flags: {preset: 'lastfloor', camera: 'layout', board: 'layout2', townFaces: 'true'}}, c, {}, {slug: 'last-floor'}).spec; assert.ok(on.shots.every(s => s.lay.townFaces === true));
   const off = briefToSpec({flags: {preset: 'lastfloor', camera: 'layout', board: 'layout2'}}, c, {}, {slug: 'last-floor'}).spec; assert.ok(off.shots.every(s => s.lay.townFaces == null));
   assert.deepEqual(BE['41|1'].map(e => e.id), ['crest']); assert.deepEqual(BE['41|2'].map(e => e.id), ['hero', 'crest']);
+});
+// REEL v2C (opt-in): layout expectFix moves the named cut's box (S05a, S05b, S06b); a beat `key: []` gates no id (4 WHEREVER / LIFE)
+test('expectFix boxes + empty beat key', async () => {
+  const {briefToSpec} = await import('../../scripts/v2/brief2spec.js');
+  const c = JSON.parse(readFileSync('stories/last-floor/cues.json', 'utf8')), L = JSON.parse(readFileSync('stories/last-floor/board/layout2.json', 'utf8')), BE = JSON.parse(readFileSync('stories/last-floor/board/layout2-beat-expect.json', 'utf8'));
+  const sp = briefToSpec({flags: {preset: 'lastfloor', camera: 'layout', board: 'layout2', hideNear: 6}}, c, {}, {slug: 'last-floor'}).spec;
+  for (const id of ['S05a', 'S05b', 'S06b']) { const s = sp.shots.find(q => q.id === id), e = s.lay.expect.find(x => x.id === 'town'); assert.deepEqual(e.box, L.expectFix[id].town); assert.equal(e.fixed, 'expectFix'); }
+  assert.ok(sp.shots.find(q => q.id === 'S06a').lay.expect.every(x => !x.fixed));
+  assert.deepEqual(BE['4|4'], []); assert.deepEqual(BE['4|5'], []); assert.deepEqual(sp.shots.find(q => q.id === 'S04e').lay.expect, []);
 });

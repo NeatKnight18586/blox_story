@@ -136,6 +136,10 @@ export function projectPoint(cam, p, aspect = 9 / 16) { const B = cam.basis ?? c
 export function projectBox(cam, pts, aspect = 9 / 16) { const B = {...cam, basis: camBasis(cam)}, P = pts.map(p => projectPoint(B, p, aspect)), f = P.filter(q => !q.behind); if (!f.length) return null;
   const xs = f.map(q => q.x), ys = f.map(q => q.y), x0 = Math.min(...xs), y0 = Math.min(...ys); return {box: [x0, y0, Math.max(...xs) - x0, Math.max(...ys) - y0], partial: f.length < P.length, depth: Math.min(...f.map(q => q.depth))}; }
 // ---- the MATCH GATE (README "v2 contract"): one expect vs its measured box + visible fraction; the frame's fog ----
+// REEL v2C (opt-in, layout `expectFix: {<cut id>: {<who>: box}}`): the chat moved a board box onto the engine box (camera unchanged); the cut is gated against it
+export function applyExpectFix(layout, shots) { const F = layout?.expectFix; if (!F) return 0; let n = 0;
+  for (const s of shots) { const fx = F[s.id]; if (!fx || !s.lay?.expect) continue; s.lay.expect = s.lay.expect.map(e => fx[e.id] ? (n++, {...e, box: fx[e.id], fixed: 'expectFix'}) : e); }
+  return n; }
 export const MATCH = {centre: .05, height: .2, minVisible: .6, fogStd: .06};
 export function matchExpect(e, m, M = MATCH) { const fails = [], min = e.minVisible ?? M.minVisible;
   if (!m || !m.box || !(m.box[3] > 0)) return {id: e.id, pass: false, fails: [`${e.id}: not in frame (no measured pixels)`], dc: null, dh: null, visible: m?.visible ?? 0};

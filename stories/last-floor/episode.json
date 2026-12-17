@@ -10,7 +10,7 @@
  "labels": false,
  "hero": "hero",
  "synthetic": false,
- "note": "Written by scripts/v2/brief2spec.js (preset lastfloor, camera: layout = engine/lflayout.js) from stories/last-floor/board/layout.json (45 board shots, 84 cuts). Edit the board, not this file.",
+ "note": "Written by scripts/v2/brief2spec.js (preset lastfloor, camera: layout = engine/lflayout.js) from stories/last-floor/board/layout.json (45 board shots, 86 cuts). Edit the board, not this file.",
  "brief": {
   "title": "THE LAST FLOOR",
   "board": "board v2 (2026-12-16, drawn on world.json)"
@@ -362,7 +362,7 @@
    "loc": "lfbBase",
    "size": "WS",
    "move": "push in",
-   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
+   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
    "why": "S04a board shot 4 RT WS push in · base",
    "see": [
     "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind."
@@ -372,7 +372,7 @@
     "scene": "RT",
     "size": "WS",
     "move": "push in",
-    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
+    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
     "rows": "4+5",
     "shotT0": 7.233,
     "shotDur": 6.538,
@@ -497,7 +497,7 @@
    "loc": "lfbBase",
    "size": "WS",
    "move": "push in",
-   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
+   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
    "why": "S04b board shot 4 RT WS push in · beat 1 punch 15% on ONCE",
    "see": [
     "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind."
@@ -507,7 +507,7 @@
     "scene": "RT",
     "size": "WS",
     "move": "push in",
-    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
+    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
     "rows": "4+5",
     "shotT0": 7.233,
     "shotDur": 6.538,
@@ -636,7 +636,7 @@
    "loc": "lfbBase",
    "size": "WS",
    "move": "push in",
-   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
+   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
    "why": "S04c board shot 4 RT WS push in · beat 2 punch 25% on FRONT",
    "see": [
     "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind."
@@ -646,7 +646,7 @@
     "scene": "RT",
     "size": "WS",
     "move": "push in",
-    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
+    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
     "rows": "4+5",
     "shotT0": 7.233,
     "shotDur": 6.538,
@@ -775,7 +775,7 @@
    "loc": "lfbBase",
    "size": "WS",
    "move": "push in",
-   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
+   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
    "why": "S04d board shot 4 RT WS push in · beat 3 punch 35% on EVERYONE",
    "see": [
     "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind."
@@ -785,7 +785,7 @@
     "scene": "RT",
     "size": "WS",
     "move": "push in",
-    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
+    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
     "rows": "4+5",
     "shotT0": 7.233,
     "shotDur": 6.538,
@@ -909,6 +909,262 @@
    }
   },
   {
+   "id": "S04e",
+   "at": 10.94,
+   "loc": "lfbBase",
+   "size": "WS",
+   "move": "push in",
+   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
+   "why": "S04e board shot 4 RT WS push in · beat 4 camera on WHEREVER",
+   "see": [
+    "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind."
+   ],
+   "lay": {
+    "n": 4,
+    "scene": "RT",
+    "size": "WS",
+    "move": "push in",
+    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
+    "rows": "4+5",
+    "shotT0": 7.233,
+    "shotDur": 6.538,
+    "cam": {
+     "pos": [
+      2,
+      2.2,
+      -176
+     ],
+     "look": [
+      0,
+      90,
+      -128
+     ],
+     "vfov": 74,
+     "roll": 0
+    },
+    "cast": [
+     {
+      "who": "new13",
+      "pos": [
+       2,
+       0,
+       -146
+      ],
+      "yaw": 178.2,
+      "scale": 1,
+      "pose": "stand",
+      "face": "scared"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -9,
+       0,
+       -168
+      ],
+      "yaw": 20,
+      "scale": 1,
+      "pose": "wave",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       13,
+       0,
+       -170
+      ],
+      "yaw": 340,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -12,
+       0,
+       -176
+      ],
+      "yaw": 20,
+      "scale": 1,
+      "pose": "armsUp",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       15,
+       0,
+       -179
+      ],
+      "yaw": 340,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile"
+     }
+    ],
+    "props": [
+     {
+      "kind": "balloons",
+      "pos": [
+       3.4,
+       0,
+       -146
+      ]
+     }
+    ],
+    "note": "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind.",
+    "expect": [],
+    "clear": 40,
+    "caps": [],
+    "beat": 4,
+    "beatDo": "LOW up the stalk from the square: the five clouds stacked above (rank = height)",
+    "cut": true,
+    "kind": "cam",
+    "name": "beat 4 camera",
+    "word": "WHEREVER",
+    "fovK": 1,
+    "hook": null,
+    "hideNear": 6,
+    "townFaces": true,
+    "insCast": null,
+    "insPose": null,
+    "standin": null,
+    "tilt": null,
+    "light": "roots",
+    "expectFrom": "beat"
+   }
+  },
+  {
+   "id": "S04f",
+   "at": 12.84,
+   "loc": "lfbBase",
+   "size": "WS",
+   "move": "push in",
+   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
+   "why": "S04f board shot 4 RT WS push in · beat 5 punch 20% on LIFE",
+   "see": [
+    "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind."
+   ],
+   "lay": {
+    "n": 4,
+    "scene": "RT",
+    "size": "WS",
+    "move": "push in",
+    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
+    "rows": "4+5",
+    "shotT0": 7.233,
+    "shotDur": 6.538,
+    "cam": {
+     "pos": [
+      2,
+      2.2,
+      -176
+     ],
+     "look": [
+      0,
+      90,
+      -128
+     ],
+     "vfov": 74,
+     "roll": 0
+    },
+    "cast": [
+     {
+      "who": "new13",
+      "pos": [
+       2,
+       0,
+       -146
+      ],
+      "yaw": 178.2,
+      "scale": 1,
+      "pose": "stand",
+      "face": "scared"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -9,
+       0,
+       -168
+      ],
+      "yaw": 20,
+      "scale": 1,
+      "pose": "wave",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       13,
+       0,
+       -170
+      ],
+      "yaw": 340,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -12,
+       0,
+       -176
+      ],
+      "yaw": 20,
+      "scale": 1,
+      "pose": "armsUp",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       15,
+       0,
+       -179
+      ],
+      "yaw": 340,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile"
+     }
+    ],
+    "props": [
+     {
+      "kind": "balloons",
+      "pos": [
+       3.4,
+       0,
+       -146
+      ]
+     }
+    ],
+    "note": "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind.",
+    "expect": [],
+    "clear": 40,
+    "caps": [],
+    "beat": 5,
+    "beatDo": "punch 20 %",
+    "cut": true,
+    "kind": "punch",
+    "name": "beat 5 punch 20%",
+    "word": "LIFE",
+    "fovK": 0.8,
+    "hook": null,
+    "hideNear": 6,
+    "townFaces": true,
+    "insCast": null,
+    "insPose": null,
+    "standin": null,
+    "tilt": null,
+    "light": "roots",
+    "expectFrom": "beat"
+   }
+  },
+  {
    "id": "S05a",
    "at": 13.771,
    "loc": "lfbTiers",
@@ -975,11 +1231,12 @@
       "id": "town",
       "box": [
        0,
-       0.122,
-       0.776,
-       0.664
+       0.2458,
+       0.7407,
+       0.5292
       ],
-      "minVisible": 0.6
+      "minVisible": 0.6,
+      "fixed": "expectFix"
      }
     ],
     "clear": 40,
@@ -1065,11 +1322,12 @@
       "id": "town",
       "box": [
        0,
-       0.056,
-       0.825,
-       0.781
+       0.2,
+       0.7778,
+       0.6208
       ],
-      "minVisible": 0.6
+      "minVisible": 0.6,
+      "fixed": "expectFix"
      }
     ],
     "clear": 40,
@@ -1225,11 +1483,12 @@
       "id": "town",
       "box": [
        0,
-       0.024,
-       0.82,
-       0.747
+       0.1042,
+       0.7926,
+       0.6833
       ],
-      "minVisible": 0.6
+      "minVisible": 0.6,
+      "fixed": "expectFix"
      }
     ],
     "clear": 40,
@@ -3021,7 +3280,7 @@
    "vo": "Climb too high, and a hand the size of a barn reaches out of the clouds.",
    "why": "S18a board shot 18 LF WS push in · base",
    "see": [
-    "A kid climbs too high: the giant's hand comes round the stalk out of the cloud above him. Camera low, south side."
+    "The giant's barn-sized hand comes round the stalk out of the cloud (no climber: the stand-in could not reach the bark). Camera low, south side."
    ],
    "lay": {
     "n": 18,
@@ -3047,33 +3306,10 @@
      "vfov": 70,
      "roll": 0
     },
-    "cast": [
-     {
-      "who": "town",
-      "pos": [
-       -11.91,
-       6,
-       -32.73
-      ],
-      "yaw": 20,
-      "scale": 1,
-      "pose": "climb",
-      "face": "scared"
-     }
-    ],
+    "cast": [],
     "props": [],
-    "note": "A kid climbs too high: the giant's hand comes round the stalk out of the cloud above him. Camera low, south side.",
+    "note": "The giant's barn-sized hand comes round the stalk out of the cloud (no climber: the stand-in could not reach the bark). Camera low, south side.",
     "expect": [
-     {
-      "id": "town",
-      "box": [
-       0.662,
-       0.542,
-       0.086,
-       0.066
-      ],
-      "minVisible": 0.6
-     },
      {
       "id": "giant.head",
       "box": [
@@ -3110,7 +3346,7 @@
    "vo": "Climb too high, and a hand the size of a barn reaches out of the clouds.",
    "why": "S18b board shot 18 LF WS push in · beat 1 punch 20% on BARN",
    "see": [
-    "A kid climbs too high: the giant's hand comes round the stalk out of the cloud above him. Camera low, south side."
+    "The giant's barn-sized hand comes round the stalk out of the cloud (no climber: the stand-in could not reach the bark). Camera low, south side."
    ],
    "lay": {
     "n": 18,
@@ -3136,33 +3372,10 @@
      "vfov": 70,
      "roll": 0
     },
-    "cast": [
-     {
-      "who": "town",
-      "pos": [
-       -11.91,
-       6,
-       -32.73
-      ],
-      "yaw": 20,
-      "scale": 1,
-      "pose": "climb",
-      "face": "scared"
-     }
-    ],
+    "cast": [],
     "props": [],
-    "note": "A kid climbs too high: the giant's hand comes round the stalk out of the cloud above him. Camera low, south side.",
+    "note": "The giant's barn-sized hand comes round the stalk out of the cloud (no climber: the stand-in could not reach the bark). Camera low, south side.",
     "expect": [
-     {
-      "id": "town",
-      "box": [
-       0.703,
-       0.552,
-       0.107,
-       0.083
-      ],
-      "minVisible": 0.6
-     },
      {
       "id": "giant.head",
       "box": [
@@ -7021,7 +7234,7 @@
      {
       "who": "hero",
       "pos": [
-       3,
+       1.7,
        1.3,
        -160
       ],
@@ -7033,7 +7246,7 @@
      {
       "who": "crest",
       "pos": [
-       -3,
+       -1.7,
        1.3,
        -160
       ],
@@ -7051,20 +7264,20 @@
      {
       "id": "hero",
       "box": [
-       0.011,
-       0.271,
-       0.341,
-       0.492
+       0.183,
+       0.273,
+       0.322,
+       0.487
       ],
       "minVisible": 0.6
      },
      {
       "id": "crest",
       "box": [
-       0.809,
-       0.249,
-       0.191,
-       0.501
+       0.636,
+       0.247,
+       0.215,
+       0.506
       ],
       "minVisible": 0.6
      }
@@ -7123,7 +7336,7 @@
      {
       "who": "hero",
       "pos": [
-       3,
+       1.7,
        1.3,
        -160
       ],
@@ -7135,7 +7348,7 @@
      {
       "who": "crest",
       "pos": [
-       -3,
+       -1.7,
        1.3,
        -160
       ],
@@ -7153,10 +7366,10 @@
      {
       "id": "crest",
       "box": [
-       0.38,
-       0.203,
-       0.565,
-       0.598
+       0.26,
+       0.164,
+       0.611,
+       0.683
       ],
       "minVisible": 0.6
      }
@@ -7219,7 +7432,7 @@
      {
       "who": "hero",
       "pos": [
-       3,
+       1.7,
        1.3,
        -160
       ],
@@ -7231,7 +7444,7 @@
      {
       "who": "crest",
       "pos": [
-       -3,
+       -1.7,
        1.3,
        -160
       ],
@@ -7249,20 +7462,20 @@
      {
       "id": "hero",
       "box": [
-       0,
-       0.194,
-       0.302,
-       0.656
+       0.078,
+       0.197,
+       0.429,
+       0.649
       ],
       "minVisible": 0.6
      },
      {
       "id": "crest",
       "box": [
-       0.658,
-       0.166,
-       0.342,
-       0.668
+       0.393,
+       0.163,
+       0.574,
+       0.675
       ],
       "minVisible": 0.6
      }
