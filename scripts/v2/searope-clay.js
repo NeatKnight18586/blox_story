@@ -67,7 +67,7 @@ async function run() {
   await p.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(rel)}&aa=0`); await p.waitForFunction(() => window.__episode, null, {timeout: 900000});
   const rigOf = (tod, k = 1) => { const o = {mode: LIGHT.mode, keyOff: LIGHT.keyOff, keyEl: LIGHT.keyEl, fillOff: LIGHT.fillOff, fillEl: LIGHT.fillEl, rimOff: LIGHT.rimOff, rimEl: LIGHT.rimEl, rimPow: LIGHT.rimPow, ...LIGHT[tod === 'night' ? 'night' : 'dusk']};
     o.keyCol = LP.keyCol[tod] ?? o.keyCol; o.key *= k; o.fill *= k * (LP.fillCol[tod] ?? 1); return o; };   // the reel's LIGHT PASS (golden key at dusk, lantern-warm at night, the rig scaled up to the luma floor)
-  const nSet = Math.round(BASE.t * FPS), render = (n = nSet) => p.evaluate(([n, w, h]) => window.__episode.sea.renderFrameSea(n, w, h), [n, W, H]), shoot = png(p);
+  const nSet = Math.round(BASE.t * FPS), render = (n = nSet) => p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [n, W, H]), shoot = png(p);
   const warm = async light => { await p.evaluate(([light]) => { window.__episode.sea.viewOverride = {t0: 0, cam: {p: [0, 60, 120], t: [0, 0, 0], fov: 50, light}}; }, [light]); await render(); };
   const lumaOf = b => statsOf(b).luma;
   const castRep = await p.evaluate(() => { const c = window.__episode.sea?.cast; return c ? {errors: c.errors, assetFails: c.assetFails ?? null} : null; }); res.cast = castRep;
