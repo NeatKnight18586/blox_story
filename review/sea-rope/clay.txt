@@ -1,60 +1,95 @@
-CLAY CHECK (sea-rope, layout.json, real engine, 270x480 first frames): rendered 45/45, matching their panel 11/45 (no camera-inside-geometry / visibility / centre / not-in-frame flag), luma < 0.38: 15
+CLAY CHECK (sea-rope, layout.json, real engine, 270x480 first frames): rendered 45/45, matching their panel 16/45 (no camera-inside-geometry / visibility / centre / not-in-frame flag), luma < 0.38: 15
 
 FLAGGED SETUPS:
-   1 DK        hero: no floor within 3.3 studs under the mark: left on the board y
-   2 DK        mom off 0.15
-   3 DK        hero: no floor within 3.3 studs under the mark: left on the board y | y -3.204 minnow | hero off 0.10 | minnow off 0.17
-   4 DK        hero: no floor within 3.3 studs under the mark: left on the board y | y -3.204 minnow | hero off 0.13
-   5 DK        kid off 0.22
-   6 DK        crew: no floor within 3.3 studs under the mark: left on the board y | y -3.087 mom | crew off 0.07 | mom off 0.09 | kid2 visible 40%<60%
-   7 DK        hero: no floor within 3.3 studs under the mark: left on the board y
-   8 DK        y -0.611 kid | y -0.779 kid2 | y -0.994 kid | kid visible 60%<60% | kid off 0.06 | kid off 0.09 | knot visible 32%<60%
-   9 DK        hero: no floor within 3.3 studs under the mark: left on the board y
-  10 DK        y -3.204 minnow | minnow off 0.23
-  11 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | y -3.204 minnow | minnow visible 54%<60% | minnow off 0.11 | luma 0.3121 < 0.38
-  12 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | y -3.204 minnow | minnow visible 0%<60% | minnow off 0.25 | luma 0.3337 < 0.38
-  13 DK        minnow off 0.22
-  14 DK        minnow off 0.20
-  15 DK        y -2.461 knot | hero: no floor within 3.3 studs under the mark: left on the board y | knot visible 49%<60% | knot off 0.11 | hero off 0.08
-  16 DKN       y -2.576 crew | kid: no floor within 3.3 studs under the mark: left on the board y | hero: no floor within 3.3 studs under the mark: left on the board y | crew2: no floor within 3.3 studs under the mark: left on the board y | crew visible 0%<60% | crew off 0.19 | kid visible 2%<60% | hero visible 6%<60% | crew2 off 0.21 | luma 0.2991 < 0.38
-  18 DKM       y -1.808 mom | knot: no floor within 3.3 studs under the mark: left on the board y | mom visible 24%<60% | mom off 0.16 | knot off 0.11
-  19 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.06 | luma 0.3478 < 0.38
-  20 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.07
-  21 DKM       y -2.472 knot | y -3.204 minnow | knot off 0.14 | minnow visible 37%<60% | minnow off 0.12
-  22 DKN       y -2.505 hero | hero off 0.13 | luma 0.2626 < 0.38
+   2 DK        y changed -3.87 studs (engine deck): mom (CREW01) | mom off 0.15
+   3 DK        hero off 0.10
+   4 DK        hero off 0.13
+   5 DK        y changed -3.34 studs (engine deck): kid (TODDLER) | kid off 0.20
+   6 DK        y changed -3.53 studs (engine deck): kid2 (KID03) | crew off 0.07 | kid2 visible 22%<60%
+   8 DK        y changed -0.611 studs (mesh floor): kid (KID03) on mesh | y changed -0.779 studs (mesh floor): kid2 (KID02) on mesh | y changed -0.994 studs (mesh floor): kid (KID01) on mesh | kid visible 60%<60% | kid off 0.06 | kid off 0.09 | knot visible 32%<60%
+  11 DKN       luma 0.3098 < 0.38
+  12 DKN       minnow off 0.14 | luma 0.3482 < 0.38
+  13 DK        y changed -3.52 studs (engine deck): minnow (SISTER) | minnow off 0.22
+  14 DK        y changed -3.61 studs (engine deck): minnow (SISTER) | minnow off 0.20
+  15 DK        knot visible 56%<60% | knot off 0.07 | hero off 0.08
+  16 DKN       crew visible 9%<60% | kid visible 2%<60% | hero visible 6%<60% | crew2 off 0.21 | luma 0.3049 < 0.38
+  18 DKM       mom visible 6%<60% | knot off 0.11
+  19 DKN       hero off 0.06 | luma 0.3478 < 0.38
+  20 DKN       hero off 0.07
+  21 DKM       knot off 0.06 | minnow visible 48%<60%
+  22 DKN       hero off 0.07 | luma 0.2835 < 0.38
   23 DKN       luma 0.1522 < 0.38
-  25 DKN       y -3.204 minnow | hero: no floor within 3.3 studs under the mark: left on the board y | minnow visible 50%<60% | minnow off 0.10 | luma 0.3096 < 0.38
+  25 DKN       luma 0.307 < 0.38
   26 DKN       luma 0.2592 < 0.38
   27 DKN       luma 0.1356 < 0.38
-  28 DKN       knot: no floor within 3.3 studs under the mark: left on the board y | knot off 0.09 | luma 0.3139 < 0.38
-  29 DKN       y -3.204 minnow | minnow off 0.32 | luma 0.3589 < 0.38
-  30 DKN       y -3.204 minnow | minnow off 0.23 | luma 0.3799 < 0.38
-  31 DKN       y -3.204 minnow | hero: no floor within 3.3 studs under the mark: left on the board y | minnow off 0.08 | luma 0.2861 < 0.38
-  32 DKN       hero: no floor within 3.3 studs under the mark: left on the board y
-  33 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.20
-  34 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.06
-  35 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.12
-  36 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | y -3.204 minnow | minnow visible 0%<60% | minnow off 0.26 | luma 0.3399 < 0.38
-  37 DKN       y -3.204 minnow | hero: no floor within 3.3 studs under the mark: left on the board y | minnow off 0.18 | hero off 0.13
-  38 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.06
-  39 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.09
-  40 DKN       hero: no floor within 3.3 studs under the mark: left on the board y | hero off 0.05
-  41 DKN       crew: no floor within 3.3 studs under the mark: left on the board y | crew2: no floor within 3.3 studs under the mark: left on the board y | kid: no floor within 3.3 studs under the mark: left on the board y | mom: no floor within 3.3 studs under the mark: left on the board y | kid visible 53%<60% | luma 0.2599 < 0.38
-  42 DKN       knot: no floor within 3.3 studs under the mark: left on the board y | y -2.472 hero | knot off 0.11 | hero off 0.27
-  44 DKD       y -1.05 hero | y -0.724 knot | hero off 0.11 | knot off 0.09
-  45 DKD       hero: no floor within 3.3 studs under the mark: left on the board y
+  28 DKN       knot off 0.09 | luma 0.3139 < 0.38
+  29 DKN       minnow off 0.06 | luma 0.3518 < 0.38
+  30 DKN       luma 0.3717 < 0.38
+  31 DKN       luma 0.2842 < 0.38
+  33 DKN       hero off 0.20
+  34 DKN       hero off 0.06
+  35 DKN       hero off 0.12
+  36 DKN       minnow off 0.20 | luma 0.3592 < 0.38
+  37 DKN       minnow visible 59%<60% | hero off 0.13
+  38 DKN       hero off 0.06
+  39 DKN       hero off 0.09
+  40 DKN       hero off 0.05
+  41 DKN       kid visible 53%<60% | luma 0.2599 < 0.38
+  42 DKN       knot visible 47%<60% | knot off 0.11 | hero off 0.24
+  44 DKD       y changed -0.724 studs (mesh floor): knot (KNOTMASTER) on mesh | hero off 0.11 | knot off 0.09
 
-Y CHANGED > 0.5 stud (board y -> the real floor under the mark): #3 SISTER -3.20, #4 SISTER -3.20, #6 KNOTMASTER -3.09, #8 KID03 -0.61, #8 KID02 -0.78, #8 KID01 -0.99, #10 SISTER -3.20, #11 SISTER -3.20, #12 SISTER -3.20, #15 KNOTMASTER -2.46, #16 CREW01 -2.58, #18 CREW01 -1.81, #21 KNOTMASTER -2.47, #21 SISTER -3.20, #22 HERO -2.50, #25 SISTER -3.20, #29 SISTER -3.20, #30 SISTER -3.20, #31 SISTER -3.20, #36 SISTER -3.20, #37 SISTER -3.20, #42 HERO -2.47, #44 HERO -1.05, #44 KNOTMASTER -0.72
+Y CHANGED > 0.5 stud (board y -> the real floor under the mark): #2 CREW01 -3.87, #5 TODDLER -3.34, #6 KID03 -3.53, #8 KID03 -0.61, #8 KID02 -0.78, #8 KID01 -0.99, #13 SISTER -3.52, #14 SISTER -3.61, #44 KNOTMASTER -0.72
+
+PLACEMENT NOTES (not flags): marks with no engine ground / no mesh floor within 1 stud (the board y is kept):
+   1 hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+   3 hero: no mesh floor within 1 stud under the mark: left on the engine / board y; minnow: no engine ground under the mark (floating on the board y); minnow: no mesh floor within 1 stud under the mark: left on the engine / board y
+   4 hero: no mesh floor within 1 stud under the mark: left on the engine / board y; minnow: no engine ground under the mark (floating on the board y); minnow: no mesh floor within 1 stud under the mark: left on the engine / board y
+   6 crew: no engine ground under the mark (floating on the board y); crew: no mesh floor within 1 stud under the mark: left on the engine / board y; mom: no engine ground under the mark (floating on the board y); mom: no mesh floor within 1 stud under the mark: left on the engine / board y
+   7 hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+   9 hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  10 minnow: no engine ground under the mark (floating on the board y); minnow: no mesh floor within 1 stud under the mark: left on the engine / board y
+  11 hero: no mesh floor within 1 stud under the mark: left on the engine / board y; minnow: no engine ground under the mark (floating on the board y); minnow: no mesh floor within 1 stud under the mark: left on the engine / board y
+  12 hero: no mesh floor within 1 stud under the mark: left on the engine / board y; minnow: no engine ground under the mark (floating on the board y); minnow: no mesh floor within 1 stud under the mark: left on the engine / board y
+  15 knot: no engine ground under the mark (floating on the board y); knot: no mesh floor within 1 stud under the mark: left on the engine / board y; hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  16 crew: no engine ground under the mark (floating on the board y); crew: no mesh floor within 1 stud under the mark: left on the engine / board y; kid: no mesh floor within 1 stud under the mark: left on the engine / board y; hero: no mesh floor within 1 stud under the mark: left on the engine / board y; crew2: no mesh floor within 1 stud under the mark: left on the engine / board y
+  18 mom: no engine ground under the mark (floating on the board y); mom: no mesh floor within 1 stud under the mark: left on the engine / board y; knot: no mesh floor within 1 stud under the mark: left on the engine / board y
+  19 hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  20 hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  21 knot: no engine ground under the mark (floating on the board y); knot: no mesh floor within 1 stud under the mark: left on the engine / board y; minnow: no engine ground under the mark (floating on the board y); minnow: no mesh floor within 1 stud under the mark: left on the engine / board y
+  22 hero: no engine ground under the mark (floating on the board y); hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  25 minnow: no engine ground under the mark (floating on the board y); minnow: no mesh floor within 1 stud under the mark: left on the engine / board y; hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  28 knot: no mesh floor within 1 stud under the mark: left on the engine / board y
+  29 minnow: no engine ground under the mark (floating on the board y); minnow: no mesh floor within 1 stud under the mark: left on the engine / board y
+  30 minnow: no engine ground under the mark (floating on the board y); minnow: no mesh floor within 1 stud under the mark: left on the engine / board y
+  31 minnow: no engine ground under the mark (floating on the board y); minnow: no mesh floor within 1 stud under the mark: left on the engine / board y; hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  32 hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  33 hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  34 hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  35 hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  36 hero: no mesh floor within 1 stud under the mark: left on the engine / board y; minnow: no engine ground under the mark (floating on the board y); minnow: no mesh floor within 1 stud under the mark: left on the engine / board y
+  37 minnow: no engine ground under the mark (floating on the board y); minnow: no mesh floor within 1 stud under the mark: left on the engine / board y; hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  38 hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  39 hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  40 hero: no engine ground under the mark (floating on the board y); hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  41 crew: no mesh floor within 1 stud under the mark: left on the engine / board y; crew2: no mesh floor within 1 stud under the mark: left on the engine / board y; kid: no mesh floor within 1 stud under the mark: left on the engine / board y; mom: no engine ground under the mark (floating on the board y); mom: no mesh floor within 1 stud under the mark: left on the engine / board y
+  42 knot: no mesh floor within 1 stud under the mark: left on the engine / board y; hero: no engine ground under the mark (floating on the board y); hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  44 hero: no mesh floor within 1 stud under the mark: left on the engine / board y
+  45 hero: no mesh floor within 1 stud under the mark: left on the engine / board y
 
 PROPS NOT DRAWN / SUBSTITUTED:
-   2 drifter
-   5 baby; baby (the net hangs empty)
-   8 classKnots; kid: kneel = idle (no kneel clip); kid2: kneel = idle (no kneel clip); kid: kneel = idle (no kneel clip)
-   9 knotHand
-  10 bestKnot
-  14 fogwall; fogwall: the real fleet fog only
+   1 substitute: hookArm (the real kraken arm / eye at its pinned world spot, NOT at the board position)
+   2 not drawn: drifter
+   5 not drawn: net; not drawn: baby
+   7 not drawn: washline
+   8 not drawn: classKnots; kid: kneel = idle (no kneel clip); kid2: kneel = idle (no kneel clip); kid: kneel = idle (no kneel clip)
+   9 not drawn: knotHand
+  10 not drawn: bestKnot
+  14 not drawn: fogwall; not drawn: fogwall: the real fleet fog only
   19 hero: sit = idle (no sit clip)
-  35 knife
-  38 fogwall; sisterAway; fogwall: the real fleet fog only
-  39 knotHand
-  45 knotHand
+  23 substitute: eyeGap (the real kraken arm / eye at its pinned world spot, NOT at the board position)
+  25 substitute: tentRope (the rope tentacle)
+  29 substitute: tentPull (the rope tentacle)
+  35 not drawn: knife
+  38 not drawn: fogwall; not drawn: sisterAway; not drawn: fogwall: the real fleet fog only
+  39 not drawn: knotHand
+  45 not drawn: knotHand

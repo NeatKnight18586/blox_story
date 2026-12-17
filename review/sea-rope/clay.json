@@ -50,11 +50,16 @@
   1,
   7,
   9,
+  10,
+  11,
   17,
   23,
   24,
+  25,
   26,
   27,
+  30,
+  31,
   32,
   43,
   45
@@ -78,19 +83,19 @@
  ],
  "yChanged": [
   [
-   3,
-   "SISTER",
-   -3.204
+   2,
+   "CREW01",
+   -3.87
   ],
   [
-   4,
-   "SISTER",
-   -3.204
+   5,
+   "TODDLER",
+   -3.34
   ],
   [
    6,
-   "KNOTMASTER",
-   -3.087
+   "KID03",
+   -3.53
   ],
   [
    8,
@@ -108,89 +113,14 @@
    -0.994
   ],
   [
-   10,
+   13,
    "SISTER",
-   -3.204
+   -3.52
   ],
   [
-   11,
+   14,
    "SISTER",
-   -3.204
-  ],
-  [
-   12,
-   "SISTER",
-   -3.204
-  ],
-  [
-   15,
-   "KNOTMASTER",
-   -2.461
-  ],
-  [
-   16,
-   "CREW01",
-   -2.576
-  ],
-  [
-   18,
-   "CREW01",
-   -1.808
-  ],
-  [
-   21,
-   "KNOTMASTER",
-   -2.472
-  ],
-  [
-   21,
-   "SISTER",
-   -3.204
-  ],
-  [
-   22,
-   "HERO",
-   -2.505
-  ],
-  [
-   25,
-   "SISTER",
-   -3.204
-  ],
-  [
-   29,
-   "SISTER",
-   -3.204
-  ],
-  [
-   30,
-   "SISTER",
-   -3.204
-  ],
-  [
-   31,
-   "SISTER",
-   -3.204
-  ],
-  [
-   36,
-   "SISTER",
-   -3.204
-  ],
-  [
-   37,
-   "SISTER",
-   -3.204
-  ],
-  [
-   42,
-   "HERO",
-   -2.472
-  ],
-  [
-   44,
-   "HERO",
-   -1.05
+   -3.61
   ],
   [
    44,
@@ -205,12 +135,10 @@
    "size": "ESTABLISH",
    "vo": "Every night, the sea takes one ROPE.",
    "light": "dusk",
-   "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y"
-   ],
+   "flags": [],
    "props": {
     "drawn": [
-     "hookArm"
+     "hookArm (the real kraken arm / eye at its pinned world spot, NOT at the board position)"
     ],
     "notDrawn": []
    },
@@ -243,9 +171,12 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -303,6 +234,7 @@
    "vo": "Whoever's on the other end is GONE.",
    "light": "dusk",
    "flags": [
+    "y changed -3.87 studs (engine deck): mom (CREW01)",
     "mom centre off by 0.15 (dx 0.01, dy 0.15)"
    ],
    "props": {
@@ -340,9 +272,11 @@
    "snap": {
     "CREW01": {
      "dy": 0,
-     "on": "mesh"
+     "on": "mesh",
+     "engineDy": -3.87
     }
    },
+   "notes": [],
    "fade": {
     "parts": 2,
     "dressing": 0
@@ -400,10 +334,7 @@
    "vo": "Tonight, it's my little SISTER'S rope.",
    "light": "dusk",
    "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
-    "y changed -3.204 studs: minnow (SISTER) on mesh",
-    "hero centre off by 0.10 (dx 0.10, dy -0.02)",
-    "minnow centre off by 0.17 (dx 0.01, dy 0.17)"
+    "hero centre off by 0.10 (dx 0.10, dy -0.02)"
    ],
    "props": {
     "drawn": [],
@@ -459,19 +390,24 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "SISTER": {
-     "dy": -3.204,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "minnow: no engine ground under the mark (floating on the board y)",
+    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
-    "parts": 2,
+    "parts": 0,
     "dressing": 0
    },
-   "luma": 0.3834,
-   "std": 0.2542,
+   "luma": 0.3874,
+   "std": 0.2543,
    "trim": 1,
    "rigK": 1,
    "clear": 2.22,
@@ -524,17 +460,17 @@
       0.272
      ],
      "box": [
-      0.4217,
-      0.6483,
-      0.3663,
-      0.2345
+      0.417,
+      0.4799,
+      0.3806,
+      0.2512
      ],
-     "visible": 0.7778,
+     "visible": 0.8214,
      "minVisible": 0.6,
-     "dx": 0.006,
-     "dy": 0.168,
-     "heightK": 0.86,
-     "face": 0.2222,
+     "dx": 0.008,
+     "dy": 0.007,
+     "heightK": 0.92,
+     "face": 0.3333,
      "behind": 0
     }
    ]
@@ -546,8 +482,6 @@
    "vo": "Our whole town is SHIPS, roped together in a SPIRAL.",
    "light": "dusk",
    "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
-    "y changed -3.204 studs: minnow (SISTER) on mesh",
     "hero centre off by 0.13 (dx 0.13, dy -0.01)"
    ],
    "props": {
@@ -604,15 +538,20 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "SISTER": {
-     "dy": -3.204,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "minnow: no engine ground under the mark (floating on the board y)",
+    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
-    "parts": 4,
+    "parts": 2,
     "dressing": 0
    },
    "luma": 0.3839,
@@ -668,15 +607,14 @@
    "vo": "Babies sleep in NETS. Their first word is \"TIGHT.\"",
    "light": "dusk",
    "flags": [
-    "kid centre off by 0.22 (dx 0.09, dy 0.22)"
+    "y changed -3.34 studs (engine deck): kid (TODDLER)",
+    "kid centre off by 0.20 (dx 0.09, dy 0.20)"
    ],
    "props": {
-    "drawn": [
-     "net"
-    ],
+    "drawn": [],
     "notDrawn": [
-     "baby",
-     "baby (the net hangs empty)"
+     "net",
+     "baby"
     ]
    },
    "poseNotes": [],
@@ -708,15 +646,17 @@
    "snap": {
     "TODDLER": {
      "dy": 0,
-     "on": "mesh"
+     "on": "mesh",
+     "engineDy": -3.34
     }
    },
+   "notes": [],
    "fade": {
     "parts": 0,
     "dressing": 1
    },
-   "luma": 0.539,
-   "std": 0.2319,
+   "luma": 0.5264,
+   "std": 0.2325,
    "trim": 1,
    "rigK": 1,
    "clear": 1.31,
@@ -747,16 +687,16 @@
      ],
      "box": [
       0,
-      0.6349,
+      0.5966,
       0.6386,
-      0.3651
+      0.4034
      ],
-     "visible": 1,
+     "visible": 0.9939,
      "minVisible": 0.6,
      "dx": 0.091,
-     "dy": 0.215,
-     "heightK": 0.48,
-     "face": 1,
+     "dy": 0.196,
+     "heightK": 0.53,
+     "face": 0.8889,
      "behind": 0
     }
    ]
@@ -768,15 +708,13 @@
    "vo": "A wedding is two families tying their ships TOGETHER.",
    "light": "dusk",
    "flags": [
-    "crew: no floor within 3.3 studs under the mark: left on the board y",
-    "y changed -3.087 studs: mom (KNOTMASTER) on mesh",
+    "y changed -3.53 studs (engine deck): kid2 (KID03)",
     "crew centre off by 0.07 (dx 0.07, dy -0.00)",
-    "mom centre off by 0.09 (dx -0.01, dy 0.09)",
-    "kid2 visible 40% < 60% (ID buffer)"
+    "kid2 visible 22% < 60% (ID buffer)"
    ],
    "props": {
     "drawn": [
-     "wedding"
+     "wedding (board rope numbers)"
     ],
     "notDrawn": []
    },
@@ -851,24 +789,31 @@
    "snap": {
     "CREW01": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "KNOTMASTER": {
-     "dy": -3.087,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "KID03": {
      "dy": -0.166,
-     "on": "mesh"
+     "on": "mesh",
+     "engineDy": -3.53
     }
    },
+   "notes": [
+    "crew: no engine ground under the mark (floating on the board y)",
+    "crew: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "mom: no engine ground under the mark (floating on the board y)",
+    "mom: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 1,
     "dressing": 0
    },
-   "luma": 0.3846,
-   "std": 0.2313,
-   "trim": 1,
+   "luma": 0.3869,
+   "std": 0.2359,
+   "trim": 1.074,
    "rigK": 1,
    "clear": 99,
    "camera": {
@@ -920,16 +865,16 @@
       0.237
      ],
      "box": [
-      0.5266,
-      0.5778,
-      0.3387,
-      0.2871
+      0.5291,
+      0.4495,
+      0.342,
+      0.2965
      ],
-     "visible": 0.9434,
+     "visible": 0.9858,
      "minVisible": 0.6,
-     "dx": -0.008,
-     "dy": 0.088,
-     "heightK": 1.21,
+     "dx": -0.004,
+     "dy": -0.036,
+     "heightK": 1.25,
      "face": 1,
      "behind": 0
     },
@@ -948,12 +893,12 @@
       0.191,
       0.1761
      ],
-     "visible": 0.3974,
+     "visible": 0.2185,
      "minVisible": 0.6,
      "dx": -0.005,
      "dy": 0.045,
      "heightK": 1.18,
-     "face": 1,
+     "face": 0,
      "behind": 0
     }
    ]
@@ -964,14 +909,12 @@
    "size": "MEDIUM",
    "vo": "Dinner comes ship to ship on the washing LINE.",
    "light": "dusk",
-   "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y"
-   ],
+   "flags": [],
    "props": {
-    "drawn": [
+    "drawn": [],
+    "notDrawn": [
      "washline"
-    ],
-    "notDrawn": []
+    ]
    },
    "poseNotes": [],
    "cast": [
@@ -1002,9 +945,12 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -1062,9 +1008,9 @@
    "vo": "School is knot CLASS. Every kid ties perfect knots BLINDFOLDED.",
    "light": "dusk",
    "flags": [
-    "y changed -0.611 studs: kid (KID03) on mesh",
-    "y changed -0.779 studs: kid2 (KID02) on mesh",
-    "y changed -0.994 studs: kid (KID01) on mesh",
+    "y changed -0.611 studs (mesh floor): kid (KID03) on mesh",
+    "y changed -0.779 studs (mesh floor): kid2 (KID02) on mesh",
+    "y changed -0.994 studs (mesh floor): kid (KID01) on mesh",
     "kid visible 60% < 60% (ID buffer)",
     "kid centre off by 0.06 (dx 0.06, dy -0.02)",
     "kid centre off by 0.09 (dx -0.09, dy 0.03)",
@@ -1187,6 +1133,7 @@
      "on": "mesh"
     }
    },
+   "notes": [],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -1312,9 +1259,7 @@
    "size": "CLOSE",
    "vo": "I tie the WORST knot on the whole sea. Mine always SLIPS.",
    "light": "dusk",
-   "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y"
-   ],
+   "flags": [],
    "props": {
     "drawn": [],
     "notDrawn": [
@@ -1350,9 +1295,12 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -1409,10 +1357,7 @@
    "size": "MEDIUM",
    "vo": "My little sister ties the BEST one. We call her MINNOW.",
    "light": "dusk",
-   "flags": [
-    "y changed -3.204 studs: minnow (SISTER) on mesh",
-    "minnow centre off by 0.23 (dx -0.02, dy 0.23)"
-   ],
+   "flags": [],
    "props": {
     "drawn": [],
     "notDrawn": [
@@ -1447,19 +1392,23 @@
    },
    "snap": {
     "SISTER": {
-     "dy": -3.204,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "minnow: no engine ground under the mark (floating on the board y)",
+    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
-    "parts": 0,
+    "parts": 1,
     "dressing": 0
    },
-   "luma": 0.4001,
-   "std": 0.2212,
+   "luma": 0.38,
+   "std": 0.2392,
    "trim": 1,
    "rigK": 1,
-   "clear": 3.84,
+   "clear": 99,
    "camera": {
     "pos": [
      25.61,
@@ -1487,16 +1436,16 @@
      ],
      "box": [
       0,
-      0.6576,
+      0.1612,
       1,
-      0.3424
+      0.8078
      ],
-     "visible": 0.9509,
+     "visible": 0.9281,
      "minVisible": 0.6,
      "dx": -0.018,
-     "dy": 0.227,
-     "heightK": 0.43,
-     "face": 0.8889,
+     "dy": -0.037,
+     "heightK": 1.01,
+     "face": 1,
      "behind": 0
     }
    ]
@@ -1508,15 +1457,11 @@
    "vo": "Every night, she tugs our rope TWICE.",
    "light": "night",
    "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
-    "y changed -3.204 studs: minnow (SISTER) on mesh",
-    "minnow visible 54% < 60% (ID buffer)",
-    "minnow centre off by 0.11 (dx 0.00, dy 0.11)",
-    "luma 0.3121 < 0.38"
+    "luma 0.3098 < 0.38"
    ],
    "props": {
     "drawn": [
-     "lanternsFC"
+     "lanternsFC (the ships' own lanterns)"
     ],
     "notDrawn": []
    },
@@ -1570,19 +1515,24 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "SISTER": {
-     "dy": -3.204,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "minnow: no engine ground under the mark (floating on the board y)",
+    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
-    "parts": 4,
+    "parts": 1,
     "dressing": 0
    },
-   "luma": 0.3121,
-   "std": 0.1622,
+   "luma": 0.3098,
+   "std": 0.163,
    "trim": 1.414,
    "rigK": 2.2,
    "clear": 99,
@@ -1635,17 +1585,17 @@
       0.173
      ],
      "box": [
-      0.8062,
-      0.6326,
-      0.1938,
-      0.1761
+      0.808,
+      0.5314,
+      0.192,
+      0.1686
      ],
-     "visible": 0.5411,
+     "visible": 0.8286,
      "minVisible": 0.6,
-     "dx": 0.003,
-     "dy": 0.107,
-     "heightK": 1.02,
-     "face": 0.2222,
+     "dx": 0.004,
+     "dy": 0.002,
+     "heightK": 0.97,
+     "face": 0.1111,
      "behind": 0
     }
    ]
@@ -1657,15 +1607,12 @@
    "vo": "\"Still HERE?\" I tug back twice. \"Still TIED.\"",
    "light": "night",
    "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
-    "y changed -3.204 studs: minnow (SISTER) on mesh",
-    "minnow visible 0% < 60% (ID buffer)",
-    "minnow centre off by 0.25 (dx -0.16, dy 0.25)",
-    "luma 0.3337 < 0.38"
+    "minnow centre off by 0.14 (dx -0.14, dy 0.01)",
+    "luma 0.3482 < 0.38"
    ],
    "props": {
     "drawn": [
-     "lanternsFC"
+     "lanternsFC (the ships' own lanterns)"
     ],
     "notDrawn": []
    },
@@ -1719,19 +1666,24 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "SISTER": {
-     "dy": -3.204,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "minnow: no engine ground under the mark (floating on the board y)",
+    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 4,
     "dressing": 0
    },
-   "luma": 0.3337,
-   "std": 0.2064,
+   "luma": 0.3482,
+   "std": 0.2269,
    "trim": 1.414,
    "rigK": 2.2,
    "clear": 3.83,
@@ -1784,16 +1736,16 @@
       0.493
      ],
      "box": [
-      0.2602,
-      1,
-      0.7398,
-      0
+      0.2862,
+      0.5312,
+      0.7138,
+      0.4688
      ],
-     "visible": 0,
+     "visible": 0.8869,
      "minVisible": 0.6,
-     "dx": -0.158,
-     "dy": 0.246,
-     "heightK": 0,
+     "dx": -0.145,
+     "dy": 0.012,
+     "heightK": 0.95,
      "face": 0,
      "behind": 0
     }
@@ -1806,6 +1758,7 @@
    "vo": "Minnow has one WISH.",
    "light": "dusk",
    "flags": [
+    "y changed -3.52 studs (engine deck): minnow (SISTER)",
     "minnow centre off by 0.22 (dx -0.02, dy 0.22)"
    ],
    "props": {
@@ -1841,9 +1794,11 @@
    "snap": {
     "SISTER": {
      "dy": -0.065,
-     "on": "mesh"
+     "on": "mesh",
+     "engineDy": -3.52
     }
    },
+   "notes": [],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -1901,6 +1856,7 @@
    "vo": "To see what's past the FOG.",
    "light": "dusk",
    "flags": [
+    "y changed -3.61 studs (engine deck): minnow (SISTER)",
     "minnow centre off by 0.20 (dx -0.09, dy 0.20)"
    ],
    "props": {
@@ -1939,9 +1895,11 @@
    "snap": {
     "SISTER": {
      "dy": -0.169,
-     "on": "mesh"
+     "on": "mesh",
+     "engineDy": -3.61
     }
    },
+   "notes": [],
    "fade": {
     "parts": 0,
     "dressing": 1
@@ -1999,10 +1957,8 @@
    "vo": "Every dusk, the Knotmaster checks every KNOT. \"Tight knots, SAFE ships,\" he says.",
    "light": "dusk",
    "flags": [
-    "y changed -2.461 studs: knot (KNOTMASTER) on mesh",
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
-    "knot visible 49% < 60% (ID buffer)",
-    "knot centre off by 0.11 (dx 0.04, dy 0.11)",
+    "knot visible 56% < 60% (ID buffer)",
+    "knot centre off by 0.07 (dx 0.04, dy -0.07)",
     "hero centre off by 0.08 (dx 0.08, dy -0.03)"
    ],
    "props": {
@@ -2058,20 +2014,25 @@
    },
    "snap": {
     "KNOTMASTER": {
-     "dy": -2.461,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "knot: no engine ground under the mark (floating on the board y)",
+    "knot: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
-    "parts": 3,
+    "parts": 0,
     "dressing": 0
    },
-   "luma": 0.4084,
-   "std": 0.2245,
+   "luma": 0.3939,
+   "std": 0.2227,
    "trim": 1,
    "rigK": 1,
    "clear": 99,
@@ -2101,17 +2062,17 @@
       0.435
      ],
      "box": [
-      0.3125,
-      0.3333,
-      0.5883,
-      0.515
+      0.3077,
+      0.1305,
+      0.6127,
+      0.5628
      ],
-     "visible": 0.4881,
+     "visible": 0.5556,
      "minVisible": 0.6,
-     "dx": 0.037,
-     "dy": 0.11,
-     "heightK": 1.18,
-     "face": 1,
+     "dx": 0.044,
+     "dy": -0.069,
+     "heightK": 1.29,
+     "face": 0.6667,
      "behind": 0
     },
     {
@@ -2146,20 +2107,15 @@
    "vo": "Nobody looks over the SIDE at night.",
    "light": "night",
    "flags": [
-    "y changed -2.576 studs: crew (CREW01) on mesh",
-    "kid: no floor within 3.3 studs under the mark: left on the board y",
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
-    "crew2: no floor within 3.3 studs under the mark: left on the board y",
-    "crew visible 0% < 60% (ID buffer)",
-    "crew centre off by 0.19 (dx 0.03, dy 0.19)",
+    "crew visible 9% < 60% (ID buffer)",
     "kid visible 2% < 60% (ID buffer)",
     "hero visible 6% < 60% (ID buffer)",
     "crew2 centre off by 0.21 (dx -0.21, dy -0.01)",
-    "luma 0.2991 < 0.38"
+    "luma 0.3049 < 0.38"
    ],
    "props": {
     "drawn": [
-     "lanternsFC"
+     "lanternsFC (the ships' own lanterns)"
     ],
     "notDrawn": []
    },
@@ -2254,28 +2210,35 @@
    },
    "snap": {
     "CREW01": {
-     "dy": -2.576,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "KID03": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "KNOTMASTER": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "crew: no engine ground under the mark (floating on the board y)",
+    "crew: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "kid: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "crew2: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
-    "parts": 39,
+    "parts": 28,
     "dressing": 0
    },
-   "luma": 0.2991,
-   "std": 0.2129,
+   "luma": 0.3049,
+   "std": 0.2177,
    "trim": 1.414,
    "rigK": 2.2,
    "clear": 2.83,
@@ -2305,16 +2268,16 @@
       0.473
      ],
      "box": [
-      0.1935,
-      0.4408,
-      0.3986,
-      0.4211
+      0.1712,
+      0.2401,
+      0.4312,
+      0.4524
      ],
-     "visible": 0,
+     "visible": 0.0942,
      "minVisible": 0.6,
-     "dx": 0.034,
-     "dy": 0.193,
-     "heightK": 0.89,
+     "dx": 0.028,
+     "dy": 0.008,
+     "heightK": 0.96,
      "face": 0,
      "behind": 0
     },
@@ -2379,7 +2342,7 @@
       1,
       1
      ],
-     "visible": 0.9018,
+     "visible": 0.8957,
      "minVisible": 0.6,
      "dx": -0.214,
      "dy": -0.01,
@@ -2398,7 +2361,7 @@
    "flags": [],
    "props": {
     "drawn": [
-     "loose"
+     "loose (board rope numbers)"
     ],
     "notDrawn": []
    },
@@ -2406,12 +2369,13 @@
    "cast": [],
    "placed": {},
    "snap": {},
+   "notes": [],
    "fade": {
     "parts": 7,
     "dressing": 0
    },
-   "luma": 0.4557,
-   "std": 0.1471,
+   "luma": 0.4393,
+   "std": 0.1474,
    "trim": 1,
    "rigK": 1,
    "clear": 2.24,
@@ -2439,10 +2403,7 @@
    "vo": "A ship is GONE. We say it sailed ON.",
    "light": "morning",
    "flags": [
-    "y changed -1.808 studs: mom (CREW01) on mesh",
-    "knot: no floor within 3.3 studs under the mark: left on the board y",
-    "mom visible 24% < 60% (ID buffer)",
-    "mom centre off by 0.16 (dx 0.01, dy 0.16)",
+    "mom visible 6% < 60% (ID buffer)",
     "knot centre off by 0.11 (dx -0.11, dy -0.05)"
    ],
    "props": {
@@ -2498,21 +2459,26 @@
    },
    "snap": {
     "CREW01": {
-     "dy": -1.808,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "KNOTMASTER": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "mom: no engine ground under the mark (floating on the board y)",
+    "mom: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "knot: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.3803,
-   "std": 0.2436,
-   "trim": 1.096,
+   "luma": 0.3807,
+   "std": 0.2428,
+   "trim": 1.095,
    "rigK": 1,
    "clear": 99,
    "camera": {
@@ -2541,16 +2507,16 @@
       0.48
      ],
      "box": [
-      0.1386,
-      0.4773,
-      0.5841,
-      0.4852
+      0.1491,
+      0.3412,
+      0.5644,
+      0.4514
      ],
-     "visible": 0.2398,
+     "visible": 0.0629,
      "minVisible": 0.6,
-     "dx": 0.011,
-     "dy": 0.162,
-     "heightK": 1.01,
+     "dx": 0.012,
+     "dy": 0.009,
+     "heightK": 0.94,
      "face": 0,
      "behind": 0
     },
@@ -2586,13 +2552,12 @@
    "vo": "On clear nights, a new star BLINKS on the horizon. Nobody COUNTS them.",
    "light": "night",
    "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
     "hero centre off by 0.06 (dx 0.06, dy -0.05)",
     "luma 0.3478 < 0.38"
    ],
    "props": {
     "drawn": [
-     "lanternsFC"
+     "lanternsFC (the ships' own lanterns)"
     ],
     "notDrawn": []
    },
@@ -2627,9 +2592,12 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 2,
     "dressing": 0
@@ -2687,7 +2655,6 @@
    "vo": "I DO. One star for every SHIP.",
    "light": "night",
    "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
     "hero centre off by 0.07 (dx 0.07, dy 0.00)"
    ],
    "props": {
@@ -2723,9 +2690,12 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -2783,11 +2753,8 @@
    "vo": "This morning, Minnow's knot was picked half OPEN. The Knotmaster tied it TIGHTER.",
    "light": "morning",
    "flags": [
-    "y changed -2.472 studs: knot (KNOTMASTER) on mesh",
-    "y changed -3.204 studs: minnow (SISTER) on mesh",
-    "knot centre off by 0.14 (dx 0.05, dy 0.14)",
-    "minnow visible 37% < 60% (ID buffer)",
-    "minnow centre off by 0.12 (dx 0.01, dy 0.12)"
+    "knot centre off by 0.06 (dx 0.06, dy -0.06)",
+    "minnow visible 48% < 60% (ID buffer)"
    ],
    "props": {
     "drawn": [],
@@ -2842,20 +2809,26 @@
    },
    "snap": {
     "KNOTMASTER": {
-     "dy": -2.472,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "SISTER": {
-     "dy": -3.204,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "knot: no engine ground under the mark (floating on the board y)",
+    "knot: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "minnow: no engine ground under the mark (floating on the board y)",
+    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
-    "parts": 7,
+    "parts": 6,
     "dressing": 0
    },
-   "luma": 0.4143,
-   "std": 0.2588,
+   "luma": 0.4232,
+   "std": 0.2431,
    "trim": 1,
    "rigK": 1,
    "clear": 2.72,
@@ -2885,16 +2858,16 @@
       0.472
      ],
      "box": [
-      0.0932,
-      0.2618,
-      0.6614,
-      0.6409
+      0.1114,
+      0.0883,
+      0.6337,
+      0.5815
      ],
-     "visible": 0.982,
+     "visible": 0.9943,
      "minVisible": 0.6,
-     "dx": 0.053,
-     "dy": 0.143,
-     "heightK": 1.36,
+     "dx": 0.058,
+     "dy": -0.06,
+     "heightK": 1.23,
      "face": 1,
      "behind": 0
     },
@@ -2908,16 +2881,16 @@
       0.18
      ],
      "box": [
-      0.6237,
-      0.747,
-      0.2275,
-      0.187
+      0.6204,
+      0.6391,
+      0.2223,
+      0.1726
      ],
-     "visible": 0.3674,
+     "visible": 0.4796,
      "minVisible": 0.6,
-     "dx": 0.01,
-     "dy": 0.116,
-     "heightK": 1.04,
+     "dx": 0.005,
+     "dy": 0,
+     "heightK": 0.96,
      "face": 0,
      "behind": 0
     }
@@ -2930,9 +2903,8 @@
    "vo": "So tonight, I do the one thing NOBODY does. I look over the SIDE.",
    "light": "night",
    "flags": [
-    "y changed -2.505 studs: hero (HERO) on mesh",
-    "hero centre off by 0.13 (dx 0.10, dy 0.13)",
-    "luma 0.2626 < 0.38"
+    "hero centre off by 0.07 (dx 0.07, dy -0.01)",
+    "luma 0.2835 < 0.38"
    ],
    "props": {
     "drawn": [],
@@ -2966,16 +2938,20 @@
    },
    "snap": {
     "HERO": {
-     "dy": -2.505,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no engine ground under the mark (floating on the board y)",
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
-    "parts": 1,
+    "parts": 0,
     "dressing": 0
    },
-   "luma": 0.2626,
-   "std": 0.1974,
+   "luma": 0.2835,
+   "std": 0.2197,
    "trim": 1.414,
    "rigK": 2.2,
    "clear": 99,
@@ -3005,16 +2981,16 @@
       0.437
      ],
      "box": [
-      0.1331,
-      0.3497,
-      0.5128,
-      0.374
+      0.0558,
+      0.156,
+      0.6209,
+      0.4882
      ],
-     "visible": 0.994,
+     "visible": 1,
      "minVisible": 0.6,
-     "dx": 0.096,
-     "dy": 0.13,
-     "heightK": 0.86,
+     "dx": 0.073,
+     "dy": -0.006,
+     "heightK": 1.12,
      "face": 0,
      "behind": 0
     }
@@ -3031,7 +3007,7 @@
    ],
    "props": {
     "drawn": [
-     "eyeGap"
+     "eyeGap (the real kraken arm / eye at its pinned world spot, NOT at the board position)"
     ],
     "notDrawn": []
    },
@@ -3039,6 +3015,7 @@
    "cast": [],
    "placed": {},
    "snap": {},
+   "notes": [],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -3080,6 +3057,7 @@
    "cast": [],
    "placed": {},
    "snap": {},
+   "notes": [],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -3113,16 +3091,12 @@
    "vo": "A tentacle curls around Minnow's ROPE. It isn't PULLING. It's UNTYING.",
    "light": "night",
    "flags": [
-    "y changed -3.204 studs: minnow (SISTER) on mesh",
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
-    "minnow visible 50% < 60% (ID buffer)",
-    "minnow centre off by 0.10 (dx -0.00, dy 0.10)",
-    "luma 0.3096 < 0.38"
+    "luma 0.307 < 0.38"
    ],
    "props": {
     "drawn": [
-     "tentRope",
-     "lanternsFC"
+     "tentRope (the rope tentacle)",
+     "lanternsFC (the ships' own lanterns)"
     ],
     "notDrawn": []
    },
@@ -3175,20 +3149,25 @@
    },
    "snap": {
     "SISTER": {
-     "dy": -3.204,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "minnow: no engine ground under the mark (floating on the board y)",
+    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 1,
     "dressing": 0
    },
-   "luma": 0.3096,
-   "std": 0.1604,
+   "luma": 0.307,
+   "std": 0.1614,
    "trim": 1.414,
    "rigK": 2.2,
    "clear": 99,
@@ -3218,17 +3197,17 @@
       0.163
      ],
      "box": [
-      0.8084,
-      0.6049,
-      0.1666,
-      0.1656
+      0.8111,
+      0.5092,
+      0.1677,
+      0.157
      ],
-     "visible": 0.5,
+     "visible": 0.8542,
      "minVisible": 0.6,
-     "dx": -0.002,
-     "dy": 0.104,
-     "heightK": 1.02,
-     "face": 0.5556,
+     "dx": 0.001,
+     "dy": 0.004,
+     "heightK": 0.96,
+     "face": 0.6667,
      "behind": 0
     },
     {
@@ -3275,6 +3254,7 @@
    "cast": [],
    "placed": {},
    "snap": {},
+   "notes": [],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -3320,6 +3300,7 @@
    "cast": [],
    "placed": {},
    "snap": {},
+   "notes": [],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -3353,7 +3334,6 @@
    "vo": "\"TIGHTER!\" the Knotmaster shouts.",
    "light": "night",
    "flags": [
-    "knot: no floor within 3.3 studs under the mark: left on the board y",
     "knot centre off by 0.09 (dx 0.09, dy 0.01)",
     "luma 0.3139 < 0.38"
    ],
@@ -3390,9 +3370,12 @@
    "snap": {
     "KNOTMASTER": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "knot: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -3450,14 +3433,13 @@
    "vo": "The tentacle TUGS at Minnow's knot. It won't OPEN.",
    "light": "night",
    "flags": [
-    "y changed -3.204 studs: minnow (SISTER) on mesh",
-    "minnow centre off by 0.32 (dx 0.07, dy 0.32)",
-    "luma 0.3589 < 0.38"
+    "minnow centre off by 0.06 (dx -0.06, dy -0.01)",
+    "luma 0.3518 < 0.38"
    ],
    "props": {
     "drawn": [
-     "tentPull",
-     "lanternsFC"
+     "tentPull (the rope tentacle)",
+     "lanternsFC (the ships' own lanterns)"
     ],
     "notDrawn": []
    },
@@ -3489,16 +3471,20 @@
    },
    "snap": {
     "SISTER": {
-     "dy": -3.204,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "minnow: no engine ground under the mark (floating on the board y)",
+    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
-    "parts": 2,
+    "parts": 1,
     "dressing": 0
    },
-   "luma": 0.3589,
-   "std": 0.1932,
+   "luma": 0.3518,
+   "std": 0.2073,
    "trim": 1.414,
    "rigK": 2.2,
    "clear": 99,
@@ -3528,17 +3514,17 @@
       0.62
      ],
      "box": [
-      0.2168,
-      0.5689,
-      0.6667,
-      0.4255
+      0.0188,
+      0.1567,
+      0.8004,
+      0.578
      ],
-     "visible": 0.8177,
+     "visible": 0.9273,
      "minVisible": 0.6,
-     "dx": 0.07,
-     "dy": 0.325,
-     "heightK": 0.69,
-     "face": 0,
+     "dx": -0.061,
+     "dy": -0.011,
+     "heightK": 0.93,
+     "face": 0.6667,
      "behind": 0
     }
    ]
@@ -3550,13 +3536,11 @@
    "vo": "She ties the BEST knot on the sea.",
    "light": "night",
    "flags": [
-    "y changed -3.204 studs: minnow (SISTER) on mesh",
-    "minnow centre off by 0.23 (dx -0.01, dy 0.23)",
-    "luma 0.3799 < 0.38"
+    "luma 0.3717 < 0.38"
    ],
    "props": {
     "drawn": [
-     "lanternsFC"
+     "lanternsFC (the ships' own lanterns)"
     ],
     "notDrawn": []
    },
@@ -3588,16 +3572,20 @@
    },
    "snap": {
     "SISTER": {
-     "dy": -3.204,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "minnow: no engine ground under the mark (floating on the board y)",
+    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
-    "parts": 0,
+    "parts": 5,
     "dressing": 0
    },
-   "luma": 0.3799,
-   "std": 0.1995,
+   "luma": 0.3717,
+   "std": 0.2268,
    "trim": 1.414,
    "rigK": 2.2,
    "clear": 99,
@@ -3628,16 +3616,16 @@
      ],
      "box": [
       0,
-      0.6677,
+      0.163,
       1,
-      0.3323
+      0.8064
      ],
-     "visible": 0.791,
+     "visible": 0.882,
      "minVisible": 0.6,
      "dx": -0.009,
-     "dy": 0.233,
-     "heightK": 0.42,
-     "face": 0.8889,
+     "dy": -0.035,
+     "heightK": 1.01,
+     "face": 1,
      "behind": 0
     }
    ]
@@ -3649,14 +3637,11 @@
    "vo": "Her ship tips toward the MIDDLE.",
    "light": "night",
    "flags": [
-    "y changed -3.204 studs: minnow (SISTER) on mesh",
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
-    "minnow centre off by 0.08 (dx -0.02, dy 0.08)",
-    "luma 0.2861 < 0.38"
+    "luma 0.2842 < 0.38"
    ],
    "props": {
     "drawn": [
-     "lanternsFC"
+     "lanternsFC (the ships' own lanterns)"
     ],
     "notDrawn": []
    },
@@ -3709,20 +3694,25 @@
    },
    "snap": {
     "SISTER": {
-     "dy": -3.204,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "minnow: no engine ground under the mark (floating on the board y)",
+    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.2861,
-   "std": 0.1584,
+   "luma": 0.2842,
+   "std": 0.1592,
    "trim": 1.414,
    "rigK": 2.2,
    "clear": 99,
@@ -3752,16 +3742,16 @@
       0.134
      ],
      "box": [
-      0.7115,
-      0.5584,
-      0.1328,
-      0.1306
+      0.7185,
+      0.4793,
+      0.1365,
+      0.1318
      ],
-     "visible": 0.6104,
+     "visible": 0.8452,
      "minVisible": 0.6,
-     "dx": -0.021,
-     "dy": 0.082,
-     "heightK": 0.97,
+     "dx": -0.012,
+     "dy": 0.003,
+     "heightK": 0.98,
      "face": 0.1111,
      "behind": 0
     },
@@ -3796,12 +3786,10 @@
    "size": "MEDIUM",
    "vo": "I count the STARS one more time.",
    "light": "night",
-   "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y"
-   ],
+   "flags": [],
    "props": {
     "drawn": [
-     "lanternsFC"
+     "lanternsFC (the ships' own lanterns)"
     ],
     "notDrawn": []
    },
@@ -3834,9 +3822,12 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 2,
     "dressing": 0
@@ -3894,7 +3885,6 @@
    "vo": "FORTY-ONE. Forty-one ships. All LIT.",
    "light": "night",
    "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
     "hero centre off by 0.20 (dx 0.20, dy -0.02)"
    ],
    "props": {
@@ -3932,9 +3922,12 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 2,
     "dressing": 0
@@ -3992,7 +3985,6 @@
    "vo": "The sea never took a SHIP. It only ever took the ROPE.",
    "light": "night",
    "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
     "hero centre off by 0.06 (dx 0.06, dy -0.01)"
    ],
    "props": {
@@ -4028,9 +4020,12 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 2,
     "dressing": 0
@@ -4088,7 +4083,6 @@
    "vo": "I CUT Minnow's knot. I tie MINE instead. The WORST knot on the whole sea.",
    "light": "night",
    "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
     "hero centre off by 0.12 (dx 0.12, dy -0.02)"
    ],
    "props": {
@@ -4126,9 +4120,12 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 2,
     "dressing": 0
@@ -4186,15 +4183,12 @@
    "vo": "\"PULL!\"",
    "light": "night",
    "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
-    "y changed -3.204 studs: minnow (SISTER) on mesh",
-    "minnow visible 0% < 60% (ID buffer)",
-    "minnow centre off by 0.26 (dx -0.21, dy 0.26)",
-    "luma 0.3399 < 0.38"
+    "minnow centre off by 0.20 (dx -0.20, dy 0.02)",
+    "luma 0.3592 < 0.38"
    ],
    "props": {
     "drawn": [
-     "lanternsFC"
+     "lanternsFC (the ships' own lanterns)"
     ],
     "notDrawn": []
    },
@@ -4248,19 +4242,24 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "SISTER": {
-     "dy": -3.204,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "minnow: no engine ground under the mark (floating on the board y)",
+    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.3399,
-   "std": 0.2251,
+   "luma": 0.3592,
+   "std": 0.2502,
    "trim": 1.414,
    "rigK": 2.2,
    "clear": 99,
@@ -4313,16 +4312,16 @@
       0.529
      ],
      "box": [
-      0.1456,
-      1,
-      0.8544,
-      0
+      0.1698,
+      0.5166,
+      0.8302,
+      0.4834
      ],
-     "visible": 0,
+     "visible": 0.8728,
      "minVisible": 0.6,
-     "dx": -0.208,
-     "dy": 0.264,
-     "heightK": 0,
+     "dx": -0.196,
+     "dy": 0.023,
+     "heightK": 0.91,
      "face": 0,
      "behind": 0
     }
@@ -4335,14 +4334,12 @@
    "vo": "She PULLS. It SLIPS.",
    "light": "night",
    "flags": [
-    "y changed -3.204 studs: minnow (SISTER) on mesh",
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
-    "minnow centre off by 0.18 (dx -0.00, dy 0.18)",
+    "minnow visible 59% < 60% (ID buffer)",
     "hero centre off by 0.13 (dx 0.13, dy -0.02)"
    ],
    "props": {
     "drawn": [
-     "lanternsFC"
+     "lanternsFC (the ships' own lanterns)"
     ],
     "notDrawn": []
    },
@@ -4395,21 +4392,26 @@
    },
    "snap": {
     "SISTER": {
-     "dy": -3.204,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "minnow: no engine ground under the mark (floating on the board y)",
+    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
-    "parts": 9,
+    "parts": 0,
     "dressing": 0
    },
-   "luma": 0.3895,
-   "std": 0.2451,
-   "trim": 1.37,
+   "luma": 0.3897,
+   "std": 0.244,
+   "trim": 1.368,
    "rigK": 1,
    "clear": 99,
    "camera": {
@@ -4438,17 +4440,17 @@
       0.318
      ],
      "box": [
-      0.411,
-      0.6802,
-      0.381,
-      0.3037
+      0.4104,
+      0.4914,
+      0.394,
+      0.3127
      ],
-     "visible": 0.6404,
+     "visible": 0.5936,
      "minVisible": 0.6,
-     "dx": 0,
-     "dy": 0.183,
-     "heightK": 0.96,
-     "face": 0,
+     "dx": 0.006,
+     "dy": -0.001,
+     "heightK": 0.98,
+     "face": 0.3333,
      "behind": 0
     },
     {
@@ -4483,7 +4485,6 @@
    "vo": "Her ship spins FREE, past the whirlpool, into the FOG.",
    "light": "night",
    "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
     "hero centre off by 0.06 (dx 0.04, dy -0.06)"
    ],
    "props": {
@@ -4523,9 +4524,12 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -4583,7 +4587,6 @@
    "vo": "Two TUGS. Then the rope goes SLACK.",
    "light": "night",
    "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
     "hero centre off by 0.09 (dx 0.09, dy -0.01)"
    ],
    "props": {
@@ -4621,9 +4624,12 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -4681,7 +4687,6 @@
    "vo": "I run ship to ship, tying my knot on every ROPE.",
    "light": "night",
    "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y",
     "hero centre off by 0.05 (dx -0.02, dy -0.05)"
    ],
    "props": {
@@ -4717,9 +4722,13 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no engine ground under the mark (floating on the board y)",
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 4,
     "dressing": 0
@@ -4777,10 +4786,6 @@
    "vo": "\"PULL!\" The whole town lets GO.",
    "light": "night",
    "flags": [
-    "crew: no floor within 3.3 studs under the mark: left on the board y",
-    "crew2: no floor within 3.3 studs under the mark: left on the board y",
-    "kid: no floor within 3.3 studs under the mark: left on the board y",
-    "mom: no floor within 3.3 studs under the mark: left on the board y",
     "kid visible 53% < 60% (ID buffer)",
     "luma 0.2599 < 0.38"
    ],
@@ -4880,21 +4885,28 @@
    "snap": {
     "CREW01": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "KNOTMASTER": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "KID03": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "SISTER": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "crew: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "crew2: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "kid: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "mom: no engine ground under the mark (floating on the board y)",
+    "mom: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -5021,10 +5033,9 @@
    "vo": "EXCEPT the Knotmaster. His knot is too GOOD. I tie him a BAD one.",
    "light": "night",
    "flags": [
-    "knot: no floor within 3.3 studs under the mark: left on the board y",
-    "y changed -2.472 studs: hero (HERO) on mesh",
+    "knot visible 47% < 60% (ID buffer)",
     "knot centre off by 0.11 (dx 0.11, dy -0.07)",
-    "hero centre off by 0.27 (dx -0.24, dy 0.27)"
+    "hero centre off by 0.24 (dx -0.24, dy 0.00)"
    ],
    "props": {
     "drawn": [],
@@ -5080,22 +5091,27 @@
    "snap": {
     "KNOTMASTER": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "HERO": {
-     "dy": -2.472,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "knot: no mesh floor within 1 stud under the mark: left on the engine / board y",
+    "hero: no engine ground under the mark (floating on the board y)",
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
-    "parts": 5,
+    "parts": 6,
     "dressing": 0
    },
-   "luma": 0.3847,
-   "std": 0.2233,
-   "trim": 1.414,
-   "rigK": 1.35,
-   "clear": 99,
+   "luma": 0.4643,
+   "std": 0.266,
+   "trim": 1,
+   "rigK": 1,
+   "clear": 2.28,
    "camera": {
     "pos": [
      27.6,
@@ -5127,7 +5143,7 @@
       0.7602,
       1
      ],
-     "visible": 0.9939,
+     "visible": 0.4667,
      "minVisible": 0.6,
      "dx": 0.114,
      "dy": -0.066,
@@ -5146,16 +5162,16 @@
      ],
      "box": [
       0,
-      0.5372,
+      0,
       1,
-      0.4628
+      1
      ],
      "visible": 1,
      "minVisible": 0.6,
      "dx": -0.236,
-     "dy": 0.269,
-     "heightK": 0.46,
-     "face": 0,
+     "dy": 0,
+     "heightK": 1,
+     "face": 0.6667,
      "behind": 0
     }
    ]
@@ -5177,6 +5193,7 @@
    "cast": [],
    "placed": {},
    "snap": {},
+   "notes": [],
    "fade": {
     "parts": 0,
     "dressing": 0
@@ -5210,9 +5227,8 @@
    "vo": "The whirlpool CLOSES behind us.",
    "light": "morning",
    "flags": [
-    "y changed -1.05 studs: hero (HERO) on mesh",
-    "y changed -0.724 studs: knot (KNOTMASTER) on mesh",
-    "hero centre off by 0.11 (dx 0.11, dy 0.09)",
+    "y changed -0.724 studs (mesh floor): knot (KNOTMASTER) on mesh",
+    "hero centre off by 0.11 (dx 0.11, dy -0.01)",
     "knot centre off by 0.09 (dx -0.09, dy 0.01)"
    ],
    "props": {
@@ -5270,20 +5286,23 @@
    },
    "snap": {
     "HERO": {
-     "dy": -1.05,
-     "on": "mesh"
+     "dy": null,
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "KNOTMASTER": {
      "dy": -0.724,
      "on": "mesh"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.4605,
-   "std": 0.2782,
+   "luma": 0.4312,
+   "std": 0.2863,
    "trim": 1,
    "rigK": 1,
    "clear": 3.86,
@@ -5314,15 +5333,15 @@
      ],
      "box": [
       0,
-      0.322,
-      0.5243,
-      0.6194
+      0.2248,
+      0.5232,
+      0.6015
      ],
-     "visible": 0.9752,
+     "visible": 1,
      "minVisible": 0.6,
      "dx": 0.113,
-     "dy": 0.092,
-     "heightK": 1.01,
+     "dy": -0.014,
+     "heightK": 0.98,
      "face": 1,
      "behind": 0
     },
@@ -5357,9 +5376,7 @@
    "size": "CLOSE",
    "vo": "Every night, the sea took one ROPE. Tonight, we gave it all of THEM.",
    "light": "morning",
-   "flags": [
-    "hero: no floor within 3.3 studs under the mark: left on the board y"
-   ],
+   "flags": [],
    "props": {
     "drawn": [],
     "notDrawn": [
@@ -5395,9 +5412,12 @@
    "snap": {
     "HERO": {
      "dy": null,
-     "note": "no floor within 3.3 studs under the mark: left on the board y"
+     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
+   "notes": [
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
+   ],
    "fade": {
     "parts": 2,
     "dressing": 0
