@@ -50,53 +50,24 @@
   1,
   7,
   9,
-  10,
-  11,
   17,
   23,
   24,
-  25,
   26,
   27,
-  30,
-  31,
   32,
+  40,
   43,
   45
  ],
  "lowLuma": [
-  11,
-  12,
-  16,
-  19,
-  22,
-  23,
-  25,
+  2,
+  10,
   26,
   27,
-  28,
-  29,
-  30,
-  31,
-  36,
-  41
+  33
  ],
  "yChanged": [
-  [
-   2,
-   "CREW01",
-   -3.87
-  ],
-  [
-   5,
-   "TODDLER",
-   -3.34
-  ],
-  [
-   6,
-   "KID03",
-   -3.53
-  ],
   [
    8,
    "KID03",
@@ -111,16 +82,6 @@
    8,
    "KID01",
    -0.994
-  ],
-  [
-   13,
-   "SISTER",
-   -3.52
-  ],
-  [
-   14,
-   "SISTER",
-   -3.61
   ],
   [
    44,
@@ -138,7 +99,7 @@
    "flags": [],
    "props": {
     "drawn": [
-     "hookArm (the real kraken arm / eye at its pinned world spot, NOT at the board position)"
+     "hookArm (the real kraken arm from (76,-17,54) to its tip (70,34,50) holding one rope)"
     ],
     "notDrawn": []
    },
@@ -181,10 +142,30 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.5146,
-   "std": 0.2179,
+   "kraken": {
+    "wl": -0.07190031687279348,
+    "out": {
+     "reach": [
+      {
+       "at": [
+        -298.0087069762179,
+        -118.66391631586777
+       ],
+       "tip": [
+        -292.36895750903375,
+        51.45665127599967,
+        -113.86138228846025
+       ],
+       "wl": -0.07190031687279348
+      }
+     ]
+    }
+   },
+   "luma": 0.5023,
+   "std": 0.2229,
    "trim": 1,
    "rigK": 1,
+   "lampK": 0,
    "clear": 99,
    "camera": {
     "pos": [
@@ -201,6 +182,7 @@
     "roll": -8
    },
    "flip": false,
+   "krakenErr": null,
    "expect": [
     {
      "who": "hero",
@@ -234,13 +216,14 @@
    "vo": "Whoever's on the other end is GONE.",
    "light": "dusk",
    "flags": [
-    "y changed -3.87 studs (engine deck): mom (CREW01)",
-    "mom centre off by 0.15 (dx 0.01, dy 0.15)"
+    "mom visible 28% < 60% (ID buffer)",
+    "mom centre off by 0.21 (dx 0.02, dy -0.21)",
+    "luma 0.2365 < 0.38"
    ],
    "props": {
     "drawn": [],
     "notDrawn": [
-     "drifter"
+     "drifter (a lit ship drifting away: no preset)"
     ]
    },
    "poseNotes": [],
@@ -263,38 +246,39 @@
      ],
      "hull": [
       -29.2,
-      17.19,
+      13.69,
       24
      ],
-     "dy": -3.87
+     "dy": -0.37
     }
    },
    "snap": {
     "CREW01": {
      "dy": 0,
      "on": "mesh",
-     "engineDy": -3.87
+     "engineDy": -0.37
     }
    },
    "notes": [],
    "fade": {
-    "parts": 2,
+    "parts": 1,
     "dressing": 0
    },
-   "luma": 0.4587,
-   "std": 0.2566,
-   "trim": 1,
-   "rigK": 1,
-   "clear": 3.28,
+   "luma": 0.2365,
+   "std": 0.2124,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "lampK": 0,
+   "clear": 1.27,
    "camera": {
     "pos": [
      21.78,
-     2.4,
+     -1.1,
      7.89
     ],
     "look": [
      24,
-     3.3,
+     -0.2,
      14
     ],
     "vfov": 70,
@@ -312,16 +296,16 @@
       0.728
      ],
      "box": [
-      0,
-      0.4199,
-      1,
-      0.5801
+      0.0362,
+      0.0266,
+      0.9638,
+      0.6547
      ],
-     "visible": 0.7273,
+     "visible": 0.2761,
      "minVisible": 0.6,
-     "dx": 0.005,
-     "dy": 0.149,
-     "heightK": 0.8,
+     "dx": 0.023,
+     "dy": -0.207,
+     "heightK": 0.9,
      "face": 1,
      "behind": 0
     }
@@ -334,7 +318,7 @@
    "vo": "Tonight, it's my little SISTER'S rope.",
    "light": "dusk",
    "flags": [
-    "hero centre off by 0.10 (dx 0.10, dy -0.02)"
+    "hero centre off by 0.08 (dx 0.08, dy -0.02)"
    ],
    "props": {
     "drawn": [],
@@ -376,12 +360,12 @@
      "host": "hero",
      "local": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "hull": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "dy": null
@@ -393,34 +377,34 @@
      "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "SISTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
+     "dy": 0.299,
+     "on": "mesh"
     }
    },
    "notes": [
     "hero: no mesh floor within 1 stud under the mark: left on the engine / board y",
-    "minnow: no engine ground under the mark (floating on the board y)",
-    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+    "minnow: no engine ground under the mark (floating on the board y)"
    ],
    "fade": {
-    "parts": 0,
+    "parts": 2,
     "dressing": 0
    },
-   "luma": 0.3874,
-   "std": 0.2543,
-   "trim": 1,
+   "luma": 0.3823,
+   "std": 0.2306,
+   "trim": 1.414,
    "rigK": 1,
-   "clear": 2.22,
+   "lampK": 0,
+   "clear": 99,
    "camera": {
     "pos": [
-     26.5,
-     11.6,
-     -13.51
+     25.7,
+     14.4,
+     -14.31
     ],
     "look": [
-     33.57,
-     -3.02,
-     33.78
+     33.67,
+     -9.84,
+     28.69
     ],
     "vfov": 40,
     "roll": 0
@@ -432,20 +416,20 @@
      "id": "HERO",
      "expect": [
       0,
-      0.189,
-      0.317,
-      0.734
+      0.2,
+      0.305,
+      0.599
      ],
      "box": [
       0,
-      0.1571,
-      0.5221,
-      0.7606
+      0.1719,
+      0.4698,
+      0.6233
      ],
      "visible": 1,
      "minVisible": 0.6,
-     "dx": 0.103,
-     "dy": -0.019,
+     "dx": 0.082,
+     "dy": -0.016,
      "heightK": 1.04,
      "face": 0,
      "behind": 0
@@ -454,23 +438,23 @@
      "who": "minnow",
      "id": "SISTER",
      "expect": [
-      0.51,
-      0.462,
-      0.178,
-      0.272
+      0.522,
+      0.46,
+      0.161,
+      0.228
      ],
      "box": [
-      0.417,
-      0.4799,
-      0.3806,
-      0.2512
+      0.4422,
+      0.4615,
+      0.3282,
+      0.2124
      ],
-     "visible": 0.8214,
+     "visible": 0.7485,
      "minVisible": 0.6,
-     "dx": 0.008,
-     "dy": 0.007,
-     "heightK": 0.92,
-     "face": 0.3333,
+     "dx": 0.004,
+     "dy": -0.006,
+     "heightK": 0.93,
+     "face": 0.2222,
      "behind": 0
     }
    ]
@@ -524,12 +508,12 @@
      "host": "hero",
      "local": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "hull": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "dy": null
@@ -541,23 +525,23 @@
      "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "SISTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
+     "dy": 0.299,
+     "on": "mesh"
     }
    },
    "notes": [
     "hero: no mesh floor within 1 stud under the mark: left on the engine / board y",
-    "minnow: no engine ground under the mark (floating on the board y)",
-    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+    "minnow: no engine ground under the mark (floating on the board y)"
    ],
    "fade": {
-    "parts": 2,
+    "parts": 4,
     "dressing": 0
    },
    "luma": 0.3839,
    "std": 0.2395,
    "trim": 1.085,
    "rigK": 1,
+   "lampK": 0,
    "clear": 1.19,
    "camera": {
     "pos": [
@@ -607,15 +591,14 @@
    "vo": "Babies sleep in NETS. Their first word is \"TIGHT.\"",
    "light": "dusk",
    "flags": [
-    "y changed -3.34 studs (engine deck): kid (TODDLER)",
-    "kid centre off by 0.20 (dx 0.09, dy 0.20)"
+    "camera inside geometry (clearance 0.28 studs)",
+    "kid centre off by 0.32 (dx 0.07, dy -0.32)"
    ],
    "props": {
-    "drawn": [],
-    "notDrawn": [
-     "net",
-     "baby"
-    ]
+    "drawn": [
+     "net + baby (the seaprops babyNet between two posts at (22.5..28.5, 22), her deck)"
+    ],
+    "notDrawn": []
    },
    "poseNotes": [],
    "cast": [
@@ -637,17 +620,17 @@
      ],
      "hull": [
       -35.7,
-      17.19,
+      13.69,
       26.5
      ],
-     "dy": -3.34
+     "dy": 0.16
     }
    },
    "snap": {
     "TODDLER": {
      "dy": 0,
      "on": "mesh",
-     "engineDy": -3.34
+     "engineDy": 0.16
     }
    },
    "notes": [],
@@ -655,20 +638,21 @@
     "parts": 0,
     "dressing": 1
    },
-   "luma": 0.5264,
-   "std": 0.2325,
-   "trim": 1,
+   "luma": 0.3853,
+   "std": 0.2709,
+   "trim": 1.078,
    "rigK": 1,
-   "clear": 1.31,
+   "lampK": 0,
+   "clear": 0.28,
    "camera": {
     "pos": [
      23.09,
-     1.77,
+     -1.73,
      18.29
     ],
     "look": [
      26,
-     2.2,
+     -1.3,
      21.2
     ],
     "vfov": 70,
@@ -687,16 +671,16 @@
      ],
      "box": [
       0,
-      0.5966,
-      0.6386,
-      0.4034
+      0,
+      0.6049,
+      0.5551
      ],
-     "visible": 0.9939,
+     "visible": 0.994,
      "minVisible": 0.6,
-     "dx": 0.091,
-     "dy": 0.196,
-     "heightK": 0.53,
-     "face": 0.8889,
+     "dx": 0.074,
+     "dy": -0.324,
+     "heightK": 0.73,
+     "face": 1,
      "behind": 0
     }
    ]
@@ -708,13 +692,13 @@
    "vo": "A wedding is two families tying their ships TOGETHER.",
    "light": "dusk",
    "flags": [
-    "y changed -3.53 studs (engine deck): kid2 (KID03)",
-    "crew centre off by 0.07 (dx 0.07, dy -0.00)",
-    "kid2 visible 22% < 60% (ID buffer)"
+    "crew centre off by 0.07 (dx 0.07, dy 0.00)",
+    "kid2 visible 47% < 60% (ID buffer)",
+    "kid2 centre off by 0.07 (dx -0.00, dy -0.07)"
    ],
    "props": {
     "drawn": [
-     "wedding (board rope numbers)"
+     "wedding (white rope, board numbers)"
     ],
     "notDrawn": []
    },
@@ -760,12 +744,12 @@
      "host": "hero",
      "local": [
       -24.8,
-      17.19,
+      13.69,
       24.5
      ],
      "hull": [
       -24.8,
-      17.19,
+      13.69,
       24.5
      ],
      "dy": null
@@ -780,10 +764,10 @@
      ],
      "hull": [
       -27.2,
-      17.19,
+      13.69,
       27.5
      ],
-     "dy": -3.53
+     "dy": -0.03
     }
    },
    "snap": {
@@ -792,40 +776,40 @@
      "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "KNOTMASTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
+     "dy": 0.375,
+     "on": "mesh"
     },
     "KID03": {
      "dy": -0.166,
      "on": "mesh",
-     "engineDy": -3.53
+     "engineDy": -0.03
     }
    },
    "notes": [
     "crew: no engine ground under the mark (floating on the board y)",
     "crew: no mesh floor within 1 stud under the mark: left on the engine / board y",
-    "mom: no engine ground under the mark (floating on the board y)",
-    "mom: no mesh floor within 1 stud under the mark: left on the engine / board y"
+    "mom: no engine ground under the mark (floating on the board y)"
    ],
    "fade": {
-    "parts": 1,
+    "parts": 3,
     "dressing": 0
    },
-   "luma": 0.3869,
-   "std": 0.2359,
-   "trim": 1.074,
+   "luma": 0.3847,
+   "std": 0.224,
+   "trim": 1.414,
    "rigK": 1,
+   "lampK": 0,
    "clear": 99,
    "camera": {
     "pos": [
-     12.9,
-     9,
-     -19.62
+     14.5,
+     12.6,
+     -18.02
     ],
     "look": [
-     35.51,
-     4.64,
-     24.76
+     35.4,
+     -2.44,
+     24.84
     ],
     "vfov": 44,
     "roll": 0
@@ -837,21 +821,21 @@
      "id": "CREW01",
      "expect": [
       0,
-      0.271,
-      0.212,
-      0.387
+      0.242,
+      0.244,
+      0.421
      ],
      "box": [
       0,
-      0.2758,
-      0.3438,
-      0.3703
+      0.2588,
+      0.3749,
+      0.3897
      ],
      "visible": 1,
      "minVisible": 0.6,
-     "dx": 0.066,
-     "dy": -0.004,
-     "heightK": 0.96,
+     "dx": 0.065,
+     "dy": 0.001,
+     "heightK": 0.93,
      "face": 0,
      "behind": 0
     },
@@ -859,22 +843,22 @@
      "who": "mom",
      "id": "KNOTMASTER",
      "expect": [
-      0.625,
-      0.515,
-      0.158,
-      0.237
+      0.635,
+      0.53,
+      0.166,
+      0.236
      ],
      "box": [
-      0.5291,
-      0.4495,
-      0.342,
-      0.2965
+      0.5439,
+      0.4619,
+      0.3446,
+      0.2854
      ],
-     "visible": 0.9858,
+     "visible": 0.9439,
      "minVisible": 0.6,
-     "dx": -0.004,
-     "dy": -0.036,
-     "heightK": 1.25,
+     "dx": -0.002,
+     "dy": -0.043,
+     "heightK": 1.21,
      "face": 1,
      "behind": 0
     },
@@ -882,23 +866,23 @@
      "who": "kid2",
      "id": "KID03",
      "expect": [
-      0.535,
-      0.563,
-      0.098,
-      0.149
+      0.542,
+      0.551,
+      0.1,
+      0.148
      ],
      "box": [
-      0.4836,
-      0.5945,
-      0.191,
-      0.1761
+      0.4929,
+      0.4668,
+      0.1969,
+      0.1741
      ],
-     "visible": 0.2185,
+     "visible": 0.4654,
      "minVisible": 0.6,
-     "dx": -0.005,
-     "dy": 0.045,
+     "dx": -0.001,
+     "dy": -0.071,
      "heightK": 1.18,
-     "face": 0,
+     "face": 0.6667,
      "behind": 0
     }
    ]
@@ -911,9 +895,11 @@
    "light": "dusk",
    "flags": [],
    "props": {
-    "drawn": [],
+    "drawn": [
+     "washline (the seaprops washing line + soup pot, foremast (35.8,16,-2.6) to her ship (26,11,9.5); the board's 3 hung cloths: no preset)"
+    ],
     "notDrawn": [
-     "washline"
+     "washline cloths (no preset)"
     ]
    },
    "poseNotes": [],
@@ -955,10 +941,11 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.5128,
-   "std": 0.2088,
+   "luma": 0.5071,
+   "std": 0.2106,
    "trim": 1,
    "rigK": 1,
+   "lampK": 0,
    "clear": 3.16,
    "camera": {
     "pos": [
@@ -987,14 +974,14 @@
      ],
      "box": [
       0,
-      0.2897,
+      0.2937,
       1,
-      0.7103
+      0.7063
      ],
-     "visible": 1,
+     "visible": 0.9939,
      "minVisible": 0.3,
      "dx": -0.023,
-     "dy": -0.014,
+     "dy": -0.012,
      "heightK": 1.04,
      "face": 1,
      "behind": 0
@@ -1011,22 +998,17 @@
     "y changed -0.611 studs (mesh floor): kid (KID03) on mesh",
     "y changed -0.779 studs (mesh floor): kid2 (KID02) on mesh",
     "y changed -0.994 studs (mesh floor): kid (KID01) on mesh",
-    "kid visible 60% < 60% (ID buffer)",
-    "kid centre off by 0.06 (dx 0.06, dy -0.02)",
-    "kid centre off by 0.09 (dx -0.09, dy 0.03)",
-    "knot visible 32% < 60% (ID buffer)"
+    "kid centre off by 0.07 (dx 0.07, dy 0.06)",
+    "kid2 centre off by 0.10 (dx 0.01, dy 0.10)",
+    "kid centre off by 0.12 (dx -0.09, dy 0.12)"
    ],
    "props": {
-    "drawn": [],
-    "notDrawn": [
-     "classKnots"
-    ]
+    "drawn": [
+     "classKnots (a lumpy knot in each kneeling kid's hands)"
+    ],
+    "notDrawn": []
    },
-   "poseNotes": [
-    "kid: kneel = idle (no kneel clip)",
-    "kid2: kneel = idle (no kneel clip)",
-    "kid: kneel = idle (no kneel clip)"
-   ],
+   "poseNotes": [],
    "cast": [
     {
      "who": "kid",
@@ -1138,10 +1120,11 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.4057,
-   "std": 0.2849,
+   "luma": 0.4041,
+   "std": 0.2668,
    "trim": 1,
    "rigK": 1,
+   "lampK": 0,
    "clear": 3.81,
    "camera": {
     "pos": [
@@ -1170,15 +1153,15 @@
      ],
      "box": [
       0,
-      0.3044,
-      0.4861,
-      0.5122
+      0.4599,
+      0.4961,
+      0.3487
      ],
-     "visible": 0.5963,
+     "visible": 0.6505,
      "minVisible": 0.6,
-     "dx": 0.063,
-     "dy": -0.018,
-     "heightK": 1.4,
+     "dx": 0.068,
+     "dy": 0.056,
+     "heightK": 0.95,
      "face": 0,
      "behind": 0
     },
@@ -1192,16 +1175,16 @@
       0.411
      ],
      "box": [
-      0.1704,
-      0.3577,
-      0.6559,
-      0.5188
+      0.1834,
+      0.516,
+      0.687,
+      0.3505
      ],
-     "visible": 0.7394,
+     "visible": 0.7472,
      "minVisible": 0.6,
-     "dx": -0.014,
-     "dy": 0.024,
-     "heightK": 1.26,
+     "dx": 0.015,
+     "dy": 0.098,
+     "heightK": 0.85,
      "face": 0,
      "behind": 0
     },
@@ -1215,16 +1198,16 @@
       0.467
      ],
      "box": [
-      0.5551,
-      0.342,
-      0.4449,
-      0.6043
+      0.5559,
+      0.5163,
+      0.4441,
+      0.4321
      ],
-     "visible": 0.9329,
+     "visible": 0.9946,
      "minVisible": 0.6,
      "dx": -0.093,
-     "dy": 0.033,
-     "heightK": 1.29,
+     "dy": 0.121,
+     "heightK": 0.93,
      "face": 0,
      "behind": 0
     },
@@ -1243,7 +1226,7 @@
       0.5517,
       0.5352
      ],
-     "visible": 0.3204,
+     "visible": 0.8177,
      "minVisible": 0.6,
      "dx": -0.003,
      "dy": -0.038,
@@ -1261,10 +1244,10 @@
    "light": "dusk",
    "flags": [],
    "props": {
-    "drawn": [],
-    "notDrawn": [
-     "knotHand"
-    ]
+    "drawn": [
+     "knotHand (the lumpy knot in the hero's hands)"
+    ],
+    "notDrawn": []
    },
    "poseNotes": [],
    "cast": [
@@ -1305,11 +1288,12 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.6293,
-   "std": 0.2085,
+   "luma": 0.5845,
+   "std": 0.2263,
    "trim": 1,
    "rigK": 1,
-   "clear": 3.69,
+   "lampK": 0,
+   "clear": 3.94,
    "camera": {
     "pos": [
      26.81,
@@ -1341,12 +1325,12 @@
       1,
       1
      ],
-     "visible": 0.9878,
+     "visible": 0.8261,
      "minVisible": 0.3,
      "dx": 0.033,
      "dy": -0.008,
      "heightK": 1.02,
-     "face": 0.7778,
+     "face": 0.8889,
      "behind": 0
     }
    ]
@@ -1357,12 +1341,16 @@
    "size": "MEDIUM",
    "vo": "My little sister ties the BEST one. We call her MINNOW.",
    "light": "dusk",
-   "flags": [],
+   "flags": [
+    "minnow visible 46% < 60% (ID buffer)",
+    "minnow centre off by 0.07 (dx -0.02, dy -0.07)",
+    "luma 0.3331 < 0.38"
+   ],
    "props": {
-    "drawn": [],
-    "notDrawn": [
-     "bestKnot"
-    ]
+    "drawn": [
+     "bestKnot (her perfect knot held up)"
+    ],
+    "notDrawn": []
    },
    "poseNotes": [],
    "cast": [
@@ -1379,12 +1367,12 @@
      "host": "hero",
      "local": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "hull": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "dy": null
@@ -1392,32 +1380,32 @@
    },
    "snap": {
     "SISTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
+     "dy": 0.299,
+     "on": "mesh"
     }
    },
    "notes": [
-    "minnow: no engine ground under the mark (floating on the board y)",
-    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+    "minnow: no engine ground under the mark (floating on the board y)"
    ],
    "fade": {
     "parts": 1,
     "dressing": 0
    },
-   "luma": 0.38,
-   "std": 0.2392,
-   "trim": 1,
-   "rigK": 1,
-   "clear": 99,
+   "luma": 0.3331,
+   "std": 0.2706,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "lampK": 0,
+   "clear": 2.13,
    "camera": {
     "pos": [
      25.61,
-     1,
+     -2.5,
      6.61
     ],
     "look": [
      29,
-     2.94,
+     -0.56,
      10
     ],
     "vfov": 72,
@@ -1436,15 +1424,15 @@
      ],
      "box": [
       0,
-      0.1612,
+      0.1537,
       1,
-      0.8078
+      0.7568
      ],
-     "visible": 0.9281,
+     "visible": 0.4551,
      "minVisible": 0.6,
      "dx": -0.018,
-     "dy": -0.037,
-     "heightK": 1.01,
+     "dy": -0.07,
+     "heightK": 0.95,
      "face": 1,
      "behind": 0
     }
@@ -1457,11 +1445,11 @@
    "vo": "Every night, she tugs our rope TWICE.",
    "light": "night",
    "flags": [
-    "luma 0.3098 < 0.38"
+    "minnow visible 53% < 60% (ID buffer)"
    ],
    "props": {
     "drawn": [
-     "lanternsFC (the ships' own lanterns)"
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
     ],
     "notDrawn": []
    },
@@ -1501,12 +1489,12 @@
      "host": "hero",
      "local": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "hull": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "dy": null
@@ -1518,23 +1506,23 @@
      "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "SISTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
+     "dy": 0.299,
+     "on": "mesh"
     }
    },
    "notes": [
     "hero: no mesh floor within 1 stud under the mark: left on the engine / board y",
-    "minnow: no engine ground under the mark (floating on the board y)",
-    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+    "minnow: no engine ground under the mark (floating on the board y)"
    ],
    "fade": {
-    "parts": 1,
+    "parts": 4,
     "dressing": 0
    },
-   "luma": 0.3098,
-   "std": 0.163,
-   "trim": 1.414,
-   "rigK": 2.2,
+   "luma": 0.5239,
+   "std": 0.2535,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
    "clear": 99,
    "camera": {
     "pos": [
@@ -1567,7 +1555,7 @@
       0.1415,
       0.2009
      ],
-     "visible": 0.9623,
+     "visible": 0.8931,
      "minVisible": 0.6,
      "dx": -0.008,
      "dy": -0.004,
@@ -1579,22 +1567,22 @@
      "who": "minnow",
      "id": "SISTER",
      "expect": [
-      0.857,
-      0.527,
-      0.087,
-      0.173
+      0.855,
+      0.638,
+      0.086,
+      0.181
      ],
      "box": [
-      0.808,
-      0.5314,
-      0.192,
-      0.1686
+      0.81,
+      0.6316,
+      0.19,
+      0.177
      ],
-     "visible": 0.8286,
+     "visible": 0.5333,
      "minVisible": 0.6,
-     "dx": 0.004,
-     "dy": 0.002,
-     "heightK": 0.97,
+     "dx": 0.007,
+     "dy": -0.008,
+     "heightK": 0.98,
      "face": 0.1111,
      "behind": 0
     }
@@ -1607,12 +1595,12 @@
    "vo": "\"Still HERE?\" I tug back twice. \"Still TIED.\"",
    "light": "night",
    "flags": [
-    "minnow centre off by 0.14 (dx -0.14, dy 0.01)",
-    "luma 0.3482 < 0.38"
+    "hero visible 49% < 60% (ID buffer)",
+    "minnow visible 0% < 60% (ID buffer)"
    ],
    "props": {
     "drawn": [
-     "lanternsFC (the ships' own lanterns)"
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
     ],
     "notDrawn": []
    },
@@ -1652,12 +1640,12 @@
      "host": "hero",
      "local": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "hull": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "dy": null
@@ -1669,34 +1657,34 @@
      "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "SISTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
+     "dy": 0.299,
+     "on": "mesh"
     }
    },
    "notes": [
     "hero: no mesh floor within 1 stud under the mark: left on the engine / board y",
-    "minnow: no engine ground under the mark (floating on the board y)",
-    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+    "minnow: no engine ground under the mark (floating on the board y)"
    ],
    "fade": {
-    "parts": 4,
-    "dressing": 0
+    "parts": 15,
+    "dressing": 1
    },
-   "luma": 0.3482,
-   "std": 0.2269,
-   "trim": 1.414,
-   "rigK": 2.2,
-   "clear": 3.83,
+   "luma": 0.4253,
+   "std": 0.2496,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
+   "clear": 2.7,
    "camera": {
     "pos": [
-     26.35,
-     3.8,
-     17.18
+     19.15,
+     -0.6,
+     26.78
     ],
     "look": [
-     36.19,
-     12.05,
-     -31.14
+     37.11,
+     9.37,
+     -18.81
     ],
     "vfov": 40,
     "roll": 0
@@ -1707,45 +1695,45 @@
      "who": "hero",
      "id": "HERO",
      "expect": [
-      0.312,
-      0.271,
-      0.251,
-      0.383
+      0.342,
+      0.295,
+      0.166,
+      0.25
      ],
      "box": [
-      0.1901,
-      0.2888,
-      0.459,
-      0.3625
+      0.2615,
+      0.3033,
+      0.3137,
+      0.2369
      ],
-     "visible": 0.9027,
+     "visible": 0.49,
      "minVisible": 0.6,
-     "dx": -0.018,
-     "dy": 0.008,
+     "dx": -0.007,
+     "dy": 0.002,
      "heightK": 0.95,
-     "face": 1,
+     "face": 0.7778,
      "behind": 0
     },
     {
      "who": "minnow",
      "id": "SISTER",
      "expect": [
-      0.576,
-      0.507,
-      0.424,
-      0.493
+      0.761,
+      0.626,
+      0.239,
+      0.374
      ],
      "box": [
-      0.2862,
-      0.5312,
-      0.7138,
-      0.4688
+      0.6619,
+      0.6152,
+      0.3381,
+      0.369
      ],
-     "visible": 0.8869,
+     "visible": 0,
      "minVisible": 0.6,
-     "dx": -0.145,
-     "dy": 0.012,
-     "heightK": 0.95,
+     "dx": -0.05,
+     "dy": -0.013,
+     "heightK": 0.99,
      "face": 0,
      "behind": 0
     }
@@ -1758,8 +1746,7 @@
    "vo": "Minnow has one WISH.",
    "light": "dusk",
    "flags": [
-    "y changed -3.52 studs (engine deck): minnow (SISTER)",
-    "minnow centre off by 0.22 (dx -0.02, dy 0.22)"
+    "minnow centre off by 0.09 (dx -0.02, dy -0.09)"
    ],
    "props": {
     "drawn": [],
@@ -1785,38 +1772,39 @@
      ],
      "hull": [
       -41.7,
-      17.19,
+      13.69,
       27
      ],
-     "dy": -3.52
+     "dy": -0.02
     }
    },
    "snap": {
     "SISTER": {
      "dy": -0.065,
      "on": "mesh",
-     "engineDy": -3.52
+     "engineDy": -0.02
     }
    },
    "notes": [],
    "fade": {
     "parts": 0,
-    "dressing": 0
+    "dressing": 1
    },
-   "luma": 0.6024,
-   "std": 0.1926,
+   "luma": 0.4276,
+   "std": 0.2634,
    "trim": 1,
    "rigK": 1,
-   "clear": 99,
+   "lampK": 0,
+   "clear": 2.19,
    "camera": {
     "pos": [
      24.24,
-     3.75,
+     0.25,
      23.22
     ],
     "look": [
      27,
-     3.9,
+     0.4,
      26.5
     ],
     "vfov": 50,
@@ -1835,15 +1823,15 @@
      ],
      "box": [
       0,
-      0.6032,
+      0,
       1,
-      0.3968
+      1
      ],
-     "visible": 1,
+     "visible": 0.9815,
      "minVisible": 0.3,
      "dx": -0.023,
-     "dy": 0.216,
-     "heightK": 0.48,
+     "dy": -0.086,
+     "heightK": 1.21,
      "face": 1,
      "behind": 0
     }
@@ -1856,15 +1844,13 @@
    "vo": "To see what's past the FOG.",
    "light": "dusk",
    "flags": [
-    "y changed -3.61 studs (engine deck): minnow (SISTER)",
-    "minnow centre off by 0.20 (dx -0.09, dy 0.20)"
+    "minnow centre off by 0.20 (dx -0.09, dy -0.20)"
    ],
    "props": {
-    "drawn": [],
-    "notDrawn": [
-     "fogwall",
-     "fogwall: the real fleet fog only"
-    ]
+    "drawn": [
+     "fogwall (opt-in cam.fog: a denser horizon fog, near 150 / far 520)"
+    ],
+    "notDrawn": []
    },
    "poseNotes": [],
    "cast": [
@@ -1886,38 +1872,39 @@
      ],
      "hull": [
       -42.7,
-      17.19,
+      13.69,
       27
      ],
-     "dy": -3.61
+     "dy": -0.11
     }
    },
    "snap": {
     "SISTER": {
      "dy": -0.169,
      "on": "mesh",
-     "engineDy": -3.61
+     "engineDy": -0.11
     }
    },
    "notes": [],
    "fade": {
     "parts": 0,
-    "dressing": 1
+    "dressing": 0
    },
-   "luma": 0.4405,
-   "std": 0.2634,
-   "trim": 1,
-   "rigK": 1,
-   "clear": 99,
+   "luma": 0.3844,
+   "std": 0.2875,
+   "trim": 1.414,
+   "rigK": 2.2,
+   "lampK": 0,
+   "clear": 0.65,
    "camera": {
     "pos": [
      27.6,
-     2.6,
+     -0.9,
      22.5
     ],
     "look": [
      40,
-     18,
+     14,
      420
     ],
     "vfov": 72,
@@ -1930,21 +1917,21 @@
      "id": "SISTER",
      "expect": [
       0.471,
-      0.179,
+      0.178,
       0.469,
-      0.753
+      0.752
      ],
      "box": [
-      0.2354,
-      0.5028,
-      0.7646,
-      0.4972
+      0.2308,
+      0,
+      0.7692,
+      0.7007
      ],
-     "visible": 1,
+     "visible": 0.963,
      "minVisible": 0.6,
-     "dx": -0.088,
-     "dy": 0.196,
-     "heightK": 0.66,
+     "dx": -0.09,
+     "dy": -0.204,
+     "heightK": 0.93,
      "face": 0,
      "behind": 0
     }
@@ -1957,7 +1944,7 @@
    "vo": "Every dusk, the Knotmaster checks every KNOT. \"Tight knots, SAFE ships,\" he says.",
    "light": "dusk",
    "flags": [
-    "knot visible 56% < 60% (ID buffer)",
+    "knot visible 55% < 60% (ID buffer)",
     "knot centre off by 0.07 (dx 0.04, dy -0.07)",
     "hero centre off by 0.08 (dx 0.08, dy -0.03)"
    ],
@@ -2031,10 +2018,11 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.3939,
-   "std": 0.2227,
+   "luma": 0.3961,
+   "std": 0.2231,
    "trim": 1,
    "rigK": 1,
+   "lampK": 0,
    "clear": 99,
    "camera": {
     "pos": [
@@ -2062,17 +2050,17 @@
       0.435
      ],
      "box": [
-      0.3077,
-      0.1305,
-      0.6127,
-      0.5628
+      0.3056,
+      0.1307,
+      0.6003,
+      0.5634
      ],
-     "visible": 0.5556,
+     "visible": 0.5455,
      "minVisible": 0.6,
-     "dx": 0.044,
-     "dy": -0.069,
-     "heightK": 1.29,
-     "face": 0.6667,
+     "dx": 0.036,
+     "dy": -0.068,
+     "heightK": 1.3,
+     "face": 1,
      "behind": 0
     },
     {
@@ -2107,15 +2095,14 @@
    "vo": "Nobody looks over the SIDE at night.",
    "light": "night",
    "flags": [
+    "camera inside geometry (clearance 0.02 studs)",
     "crew visible 9% < 60% (ID buffer)",
-    "kid visible 2% < 60% (ID buffer)",
-    "hero visible 6% < 60% (ID buffer)",
-    "crew2 centre off by 0.21 (dx -0.21, dy -0.01)",
-    "luma 0.3049 < 0.38"
+    "kid visible 5% < 60% (ID buffer)",
+    "hero centre off by 0.12 (dx -0.12, dy -0.00)"
    ],
    "props": {
     "drawn": [
-     "lanternsFC (the ships' own lanterns)"
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
     ],
     "notDrawn": []
    },
@@ -2136,12 +2123,6 @@
     {
      "who": "hero",
      "id": "HERO",
-     "pose": "stand",
-     "face": "open"
-    },
-    {
-     "who": "crew2",
-     "id": "KNOTMASTER",
      "pose": "stand",
      "face": "open"
     }
@@ -2166,14 +2147,14 @@
      "kind": "hero deck",
      "host": "hero",
      "local": [
-      -11.7,
+      -11.3,
       22.17,
-      30
+      30.5
      ],
      "hull": [
-      -11.7,
+      -11.3,
       22.17,
-      30
+      30.5
      ],
      "dy": 0
     },
@@ -2181,29 +2162,14 @@
      "kind": "hero deck",
      "host": "hero",
      "local": [
-      -10.9,
-      22.17,
-      31.5
-     ],
-     "hull": [
-      -10.9,
-      22.17,
-      31.5
-     ],
-     "dy": 0
-    },
-    "KNOTMASTER": {
-     "kind": "hero deck",
-     "host": "hero",
-     "local": [
       -10.1,
       22.17,
-      33
+      32.5
      ],
      "hull": [
       -10.1,
       22.17,
-      33
+      32.5
      ],
      "dy": 0
     }
@@ -2220,40 +2186,36 @@
     "HERO": {
      "dy": null,
      "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
-    },
-    "KNOTMASTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     }
    },
    "notes": [
     "crew: no engine ground under the mark (floating on the board y)",
     "crew: no mesh floor within 1 stud under the mark: left on the engine / board y",
     "kid: no mesh floor within 1 stud under the mark: left on the engine / board y",
-    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y",
-    "crew2: no mesh floor within 1 stud under the mark: left on the engine / board y"
+    "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
    ],
    "fade": {
-    "parts": 28,
+    "parts": 18,
     "dressing": 0
    },
-   "luma": 0.3049,
-   "std": 0.2177,
-   "trim": 1.414,
-   "rigK": 2.2,
-   "clear": 2.83,
+   "luma": 0.6884,
+   "std": 0.2679,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
+   "clear": 0.02,
    "camera": {
     "pos": [
-     37.12,
-     9.58,
-     -5.17
+     36.81,
+     9.18,
+     -5.34
     ],
     "look": [
-     -10.65,
-     -2.52,
-     3.26
+     -11.67,
+     1.36,
+     4.08
     ],
-    "vfov": 74,
+    "vfov": 72,
     "roll": 0
    },
    "flip": false,
@@ -2262,45 +2224,45 @@
      "who": "crew",
      "id": "CREW01",
      "expect": [
-      0.248,
       0.222,
-      0.222,
-      0.473
+      0.237,
+      0.239,
+      0.513
      ],
      "box": [
-      0.1712,
-      0.2401,
-      0.4312,
-      0.4524
+      0.1191,
+      0.2707,
+      0.4925,
+      0.4757
      ],
-     "visible": 0.0942,
+     "visible": 0.0929,
      "minVisible": 0.6,
-     "dx": 0.028,
-     "dy": 0.008,
-     "heightK": 0.96,
-     "face": 0,
+     "dx": 0.024,
+     "dy": 0.015,
+     "heightK": 0.93,
+     "face": 0.1111,
      "behind": 0
     },
     {
      "who": "kid",
      "id": "KID03",
      "expect": [
-      0.344,
-      0.381,
-      0.165,
-      0.375
+      0.355,
+      0.405,
+      0.191,
+      0.451
      ],
      "box": [
-      0.1727,
-      0.3212,
-      0.4729,
-      0.4404
+      0.1464,
+      0.3215,
+      0.5609,
+      0.5416
      ],
-     "visible": 0.0176,
+     "visible": 0.0494,
      "minVisible": 0.6,
-     "dx": -0.017,
-     "dy": -0.027,
-     "heightK": 1.17,
+     "dx": -0.024,
+     "dy": -0.038,
+     "heightK": 1.2,
      "face": 0,
      "behind": 0
     },
@@ -2308,45 +2270,22 @@
      "who": "hero",
      "id": "HERO",
      "expect": [
-      0.352,
-      0.138,
-      0.3,
-      0.759
+      0.462,
+      0.008,
+      0.41,
+      0.992
      ],
      "box": [
-      0.1217,
-      0.098,
-      0.6963,
-      0.7955
-     ],
-     "visible": 0.0621,
-     "minVisible": 0.6,
-     "dx": -0.032,
-     "dy": -0.022,
-     "heightK": 1.05,
-     "face": 0,
-     "behind": 0
-    },
-    {
-     "who": "crew2",
-     "id": "KNOTMASTER",
-     "expect": [
-      0.492,
-      0.021,
-      0.443,
-      0.979
-     ],
-     "box": [
+      0.093,
       0,
-      0,
-      1,
+      0.907,
       1
      ],
-     "visible": 0.8957,
+     "visible": 0.9455,
      "minVisible": 0.6,
-     "dx": -0.214,
-     "dy": -0.01,
-     "heightK": 1.02,
+     "dx": -0.121,
+     "dy": -0.004,
+     "heightK": 1.01,
      "face": 0.8889,
      "behind": 0
     }
@@ -2361,7 +2300,7 @@
    "flags": [],
    "props": {
     "drawn": [
-     "loose (board rope numbers)"
+     "loose (rope end down the hull, board numbers)"
     ],
     "notDrawn": []
    },
@@ -2378,6 +2317,7 @@
    "std": 0.1474,
    "trim": 1,
    "rigK": 1,
+   "lampK": 0,
    "clear": 2.24,
    "camera": {
     "pos": [
@@ -2403,13 +2343,16 @@
    "vo": "A ship is GONE. We say it sailed ON.",
    "light": "morning",
    "flags": [
-    "mom visible 6% < 60% (ID buffer)",
-    "knot centre off by 0.11 (dx -0.11, dy -0.05)"
+    "mom visible 11% < 60% (ID buffer)",
+    "knot centre off by 0.08 (dx 0.08, dy -0.05)"
    ],
    "props": {
     "drawn": [],
     "notDrawn": []
    },
+   "clips": [
+    "rbx_wave"
+   ],
    "poseNotes": [],
    "cast": [
     {
@@ -2473,24 +2416,25 @@
     "knot: no mesh floor within 1 stud under the mark: left on the engine / board y"
    ],
    "fade": {
-    "parts": 0,
+    "parts": 2,
     "dressing": 0
    },
-   "luma": 0.3807,
-   "std": 0.2428,
-   "trim": 1.095,
+   "luma": 0.3891,
+   "std": 0.2672,
+   "trim": 1.171,
    "rigK": 1,
-   "clear": 99,
+   "lampK": 0,
+   "clear": 0.95,
    "camera": {
     "pos": [
-     37.2,
-     6.98,
-     -10.44
+     35.06,
+     9.58,
+     -6.35
     ],
     "look": [
-     41.5,
-     8.28,
-     -4.3
+     82.47,
+     1.33,
+     7.24
     ],
     "vfov": 72,
     "roll": 0
@@ -2501,45 +2445,45 @@
      "who": "mom",
      "id": "CREW01",
      "expect": [
+      0.51,
       0.267,
-      0.318,
-      0.305,
-      0.48
+      0.254,
+      0.516
      ],
      "box": [
-      0.1491,
-      0.3412,
-      0.5644,
-      0.4514
+      0.4142,
+      0.3026,
+      0.5076,
+      0.4796
      ],
-     "visible": 0.0629,
+     "visible": 0.113,
      "minVisible": 0.6,
-     "dx": 0.012,
-     "dy": 0.009,
-     "heightK": 0.94,
-     "face": 0,
+     "dx": 0.031,
+     "dy": 0.017,
+     "heightK": 0.93,
+     "face": 0.3333,
      "behind": 0
     },
     {
      "who": "knot",
      "id": "KNOTMASTER",
      "expect": [
-      0.359,
-      0.075,
-      0.552,
-      0.876
+      0.204,
+      0.09,
+      0.376,
+      0.91
      ],
      "box": [
-      0.0583,
       0,
-      0.9417,
-      0.9272
+      0,
+      0.94,
+      1
      ],
      "visible": 1,
      "minVisible": 0.6,
-     "dx": -0.106,
-     "dy": -0.049,
-     "heightK": 1.06,
+     "dx": 0.078,
+     "dy": -0.045,
+     "heightK": 1.1,
      "face": 1,
      "behind": 0
     }
@@ -2552,18 +2496,18 @@
    "vo": "On clear nights, a new star BLINKS on the horizon. Nobody COUNTS them.",
    "light": "night",
    "flags": [
-    "hero centre off by 0.06 (dx 0.06, dy -0.05)",
-    "luma 0.3478 < 0.38"
+    "hero centre off by 0.11 (dx 0.11, dy 0.02)"
    ],
    "props": {
     "drawn": [
-     "lanternsFC (the ships' own lanterns)"
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
     ],
     "notDrawn": []
    },
-   "poseNotes": [
-    "hero: sit = idle (no sit clip)"
+   "clips": [
+    "rbx_sit"
    ],
+   "poseNotes": [],
    "cast": [
     {
      "who": "hero",
@@ -2602,10 +2546,11 @@
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.3478,
-   "std": 0.2763,
-   "trim": 1.414,
-   "rigK": 2.2,
+   "luma": 0.538,
+   "std": 0.2719,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
    "clear": 2.57,
    "camera": {
     "pos": [
@@ -2634,15 +2579,15 @@
      ],
      "box": [
       0,
-      0.2917,
-      0.7667,
-      0.7076
+      0.4203,
+      0.8526,
+      0.5797
      ],
      "visible": 1,
      "minVisible": 0.6,
-     "dx": 0.064,
-     "dy": -0.05,
-     "heightK": 1.16,
+     "dx": 0.107,
+     "dy": 0.015,
+     "heightK": 0.95,
      "face": 1,
      "behind": 0
     }
@@ -2658,7 +2603,9 @@
     "hero centre off by 0.07 (dx 0.07, dy 0.00)"
    ],
    "props": {
-    "drawn": [],
+    "drawn": [
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
+    ],
     "notDrawn": []
    },
    "poseNotes": [],
@@ -2700,10 +2647,11 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.5017,
-   "std": 0.2304,
+   "luma": 0.8766,
+   "std": 0.1948,
    "trim": 1,
    "rigK": 1,
+   "lampK": 3,
    "clear": 99,
    "camera": {
     "pos": [
@@ -2753,8 +2701,8 @@
    "vo": "This morning, Minnow's knot was picked half OPEN. The Knotmaster tied it TIGHTER.",
    "light": "morning",
    "flags": [
-    "knot centre off by 0.06 (dx 0.06, dy -0.06)",
-    "minnow visible 48% < 60% (ID buffer)"
+    "knot centre off by 0.07 (dx 0.05, dy -0.07)",
+    "minnow visible 36% < 60% (ID buffer)"
    ],
    "props": {
     "drawn": [],
@@ -2796,12 +2744,12 @@
      "host": "hero",
      "local": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "hull": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "dy": null
@@ -2813,35 +2761,35 @@
      "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "SISTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
+     "dy": 0.299,
+     "on": "mesh"
     }
    },
    "notes": [
     "knot: no engine ground under the mark (floating on the board y)",
     "knot: no mesh floor within 1 stud under the mark: left on the engine / board y",
-    "minnow: no engine ground under the mark (floating on the board y)",
-    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+    "minnow: no engine ground under the mark (floating on the board y)"
    ],
    "fade": {
-    "parts": 6,
+    "parts": 7,
     "dressing": 0
    },
-   "luma": 0.4232,
-   "std": 0.2431,
-   "trim": 1,
+   "luma": 0.3895,
+   "std": 0.2529,
+   "trim": 1.17,
    "rigK": 1,
-   "clear": 2.72,
+   "lampK": 0,
+   "clear": 99,
    "camera": {
     "pos": [
      28.14,
-     5.78,
+     8.18,
      -12.1
     ],
     "look": [
-     38.42,
-     13.17,
-     36.27
+     38.91,
+     3.39,
+     36.49
     ],
     "vfov": 70,
     "roll": 0
@@ -2852,22 +2800,22 @@
      "who": "knot",
      "id": "KNOTMASTER",
      "expect": [
-      0.211,
-      0.203,
-      0.319,
-      0.472
+      0.22,
+      0.186,
+      0.322,
+      0.5
      ],
      "box": [
-      0.1114,
-      0.0883,
-      0.6337,
-      0.5815
+      0.1133,
+      0.0414,
+      0.6323,
+      0.6507
      ],
-     "visible": 0.9943,
+     "visible": 0.9876,
      "minVisible": 0.6,
-     "dx": 0.058,
-     "dy": -0.06,
-     "heightK": 1.23,
+     "dx": 0.048,
+     "dy": -0.069,
+     "heightK": 1.3,
      "face": 1,
      "behind": 0
     },
@@ -2876,20 +2824,20 @@
      "id": "SISTER",
      "expect": [
       0.67,
-      0.635,
-      0.114,
-      0.18
+      0.643,
+      0.104,
+      0.166
      ],
      "box": [
-      0.6204,
-      0.6391,
-      0.2223,
-      0.1726
+      0.6226,
+      0.6372,
+      0.2067,
+      0.1598
      ],
-     "visible": 0.4796,
+     "visible": 0.3562,
      "minVisible": 0.6,
-     "dx": 0.005,
-     "dy": 0,
+     "dx": 0.004,
+     "dy": -0.009,
      "heightK": 0.96,
      "face": 0,
      "behind": 0
@@ -2903,11 +2851,12 @@
    "vo": "So tonight, I do the one thing NOBODY does. I look over the SIDE.",
    "light": "night",
    "flags": [
-    "hero centre off by 0.07 (dx 0.07, dy -0.01)",
-    "luma 0.2835 < 0.38"
+    "hero centre off by 0.10 (dx 0.10, dy -0.02)"
    ],
    "props": {
-    "drawn": [],
+    "drawn": [
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
+    ],
     "notDrawn": []
    },
    "poseNotes": [],
@@ -2950,10 +2899,11 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.2835,
-   "std": 0.2197,
-   "trim": 1.414,
-   "rigK": 2.2,
+   "luma": 0.6397,
+   "std": 0.2504,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
    "clear": 99,
    "camera": {
     "pos": [
@@ -2981,16 +2931,16 @@
       0.437
      ],
      "box": [
-      0.0558,
-      0.156,
-      0.6209,
-      0.4882
+      0.0948,
+      0.1517,
+      0.5968,
+      0.475
      ],
-     "visible": 1,
+     "visible": 0.9942,
      "minVisible": 0.6,
-     "dx": 0.073,
-     "dy": -0.006,
-     "heightK": 1.12,
+     "dx": 0.1,
+     "dy": -0.017,
+     "heightK": 1.09,
      "face": 0,
      "behind": 0
     }
@@ -3002,12 +2952,11 @@
    "size": "CLOSE",
    "vo": "An EYE looks back.",
    "light": "night",
-   "flags": [
-    "luma 0.1522 < 0.38"
-   ],
+   "flags": [],
    "props": {
     "drawn": [
-     "eyeGap (the real kraken arm / eye at its pinned world spot, NOT at the board position)"
+     "eyeGap (the real kraken eye FULL SIZE x1.25 centred under the gap at (29.5,-20,2.7), looking up: the gap shows a slice, both hulls cut it off)",
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
     ],
     "notDrawn": []
    },
@@ -3020,10 +2969,29 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.1522,
-   "std": 0.0941,
-   "trim": 1.414,
-   "rigK": 2.2,
+   "kraken": {
+    "wl": -0.07190031687279348,
+    "out": {
+     "eyeAt": {
+      "at": [
+       -260.3814399987986,
+       -60.549101084074636
+      ],
+      "y": -2.655633801576884,
+      "scale": 1.25,
+      "face": [
+       -260.4505269265204,
+       26.32911215140365,
+       -58.93351170629427
+      ]
+     }
+    }
+   },
+   "luma": 0.6843,
+   "std": 0.1973,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
    "clear": 99,
    "camera": {
     "pos": [
@@ -3040,6 +3008,7 @@
     "roll": 0
    },
    "flip": false,
+   "krakenErr": null,
    "expect": []
   },
   "24": {
@@ -3050,7 +3019,9 @@
    "light": "dusk",
    "flags": [],
    "props": {
-    "drawn": [],
+    "drawn": [
+     "kraken (UW): the real eye + 2 arms below the hero hull and Minnow's"
+    ],
     "notDrawn": []
    },
    "poseNotes": [],
@@ -3062,10 +3033,55 @@
     "parts": 0,
     "dressing": 0
    },
+   "kraken": {
+    "wl": -0.07190031687279348,
+    "out": {
+     "reach": [
+      {
+       "at": [
+        -235.03820018014207,
+        17.228291980932575
+       ],
+       "tip": [
+        -239.34215354662837,
+        -18.769190755698077,
+        -44.20157197812661
+       ],
+       "wl": -62.8401968602463
+      },
+      {
+       "at": [
+        -214.87142105282805,
+        -131.46295805590162
+       ],
+       "tip": [
+        -242.7364935814089,
+        -18.807437450596442,
+        -73.12348396400014
+       ],
+       "wl": -62.8401968602463
+      }
+     ],
+     "eyeAt": {
+      "at": [
+       -260.5576066970276,
+       -60.495366355150935
+      ],
+      "y": -27.654955349837795,
+      "scale": 2.4,
+      "face": [
+       -290.37979108978016,
+       -122.60371392620779,
+       -133.22713769925386
+      ]
+     }
+    }
+   },
    "luma": 0.522,
    "std": 0.0549,
    "trim": 1,
    "rigK": 1,
+   "lampK": 0,
    "clear": 99,
    "camera": {
     "pos": [
@@ -3082,6 +3098,7 @@
     "roll": 0
    },
    "flip": false,
+   "krakenErr": null,
    "expect": []
   },
   "25": {
@@ -3091,12 +3108,12 @@
    "vo": "A tentacle curls around Minnow's ROPE. It isn't PULLING. It's UNTYING.",
    "light": "night",
    "flags": [
-    "luma 0.307 < 0.38"
+    "minnow visible 45% < 60% (ID buffer)"
    ],
    "props": {
     "drawn": [
-     "tentRope (the rope tentacle)",
-     "lanternsFC (the ships' own lanterns)"
+     "tentRope (a slim arm from the gap water curling round the rope)",
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
     ],
     "notDrawn": []
    },
@@ -3121,12 +3138,12 @@
      "host": "hero",
      "local": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "hull": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "dy": null
@@ -3149,8 +3166,8 @@
    },
    "snap": {
     "SISTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
+     "dy": 0.299,
+     "on": "mesh"
     },
     "HERO": {
      "dy": null,
@@ -3159,17 +3176,17 @@
    },
    "notes": [
     "minnow: no engine ground under the mark (floating on the board y)",
-    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y",
     "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
    ],
    "fade": {
     "parts": 1,
     "dressing": 0
    },
-   "luma": 0.307,
-   "std": 0.1614,
-   "trim": 1.414,
-   "rigK": 2.2,
+   "luma": 0.5522,
+   "std": 0.2264,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
    "clear": 99,
    "camera": {
     "pos": [
@@ -3191,23 +3208,23 @@
      "who": "minnow",
      "id": "SISTER",
      "expect": [
-      0.853,
-      0.502,
+      0.852,
+      0.608,
       0.081,
-      0.163
+      0.17
      ],
      "box": [
-      0.8111,
-      0.5092,
-      0.1677,
-      0.157
+      0.8084,
+      0.6048,
+      0.1666,
+      0.1656
      ],
-     "visible": 0.8542,
+     "visible": 0.4514,
      "minVisible": 0.6,
-     "dx": 0.001,
-     "dy": 0.004,
-     "heightK": 0.96,
-     "face": 0.6667,
+     "dx": -0.001,
+     "dy": -0.005,
+     "heightK": 0.97,
+     "face": 0.5556,
      "behind": 0
     },
     {
@@ -3225,7 +3242,7 @@
       0.1029,
       0.1922
      ],
-     "visible": 0.9825,
+     "visible": 0.9298,
      "minVisible": 0.6,
      "dx": -0.003,
      "dy": -0.006,
@@ -3263,6 +3280,7 @@
    "std": 0.1541,
    "trim": 1.414,
    "rigK": 2.2,
+   "lampK": 0,
    "clear": 99,
    "camera": {
     "pos": [
@@ -3309,6 +3327,7 @@
    "std": 0.0923,
    "trim": 1.414,
    "rigK": 2.2,
+   "lampK": 0,
    "clear": 99,
    "camera": {
     "pos": [
@@ -3334,11 +3353,12 @@
    "vo": "\"TIGHTER!\" the Knotmaster shouts.",
    "light": "night",
    "flags": [
-    "knot centre off by 0.09 (dx 0.09, dy 0.01)",
-    "luma 0.3139 < 0.38"
+    "knot centre off by 0.09 (dx 0.09, dy -0.00)"
    ],
    "props": {
-    "drawn": [],
+    "drawn": [
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
+    ],
     "notDrawn": []
    },
    "poseNotes": [],
@@ -3380,10 +3400,11 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.3139,
-   "std": 0.2807,
-   "trim": 1.414,
-   "rigK": 2.2,
+   "luma": 0.6456,
+   "std": 0.1921,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
    "clear": 1.46,
    "camera": {
     "pos": [
@@ -3412,16 +3433,16 @@
      ],
      "box": [
       0,
-      0.204,
+      0.1739,
       1,
-      0.796
+      0.8261
      ],
      "visible": 0.9379,
      "minVisible": 0.3,
      "dx": 0.094,
-     "dy": 0.011,
-     "heightK": 0.97,
-     "face": 0.5556,
+     "dy": -0.005,
+     "heightK": 1.01,
+     "face": 0.6667,
      "behind": 0
     }
    ]
@@ -3433,13 +3454,12 @@
    "vo": "The tentacle TUGS at Minnow's knot. It won't OPEN.",
    "light": "night",
    "flags": [
-    "minnow centre off by 0.06 (dx -0.06, dy -0.01)",
-    "luma 0.3518 < 0.38"
+    "minnow visible 59% < 60% (ID buffer)"
    ],
    "props": {
     "drawn": [
-     "tentPull (the rope tentacle)",
-     "lanternsFC (the ships' own lanterns)"
+     "tentPull (a slim arm from the gap water to her cleat)",
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
     ],
     "notDrawn": []
    },
@@ -3458,12 +3478,12 @@
      "host": "hero",
      "local": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "hull": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "dy": null
@@ -3471,32 +3491,32 @@
    },
    "snap": {
     "SISTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
+     "dy": 0.299,
+     "on": "mesh"
     }
    },
    "notes": [
-    "minnow: no engine ground under the mark (floating on the board y)",
-    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+    "minnow: no engine ground under the mark (floating on the board y)"
    ],
    "fade": {
-    "parts": 1,
+    "parts": 0,
     "dressing": 0
    },
-   "luma": 0.3518,
-   "std": 0.2073,
-   "trim": 1.414,
-   "rigK": 2.2,
-   "clear": 99,
+   "luma": 0.8072,
+   "std": 0.1842,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
+   "clear": 1.98,
    "camera": {
     "pos": [
      24.09,
-     4,
+     0.5,
      6.56
     ],
     "look": [
      29,
-     2.21,
+     -1.29,
      10
     ],
     "vfov": 72,
@@ -3514,17 +3534,17 @@
       0.62
      ],
      "box": [
-      0.0188,
-      0.1567,
-      0.8004,
-      0.578
+      0.0567,
+      0.1109,
+      0.7673,
+      0.5985
      ],
-     "visible": 0.9273,
+     "visible": 0.5917,
      "minVisible": 0.6,
-     "dx": -0.061,
-     "dy": -0.011,
-     "heightK": 0.93,
-     "face": 0.6667,
+     "dx": -0.04,
+     "dy": -0.047,
+     "heightK": 0.97,
+     "face": 0.7778,
      "behind": 0
     }
    ]
@@ -3536,11 +3556,12 @@
    "vo": "She ties the BEST knot on the sea.",
    "light": "night",
    "flags": [
-    "luma 0.3717 < 0.38"
+    "minnow visible 57% < 60% (ID buffer)",
+    "minnow centre off by 0.07 (dx -0.01, dy -0.07)"
    ],
    "props": {
     "drawn": [
-     "lanternsFC (the ships' own lanterns)"
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
     ],
     "notDrawn": []
    },
@@ -3559,12 +3580,12 @@
      "host": "hero",
      "local": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "hull": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "dy": null
@@ -3572,32 +3593,32 @@
    },
    "snap": {
     "SISTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
+     "dy": 0.299,
+     "on": "mesh"
     }
    },
    "notes": [
-    "minnow: no engine ground under the mark (floating on the board y)",
-    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+    "minnow: no engine ground under the mark (floating on the board y)"
    ],
    "fade": {
-    "parts": 5,
+    "parts": 2,
     "dressing": 0
    },
-   "luma": 0.3717,
-   "std": 0.2268,
-   "trim": 1.414,
-   "rigK": 2.2,
-   "clear": 99,
+   "luma": 0.8196,
+   "std": 0.203,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
+   "clear": 1.75,
    "camera": {
     "pos": [
      26.13,
-     1.2,
+     -2.3,
      5.9
     ],
     "look": [
      29,
-     2.94,
+     -0.56,
      10
     ],
     "vfov": 70,
@@ -3616,15 +3637,15 @@
      ],
      "box": [
       0,
-      0.163,
+      0.1476,
       1,
-      0.8064
+      0.7639
      ],
-     "visible": 0.882,
+     "visible": 0.5689,
      "minVisible": 0.6,
      "dx": -0.009,
-     "dy": -0.035,
-     "heightK": 1.01,
+     "dy": -0.071,
+     "heightK": 0.96,
      "face": 1,
      "behind": 0
     }
@@ -3637,11 +3658,11 @@
    "vo": "Her ship tips toward the MIDDLE.",
    "light": "night",
    "flags": [
-    "luma 0.2842 < 0.38"
+    "minnow visible 58% < 60% (ID buffer)"
    ],
    "props": {
     "drawn": [
-     "lanternsFC (the ships' own lanterns)"
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
     ],
     "notDrawn": []
    },
@@ -3666,12 +3687,12 @@
      "host": "hero",
      "local": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "hull": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "dy": null
@@ -3694,8 +3715,8 @@
    },
    "snap": {
     "SISTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
+     "dy": 0.299,
+     "on": "mesh"
     },
     "HERO": {
      "dy": null,
@@ -3704,17 +3725,17 @@
    },
    "notes": [
     "minnow: no engine ground under the mark (floating on the board y)",
-    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y",
     "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
    ],
    "fade": {
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.2842,
-   "std": 0.1592,
-   "trim": 1.414,
-   "rigK": 2.2,
+   "luma": 0.5011,
+   "std": 0.2294,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
    "clear": 99,
    "camera": {
     "pos": [
@@ -3736,23 +3757,23 @@
      "who": "minnow",
      "id": "SISTER",
      "expect": [
-      0.764,
-      0.475,
-      0.069,
-      0.134
+      0.758,
+      0.561,
+      0.067,
+      0.133
      ],
      "box": [
-      0.7185,
-      0.4793,
-      0.1365,
-      0.1318
+      0.7192,
+      0.5572,
+      0.1298,
+      0.1319
      ],
-     "visible": 0.8452,
+     "visible": 0.5823,
      "minVisible": 0.6,
-     "dx": -0.012,
-     "dy": 0.003,
-     "heightK": 0.98,
-     "face": 0.1111,
+     "dx": -0.007,
+     "dy": -0.004,
+     "heightK": 0.99,
+     "face": 0,
      "behind": 0
     },
     {
@@ -3765,16 +3786,16 @@
       0.157
      ],
      "box": [
-      0.1198,
-      0.3127,
-      0.1397,
-      0.1624
+      0.1231,
+      0.3121,
+      0.1386,
+      0.1629
      ],
-     "visible": 0.9896,
+     "visible": 0.9255,
      "minVisible": 0.6,
-     "dx": 0.013,
+     "dx": 0.016,
      "dy": -0.005,
-     "heightK": 1.03,
+     "heightK": 1.04,
      "face": 0,
      "behind": 0
     }
@@ -3789,7 +3810,7 @@
    "flags": [],
    "props": {
     "drawn": [
-     "lanternsFC (the ships' own lanterns)"
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
     ],
     "notDrawn": []
    },
@@ -3832,10 +3853,11 @@
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.386,
-   "std": 0.294,
-   "trim": 1.414,
-   "rigK": 2.2,
+   "luma": 0.6863,
+   "std": 0.3029,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
    "clear": 99,
    "camera": {
     "pos": [
@@ -3864,11 +3886,11 @@
      ],
      "box": [
       0,
-      0.2411,
+      0.2414,
       1,
-      0.7589
+      0.7586
      ],
-     "visible": 0.9461,
+     "visible": 0.9337,
      "minVisible": 0.3,
      "dx": 0.045,
      "dy": -0.015,
@@ -3885,7 +3907,8 @@
    "vo": "FORTY-ONE. Forty-one ships. All LIT.",
    "light": "night",
    "flags": [
-    "hero centre off by 0.20 (dx 0.20, dy -0.02)"
+    "hero centre off by 0.20 (dx 0.20, dy -0.02)",
+    "luma 0.3659 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -3929,24 +3952,25 @@
     "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
    ],
    "fade": {
-    "parts": 2,
+    "parts": 3,
     "dressing": 0
    },
-   "luma": 0.383,
-   "std": 0.2306,
+   "luma": 0.3659,
+   "std": 0.2158,
    "trim": 1.414,
    "rigK": 2.2,
-   "clear": 99,
+   "lampK": 0,
+   "clear": 2.51,
    "camera": {
     "pos": [
-     34.56,
-     11.88,
-     -4.87
+     34.85,
+     11.98,
+     -4.7
     ],
     "look": [
-     -14.88,
-     4.49,
-     -3.57
+     -237,
+     -15,
+     -15
     ],
     "vfov": 66,
     "roll": 0
@@ -3958,20 +3982,20 @@
      "id": "HERO",
      "expect": [
       0,
-      0.535,
-      0.349,
-      0.465
+      0.581,
+      0.306,
+      0.419
      ],
      "box": [
       0,
-      0.4989,
-      0.7436,
-      0.5011
+      0.5464,
+      0.6978,
+      0.4536
      ],
      "visible": 1,
      "minVisible": 0.6,
-     "dx": 0.197,
-     "dy": -0.018,
+     "dx": 0.196,
+     "dy": -0.017,
      "heightK": 1.08,
      "face": 0,
      "behind": 0
@@ -3988,7 +4012,9 @@
     "hero centre off by 0.06 (dx 0.06, dy -0.01)"
    ],
    "props": {
-    "drawn": [],
+    "drawn": [
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
+    ],
     "notDrawn": []
    },
    "poseNotes": [],
@@ -4030,10 +4056,11 @@
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.4763,
-   "std": 0.281,
+   "luma": 0.8528,
+   "std": 0.2003,
    "trim": 1,
    "rigK": 1,
+   "lampK": 3,
    "clear": 99,
    "camera": {
     "pos": [
@@ -4086,9 +4113,12 @@
     "hero centre off by 0.12 (dx 0.12, dy -0.02)"
    ],
    "props": {
-    "drawn": [],
+    "drawn": [
+     "knife (the CUT knot in his hands)",
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
+    ],
     "notDrawn": [
-     "knife"
+     "knife blade (no preset)"
     ]
    },
    "poseNotes": [],
@@ -4130,11 +4160,12 @@
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.3902,
-   "std": 0.2267,
-   "trim": 1.064,
+   "luma": 0.8646,
+   "std": 0.1556,
+   "trim": 1,
    "rigK": 1,
-   "clear": 3.29,
+   "lampK": 3,
+   "clear": 3.63,
    "camera": {
     "pos": [
      27.5,
@@ -4164,14 +4195,14 @@
       0,
       0,
       1,
-      0.8903
+      0.8908
      ],
-     "visible": 0.9506,
+     "visible": 0.913,
      "minVisible": 0.3,
      "dx": 0.122,
      "dy": -0.021,
      "heightK": 0.96,
-     "face": 0.7778,
+     "face": 0.8889,
      "behind": 0
     }
    ]
@@ -4183,12 +4214,12 @@
    "vo": "\"PULL!\"",
    "light": "night",
    "flags": [
-    "minnow centre off by 0.20 (dx -0.20, dy 0.02)",
-    "luma 0.3592 < 0.38"
+    "minnow visible 4% < 60% (ID buffer)",
+    "minnow centre off by 0.09 (dx -0.09, dy -0.01)"
    ],
    "props": {
     "drawn": [
-     "lanternsFC (the ships' own lanterns)"
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
     ],
     "notDrawn": []
    },
@@ -4228,12 +4259,12 @@
      "host": "hero",
      "local": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "hull": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "dy": null
@@ -4245,34 +4276,34 @@
      "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
     },
     "SISTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
+     "dy": 0.299,
+     "on": "mesh"
     }
    },
    "notes": [
     "hero: no mesh floor within 1 stud under the mark: left on the engine / board y",
-    "minnow: no engine ground under the mark (floating on the board y)",
-    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y"
+    "minnow: no engine ground under the mark (floating on the board y)"
    ],
    "fade": {
-    "parts": 0,
-    "dressing": 0
+    "parts": 1,
+    "dressing": 1
    },
-   "luma": 0.3592,
-   "std": 0.2502,
-   "trim": 1.414,
-   "rigK": 2.2,
-   "clear": 99,
+   "luma": 0.4932,
+   "std": 0.2475,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
+   "clear": 2.61,
    "camera": {
     "pos": [
-     26.35,
-     3.5,
-     17.18
+     18.35,
+     -0.1,
+     28.38
     ],
     "look": [
-     36.57,
-     12.61,
-     -30.91
+     36.83,
+     8.15,
+     -17.34
     ],
     "vfov": 36,
     "roll": 0
@@ -4283,45 +4314,45 @@
      "who": "hero",
      "id": "HERO",
      "expect": [
-      0.266,
-      0.25,
-      0.281,
-      0.428
+      0.32,
+      0.264,
+      0.177,
+      0.267
      ],
      "box": [
-      0.0729,
-      0.2106,
-      0.681,
-      0.4647
+      0.2156,
+      0.2433,
+      0.4087,
+      0.2842
      ],
-     "visible": 0.8306,
+     "visible": 0.9021,
      "minVisible": 0.6,
-     "dx": 0.007,
-     "dy": -0.021,
-     "heightK": 1.09,
-     "face": 1,
+     "dx": 0.011,
+     "dy": -0.012,
+     "heightK": 1.06,
+     "face": 0.8889,
      "behind": 0
     },
     {
      "who": "minnow",
      "id": "SISTER",
      "expect": [
-      0.562,
-      0.471,
-      0.438,
-      0.529
+      0.765,
+      0.64,
+      0.235,
+      0.36
      ],
      "box": [
-      0.1698,
-      0.5166,
-      0.8302,
-      0.4834
+      0.5945,
+      0.6224,
+      0.4055,
+      0.3764
      ],
-     "visible": 0.8728,
+     "visible": 0.0389,
      "minVisible": 0.6,
-     "dx": -0.196,
-     "dy": 0.023,
-     "heightK": 0.91,
+     "dx": -0.085,
+     "dy": -0.009,
+     "heightK": 1.05,
      "face": 0,
      "behind": 0
     }
@@ -4334,12 +4365,12 @@
    "vo": "She PULLS. It SLIPS.",
    "light": "night",
    "flags": [
-    "minnow visible 59% < 60% (ID buffer)",
-    "hero centre off by 0.13 (dx 0.13, dy -0.02)"
+    "minnow visible 58% < 60% (ID buffer)",
+    "hero centre off by 0.10 (dx 0.10, dy -0.02)"
    ],
    "props": {
     "drawn": [
-     "lanternsFC (the ships' own lanterns)"
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
     ],
     "notDrawn": []
    },
@@ -4364,12 +4395,12 @@
      "host": "hero",
      "local": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "hull": [
       -25.2,
-      17.19,
+      13.69,
       29
      ],
      "dy": null
@@ -4392,8 +4423,8 @@
    },
    "snap": {
     "SISTER": {
-     "dy": null,
-     "note": "no mesh floor within 1 stud under the mark: left on the engine / board y"
+     "dy": 0.299,
+     "on": "mesh"
     },
     "HERO": {
      "dy": null,
@@ -4402,30 +4433,30 @@
    },
    "notes": [
     "minnow: no engine ground under the mark (floating on the board y)",
-    "minnow: no mesh floor within 1 stud under the mark: left on the engine / board y",
     "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
    ],
    "fade": {
-    "parts": 0,
+    "parts": 2,
     "dressing": 0
    },
-   "luma": 0.3897,
-   "std": 0.244,
-   "trim": 1.368,
+   "luma": 0.6388,
+   "std": 0.2961,
+   "trim": 1,
    "rigK": 1,
-   "clear": 99,
+   "lampK": 3,
+   "clear": 0.87,
    "camera": {
     "pos": [
-     27.3,
-     11,
-     -12.71
+     26.61,
+     13,
+     -15.05
     ],
     "look": [
-     32.77,
-     -1.94,
-     35.27
+     32.57,
+     -7.34,
+     30.24
     ],
-    "vfov": 36,
+    "vfov": 34,
     "roll": 0
    },
    "flip": false,
@@ -4434,23 +4465,23 @@
      "who": "minnow",
      "id": "SISTER",
      "expect": [
-      0.499,
-      0.49,
-      0.205,
-      0.318
+      0.5,
+      0.507,
+      0.187,
+      0.276
      ],
      "box": [
-      0.4104,
-      0.4914,
-      0.394,
-      0.3127
+      0.4215,
+      0.4916,
+      0.3563,
+      0.2754
      ],
-     "visible": 0.5936,
+     "visible": 0.5756,
      "minVisible": 0.6,
      "dx": 0.006,
-     "dy": -0.001,
-     "heightK": 0.98,
-     "face": 0.3333,
+     "dy": -0.016,
+     "heightK": 1,
+     "face": 0,
      "behind": 0
     },
     {
@@ -4458,21 +4489,21 @@
      "id": "HERO",
      "expect": [
       0,
-      0.123,
-      0.354,
-      0.877
+      0.094,
+      0.34,
+      0.737
      ],
      "box": [
       0,
-      0.0776,
-      0.6082,
-      0.9224
+      0.057,
+      0.5448,
+      0.7665
      ],
      "visible": 1,
      "minVisible": 0.6,
-     "dx": 0.127,
-     "dy": -0.023,
-     "heightK": 1.05,
+     "dx": 0.102,
+     "dy": -0.022,
+     "heightK": 1.04,
      "face": 0,
      "behind": 0
     }
@@ -4485,15 +4516,15 @@
    "vo": "Her ship spins FREE, past the whirlpool, into the FOG.",
    "light": "night",
    "flags": [
-    "hero centre off by 0.06 (dx 0.04, dy -0.06)"
+    "hero centre off by 0.08 (dx 0.08, dy -0.01)"
    ],
    "props": {
-    "drawn": [],
-    "notDrawn": [
-     "fogwall",
-     "sisterAway",
-     "fogwall: the real fleet fog only"
-    ]
+    "drawn": [
+     "lanterns (the board's 5 as practical PointLights + glow cores)",
+     "fogwall (opt-in cam.fog: a denser horizon fog, near 150 / far 520)",
+     "sisterAway (her real ship moved out toward board (60, 0, 260), turned 25 deg)"
+    ],
+    "notDrawn": []
    },
    "poseNotes": [],
    "cast": [
@@ -4531,24 +4562,32 @@
     "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
    ],
    "fade": {
-    "parts": 0,
+    "parts": 3,
     "dressing": 0
    },
-   "luma": 0.3959,
-   "std": 0.1844,
-   "trim": 1,
+   "away": {
+    "at": [
+     -249,
+     -319.4
+    ],
+    "yaw": -74.25254540771202
+   },
+   "luma": 0.3822,
+   "std": 0.1936,
+   "trim": 1.268,
    "rigK": 1,
-   "clear": 0.92,
+   "lampK": 3,
+   "clear": 99,
    "camera": {
     "pos": [
-     29.15,
-     10.48,
-     -5.31
+     24.5,
+     13.48,
+     -15.5
     ],
     "look": [
-     37.79,
-     5.25,
-     43.66
+     60,
+     10,
+     260
     ],
     "vfov": 66,
     "roll": 0
@@ -4560,21 +4599,21 @@
      "id": "HERO",
      "expect": [
       0,
-      0.23,
-      0.919,
-      0.77
+      0.647,
+      0.2,
+      0.353
      ],
      "box": [
       0,
-      0.1022,
-      1,
-      0.8978
+      0.6232,
+      0.3535,
+      0.3768
      ],
      "visible": 1,
-     "minVisible": 0.3,
-     "dx": 0.04,
-     "dy": -0.064,
-     "heightK": 1.17,
+     "minVisible": 0.6,
+     "dx": 0.077,
+     "dy": -0.012,
+     "heightK": 1.07,
      "face": 0,
      "behind": 0
     }
@@ -4590,10 +4629,11 @@
     "hero centre off by 0.09 (dx 0.09, dy -0.01)"
    ],
    "props": {
-    "drawn": [],
-    "notDrawn": [
-     "knotHand"
-    ]
+    "drawn": [
+     "knotHand (the lumpy knot in the hero's hands)",
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
+    ],
+    "notDrawn": []
    },
    "poseNotes": [],
    "cast": [
@@ -4634,10 +4674,11 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.4557,
-   "std": 0.2042,
+   "luma": 0.8961,
+   "std": 0.1611,
    "trim": 1,
    "rigK": 1,
+   "lampK": 3,
    "clear": 99,
    "camera": {
     "pos": [
@@ -4670,12 +4711,12 @@
       1,
       1
      ],
-     "visible": 0.9815,
+     "visible": 0.7988,
      "minVisible": 0.3,
      "dx": 0.09,
      "dy": -0.014,
      "heightK": 1.03,
-     "face": 1,
+     "face": 0.8889,
      "behind": 0
     }
    ]
@@ -4686,11 +4727,11 @@
    "size": "MEDIUM",
    "vo": "I run ship to ship, tying my knot on every ROPE.",
    "light": "night",
-   "flags": [
-    "hero centre off by 0.05 (dx -0.02, dy -0.05)"
-   ],
+   "flags": [],
    "props": {
-    "drawn": [],
+    "drawn": [
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
+    ],
     "notDrawn": []
    },
    "poseNotes": [],
@@ -4733,10 +4774,11 @@
     "parts": 4,
     "dressing": 0
    },
-   "luma": 0.3865,
-   "std": 0.2119,
-   "trim": 1.414,
+   "luma": 0.5377,
+   "std": 0.2058,
+   "trim": 1,
    "rigK": 1,
+   "lampK": 3,
    "clear": 1.47,
    "camera": {
     "pos": [
@@ -4764,16 +4806,16 @@
       0.765
      ],
      "box": [
-      0,
-      0.1246,
-      1,
-      0.7852
+      0.004,
+      0.1472,
+      0.996,
+      0.7641
      ],
      "visible": 1,
      "minVisible": 0.6,
-     "dx": -0.025,
-     "dy": -0.052,
-     "heightK": 1.03,
+     "dx": -0.023,
+     "dy": -0.04,
+     "heightK": 1,
      "face": 1,
      "behind": 0
     }
@@ -4786,11 +4828,12 @@
    "vo": "\"PULL!\" The whole town lets GO.",
    "light": "night",
    "flags": [
-    "kid visible 53% < 60% (ID buffer)",
-    "luma 0.2599 < 0.38"
+    "kid visible 52% < 60% (ID buffer)"
    ],
    "props": {
-    "drawn": [],
+    "drawn": [
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
+    ],
     "notDrawn": []
    },
    "poseNotes": [],
@@ -4911,10 +4954,11 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.2599,
-   "std": 0.2009,
-   "trim": 1.414,
-   "rigK": 2.2,
+   "luma": 0.6354,
+   "std": 0.1966,
+   "trim": 1,
+   "rigK": 1,
+   "lampK": 3,
    "clear": 99,
    "camera": {
     "pos": [
@@ -4942,16 +4986,16 @@
       0.348
      ],
      "box": [
-      0.5444,
-      0.294,
-      0.4321,
-      0.3228
+      0.5413,
+      0.2996,
+      0.4284,
+      0.318
      ],
      "visible": 1,
      "minVisible": 0.6,
-     "dx": 0.029,
-     "dy": 0.006,
-     "heightK": 0.93,
+     "dx": 0.024,
+     "dy": 0.01,
+     "heightK": 0.91,
      "face": 1,
      "behind": 0
     },
@@ -4965,16 +5009,16 @@
       0.251
      ],
      "box": [
-      0.3842,
-      0.2362,
-      0.3741,
-      0.3001
+      0.3801,
+      0.2294,
+      0.37,
+      0.3074
      ],
-     "visible": 0.8586,
+     "visible": 0.8299,
      "minVisible": 0.6,
-     "dx": 0.047,
-     "dy": -0.028,
-     "heightK": 1.2,
+     "dx": 0.041,
+     "dy": -0.031,
+     "heightK": 1.22,
      "face": 1,
      "behind": 0
     },
@@ -4988,16 +5032,16 @@
       0.135
      ],
      "box": [
-      0.3289,
-      0.327,
-      0.2046,
-      0.161
+      0.3259,
+      0.3263,
+      0.2023,
+      0.1619
      ],
-     "visible": 0.5328,
+     "visible": 0.5242,
      "minVisible": 0.6,
-     "dx": 0.024,
+     "dx": 0.02,
      "dy": -0.016,
-     "heightK": 1.19,
+     "heightK": 1.2,
      "face": 0,
      "behind": 0
     },
@@ -5011,16 +5055,16 @@
       0.161
      ],
      "box": [
-      0.2641,
-      0.3287,
-      0.1649,
-      0.1296
+      0.2613,
+      0.3279,
+      0.1633,
+      0.1307
      ],
-     "visible": 0.7033,
+     "visible": 0.7241,
      "minVisible": 0.6,
-     "dx": 0.018,
+     "dx": 0.014,
      "dy": 0.011,
-     "heightK": 0.8,
+     "heightK": 0.81,
      "face": 0.3333,
      "behind": 0
     }
@@ -5033,12 +5077,12 @@
    "vo": "EXCEPT the Knotmaster. His knot is too GOOD. I tie him a BAD one.",
    "light": "night",
    "flags": [
-    "knot visible 47% < 60% (ID buffer)",
-    "knot centre off by 0.11 (dx 0.11, dy -0.07)",
-    "hero centre off by 0.24 (dx -0.24, dy 0.00)"
+    "hero visible 30% < 60% (ID buffer)"
    ],
    "props": {
-    "drawn": [],
+    "drawn": [
+     "lanterns (the board's 5 as practical PointLights + glow cores)"
+    ],
     "notDrawn": []
    },
    "poseNotes": [],
@@ -5058,21 +5102,6 @@
    ],
    "placed": {
     "KNOTMASTER": {
-     "kind": "hero deck",
-     "host": "hero",
-     "local": [
-      -11.2,
-      22.17,
-      33
-     ],
-     "hull": [
-      -11.2,
-      22.17,
-      33
-     ],
-     "dy": 0
-    },
-    "HERO": {
      "kind": "floating",
      "host": "hero",
      "local": [
@@ -5086,6 +5115,21 @@
       31
      ],
      "dy": null
+    },
+    "HERO": {
+     "kind": "hero deck",
+     "host": "hero",
+     "local": [
+      -10.2,
+      22.17,
+      33.5
+     ],
+     "hull": [
+      -10.2,
+      22.17,
+      33.5
+     ],
+     "dy": 0
     }
    },
    "snap": {
@@ -5099,29 +5143,30 @@
     }
    },
    "notes": [
+    "knot: no engine ground under the mark (floating on the board y)",
     "knot: no mesh floor within 1 stud under the mark: left on the engine / board y",
-    "hero: no engine ground under the mark (floating on the board y)",
     "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
    ],
    "fade": {
-    "parts": 6,
+    "parts": 0,
     "dressing": 0
    },
-   "luma": 0.4643,
-   "std": 0.266,
+   "luma": 0.7241,
+   "std": 0.2171,
    "trim": 1,
    "rigK": 1,
-   "clear": 2.28,
+   "lampK": 3,
+   "clear": 99,
    "camera": {
     "pos": [
-     27.6,
-     9.18,
-     -3.4
+     29.74,
+     7.98,
+     2.61
     ],
     "look": [
-     77.46,
-     6.13,
-     -1.22
+     46.39,
+     11.47,
+     -44.41
     ],
     "vfov": 70,
     "roll": 0
@@ -5132,22 +5177,22 @@
      "who": "knot",
      "id": "KNOTMASTER",
      "expect": [
-      0.1,
-      0.132,
-      0.332,
-      0.868
+      0.084,
+      0.097,
+      0.551,
+      0.903
      ],
      "box": [
       0,
       0,
-      0.7602,
+      0.8066,
       1
      ],
-     "visible": 0.4667,
+     "visible": 1,
      "minVisible": 0.6,
-     "dx": 0.114,
-     "dy": -0.066,
-     "heightK": 1.15,
+     "dx": 0.044,
+     "dy": -0.048,
+     "heightK": 1.11,
      "face": 1,
      "behind": 0
     },
@@ -5155,23 +5200,23 @@
      "who": "hero",
      "id": "HERO",
      "expect": [
-      0.473,
-      0,
-      0.527,
-      1
+      0.484,
+      0.293,
+      0.349,
+      0.547
      ],
      "box": [
-      0,
-      0,
-      1,
-      1
+      0.3468,
+      0.2594,
+      0.6237,
+      0.5813
      ],
-     "visible": 1,
+     "visible": 0.2976,
      "minVisible": 0.6,
-     "dx": -0.236,
-     "dy": 0,
-     "heightK": 1,
-     "face": 0.6667,
+     "dx": 0,
+     "dy": -0.016,
+     "heightK": 1.06,
+     "face": 0,
      "behind": 0
     }
    ]
@@ -5202,6 +5247,7 @@
    "std": 0.121,
    "trim": 1,
    "rigK": 1,
+   "lampK": 0,
    "clear": 99,
    "camera": {
     "pos": [
@@ -5305,6 +5351,7 @@
    "std": 0.2863,
    "trim": 1,
    "rigK": 1,
+   "lampK": 0,
    "clear": 3.86,
    "camera": {
     "pos": [
@@ -5378,10 +5425,10 @@
    "light": "morning",
    "flags": [],
    "props": {
-    "drawn": [],
-    "notDrawn": [
-     "knotHand"
-    ]
+    "drawn": [
+     "knotHand (the lumpy knot in the hero's hands)"
+    ],
+    "notDrawn": []
    },
    "poseNotes": [],
    "cast": [
@@ -5422,11 +5469,12 @@
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.5407,
-   "std": 0.2044,
+   "luma": 0.5015,
+   "std": 0.2288,
    "trim": 1,
    "rigK": 1,
-   "clear": 3.46,
+   "lampK": 0,
+   "clear": 3.75,
    "camera": {
     "pos": [
      26.97,
@@ -5458,7 +5506,7 @@
       1,
       1
      ],
-     "visible": 1,
+     "visible": 0.8415,
      "minVisible": 0.3,
      "dx": 0.024,
      "dy": -0.015,
