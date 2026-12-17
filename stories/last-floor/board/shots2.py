@@ -23,7 +23,7 @@ shot(4, '4+5', 'On your thirteenth birthday, you climb it. Once. In front of eve
      [T('new13', NEW13, 'cam', 'stand', 'scared'), T('town', (-9, 0, -168), 20, 'wave', 'smile'), T('town', (13, 0, -170), 340, 'stand', 'smile'),
       T('town', (-12, 0, -176), 20, 'armsUp', 'smile'), T('town', (15, 0, -179), 340, 'stand', 'smile')],
      C((3, 3.0, -178), (2, 9, -140), 72), 'WS', 'push in',
-     beats=[B('once', 'punch 15 %', punch=0.15), B('everyone', 'REVERSE over the birthday kid\'s shoulder to the crowd\'s faces', camera=C((1, 4.8, -152), (0, 3.2, -173), 62))],
+     beats=[B('once', 'punch 15 %', punch=0.15), B('front', 'punch 25 %', punch=0.25), B('everyone', 'punch 35 % on the kid + balloons', punch=0.35)],
      props=[{'kind': 'balloons', 'pos': [3.4, 0, -146]}],
      note='ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind.')
 shot(5, '6', 'Mist kids live in shacks on the leaves.', 'TI-mist',
@@ -51,7 +51,7 @@ shot(9, '10+11', "Root kids get the mud. That's me.", 'RT',
 
 # ---------- THE FIRST LEAF ----------
 shot(10, '12', 'On my birthday, I climbed one leaf. Then I looked down.', 'RT',
-     [T('hero', FL, 'cam+20', 'crouch', 'smile')],
+     [T('hero', FL, 'cam+20', 'stand', 'smile')],
      G((FL[0], FL[1] + 2.4, FL[2]), 7.5, 205, 14, 72, 0, -0.6), 'MWS', 'push in',
      beats=[B('down', 'HIGH ANGLE over his shoulder straight down to the square (vertigo)', camera=G((FL[0], FL[1] + 2, FL[2]), 7, 205, 48, 74, 8, -4), cast={'hero': {'face': 'scared'}})],
      note='Younger birthday: he crouches on the first leaf, proud; the town + square below behind him. DOWN = the drop.')
@@ -94,6 +94,7 @@ shot(17, '19', 'Above Gold is the Last Floor. And above that, the giant.', 'TI-g
 shot(18, '20', 'Climb too high, and a hand the size of a barn reaches out of the clouds.', 'LF',
      [T('town', bark('LF', 6, 200, 1.2), 20, 'climb', 'scared')],
      G((0, 12, -30), 70, 200, -14, 70, 0, 6), 'WS', 'push in', giant='hug', key=['town', 'giant'],
+     beats=[B('barn', 'punch 20 % on the hand', punch=0.2)],
      note='A kid climbs too high: the giant\'s hand comes round the stalk out of the cloud above him. Camera low, south side.')
 shot(19, '21+22', 'It plucks you off and sets you down in the hay. With me. They call it getting thrown down. Nothing is worse.', 'RT',
      [T('town', (30, 2, -219), 180, 'crouch', 'scared'), T('hero', (24, 0, -222), 150, 'stand', 'smile'),
@@ -206,8 +207,8 @@ shot(40, '44b', 'Everyone but Crest.', 'TI-gold',
 shot(41, '45+46', 'I held out my hand. You can be first on the way down. He took it.', 'TI-gold',
      [T('hero', (3, GOLD, -160), 285, 'reach', 'smile'), T('crest', (-3, GOLD, -160), 75, 'stand', 'sad')],
      C((1, 4.2, -171), (0, 4.4, -158), 62), 'OTS', 'push in', props=['empty'],
-     beats=[B('first', 'reverse over the hero\'s shoulder onto Crest', camera=C((5.6, 4.6, -164.5), (-3, 4.4, -159), 62)),
-            B('took', 'INSERT: the two hands clasp', camera=C((0.4, 3.8, -166), (0, 3.2, -160), 66), cast={'crest': {'pose': 'reach', 'face': 'smile'}})],
+     beats=[B('first', 'reverse over the hero\'s shoulder onto Crest', camera=C((5.6, 4.6, -164.5), (-3, 4.4, -159), 62), key=['crest']),
+            B('took', 'back to the two-shot, punch 25 %: Crest reaches back and takes the hand', camera=C((1, 4.2, -171), (0, 4.4, -158), 62), punch=0.25, cast={'crest': {'pose': 'reach', 'face': 'smile'}})],
      note='The standoff on the empty Gold deck: hero screen-left, the castle behind Crest. FIRST = reverse; TOOK = the hands.')
 
 # ---------- THE ENDING ----------

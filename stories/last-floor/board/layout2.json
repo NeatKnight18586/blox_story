@@ -243,22 +243,14 @@
      "punch": 0.15
     },
     {
+     "word": "front",
+     "do": "punch 25 %",
+     "punch": 0.25
+    },
+    {
      "word": "everyone",
-     "do": "REVERSE over the birthday kid's shoulder to the crowd's faces",
-     "camera": {
-      "pos": [
-       1,
-       4.8,
-       -152
-      ],
-      "look": [
-       0,
-       3.2,
-       -173
-      ],
-      "fov": 62,
-      "roll": 0
-     }
+     "do": "punch 35 % on the kid + balloons",
+     "punch": 0.35
     }
    ],
    "cuts": "",
@@ -649,7 +641,7 @@
      ],
      "yaw": 225.0,
      "scale": 1,
-     "pose": "crouch",
+     "pose": "stand",
      "face": "smile"
     }
    ],
@@ -700,10 +692,10 @@
     {
      "id": "hero",
      "box": [
-      0.146,
-      0.197,
-      0.688,
-      0.546
+      0.13,
+      0.074,
+      0.719,
+      0.607
      ],
      "minVisible": 0.6
     }
@@ -1265,7 +1257,13 @@
     "roll": 0
    },
    "move": "push in",
-   "beats": [],
+   "beats": [
+    {
+     "word": "barn",
+     "do": "punch 20 % on the hand",
+     "punch": 0.2
+    }
+   ],
    "cuts": "",
    "note": "A kid climbs too high: the giant's hand comes round the stalk out of the cloud above him. Camera low, south side.",
    "expect": [
@@ -2989,25 +2987,29 @@
       ],
       "fov": 62,
       "roll": 0
-     }
+     },
+     "key": [
+      "crest"
+     ]
     },
     {
      "word": "took",
-     "do": "INSERT: the two hands clasp",
+     "do": "back to the two-shot, punch 25 %: Crest reaches back and takes the hand",
      "camera": {
       "pos": [
-       0.4,
-       3.8,
-       -166
+       1,
+       4.2,
+       -171
       ],
       "look": [
        0,
-       3.2,
-       -160
+       4.4,
+       -158
       ],
-      "fov": 66,
+      "fov": 62,
       "roll": 0
      },
+     "punch": 0.25,
      "cast": {
       "crest": {
        "pose": "reach",
