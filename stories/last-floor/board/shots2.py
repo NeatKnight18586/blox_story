@@ -207,10 +207,10 @@ shot(40, '44b', 'Everyone but Crest.', 'TI-gold',
      [T('crest', (6, GOLD, -168), 180, 'stand', 'sad')], G((6, 6, -168), 30, 185, 12, 68, 0, 0), 'WS', 'push out', props=['empty'], key=['crest'],
      note='Crest alone on the empty Gold deck, the castle behind, small in frame (high angle: the bully is small now).')
 shot(41, '45+46', 'I held out my hand. You can be first on the way down. He took it.', 'TI-gold',
-     [T('hero', (1.7, GOLD, -160), 285, 'reach', 'smile'), T('crest', (-1.7, GOLD, -160), 75, 'stand', 'sad')],
+     [T('hero', (1.7, GOLD, -159.4), 285, 'reach', 'smile'), T('crest', (-1.7, GOLD, -160.8), 75, 'stand', 'sad')],
      C((1, 4.2, -171), (0, 4.4, -158), 62), 'OTS', 'push in', props=['empty'],
      beats=[B('first', 'punch 15 % on the two-shot', punch=0.15),
-            B('took', 'punch 25 %: Crest reaches back and takes the hand', punch=0.25, cast={'crest': {'pose': 'reach', 'face': 'smile'}})],
+            B('took', 'punch 12 %: Crest reaches back and takes the hand (his arm in front, nearer the lens)', punch=0.12, cast={'crest': {'pose': 'reach', 'face': 'smile'}})],
      note='The standoff on the empty Gold deck: hero screen-left, the castle behind Crest. FIRST = reverse; TOOK = the hands.')
 
 # ---------- THE ENDING ----------
