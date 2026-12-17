@@ -270,3 +270,6 @@ DECISION: no fix round on this reel. GEOMETRY EXPORT (real proxies + missing pro
 
 ## GIANT SMILE (owner, 2026-12-16 23:52)
 Mark agreed: keep the v2 giant smile subtle (a stronger pose tears the beard). Sell shot 43 with the wave + the hero waving back in the same frame.
+
+## STORYBOARD v2 APPROVED (owner, 2026-12-17 13:18)
+Mark approved board v2 (board/layout2.json, commit 2efe906: 45 setups, 82 cuts, real-engine clay v2 + v2b) on ONE condition: "the storyboard will be fulfilled by the final mp4". So: the 9 setups fixed after clay v2b (4c, 5, 6, 7, 10, 29, 32, 39, 41c) are clay-checked first (STOP if any is OFF); every reel cut passes the MATCH GATE against its board frame (target 82/82); a cut that misses is reported and fixed in the board, never silently changed; the final 1080x1920 is the approved reel re-rendered, nothing re-staged.
