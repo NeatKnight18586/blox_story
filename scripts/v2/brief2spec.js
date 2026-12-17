@@ -34,7 +34,7 @@ export const SIZES6 = ['wide', 'medium', 'close', 'insert', 'ecu'], EFFECTS6 = [
 const FACE_ALIAS = {awe_small: 'o_small'};
 const SLOT_SCALE = {LITTLE: .62, LEAD: .82, SECOND: .82, RIVAL: .95};   // E2: partner scale picks the carry (cast/troupe6.json)   // Brief vocabulary → faces6 name (the small round-mouth wonder face)
 const PROP_H = {streetLamp: 5.2, crate: 1.2, porch: 3.5, shack: 5, deadTree: 6, birdhouse: 1.5, powerLine: 9};   // library prop heights (insert camera fit)
-export const FLAG_KEYS = ['format', 'season', 'acting', 'rig', 'twos', 'post', 'camera', 'grade', 'faceLife', 'beastPlace', 'lengthVariant', 'fps', 'preset'];   // camera v2: `fps: 60` (format 8 defaults to it)   // 4C-2: beastPlace (beasts honour later place: marks)   // SPEC FLAGS keys (+ `night look <name>`)
+export const FLAG_KEYS = ['format', 'season', 'acting', 'rig', 'twos', 'post', 'camera', 'grade', 'faceLife', 'beastPlace', 'lengthVariant', 'fps', 'preset', 'board', 'hideNear'];   // REEL v2 (THE LAST FLOOR, opt-in with camera: layout): `board: layout2` = stories/<slug>/board/layout2.json (+ its beat-expect boxes), `hideNear: 6`   // camera v2: `fps: 60` (format 8 defaults to it)   // 4C-2: beastPlace (beasts honour later place: marks)   // SPEC FLAGS keys (+ `night look <name>`)
 export const P2B = ['spider', 'toaster', 'spaghettiPlates', 'giantCage', 'chains', 'lanternSea'];   // engine/powersrt.js props2b kinds
 const P2B_H = {spider: .25, toaster: 1, spaghettiPlates: .5, chains: 6, dinnerTable: 3.4};   // insert camera fit heights (giantCage / lanternSea / locations use the location view)
 const NIGHTS = ['night', 'nightBright', 'storm', 'fireNight', 'moonlit'], LOOKS_IN = [...LOOKS, 'moonlit', 'dusk', 'dawn'];
@@ -141,8 +141,11 @@ export function cityCam(loc, anc, root = '.') {
   const j = JSON.parse(readFileSync(`${root}/parts/locations/${loc}.json`, 'utf8')), a = Object.values(j.anchors ?? {}).find(x => x.camera); return {from: {...a.camera}};
 }
 export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
-  if (brief.flags?.preset === 'lastfloor' && brief.flags?.camera === 'layout') { const f = `${root}/stories/${slug}/board/layout.json`; if (!existsSync(f)) return {spec: null, errors: [`camera: layout needs ${f}`], missing: {locations: [], props: []}, tplLog: []};
-    const r = layoutSpecLF(JSON.parse(readFileSync(f, 'utf8')), cues, {slug}); return {spec: r.spec, errors: r.errors, missing: {locations: [], props: []}, tplLog: r.soft}; }   // opt-in (engine/lflayout.js)
+  if (brief.flags?.preset === 'lastfloor' && brief.flags?.camera === 'layout') { const B = brief.flags.board ?? 'layout', f = `${root}/stories/${slug}/board/${B}.json`; if (!existsSync(f)) return {spec: null, errors: [`camera: layout needs ${f}`], missing: {locations: [], props: []}, tplLog: []};
+    const r = layoutSpecLF(JSON.parse(readFileSync(f, 'utf8')), cues, {slug, ...(brief.flags.hideNear != null ? {hideNear: +brief.flags.hideNear} : {})});
+    const bx = `${root}/stories/${slug}/board/${B}-beat-expect.json`;   // REEL v2 (opt-in `board:`): every beat held to ITS OWN boxes (scripts/v2/lf-beat-expect.py, as CLAY v2b --beat-expect)
+    if (brief.flags.board && r.spec && existsSync(bx)) { const BE = JSON.parse(readFileSync(bx, 'utf8')); r.spec.board = `${B}.json`; for (const s of r.spec.shots) { const e = s.lay.beat ? BE[`${s.lay.n}|${s.lay.beat}`] : null; if (e) { s.lay.expect = e; s.lay.expectFrom = 'beat'; } } }
+    return {spec: r.spec, errors: r.errors, missing: {locations: [], props: []}, tplLog: r.soft}; }   // opt-in (engine/lflayout.js)
   if (brief.flags?.preset === 'lastfloor') return briefToSpecLF(brief, cues, {moods: MOOD_NAMES, poses: POSE_NAMES, sizes: SIZES6, words: cueWords(cues)}, {slug});   // opt-in preset (engine/presets/lastfloor.js)
   if (brief.flags?.preset) return {spec: null, errors: [`SPEC FLAGS: unknown preset "${brief.flags.preset}" (lastfloor)`], missing: {locations: [], props: []}, tplLog: []};
   const errors = [], tplLog = [], missing = {locations: [], props: []}, E = (where, msg) => errors.push(`${where}: ${msg}`);

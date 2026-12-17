@@ -43,3 +43,12 @@ test('clayHooks: hook shots + the v2 bookend use the approved tiles on their pag
   assert.ok(on.shots.every(s => s.lay.hideNear === 6));
   const reel1 = layoutSpecLF({shots: lay.shots}, c2, {}).spec; assert.ok(!reel1.shots.some(s => s.lay.bookend));   // v1 boards: no bookend mapping
 });
+// REEL v2 (opt-in BRIEF flags `board: layout2`, `hideNear: 6`): brief2spec reads board/layout2.json, hide-near on every cut, each beat held to its own boxes
+test('brief2spec board: layout2 = 82 cuts, hideNear 6, beat expects from layout2-beat-expect.json; default stays layout.json', async () => {
+  const {briefToSpec} = await import('../../scripts/v2/brief2spec.js');
+  const c = JSON.parse(readFileSync('stories/last-floor/cues.json', 'utf8')), BE = JSON.parse(readFileSync('stories/last-floor/board/layout2-beat-expect.json', 'utf8'));
+  const r = briefToSpec({flags: {preset: 'lastfloor', camera: 'layout', board: 'layout2', hideNear: 6}}, c, {}, {slug: 'last-floor'});
+  assert.deepEqual(r.errors, []); assert.equal(r.spec.shots.length, 82); assert.ok(r.spec.shots.every(s => s.lay.hideNear === 6 && s.lay.clear === 40));
+  const b = r.spec.shots.find(s => s.id === 'S04c'); assert.equal(b.lay.expectFrom, 'beat'); assert.deepEqual(b.lay.expect, BE['4|2']);
+  const v1 = briefToSpec({flags: {preset: 'lastfloor', camera: 'layout'}}, c, {}, {slug: 'last-floor'}); assert.ok(v1.spec.shots.length > 0 && !v1.spec.board); assert.ok(v1.spec.shots.every(s => s.lay.hideNear == null));
+});

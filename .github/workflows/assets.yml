@@ -1625,6 +1625,136 @@ jobs:
           git add review/last-floor
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "BOARD REEL (THE LAST FLOOR): farm reel + vs-board sheets + reel.txt + fixlist (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
+  # REEL v2 (THE LAST FLOOR, board v2 approved; request keyword `lfreelv2`): the BOARD REEL jobs (copied) with BRIEF `board: layout2`, `hideNear: 6`
+  #   (scripts/v2/brief2spec.js opt-in: layout2.json + layout2-beat-expect.json = every cut held to its own boxes); prep -> plan (MATCH GATE first + last frame per cut)
+  #   -> <= 20 shards (270x480, every 2) -> collect (scripts/v2/lf-reel2-collect.py: reel-v2.mp4 with the voice, reel-v2-match.json, reel-v2-vs-p*.png, reel.txt,
+  #   reel-v2-fixlist.md); ALWAYS commits (never assets/roblox).
+  lfr2prep:
+    needs: lfsetsreq
+    if: contains(needs.lfsetsreq.outputs.line, 'lfreelv2')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs: {matrix: '${{ steps.m.outputs.matrix }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/cache/restore@v4
+        with: {path: assets/roblox, key: 'roblox-lfr2-none', restore-keys: "roblox-lfgeo-\nroblox-lfboard-\nroblox-lfdress-\nroblox-lfreel2-\nroblox-lfsets2-\nroblox-"}
+      - name: Fetch (Face Pack, hero, cast pins, Roots town, the tier sections where the picks live)
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          mkdir -p renders/lfr2prep; npm ci
+          TSE="$RUNNER_TEMP/tse"; SHA=$(python3 -c "import json; print(json.load(open('data/roblox.json'))['tse']['commit'])")
+          git init -q "$TSE" && git -C "$TSE" fetch -q --depth 1 https://github.com/CocajolaOffical/town-story-engine "$SHA" && git -C "$TSE" checkout -q FETCH_HEAD
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --facepack --report renders/lfr2prep/roblox.json | tail -3
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --cast --report renders/lfr2prep/hero.json | tail -3
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --pinned lastfloorCast3 --store --report renders/lfr2prep/pinned.json 2>&1 | tail -20 | tee renders/lfr2prep/pinned.txt
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --towns --report renders/lfr2prep/towns.json | tail -8
+          for S in setsMist2 setsRain2 setsWhite2 setsGold2; do node scripts/v2/roblox-fetch.js --tse "$TSE" --towns-discover --section $S --report renders/lfr2prep/discover-$S.json 2>&1 | tail -10 | tee renders/lfr2prep/discover-$S.txt; done
+          for id in 84549432 17811728329 100180827708289 138194213064990 11882184982; do ls assets/roblox | grep -q "$id" && echo "pick $id: cached" || echo "pick $id: NOT IN CACHE"; done | tee renders/lfr2prep/picks.txt
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --towns-discover --section dressMarket --report renders/lfr2prep/discover-dressMarket.json 2>&1 | tail -8 | tee renders/lfr2prep/market.txt
+          ls assets/roblox/dressMarket.json || echo "dressMarket.json NOT WRITTEN" | tee -a renders/lfr2prep/market.txt
+          du -sh assets/roblox
+      - name: Save the cache under this run's own key
+        if: always()
+        uses: actions/cache/save@v4
+        with: {path: assets/roblox, key: 'roblox-lfr2-${{ github.run_id }}-${{ github.run_attempt }}'}
+      - id: m
+        run: |
+          node scripts/v2/brief2spec.js --story last-floor | tail -2
+          git diff --stat stories/last-floor/episode.json
+          echo "matrix=$(node scripts/v2/reel-shards.js --spec stories/last-floor/episode.json --n 20 --every 2)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: lfr2prep-out, path: renders/lfr2prep, retention-days: 3}
+  lfr2plan:
+    needs: [lfsetsreq, lfr2prep]
+    if: always() && !cancelled() && contains(needs.lfsetsreq.outputs.line, 'lfreelv2')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/cache/restore@v4
+        with: {path: renders/cache/assets, key: 'cc0-${{ hashFiles(''assets/realism.json'') }}'}
+      - uses: actions/cache/restore@v4
+        with: {path: assets/roblox, key: 'roblox-lfr2-${{ github.run_id }}-${{ github.run_attempt }}', restore-keys: 'roblox-lfr2-${{ github.run_id }}-', fail-on-cache-miss: true}   # a re-run (attempt 2+) restores the prep's cache
+      - name: v2:plan (episode rule profile)
+        run: |
+          for i in 1 2 3 4; do python3 scripts/v2/fetch-assets.py && break; echo "fetch-assets retry $i"; sleep $((i * 20)); done
+          npm ci; npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          mkdir -p renders/lfr2plan; BLOX_HEAP=8192 npm run v2:plan -- --story last-floor 2>&1 | tee renders/lfr2plan/plan-log.txt || true
+          cp review/last-floor/plan.json renders/lfr2plan/plan.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: lfr2plan-out, path: renders/lfr2plan, retention-days: 3}
+  lfr2:
+    needs: [lfsetsreq, lfr2prep]
+    if: always() && !cancelled() && contains(needs.lfsetsreq.outputs.line, 'lfreelv2') && needs.lfr2prep.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.lfr2prep.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/cache/restore@v4
+        with: {path: renders/cache/assets, key: 'cc0-${{ hashFiles(''assets/realism.json'') }}'}
+      - uses: actions/cache/restore@v4
+        with: {path: assets/roblox, key: 'roblox-lfr2-${{ github.run_id }}-${{ github.run_attempt }}', restore-keys: 'roblox-lfr2-${{ github.run_id }}-', fail-on-cache-miss: true}   # a re-run (attempt 2+) restores the prep's cache
+      - name: Render the shard (one page, low res)
+        run: |
+          for i in 1 2 3 4; do python3 scripts/v2/fetch-assets.py && break; echo "fetch-assets retry $i"; sleep $((i * 20)); done
+          npm ci; npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          mkdir -p renders/lfr2
+          BLOX_HEAP=8192 node scripts/v2/render.js --story last-floor --out renders/lfr2 --width 270 --height 480 --every 2 --loc ${{ matrix.loc }} --from ${{ matrix.from }} --to ${{ matrix.to }} 2>&1 | tail -20 | tee renders/lfr2/log-${{ matrix.name }}.txt
+          cp renders/lfr2/progress.json renders/lfr2/progress-${{ matrix.name }}.json || true; rm -rf renders/lfr2/frames renders/lfr2/progress.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'lfr2-${{ matrix.name }}', path: 'renders/lfr2/', retention-days: 3}
+  lfr2collect:
+    needs: [lfsetsreq, lfr2prep, lfr2plan, lfr2]
+    if: always() && !cancelled() && contains(needs.lfsetsreq.outputs.line, 'lfreelv2')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/download-artifact@v4
+        with: {path: art-c, pattern: 'lfr2-*', merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {name: lfr2plan-out, path: art-plan}
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with: {name: lfr2prep-out, path: art-p}
+        continue-on-error: true
+      - name: Link, fill, vs-board sheets, reel with the voice
+        run: |
+          pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
+          which ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          npm ci
+          mkdir -p stories/last-floor/build review/last-floor/reel-v2; ls art-c | head -40
+          cp -r art-c/cache stories/last-floor/build/ 2>/dev/null || true
+          cp art-plan/plan.json review/last-floor/plan.json 2>/dev/null || true
+          node scripts/v2/render.js --story last-floor --width 270 --height 480 --every 2 --link-only | tail -3
+          python3 scripts/v2/lf-reel2-collect.py --frames stories/last-floor/build/frames --spec stories/last-floor/episode.json --every 2 --plan review/last-floor/plan.json --run ${{ github.run_id }}
+      - name: REEL v2 commit (always) - reel, vs-board sheets, reel.txt, fixlist, plan, logs, even on failure
+        if: always()
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          mkdir -p review/last-floor/reel-v2
+          cp art-plan/plan.json review/last-floor/plan.json 2>/dev/null || true; cp art-plan/plan-log.txt review/last-floor/reel-v2/plan-log.txt 2>/dev/null || true
+          cat art-c/log-*.txt > review/last-floor/reel-v2/render-log.txt 2>/dev/null || true; cp art-c/progress-*.json review/last-floor/reel-v2/ 2>/dev/null || true
+          cat art-p/*.txt > review/last-floor/reel-v2/prep-log.txt 2>/dev/null || true
+          find review/last-floor/reel-v2 -type f -size +20M -print -delete
+          git add review/last-floor
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "REEL v2 (THE LAST FLOOR, board v2): farm reel + match + vs-board sheets + reel.txt (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
   # BOARD v2 PREP (THE LAST FLOOR; request keyword `lfgeo`): ONE job on the board reel's pages (lfbBase / lfbTiers / lfbSky, &dress=1&board=1): restores the BOARD REEL
   #   cache + fetches what the pages need, then scripts/v2/lf-world-export.js (stories/last-floor/board/world.json + review/last-floor/world-check.json, the self-check),
   #   scripts/v2/lf-props-faces.js (review/last-floor/props-faces.png) and scripts/v2/lf-clay.js on board v1 shots 1-12 (review/last-floor/clay-v1-p1.png); NO reel.
