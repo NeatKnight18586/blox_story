@@ -1,0 +1,684 @@
+{
+ "layout": "stories/last-floor/board/layout2.json",
+ "board": "board v2 (2026-12-16, drawn on world.json)",
+ "ver": "v2f",
+ "dev": false,
+ "size": [
+  270,
+  480
+ ],
+ "shots": [
+  {
+   "id": "S04a",
+   "shot": 4,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.263,
+    "std": 0.142,
+    "white": 0
+   },
+   "match": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0027,
+      "dh": -0.0702,
+      "visible": 1,
+      "box": [
+       0.4296,
+       0.5625,
+       0.1556,
+       0.1125
+      ],
+      "expect": [
+       0.427,
+       0.556,
+       0.158,
+       0.121
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.142,
+     "mean": 0.263
+    }
+   },
+   "log": [
+    "4 townsfolk = the dressed crowd figures (look5 poses wave/idle/cheer; board faces smile/smile/smile/smile; ROOTS scarves)",
+    "prop balloons (v2 primitive) at engine 87.9,3.1,-116.6 (board mark)",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)"
+   ],
+   "cam": [
+    107.14,
+    3,
+    -142.18
+   ],
+   "fov": 72,
+   "hidden": [],
+   "tag": "4",
+   "beat": 0,
+   "word": null,
+   "kind": "base",
+   "do": null,
+   "cut": true,
+   "fogStd": 0.142,
+   "fog": false,
+   "hook": null,
+   "expectFrom": "setup camera",
+   "hard": []
+  },
+  {
+   "id": "S04b",
+   "shot": 4,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.252,
+    "std": 0.15,
+    "white": 0
+   },
+   "match": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0068,
+      "dh": -0.0317,
+      "visible": 1,
+      "box": [
+       0.4148,
+       0.575,
+       0.1852,
+       0.1375
+      ],
+      "expect": [
+       0.414,
+       0.566,
+       0.186,
+       0.142
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.15,
+     "mean": 0.252
+    }
+   },
+   "log": [
+    "4 townsfolk = the dressed crowd figures (look5 poses wave/idle/cheer; board faces smile/smile/smile/smile; ROOTS scarves)",
+    "prop balloons (v2 primitive) at engine 87.9,3.1,-116.6 (board mark)",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)"
+   ],
+   "cam": [
+    106.76,
+    3.1,
+    -141.68
+   ],
+   "fov": 63.4,
+   "hidden": [],
+   "tag": "4b",
+   "beat": 1,
+   "word": "ONCE",
+   "kind": "punch",
+   "do": "punch 15 %",
+   "cut": true,
+   "fogStd": 0.15,
+   "fog": false,
+   "hook": null,
+   "expectFrom": "beat",
+   "hard": []
+  },
+  {
+   "id": "S04c",
+   "shot": 4,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.242,
+    "std": 0.158,
+    "white": 0
+   },
+   "match": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0101,
+      "dh": -0.0424,
+      "visible": 1,
+      "box": [
+       0.4,
+       0.5875,
+       0.2148,
+       0.1542
+      ],
+      "expect": [
+       0.403,
+       0.574,
+       0.211,
+       0.161
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.158,
+     "mean": 0.242
+    }
+   },
+   "log": [
+    "4 townsfolk = the dressed crowd figures (look5 poses wave/idle/cheer; board faces smile/smile/smile/smile; ROOTS scarves)",
+    "prop balloons (v2 primitive) at engine 87.9,3.1,-116.6 (board mark)",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)"
+   ],
+   "cam": [
+    106.52,
+    3.16,
+    -141.37
+   ],
+   "fov": 57.17,
+   "hidden": [],
+   "tag": "4c",
+   "beat": 2,
+   "word": "FRONT",
+   "kind": "punch",
+   "do": "punch 25 %",
+   "cut": true,
+   "fogStd": 0.158,
+   "fog": false,
+   "hook": null,
+   "expectFrom": "beat",
+   "hard": []
+  },
+  {
+   "id": "S04d",
+   "shot": 4,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.242,
+    "std": 0.172,
+    "white": 0
+   },
+   "match": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0148,
+      "dh": -0.0367,
+      "visible": 1,
+      "box": [
+       0.3852,
+       0.6042,
+       0.2519,
+       0.1792
+      ],
+      "expect": [
+       0.388,
+       0.586,
+       0.243,
+       0.186
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.172,
+     "mean": 0.242
+    }
+   },
+   "log": [
+    "4 townsfolk = the dressed crowd figures (look5 poses wave/idle/cheer; board faces smile/smile/smile/smile; ROOTS scarves)",
+    "prop balloons (v2 primitive) at engine 87.9,3.1,-116.6 (board mark)",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)"
+   ],
+   "cam": [
+    106.37,
+    3.2,
+    -141.17
+   ],
+   "fov": 50.56,
+   "hidden": [],
+   "tag": "4d",
+   "beat": 3,
+   "word": "EVERYONE",
+   "kind": "punch",
+   "do": "punch 35 % on the kid + balloons",
+   "cut": true,
+   "fogStd": 0.172,
+   "fog": false,
+   "hook": null,
+   "expectFrom": "beat",
+   "hard": []
+  },
+  {
+   "id": "S04e",
+   "shot": 4,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.213,
+    "std": 0.159,
+    "white": 0
+   },
+   "match": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0223,
+      "dh": -0.0152,
+      "visible": 1,
+      "box": [
+       0.363,
+       0.625,
+       0.2963,
+       0.2167
+      ],
+      "expect": [
+       0.368,
+       0.601,
+       0.287,
+       0.22
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.159,
+     "mean": 0.213
+    }
+   },
+   "log": [
+    "4 townsfolk = the dressed crowd figures (look5 poses wave/idle/cheer; board faces smile/smile/smile/smile; ROOTS scarves)",
+    "prop balloons (v2 primitive) at engine 87.9,3.1,-116.6 (board mark)",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)"
+   ],
+   "cam": [
+    106.03,
+    3.29,
+    -140.73
+   ],
+   "fov": 43.56,
+   "hidden": [],
+   "tag": "4e",
+   "beat": 4,
+   "word": "WHEREVER",
+   "kind": "punch",
+   "do": "punch 45 %: the birthday kid looks up the stalk, scared",
+   "cut": true,
+   "fogStd": 0.159,
+   "fog": false,
+   "hook": null,
+   "expectFrom": "beat",
+   "hard": []
+  },
+  {
+   "id": "S04f",
+   "shot": 4,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.224,
+    "std": 0.171,
+    "white": 0
+   },
+   "match": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "new13",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0307,
+      "dh": 0.0227,
+      "visible": 0.985,
+      "box": [
+       0.3556,
+       0.6292,
+       0.3111,
+       0.225
+      ],
+      "expect": [
+       0.368,
+       0.601,
+       0.287,
+       0.22
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.171,
+     "mean": 0.224
+    }
+   },
+   "log": [
+    "4 townsfolk = the dressed crowd figures (look5 poses wave/idle/cheer; board faces smile/smile/smile/smile; ROOTS scarves)",
+    "prop balloons (v2 primitive) at engine 87.9,3.1,-116.6 (board mark)",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)"
+   ],
+   "cam": [
+    105.39,
+    3.45,
+    -139.9
+   ],
+   "fov": 43.56,
+   "hidden": [],
+   "tag": "4f",
+   "beat": 5,
+   "word": "LIFE",
+   "kind": "pose",
+   "do": "her face drops (no cut)",
+   "cut": false,
+   "fogStd": 0.171,
+   "fog": false,
+   "hook": null,
+   "expectFrom": "beat",
+   "hard": []
+  },
+  {
+   "id": "S41a",
+   "shot": 41,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.6,
+    "std": 0.181,
+    "white": 0
+   },
+   "match": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0191,
+      "dh": 0.0181,
+      "visible": 1,
+      "box": [
+       0.1556,
+       0.2625,
+       0.3407,
+       0.4958
+      ],
+      "expect": [
+       0.183,
+       0.273,
+       0.322,
+       0.487
+      ]
+     },
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0364,
+      "dh": -0.1518,
+      "visible": 0.996,
+      "box": [
+       0.6519,
+       0.3208,
+       0.2,
+       0.4292
+      ],
+      "expect": [
+       0.636,
+       0.247,
+       0.215,
+       0.506
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.181,
+     "mean": 0.6
+    }
+   },
+   "log": [
+    "the place emptied (the dressed crowd dress-crowd-gold hidden), as the board",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: instances hidden deckpad-fuzz-tufts 9",
+    "haze x0.5 for the cut (cloud clear)"
+   ],
+   "cam": [
+    68.54,
+    895,
+    156.66
+   ],
+   "fov": 62,
+   "hidden": [],
+   "tag": "41",
+   "beat": 0,
+   "word": null,
+   "kind": "base",
+   "do": null,
+   "cut": true,
+   "fogStd": 0.181,
+   "fog": false,
+   "hook": null,
+   "expectFrom": "setup camera",
+   "hard": []
+  },
+  {
+   "id": "S41b",
+   "shot": 41,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.58,
+    "std": 0.194,
+    "white": 0
+   },
+   "match": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.029,
+      "dh": 0.0544,
+      "visible": 1,
+      "box": [
+       0.0815,
+       0.2125,
+       0.4148,
+       0.6042
+      ],
+      "expect": [
+       0.128,
+       0.233,
+       0.379,
+       0.573
+      ]
+     },
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0475,
+      "dh": -0.1106,
+      "visible": 0.995,
+      "box": [
+       0.6815,
+       0.2792,
+       0.2444,
+       0.5292
+      ],
+      "expect": [
+       0.66,
+       0.202,
+       0.253,
+       0.595
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.194,
+     "mean": 0.58
+    }
+   },
+   "log": [
+    "the place emptied (the dressed crowd dress-crowd-gold hidden), as the board",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: instances hidden deckpad-fuzz-tufts 9; meshes hidden (lens inside) cloudvol-gold",
+    "haze x0.5 for the cut (cloud clear)"
+   ],
+   "cam": [
+    68.41,
+    895.01,
+    156.31
+   ],
+   "fov": 54.11,
+   "hidden": [],
+   "tag": "41b",
+   "beat": 1,
+   "word": "FIRST",
+   "kind": "punch",
+   "do": "punch 15 % on the two-shot",
+   "cut": true,
+   "fogStd": 0.194,
+   "fog": false,
+   "hook": null,
+   "expectFrom": "beat",
+   "hard": []
+  },
+  {
+   "id": "S41c",
+   "shot": 41,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.546,
+    "std": 0.212,
+    "white": 0
+   },
+   "match": {
+    "pass": false,
+    "fails": [
+     "crest: centre off by 0.056 of frame (> 0.05; board 0.68,0.50, render 0.70,0.55)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0444,
+      "dh": 0.1235,
+      "visible": 0.961,
+      "box": [
+       0,
+       0.1542,
+       0.4963,
+       0.7292
+      ],
+      "expect": [
+       0.078,
+       0.197,
+       0.429,
+       0.649
+      ]
+     },
+     {
+      "id": "crest",
+      "pass": false,
+      "fails": [
+       "crest: centre off by 0.056 of frame (> 0.05; board 0.68,0.50, render 0.70,0.55)"
+      ],
+      "dc": 0.0561,
+      "dh": -0.0617,
+      "visible": 0.98,
+      "box": [
+       0.3926,
+       0.2375,
+       0.6074,
+       0.6333
+      ],
+      "expect": [
+       0.393,
+       0.163,
+       0.574,
+       0.675
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.212,
+     "mean": 0.546
+    }
+   },
+   "log": [
+    "the place emptied (the dressed crowd dress-crowd-gold hidden), as the board",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: instances hidden deckpad-fuzz-tufts 9; meshes hidden (lens inside) cloudvol-gold",
+    "haze x0.5 for the cut (cloud clear)"
+   ],
+   "cam": [
+    68.22,
+    895.01,
+    155.77
+   ],
+   "fov": 48.52,
+   "hidden": [],
+   "tag": "41c",
+   "beat": 2,
+   "word": "TOOK",
+   "kind": "punch",
+   "do": "punch 25 %: Crest reaches back and takes the hand",
+   "cut": true,
+   "fogStd": 0.212,
+   "fog": false,
+   "hook": null,
+   "expectFrom": "beat",
+   "matchFails": [
+    "crest: centre off by 0.056 of frame (> 0.05; board 0.68,0.50, render 0.70,0.55)"
+   ],
+   "hard": []
+  }
+ ],
+ "pages": {
+  "lfbBase": {
+   "loadS": 14.3,
+   "errors": []
+  },
+  "lfbTiers": {
+   "loadS": 21.6,
+   "errors": []
+  }
+ },
+ "hardPass": true,
+ "frames": 9,
+ "matchPass": true,
+ "note": "LAYOUT v2: hard = page / asset / black frame / camera inside geometry; MATCH rows (the setup's expect, measured on every frame, beats included) are reported, never moved: the chat fixes the board"
+}
