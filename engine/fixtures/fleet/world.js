@@ -278,7 +278,7 @@ const hero = ships[P.heroShip];
 // beam to beam on the side it already lies on, its u = 0 abeam the hero's u = 0, the rail-to-rail gap = `gap` studs (rail = the outermost non-sail vertex in the rail band, deck + .8 .. + 3.5, over the mid-ship third);
 // lockDeck: her deck top follows ours in placeShips (same heave / pitch / roll, y adjusted by the model deck heights). Ships the move makes touch (oriented hull boxes) are pushed outward, listed in DOCKREP. Without X.dock nothing changes.
 const DOCK = X.dock ?? null, DOCKREP = {on: !!DOCK};
-if (DOCK) {
+if (DOCK) try {
   const D0 = Math.PI / 180, nbD = ships[hero.i + 1] ?? ships[hero.i - 1], th = hero.yaw * D0, c = Math.cos(th), sn = Math.sin(th), W = (x, z) => [x * c + z * sn, -x * sn + z * c];
   const lxz = [nbD.at[0] - hero.at[0], nbD.at[1] - hero.at[1]], side = Math.sign(lxz[0] * c - lxz[1] * sn) || 1;
   const edge = (sh, sg) => { sh.group.updateMatrixWorld(true); const md = sh.md, dy = md.deckY, oL = md.dims.overallL, v = new T.Vector3(); let m = 0;   // the RAIL line on side sg: the outermost non-sail vertex in the rail band (deck + .8 .. + 3.5) over the mid-ship third (the ship group is still at the origin here: world = ship-local)
@@ -291,7 +291,7 @@ if (DOCK) {
   DOCKREP.movedAt = Object.fromEntries(moved.map(i => [i, ships[i].at.map(v => +v.toFixed(2))]));
   globalThis.__dockRep = DOCKREP;
   DOCKREP.hullOverlaps = ships.flatMap((a, i) => ships.slice(i + 1).filter(b => obbOverlap(box(a), box(b))).map(b => [a.i, b.i]));
-}
+} catch (e) { DOCKREP.error = String(e?.stack ?? e).slice(0, 600); globalThis.__dockRep = DOCKREP; console.error('DOCK FAILED ' + DOCKREP.error); }
 // crew: figures only where figFits (both feet on a deck hit, body clear), ≥ 2.4 studs apart. Hero: a cluster of 6 mid-deck (the DECK subject) + 6 spread;
 // the two arm neighbours: 5 spread each
 async function crewOn(sh, plan, seed, cap = 99) { const md = sh.md; let k = seed;

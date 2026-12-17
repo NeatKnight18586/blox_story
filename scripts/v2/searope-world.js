@@ -26,10 +26,10 @@ const server = await startServer(process.cwd()), browser = await launch(), error
 const rel = 'stories/sea-rope/smoke/world-spec.json';
 writeFileSync(rel, JSON.stringify({...world, labels: false, shots: STUB, seaCast: {kit: 'store6', strict: true, open: true, yaw: 180, hideStandIns: true, extras: ['TODDLER', 'KID01', 'KID02', 'KID03']}, seaStages: {file: 'stories/sea-rope/stages.json', sets: 'stories/sea-rope/sets.json'}, deck: (EP.deck ?? []).filter(d => d.prop !== 'blindfold')}));
 const p = await browser.newPage({viewport: {width: 360, height: 640}});
-p.on('pageerror', e => errors.push(e.message));
+p.on('pageerror', e => { errors.push(e.message); console.log('PAGEERROR ' + e.message); }); p.on('console', m => { if (m.type() === 'error') console.log('CONSOLE.ERROR ' + m.text().slice(0, 500)); });
 await p.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(rel)}&aa=0`); await p.waitForFunction(() => window.__episode, null, {timeout: 900000});
 const T0 = BASE.t;
-const DR0 = await p.evaluate(() => globalThis.__dockRep ?? null);
+const DR0 = await p.evaluate(() => globalThis.__dockRep ?? null); console.log('DOCKREP ' + JSON.stringify(DR0)?.slice(0, 1500)); console.log('SEA ' + JSON.stringify(await p.evaluate(() => ({keys: Object.keys(window.__episode.sea ?? {}), fx: !!window.__episode.sea?.FX}))));
 const {MARKS, CAMS, heroEdge, sisterEdge} = boardNumbers(DR0, DR0?.B ?? 0);
 // ---------- raw export inside the page (world space + ship-local, converted to board coords below in node: pure maths)
 const RAW = await p.evaluate(async ([t, marks, stages]) => {
