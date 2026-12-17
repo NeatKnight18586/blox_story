@@ -1,0 +1,16 @@
+beat expect: 41 beats
+clay S04a (board 4, RT): ok | luma 0.263/0.142
+clay S04b (board 4, RT): ok | luma 0.252/0.15
+clay S04c (board 4, RT): ok | luma 0.242/0.158
+clay S04d (board 4, RT): ok | luma 0.242/0.172
+clay S04e (board 4, RT): ok | luma 0.336/0.244
+clay S04f (board 4, RT): ok | luma 0.317/0.232
+clay S18a (board 18, LF): ok | luma 0.414/0.192
+clay S18b (board 18, LF): ok | luma 0.396/0.18
+clay S41a (board 41, TI-gold): ok | luma 0.6/0.181
+clay S41b (board 41, TI-gold): ok | luma 0.486/0.239
+clay S41c (board 41, TI-gold): ok | luma 0.546/0.212
+sheet review/last-floor/clay-v2e-p1.png (1254, 345)
+sheet review/last-floor/clay-v2e-p2.png (1254, 345)
+sheet review/last-floor/clay-v2e-p4.png (1254, 345)
+clay v2e: 11 shots, hard gates PASS
