@@ -23,10 +23,10 @@ TOD = {
 # ---------------- marks v2 (REAL decks, world.json) ----------------
 FC, WA, AC = LEVEL['fc'], LEVEL['waist'], LEVEL['aft']
 H = (30, FC, -3.5)      # HERO at our forecastle rail (y 4.98), facing the sister (yaw 0)
-S = (29, 0.0, 10.0)     # MINNOW on her fore deck (y 0), 5 studs below him, facing him (yaw 180), scale 0.85
+S = (29, -3.5, 10.0)    # MINNOW on her fore deck (engine deck y -3.5, clay check), 8.5 studs below him, facing him (yaw 180), scale 0.85
 K = (34.5, FC, -6.5)    # KNOTMASTER on our forecastle
-CH, CS = (30, 5.9, -2.3), (29, 1.0, 7.8)          # rope: our forecastle rail cleat -> her rail cleat (8-stud gap)
-HH = (30, FC + 4.6, -3.5); SH = (29, 3.9, 10.0)
+CH, CS = (30, 5.9, -2.3), (29, -2.4, 7.8)          # rope: our forecastle rail cleat -> her rail cleat (8-stud gap)
+HH = (30, FC + 4.6, -3.5); SH = (29, 0.4, 10.0)
 PANELS = []
 def shot(n, vo, scene, cast, cam, size, move='push in', cuts='', note='', extra=(), opts=None, line=True):
     pos, look, fov, roll = cam

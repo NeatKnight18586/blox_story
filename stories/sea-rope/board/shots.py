@@ -15,8 +15,8 @@ HT, ST, KT = 6.0, 4.9, 6.3
 shot(1, 'Every night, the sea takes one ROPE.', 'DK', [HERO('stand', 'open', 230, (42, FC, -5))],
   ((36.6, 6.0, -9.5), (63.45, 26.34, 27.45), 80, -8), 'ESTABLISH', extra=['hookArm'], opts=N(2), line=False, cuts='punch 15% on "ROPE" toward the arm',
   note='FRAME 0 / SHOWCASE (owner): low on our forecastle at the bow, golden dusk. The hero big in the lower left, face to camera, NOT seeing it; past the bow and Minnow\'s ship the kraken arm rises out of the sea and lifts ONE taut rope; the fleet fills the horizon. Dutch -8°.')
-shot(2, "Whoever's on the other end is GONE.", 'DK', [CAST('mom', (24, 0.0, 14), 200, 1.0, 'hold', 'sad')],
-  G((24, 0.0, 14), HT, 200, 6.5, 2.4, 70), 'WIDE', extra=['drifter'], opts=N(2), line=False, cuts='punch 15% on "GONE"',
+shot(2, "Whoever's on the other end is GONE.", 'DK', [CAST('mom', (24, -3.5, 14), 200, 1.0, 'hold', 'sad')],
+  G((24, -3.5, 14), HT, 200, 6.5, 2.4, 70), 'WIDE', extra=['drifter'], opts=N(2), line=False, cuts='punch 15% on "GONE"',
   note='On the next deck a mother holds a loose rope end, face to camera; behind her, past the outer ships, a lit ship drifts away.')
 shot(3, "Tonight, it's my little SISTER'S rope.", 'DK', [HERO('stand', 'open'), SIS('hold', 'smile', 190)],
   aim(SH, 8, 200, 30, 66), 'MEDIUM', opts=N(2), cuts='punch 15% on "SISTER\'S"',
@@ -25,11 +25,11 @@ shot(4, 'Our whole town is SHIPS, roped together in a SPIRAL.', 'DK', [HERO('sta
   ((44, FC + 3.0, -9), (-200, 30, -160), 74, 0), 'ESTABLISH', opts=dict(nc=2, lit=True), line=False, cuts='punch 15% on "SPIRAL"',
   note='Low from our bow looking back along the arm of the spiral: ships beam to beam curving away, ropes across every gap; the two of them at the rail in the foreground.')
 # ================= LIFE UNDER THE RULE (dusk) =================
-shot(5, 'Babies sleep in NETS. Their first word is "TIGHT."', 'DK', [CAST('kid', (26.5, 0.0, 20.5), 230, 0.6, 'stand', 'smile')],
-  aim((26.0, 2.2, 21.2), 5.8, 225, -6, 70), 'MEDIUM', extra=['net', 'baby'], opts=N(2), line=False,
+shot(5, 'Babies sleep in NETS. Their first word is "TIGHT."', 'DK', [CAST('kid', (26.5, -3.5, 20.5), 230, 0.6, 'stand', 'smile')],
+  aim((26.0, -1.3, 21.2), 5.8, 225, -6, 70), 'MEDIUM', extra=['net', 'baby'], opts=N(2), line=False,
   cuts='punch 15% on "NETS"; on "TIGHT" punch to the toddler grinning, fists on the net rope',
   note='On Minnow\'s fore deck: a baby asleep in a rope net slung between two posts, the toddler beside it, low camera, her ship\'s rigging and our hull behind.')
-shot(6, 'A wedding is two families tying their ships TOGETHER.', 'DK', [CAST('crew', (25, FC, -4), 20, 1, 'tie', 'smile'), CAST('mom', (24.5, 0.0, 9.6), 200, 1, 'tie', 'smile'), CAST('kid2', (27.5, 0.0, 12), 210, 0.7, 'cheer', 'smile')],
+shot(6, 'A wedding is two families tying their ships TOGETHER.', 'DK', [CAST('crew', (25, FC, -4), 20, 1, 'tie', 'smile'), CAST('mom', (24.5, -3.5, 9.6), 200, 1, 'tie', 'smile'), CAST('kid2', (27.5, -3.5, 12), 210, 0.7, 'cheer', 'smile')],
   aim((25, 3.0, 3), 10, 215, 14, 70), 'MEDIUM', extra=['wedding'], opts=N(2), line=False, cuts='punch 15% on "TOGETHER" (the knot between their hands)',
   note='At the rails: a groom on our forecastle and a bride on the deck below reach across the gap and tie one white rope; her family cheers. Stacked in depth.')
 shot(7, 'Dinner comes ship to ship on the washing LINE.', 'DK', [HERO('reach', 'smile', 200, (32, FC, -4.5))],
@@ -40,7 +40,7 @@ shot(8, 'School is knot CLASS. Every kid ties perfect knots BLINDFOLDED.', 'DK',
   cuts='on "perfect": insert, high angle down at small hands tying a perfect knot; punch 15% on "BLINDFOLDED"',
   note='Knot class on our aft castle: three kids kneeling on a diagonal, cloth bands over their eyes, knots in their laps; the Knotmaster behind them; the mizzen rigging and the fleet behind.')
 shot(9, 'I tie the WORST knot on the whole sea. Mine always SLIPS.', 'DK', [HERO('hold', 'open', 330)],
-  aim((30, FC + 4.1, -3.5), 4.6, 315, 0, 54), 'CLOSE', extra=['knotHand'], opts=N(2), cuts='on "SLIPS": insert, the lumpy knot sliding apart in his hands',
+  aim((30, FC + 4.1, -3.5), 4.6, 315, 0, 54), 'CLOSE', extra=['knotHand'], opts=dict(nc=2, noRope=True), cuts='on "SLIPS": insert, the lumpy knot sliding apart in his hands',
   note='KEY CU 1/8: head + shoulders + the lumpy knot held up proudly; foremast and sails behind.')
 shot(10, 'My little sister ties the BEST one. We call her MINNOW.', 'DK', [SIS('hold', 'smile', 210)],
   G(S, ST, 225, 4.8, 1.0, 72, 0.6), 'MEDIUM', extra=['bestKnot'], opts=N(2), cuts='punch 15% on "MINNOW"',
@@ -52,16 +52,16 @@ shot(11, 'Every night, she tugs our rope TWICE.', 'DKN', [HERO('stand', 'smile')
 shot(12, '"Still HERE?" I tug back twice. "Still TIED."', 'DKN', [HERO('pull', 'smile'), SIS('stand', 'smile')],
   aim(HH, 7, 330, -12, 62), 'MEDIUM', extra=['lanternsFC'], opts=N(2), cuts='punch 15% on "HERE"; on "TIED" reverse to Minnow smiling (setup 3 angle)',
   note='Low angle up from behind Minnow\'s shoulder (screen-right): the hero at our rail tugs back twice, lantern-lit.')
-shot(13, 'Minnow has one WISH.', 'DK', [SIS('stand', 'open', 200, (27, 0.0, 26.5))],
-  aim((27, 3.9, 26.5), 4.0, 220, -2, 50), 'CLOSE', opts=N(1), line=False,
+shot(13, 'Minnow has one WISH.', 'DK', [SIS('stand', 'open', 200, (27, -3.5, 26.5))],
+  aim((27, 0.4, 26.5), 4.0, 220, -2, 50), 'CLOSE', opts=N(1), line=False,
   note='KEY CU 2/8: Minnow at her far rail, looking out to the horizon past camera-right, dusk on her face.')
-shot(14, "To see what's past the FOG.", 'DK', [SIS('stand', 'open', 0, (27, 0.0, 27.5))],
-  ((27.6, 2.6, 22.5), (40, 18, 420), 72, 0), 'WIDE', extra=['fogwall'], opts=N(2), line=False, cuts='punch 15% on "FOG"',
+shot(14, "To see what's past the FOG.", 'DK', [SIS('stand', 'open', 0, (27, -3.5, 27.5))],
+  ((27.6, -0.9, 22.5), (40, 14, 420), 72, 0), 'WIDE', extra=['fogwall'], opts=N(2), line=False, cuts='punch 15% on "FOG"',
   note='Behind her (back allowed: a look out) at her far rail: past the outer ships a wall of fog on the horizon, golden light in it.')
 shot(15, 'Every dusk, the Knotmaster checks every KNOT. "Tight knots, SAFE ships," he says.', 'DK', [KNOT('tie', 'open', 300, (31.5, FC, -3.0)), HERO('stand', 'open', 300, (27.0, FC, -5.5))],
   G((31.5, FC, -3.0), KT, 290, 6.5, 2.2, 72), 'MEDIUM', opts=N(3), cuts='punch 15% on "KNOT"; on "SAFE" punch to the Knotmaster, finger raised',
   note='The Knotmaster at our rail tugging the hero-Minnow knot, the hero watching behind him; low, both faces, foremast behind.')
-shot(16, 'Nobody looks over the SIDE at night.', 'DKN', [CAST('crew', (28.5, FC, -2.7), 150, 1, 'cross', 'open'), CAST('kid', (30, FC, -3.5), 150, 0.7, 'stand', 'scared'), HERO('stand', 'open', 150, (31.5, FC, -4.3)), CAST('crew2', (33, FC, -5.1), 150, 1, 'stand', 'open')],
+shot(16, 'Nobody looks over the SIDE at night.', 'DKN', [CAST('crew', (28.5, FC, -2.7), 150, 1, 'cross', 'open'), CAST('kid', (30.5, FC, -3.9), 150, 0.7, 'stand', 'scared'), HERO('stand', 'open', 150, (32.5, FC, -5.1))],
   aim((31, FC + 3.0, -3.2), 10, 185, 2, 74), 'MEDIUM', extra=['lanternsFC'], opts=N(2), line=False, cuts='punch 15% on "SIDE"',
   note='Night: everyone on the forecastle stands with their BACKS to the rail, faces to camera; lanterns on the rail, Minnow\'s lit ship and the black gap behind them.')
 shot(17, 'Some mornings, one rope hangs LOOSE.', 'DKM', [],
@@ -74,7 +74,7 @@ shot(19, 'On clear nights, a new star BLINKS on the horizon. Nobody COUNTS them.
   ((42.5, FC + 1.4, -3.5), (36, FC + 6, -12), 74, 0), 'WIDE', extra=['lanternsFC'], opts=dict(nc=2, starsLit=40), line=False, cuts='on "BLINKS": insert, a new star switches on low over the fleet',
   note='Night: the hero sits on the forecastle under the foremast, face up and lantern-lit, the lit fleet and stars behind.')
 shot(20, 'I DO. One star for every SHIP.', 'DKN', [HERO('point', 'smile', 300, (38, FC, -8))],
-  aim((38, FC + 3.6, -8), 4.4, 290, -10, 50), 'CLOSE', opts=N(1), line=False, note='KEY CU 3/8: his finger counting the stars, a small proud smile.')
+  aim((38, FC + 3.6, -8), 4.4, 290, -10, 50), 'CLOSE', opts=dict(nc=1, noRope=True), line=False, note='KEY CU 3/8: his finger counting the stars, a small proud smile.')
 shot(21, "This morning, Minnow's knot was picked half OPEN. The Knotmaster tied it TIGHTER.", 'DKM', [KNOT('tie', 'open', 250, (31, FC, -3.0)), SIS('stand', 'scared', 200)],
   aim((30, 3.5, 3.5), 13, 240, 16, 70), 'MEDIUM', opts=N(3), cuts='open on an insert: the knot half picked open (fibres frayed); punch 15% on "TIGHTER"',
   note='Morning: the Knotmaster re-ties the knot at our rail, hard; Minnow watches worried from her deck below.')
@@ -114,10 +114,10 @@ shot(32, 'I count the STARS one more time.', 'DKN', [HERO('point', 'open', 300)]
   G(H, HT, 300, 5.0, 1.0, 72, 0.7), 'MEDIUM', extra=['lanternsFC'], opts=N(2), cuts='punch 15% on "STARS"',
   note='Low angle up: the hero counting fast against the stars, finger moving.')
 shot(33, 'FORTY-ONE. Forty-one ships. All LIT.', 'DKN', [HERO('stand', 'open', 250)],
-  ((32.5, FC + 6.5, -1.5), (-237, -15, -15), 66, 0), 'ESTABLISH', opts=dict(nc=2, whirl=200, innerTilt=14), line=False, cuts='punch 15% on "LIT"',
+  ((34.85, FC + 7.0, -4.7), (-237, -15, -15), 66, 0), 'ESTABLISH', opts=dict(nc=2, whirl=200, innerTilt=14), line=False, cuts='punch 15% on "LIT"',
   note='Over the hero\'s shoulder (screen-left foreground): the whole spiral, every ship\'s lanterns lit; the stars above match them.')
 shot(34, 'The sea never took a SHIP. It only ever took the ROPE.', 'DKN', [HERO('stand', 'open', 300)],
-  aim((30, FC + 4.4, -3.5), 4.2, 300, -6, 46), 'CLOSE', opts=N(2), cuts='on "ROPE": insert, the tentacle wrapped around the rope',
+  aim((30, FC + 4.4, -3.5), 4.2, 300, -6, 46), 'CLOSE', opts=dict(nc=2, noRope=True), cuts='on "ROPE": insert, the tentacle wrapped around the rope',
   note='KEY CU 6/8: realisation on his face; slow push in.')
 shot(35, "I CUT Minnow's knot. I tie MINE instead. The WORST knot on the whole sea.", 'DKN', [HERO('tie', 'determined', 330)],
   aim((30.2, FC + 1.8, -2.8), 5.5, 300, 40, 66), 'INSERT', extra=['knife'], opts=N(3), cuts='high angle down at his hands: cut her knot -> tie his lumpy knot; on "WORST" punch to his face (tongue out)',
@@ -129,7 +129,7 @@ shot(37, 'She PULLS. It SLIPS.', 'DKN', [SIS('pull', 'determined'), HERO('stand'
   aim(SH, 7, 205, 24, 64), 'MEDIUM', extra=['lanternsFC'], opts=N(2), cuts='on "SLIPS": insert, his lumpy knot sliding open at the rail',
   note='High angle over his shoulder down onto Minnow hauling the rope with all her weight.')
 shot(38, 'Her ship spins FREE, past the whirlpool, into the FOG.', 'DKN', [HERO('reach', 'open', 10)],
-  ((27.5, FC + 6.5, -8.5), (60, 10, 260), 66, 0), 'WIDE', extra=['fogwall', 'sisterAway'], opts=dict(nc=2, noRope=True), line=False, cuts='punch 15% on "FOG"',
+  ((24.5, FC + 8.5, -15.5), (60, 10, 260), 66, 0), 'WIDE', extra=['fogwall', 'sisterAway'], opts=dict(nc=2, noRope=True), line=False, cuts='punch 15% on "FOG"',
   note='Over the hero\'s shoulder: her ship turns away beyond the outer ships, lanterns lit, into the fog wall. ROUGH: her real ship must sail out in the engine.')
 shot(39, 'Two TUGS. Then the rope goes SLACK.', 'DKN', [HERO('hold', 'sad', 330)],
   aim((30, FC + 4.0, -3.2), 4.6, 320, 4, 52), 'CLOSE', extra=['knotHand'], opts=dict(nc=2, noRope=True), cuts='on "SLACK": the rope end drops from taut to limp in his hands',
@@ -140,7 +140,7 @@ shot(40, 'I run ship to ship, tying my knot on every ROPE.', 'DKN', [HERO('tie',
 shot(41, '"PULL!" The whole town lets GO.', 'DKN', [CAST('crew', (29, FC, -5), 230, 1, 'pull', 'yell'), CAST('crew2', (33, FC, -8), 230, 1, 'pull', 'yell'), CAST('kid', (37, FC, -11), 230, 0.7, 'pull', 'smile'), CAST('mom', (41, FC, -14), 230, 1, 'pull', 'yell')],
   aim((0, WA + 3.0, -4.5), 10, 235, 6, 74), 'WIDE', opts=dict(nc=3, noRope=True), line=False, cuts='on "GO": the ropes splash free all along the arm',
   note='Along our forecastle on a diagonal: crew and kids haul and let go together, faces to camera; the lit fleet behind.')
-shot(42, 'EXCEPT the Knotmaster. His knot is too GOOD. I tie him a BAD one.', 'DKN', [KNOT('cross', 'open', 300, (33, FC, -4.0)), HERO('tie', 'smile', 330, (31, FC, -2.8))],
+shot(42, 'EXCEPT the Knotmaster. His knot is too GOOD. I tie him a BAD one.', 'DKN', [KNOT('cross', 'open', 300, (31, FC, -2.8)), HERO('tie', 'smile', 300, (33.5, FC, -5.0))],
   G((32, FC, -3.4), KT, 300, 7.0, 2.0, 70), 'MEDIUM', opts=dict(nc=2, noRope=True), cuts='on "BAD": punch to the Knotmaster\'s offended face',
   note='Comedy, stacked in depth: the Knotmaster, arms crossed, by his perfect knot; the hero in front cheerfully tying him a terrible one.')
 # ================= PAYOFF (dawn) =================
