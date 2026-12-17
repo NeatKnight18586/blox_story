@@ -112,6 +112,14 @@ for sh in range(math.ceil(len(shots) / per)):
         d.text((x0, y0 + 30), ('MATCH' if r['match'] else 'MISS: ' + (r['fails'] + r['hard'])[0][:58]) + (' · ' + r['timing'][0][:30] if r['timing'] else ''), fill=col, font=FS)
         if r['grey']: d.rectangle([x0 + cw + 6, y0 + lab, x0 + 2 * cw + 6, y0 + lab + ch], outline=(240, 60, 60), width=3)
     fn = os.path.join(o.out, f'reel-v2-vs-p{sh + 1}.png'); img.save(fn); sheets.append({'file': fn, 'size': img.size})
+# ---- REEL v2E contact: one frame per CUT at its sync word, in order, numbered (the chat judges flow from it), <= 1600 px ----
+S = {s['id']: s for s in shots}; cc = 14; tw, th = 108, 192; tl = 14; cg = 4
+cimg = Image.new('RGB', (cc * (tw + cg) + cg, math.ceil(NC / cc) * (th + tl + cg) + cg), (24, 24, 24)); cd = ImageDraw.Draw(cimg)
+for q, r in enumerate(cutRows):
+    s = S[r['id']]; k = min(n - 1, math.ceil(s['_start'] / ev)); x0, y0 = cg + (q % cc) * (tw + cg), cg + (q // cc) * (th + tl + cg)
+    cimg.paste(Image.open(name(k)).convert('RGB').resize((tw, th), Image.LANCZOS), (x0, y0 + tl))
+    cd.text((x0, y0), f"{q + 1} {r['word']}"[:17], fill=(255, 255, 255) if r['match'] else (255, 120, 120), font=FS)
+cimg.save(os.path.join(o.out, 'reel-v2-contact.png'))
 # ---- reel.txt + fix list (misses only) ----
 L = [f'# reel.txt — REEL v2 (board v2 = {stem}.json copied; run {o.run}). One line per CUT: id · shot/beat · word · start · length · size · move · match · hidden extras (hide-near 6)',
      f'# cuts {NC} (spec shots {len(shots)}: cast-only beats fold into the cut before) · matches {nm}/{NC} · end {end} s · voice {vdur} s']
