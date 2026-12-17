@@ -2,7 +2,7 @@
 import sys, math
 __file__ = __import__('os').path.abspath('layout.py')
 exec(open(__file__).read().split("if __name__")[0])
-POI = {1: [('armTip', (-62, 40, -45)), ('armBase', (-58, -7, -44))], 25: [('tentTip', (0.8, 2.2, 3.2))], 23: [('eye', (10, -70, 10))], 24: [('eye', (10, -70, 10)), ('heroHull', (0, -9.5, -10))]}
+POI = {1: [('armTip', (70, 34, 50)), ('armBase', (76, -17, 54))], 25: [('tentTip', (29.5, 3.6, 3.0))], 23: [('eye', (29.5, -20.2, 2.7))], 24: [('eye', (10, -70, 10)), ('heroHull', (0, -9.5, -10))]}
 sel = [int(a) for a in sys.argv[1:]] or [p['n'] for p in PANELS]
 for p in PANELS:
     if p['n'] not in sel: continue

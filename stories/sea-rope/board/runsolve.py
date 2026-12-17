@@ -1,5 +1,5 @@
 import json, sys, math
-__file__ = '/home/claude/blox_story/stories/sea-rope/board/layout.py'
+__file__ = __import__('os').path.abspath('layout.py')
 exec(open(__file__).read().split("if __name__")[0]); exec(open('solve.py').read()); exec(open('specs.py').read())
 sel = [int(a) for a in sys.argv[1:]] or list(SPECS)
 try: CAM = json.load(open('camov.json'))

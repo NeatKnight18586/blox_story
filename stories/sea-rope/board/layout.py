@@ -6,7 +6,7 @@ import json, math, os, sys
 import cairocffi as cairo
 HERE = os.path.dirname(os.path.abspath(__file__))
 FW, FH = 220, 391; MAPW = 176; COLS, ROWS = 3, 4
-for f in ('_core.py', 'scene.py', '_render.py'): exec(open(os.path.join(HERE, f)).read())
+for f in ('_core.py', 'scene.py', 'world.py', '_render.py'): exec(open(os.path.join(HERE, f)).read())
 
 def aim(t, span, az, elev, fov, roll=0, lookdy=0.0):
     d = span / (2 * math.tan(math.radians(fov) / 2)); a, e = math.radians(az), math.radians(elev)
@@ -20,12 +20,13 @@ TOD = {
  'DKD': dict(sky=[(0.58, 0.70, 0.92), (1.0, 0.82, 0.52)], sea=(0.34, 0.46, 0.52), dark=1.0, tint=(0.05, 0.02, 0.0)),
  'UW':  dict(sky=[(0.03, 0.12, 0.16), (0.07, 0.28, 0.32)], sea=(0.05, 0.20, 0.24), dark=0.62, tint=(0, 0.03, 0.04)),
 }
-# ---------------- marks (scene-local studs; see scene.py header) ----------------
-H = (0, 0, -1.5)        # HERO mark: hero deck, 1.5 studs in from the rail, facing the sister (yaw 0)
-S = (0, 0, 7.5)         # SISTER (Minnow) mark: her deck, 1.5 in from her rail, facing the hero (yaw 180), scale 0.85
-K = (-6, 0, -4)         # KNOTMASTER mark
-CLEAT_H, CLEAT_S = (0.6, 1.0, -0.2), (0.6, 1.0, 6.2)
-HH = (0, 4.6, -1.5); SH = (0, 3.9, 7.5)          # head centres (hero 1.0, sister 0.85)
+# ---------------- marks v2 (REAL decks, world.json) ----------------
+FC, WA, AC = LEVEL['fc'], LEVEL['waist'], LEVEL['aft']
+H = (30, FC, -3.5)      # HERO at our forecastle rail (y 4.98), facing the sister (yaw 0)
+S = (29, 0.0, 10.0)     # MINNOW on her fore deck (y 0), 5 studs below him, facing him (yaw 180), scale 0.85
+K = (34.5, FC, -6.5)    # KNOTMASTER on our forecastle
+CH, CS = (30, 5.9, -2.3), (29, 1.0, 7.8)          # rope: our forecastle rail cleat -> her rail cleat (8-stud gap)
+HH = (30, FC + 4.6, -3.5); SH = (29, 3.9, 10.0)
 PANELS = []
 def shot(n, vo, scene, cast, cam, size, move='push in', cuts='', note='', extra=(), opts=None, line=True):
     pos, look, fov, roll = cam
@@ -35,17 +36,15 @@ def shot(n, vo, scene, cast, cam, size, move='push in', cuts='', note='', extra=
 def base(p):
     o = p['opts']; sc = p['scene']; night = sc in ('DKN',); lit = night or o.get('lit')
     if sc == 'UW': return underwater(o)
-    Q = sea_patch(night) + ship(0, -10, 0, lit=lit)
-    if not o.get('sisterGone'): Q += ship(0, 16, 0, (0.50, 0.33, 0.20), tilt=o.get('sisterTilt', 0), lit=lit)
-    if not o.get('nofleet'): Q += fleet(lit=lit, tilt_inner=o.get('innerTilt', 0))
-    if o.get('whirl'): Q += whirl(o['whirl'])
-    if not o.get('noRope') and not o.get('sisterGone'): Q += rope(CLEAT_H, CLEAT_S, o.get('sag', 0.35), 0.5)
+    Q = seaQ(night) + realships() + fleetboxes(lit=lit, tilt_inner=o.get('innerTilt', 0))
+    if o.get('whirl'): Q += whirlQ(o['whirl'])
+    if not o.get('noRope'): Q += rope(CH, CS, o.get('sag', 0.6), 0.55)
     if night or o.get('stars'): Q += stars(lit=o.get('starsLit', 41))
     return Q
 def underwater(o):
     Q = []
-    for (x, z) in ((0, -10), (0, 16), (-30, 50), (30, -40), (-60, -20), (40, 40)):
-        Q += [(f[0], f[1], '') for f in box((x, WATER - 2.5, z), (80, 5, 20), (0.06, 0.09, 0.10))]
+    for s in ('hero', 'sister'):
+        c = W[s]['centre']; Q += [(f[0], f[1], '') for f in box((c[0], WATER + 2, c[2]), (W[s]['length']*0.9, 12, W[s]['beam']), (0.06, 0.09, 0.10))]
     Q += eye(o.get('eyeAt', (10, -70, 10)), o.get('eyeS', 60))
     Q += arm((30, -70, 20), (4, -8, 6), 8, 6, (0.22, 0.12, 0.20)); Q += arm((-20, -75, -10), (-30, -10, -20), -10, 6, (0.22, 0.12, 0.20))
     return Q
@@ -71,6 +70,7 @@ EXTRA = {
 CAST = lambda who, pos, yaw, sc, pose, face: (who, pos, yaw, sc, pose, face)
 HERO = lambda pose='stand', face='open', yaw=0, pos=H: CAST('hero', pos, yaw, 1.0, pose, face)
 SIS = lambda pose='stand', face='open', yaw=180, pos=S: CAST('minnow', pos, yaw, 0.85, pose, face)
+exec(open(os.path.join(HERE, 'extra2.py')).read())
 KNOT = lambda pose='stand', face='open', yaw=30, pos=K: CAST('knot', pos, yaw, 1.05, pose, face)
 
 exec(open(os.path.join(HERE, 'shots.py')).read())
@@ -88,6 +88,17 @@ def render_all(sel, out):
         cx.set_source_rgb(0, 0, 0); cx.set_font_size(13); cx.move_to(6 + i*CW, 20); cx.show_text(f"{p['n']} {p['size']}  {p['vo'][:40]}")
     s.write_to_png(os.path.join(HERE, out))
 SCENE = {k: base for k in TOD}
+def expect(p):
+    c = Cam(tuple(p['cam']['pos']), tuple(p['cam']['look']), p['cam']['fov'], p['roll']); out = []
+    for (who, pos, yaw, sc, pose, face) in p['cast']:
+        top = 5.8*sc - (1 if pose in ('sit', 'kneel') else 0)*sc
+        pts = [c.proj(add(pos, (dx*sc, y, dz*sc))) for dx in (-1, 1) for dz in (-0.5, 0.5) for y in (0, top)]
+        if any(q is None for q in pts): continue
+        xs = [q[0]/FW for q in pts]; ys = [q[1]/FH for q in pts]
+        x0, x1, y0, y1 = max(0, min(xs)), min(1, max(xs)), max(0, min(ys)), min(1, max(ys))
+        if x1 <= x0 or y1 <= y0: continue
+        out.append(dict(id=who, box=[round(x0, 3), round(y0, 3), round(x1 - x0, 3), round(y1 - y0, 3)], minVisible=0.3 if (x1 - x0) > 0.6 else 0.6))
+    return out
 def main():
     per = COLS*ROWS; CW = FW + MAPW + 24; CH = FH + 20
     for page in range(0, len(PANELS), per):
@@ -108,7 +119,7 @@ def main():
     out = [dict(shot=p['n'], vo=p['vo'], size=p['size'], scene=p['scene'], opts=p['opts'],
                cast=[dict(who=c[0], pos=list(c[1]), yaw=c[2], scale=c[3], pose=c[4], face=c[5]) for c in p['cast']],
                props=p['extra'], camera=dict(pos=list(p['cam']['pos']), look=list(p['cam']['look']), vfov=p['cam']['fov'], roll=p['roll']),
-               move=p['move'], cuts=p['cuts'], note=p['note']) for p in PANELS]
+               move=p['move'], cuts=p['cuts'], ncuts=p['opts'].get('nc', 2), note=p['note'], expect=expect(p)) for p in PANELS]
     json.dump(dict(units='studs, scene-local (x east = hero keel, bow +x, radially outward; y up, deck top 0; z north = across the gap to the sister); yaw 0 = facing north (+z)',
                    vfov='vertical field of view, degrees, 9:16 frame',
                    anchors={'DK*': 'origin = hero ship rail point abeam the HERO mark (hero ship centre (0,0,-10), 80x20, rail z=0); sister ship centre (0,0,16), rail z=6 (gap 6); water y=-7; spiral centre (-170,-7,-10)',
