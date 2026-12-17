@@ -10,7 +10,7 @@
  "labels": false,
  "hero": "hero",
  "synthetic": false,
- "note": "Written by scripts/v2/brief2spec.js (preset lastfloor, camera: layout = engine/lflayout.js) from stories/last-floor/board/layout.json (45 board shots, 82 cuts). Edit the board, not this file.",
+ "note": "Written by scripts/v2/brief2spec.js (preset lastfloor, camera: layout = engine/lflayout.js) from stories/last-floor/board/layout.json (45 board shots, 84 cuts). Edit the board, not this file.",
  "brief": {
   "title": "THE LAST FLOOR",
   "board": "board v2 (2026-12-16, drawn on world.json)"
@@ -87,6 +87,7 @@
     "fovK": 1,
     "hook": "R1a",
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -156,6 +157,7 @@
     "fovK": 0.85,
     "hook": "R1a",
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -234,6 +236,7 @@
     "fovK": 1,
     "hook": "R2b",
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -287,6 +290,7 @@
     "fovK": 1,
     "hook": "R3b",
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -343,6 +347,7 @@
     "fovK": 0.85,
     "hook": "R3b",
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -478,6 +483,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -615,6 +621,7 @@
     "fovK": 0.85,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -625,12 +632,12 @@
   },
   {
    "id": "S04c",
-   "at": 10.12,
+   "at": 9.776,
    "loc": "lfbBase",
    "size": "WS",
    "move": "push in",
    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
-   "why": "S04c board shot 4 RT WS push in · beat 2 camera on EVERYONE",
+   "why": "S04c board shot 4 RT WS push in · beat 2 punch 25% on FRONT",
    "see": [
     "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind."
    ],
@@ -645,16 +652,16 @@
     "shotDur": 6.538,
     "cam": {
      "pos": [
-      1,
-      4.8,
-      -152
+      3,
+      3,
+      -178
      ],
      "look": [
-      0,
-      3.2,
-      -173
+      2,
+      9,
+      -140
      ],
-     "vfov": 62,
+     "vfov": 72,
      "roll": 0
     },
     "cast": [
@@ -730,18 +737,169 @@
      }
     ],
     "note": "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind.",
-    "expect": [],
+    "expect": [
+     {
+      "id": "new13",
+      "box": [
+       0.403,
+       0.574,
+       0.211,
+       0.161
+      ],
+      "minVisible": 0.6
+     }
+    ],
     "clear": 40,
     "caps": [],
     "beat": 2,
-    "beatDo": "REVERSE over the birthday kid's shoulder to the crowd's faces",
+    "beatDo": "punch 25 %",
     "cut": true,
-    "kind": "cam",
-    "name": "beat 2 camera",
-    "word": "EVERYONE",
-    "fovK": 1,
+    "kind": "punch",
+    "name": "beat 2 punch 25%",
+    "word": "FRONT",
+    "fovK": 0.75,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
+    "insCast": null,
+    "insPose": null,
+    "standin": null,
+    "tilt": null,
+    "light": "roots",
+    "expectFrom": "beat"
+   }
+  },
+  {
+   "id": "S04d",
+   "at": 10.12,
+   "loc": "lfbBase",
+   "size": "WS",
+   "move": "push in",
+   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
+   "why": "S04d board shot 4 RT WS push in · beat 3 punch 35% on EVERYONE",
+   "see": [
+    "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind."
+   ],
+   "lay": {
+    "n": 4,
+    "scene": "RT",
+    "size": "WS",
+    "move": "push in",
+    "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
+    "rows": "4+5",
+    "shotT0": 7.233,
+    "shotDur": 6.538,
+    "cam": {
+     "pos": [
+      3,
+      3,
+      -178
+     ],
+     "look": [
+      2,
+      9,
+      -140
+     ],
+     "vfov": 72,
+     "roll": 0
+    },
+    "cast": [
+     {
+      "who": "new13",
+      "pos": [
+       2,
+       0,
+       -146
+      ],
+      "yaw": 178.2,
+      "scale": 1,
+      "pose": "stand",
+      "face": "scared"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -9,
+       0,
+       -168
+      ],
+      "yaw": 20,
+      "scale": 1,
+      "pose": "wave",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       13,
+       0,
+       -170
+      ],
+      "yaw": 340,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -12,
+       0,
+       -176
+      ],
+      "yaw": 20,
+      "scale": 1,
+      "pose": "armsUp",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       15,
+       0,
+       -179
+      ],
+      "yaw": 340,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile"
+     }
+    ],
+    "props": [
+     {
+      "kind": "balloons",
+      "pos": [
+       3.4,
+       0,
+       -146
+      ]
+     }
+    ],
+    "note": "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind.",
+    "expect": [
+     {
+      "id": "new13",
+      "box": [
+       0.388,
+       0.586,
+       0.243,
+       0.186
+      ],
+      "minVisible": 0.6
+     }
+    ],
+    "clear": 40,
+    "caps": [],
+    "beat": 3,
+    "beatDo": "punch 35 % on the kid + balloons",
+    "cut": true,
+    "kind": "punch",
+    "name": "beat 3 punch 35%",
+    "word": "EVERYONE",
+    "fovK": 0.65,
+    "hook": null,
+    "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -832,6 +990,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -924,6 +1083,7 @@
     "fovK": 0.85,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -1002,6 +1162,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -1082,6 +1243,7 @@
     "fovK": 0.8,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -1160,6 +1322,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -1249,6 +1412,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -1341,6 +1505,7 @@
     "fovK": 0.85,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -1443,6 +1608,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -1547,6 +1713,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -1599,7 +1766,7 @@
       ],
       "yaw": 225,
       "scale": 1,
-      "pose": "crouch",
+      "pose": "stand",
       "face": "smile"
      }
     ],
@@ -1609,10 +1776,10 @@
      {
       "id": "hero",
       "box": [
-       0.146,
-       0.197,
-       0.688,
-       0.546
+       0.13,
+       0.074,
+       0.719,
+       0.607
       ],
       "minVisible": 0.6
      }
@@ -1625,6 +1792,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -1676,7 +1844,7 @@
       ],
       "yaw": 225,
       "scale": 1,
-      "pose": "crouch",
+      "pose": "stand",
       "face": "scared"
      }
     ],
@@ -1686,10 +1854,10 @@
      {
       "id": "hero",
       "box": [
-       0.144,
+       0.095,
        0,
-       0.824,
-       0.558
+       0.905,
+       0.476
       ],
       "minVisible": 0.6
      }
@@ -1705,6 +1873,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -1839,6 +2008,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -1975,6 +2145,7 @@
     "fovK": 0.8,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -2077,6 +2248,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -2181,6 +2353,7 @@
     "fovK": 0.8,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -2259,6 +2432,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -2339,6 +2513,7 @@
     "fovK": 0.85,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -2430,6 +2605,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -2507,6 +2683,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -2587,6 +2764,7 @@
     "fovK": 0.7,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -2677,6 +2855,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -2754,6 +2933,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -2823,6 +3003,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -2832,13 +3013,13 @@
    }
   },
   {
-   "id": "S18",
+   "id": "S18a",
    "at": 43.764,
    "loc": "lfbSky",
    "size": "WS",
    "move": "push in",
    "vo": "Climb too high, and a hand the size of a barn reaches out of the clouds.",
-   "why": "S18 board shot 18 LF WS push in · base",
+   "why": "S18a board shot 18 LF WS push in · base",
    "see": [
     "A kid climbs too high: the giant's hand comes round the stalk out of the cloud above him. Camera low, south side."
    ],
@@ -2912,11 +3093,105 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
     "tilt": null,
     "light": "sky"
+   }
+  },
+  {
+   "id": "S18b",
+   "at": 45.6,
+   "loc": "lfbSky",
+   "size": "WS",
+   "move": "push in",
+   "vo": "Climb too high, and a hand the size of a barn reaches out of the clouds.",
+   "why": "S18b board shot 18 LF WS push in · beat 1 punch 20% on BARN",
+   "see": [
+    "A kid climbs too high: the giant's hand comes round the stalk out of the cloud above him. Camera low, south side."
+   ],
+   "lay": {
+    "n": 18,
+    "scene": "LF",
+    "giant": "hug",
+    "size": "WS",
+    "move": "push in",
+    "vo": "Climb too high, and a hand the size of a barn reaches out of the clouds.",
+    "rows": "20",
+    "shotT0": 43.764,
+    "shotDur": 3.42,
+    "cam": {
+     "pos": [
+      -23.23,
+      -4.93,
+      -93.82
+     ],
+     "look": [
+      0,
+      18,
+      -30
+     ],
+     "vfov": 70,
+     "roll": 0
+    },
+    "cast": [
+     {
+      "who": "town",
+      "pos": [
+       -11.91,
+       6,
+       -32.73
+      ],
+      "yaw": 20,
+      "scale": 1,
+      "pose": "climb",
+      "face": "scared"
+     }
+    ],
+    "props": [],
+    "note": "A kid climbs too high: the giant's hand comes round the stalk out of the cloud above him. Camera low, south side.",
+    "expect": [
+     {
+      "id": "town",
+      "box": [
+       0.703,
+       0.552,
+       0.107,
+       0.083
+      ],
+      "minVisible": 0.6
+     },
+     {
+      "id": "giant.head",
+      "box": [
+       0.519,
+       0.049,
+       0.335,
+       0.283
+      ],
+      "minVisible": 0.5
+     }
+    ],
+    "clear": 40,
+    "caps": [],
+    "beat": 1,
+    "beatDo": "punch 20 % on the hand",
+    "cut": true,
+    "kind": "punch",
+    "name": "beat 1 punch 20%",
+    "word": "BARN",
+    "fovK": 0.8,
+    "hook": null,
+    "hideNear": 6,
+    "townFaces": true,
+    "insCast": null,
+    "insPose": null,
+    "standin": null,
+    "tilt": null,
+    "light": "sky",
+    "expectFrom": "beat"
    }
   },
   {
@@ -3025,6 +3300,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -3141,6 +3417,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -3258,6 +3535,7 @@
     "fovK": 0.8,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -3375,6 +3653,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -3477,6 +3756,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -3581,6 +3861,7 @@
     "fovK": 0.85,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -3683,6 +3964,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -3787,6 +4069,7 @@
     "fovK": 0.85,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -3854,6 +4137,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -3923,6 +4207,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -4001,6 +4286,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -4081,6 +4367,7 @@
     "fovK": 0.8,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -4183,6 +4470,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -4287,6 +4575,7 @@
     "fovK": 0.85,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -4387,6 +4676,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -4489,6 +4779,7 @@
     "fovK": 0.8,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -4616,6 +4907,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -4745,6 +5037,7 @@
     "fovK": 0.85,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -4825,6 +5118,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -4907,6 +5201,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -4992,6 +5287,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -5079,6 +5375,7 @@
     "fovK": 0.85,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -5167,6 +5464,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -5294,6 +5592,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -5371,6 +5670,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -5451,6 +5751,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -5529,6 +5830,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -5609,6 +5911,7 @@
     "fovK": 0.8,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -5676,6 +5979,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -5764,6 +6068,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -5842,6 +6147,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -5923,6 +6229,7 @@
     "fovK": 0.85,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -5989,6 +6296,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -6043,6 +6351,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -6100,6 +6409,7 @@
     "fovK": 0.75,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -6179,6 +6489,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -6260,6 +6571,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -6362,6 +6674,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -6466,6 +6779,7 @@
     "fovK": 0.8,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -6581,6 +6895,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -6660,6 +6975,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -6761,6 +7077,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -6834,16 +7151,6 @@
     "note": "The standoff on the empty Gold deck: hero screen-left, the castle behind Crest. FIRST = reverse; TOOK = the hands.",
     "expect": [
      {
-      "id": "hero",
-      "box": [
-       0,
-       0,
-       0.391,
-       1
-      ],
-      "minVisible": 0.6
-     },
-     {
       "id": "crest",
       "box": [
        0.38,
@@ -6865,6 +7172,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -6880,7 +7188,7 @@
    "size": "OTS",
    "move": "push in",
    "vo": "I held out my hand. You can be first on the way down. He took it.",
-   "why": "S41c board shot 41 TI-gold OTS push in · beat 2 camera cast on TOOK",
+   "why": "S41c board shot 41 TI-gold OTS push in · beat 2 punch 25% camera cast on TOOK",
    "see": [
     "The standoff on the empty Gold deck: hero screen-left, the castle behind Crest. FIRST = reverse; TOOK = the hands."
    ],
@@ -6895,16 +7203,16 @@
     "shotDur": 3.461,
     "cam": {
      "pos": [
-      0.4,
-      3.8,
-      -166
+      1,
+      4.2,
+      -171
      ],
      "look": [
       0,
-      3.2,
-      -160
+      4.4,
+      -158
      ],
-     "vfov": 66,
+     "vfov": 62,
      "roll": 0
     },
     "cast": [
@@ -6942,19 +7250,19 @@
       "id": "hero",
       "box": [
        0,
-       0,
-       0.236,
-       0.815
+       0.194,
+       0.302,
+       0.656
       ],
       "minVisible": 0.6
      },
      {
       "id": "crest",
       "box": [
-       0.687,
-       0,
-       0.313,
-       0.784
+       0.658,
+       0.166,
+       0.342,
+       0.668
       ],
       "minVisible": 0.6
      }
@@ -6962,14 +7270,15 @@
     "clear": 40,
     "caps": [],
     "beat": 2,
-    "beatDo": "INSERT: the two hands clasp",
+    "beatDo": "back to the two-shot, punch 25 %: Crest reaches back and takes the hand",
     "cut": true,
     "kind": "cam",
-    "name": "beat 2 camera cast",
+    "name": "beat 2 punch 25% camera cast",
     "word": "TOOK",
-    "fovK": 1,
+    "fovK": 0.75,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -7024,6 +7333,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -7112,6 +7422,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -7193,6 +7504,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -7329,6 +7641,7 @@
     "fovK": 1,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -7467,6 +7780,7 @@
     "fovK": 0.85,
     "hook": null,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,
@@ -7535,6 +7849,7 @@
     "hook": "R1a",
     "bookend": true,
     "hideNear": 6,
+    "townFaces": true,
     "insCast": null,
     "insPose": null,
     "standin": null,

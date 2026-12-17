@@ -175,9 +175,10 @@ export function idMeasure(ctx, targets, w = 135, h = 240) { const {T, renderer, 
   try { for (const [id, t] of Object.entries(targets)) { const own = new Set(), excl = new Set(); for (const o of t.objects ?? []) o.traverse(m => { if (m.isMesh && was(m)) own.add(m); }); for (const o of t.exclude ?? []) o.traverse(m => excl.add(m));
       const prox = (t.proxies ?? []).map(b => { const m = new T.Mesh(new T.BoxGeometry(...b.s), WHITE); m.position.set(...b.c); m.rotation.y = (b.yaw ?? 0) * D; m.name = 'lfw-proxy'; scene.add(m); m.updateMatrixWorld(true); own.add(m); return m; });
       const WH = t.clipY ? Object.assign(WHITE.clone(), {clippingPlanes: [new T.Plane(new T.Vector3(0, 1, 0), -t.clipY[0]), new T.Plane(new T.Vector3(0, -1, 0), t.clipY[1])]}) : WHITE; renderer.localClippingEnabled = !!t.clipY;
+      const tint = []; if (t.untinted) for (const o of own) if (o.isInstancedMesh && o.instanceColor) { tint.push([o, o.instanceColor]); o.instanceColor = null; }   // REEL v2B (opt-in target flag): dressed extras are instanced; three multiplies the instance colour into WHITE, so dark trousers fell under the 127 threshold (the box stopped at the waist)
       for (const o of meshes) { const on = own.has(o); o.material = on ? keepAlpha(o, WH) : keepAlpha(o, BLACK); o.visible = on ? true : solid(o) && !excl.has(o); }
       const A = count(); for (const o of meshes) o.visible = own.has(o); for (const m of prox) m.visible = true; const B = count();
-      for (const m of prox) { scene.remove(m); m.geometry.dispose(); }
+      for (const m of prox) { scene.remove(m); m.geometry.dispose(); } for (const [o, c] of tint) o.instanceColor = c;
       out[id] = {box: B.box, px: B.n, visible: B.n ? +(A.n / B.n).toFixed(3) : 0}; } }
   finally { renderer.localClippingEnabled = lce; for (const o of meshes) { o.material = saved.get(o); o.visible = vis.get(o); } scene.background = bg; scene.fog = fog; camera.aspect = ar; camera.updateProjectionMatrix(); rt.dispose(); }
   return out; }

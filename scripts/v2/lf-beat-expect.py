@@ -1,7 +1,7 @@
 # scripts/v2/lf-beat-expect.py — CLAY v2b (THE LAST FLOOR, opt-in): the `expect` boxes of every BEAT, projected from THAT beat's own camera + cast
 # (a beat `camera` = a reverse / insert; a `punch` = the current camera, vfov narrowed exactly as engine/lflayout.js camAt fovK; cast changes cumulative,
 # as engine/lflayout.js beatsOf). Same figures + projection as the board (stories/last-floor/board/layout2.py expect_of), so a beat is held to what
-# its own picture should show, not to the setup's boxes. Writes {"<shot>|<beat>": [expect...]} (beat = 1-based, as the spec's lay.beat).
+# its own picture should show, not to the setup's boxes. A beat `key: [ids]` keeps only those ids' boxes (opt-in). Writes {"<shot>|<beat>": [expect...]} (beat = 1-based, as the spec's lay.beat).
 #   python3 scripts/v2/lf-beat-expect.py --layout stories/last-floor/board/layout2.json --out stories/last-floor/build/clay/beat-expect.json
 import argparse, json, math, os, sys
 ap = argparse.ArgumentParser(); ap.add_argument('--layout'); ap.add_argument('--out'); a = ap.parse_args(); a.layout, a.out = os.path.abspath(a.layout), os.path.abspath(a.out)
@@ -23,6 +23,8 @@ for s in J['shots']:
         c2 = dict(cam)
         if b.get('punch') is not None: c2['fov'] = 2 * math.degrees(math.atan(math.tan(math.radians(cam['fov']) / 2) * (1 - float(b['punch']))))
         p = dict(p0, cam=c2, cast=cast)
-        out[f"{s['shot']}|{k + 1}"] = L2.expect_of(p)
+        e = L2.expect_of(p)
+        if b.get('key'): e = [x for x in e if x['id'] in b['key']]   # REEL v2B (opt-in beat `key: [ids]`): only those ids are gated on that beat (41 FIRST: the hero is only the OTS shoulder)
+        out[f"{s['shot']}|{k + 1}"] = e
 os.makedirs(os.path.dirname(a.out), exist_ok=True)
 json.dump(out, open(a.out, 'w'), indent=1); print(f'beat expect: {len(out)} beats')

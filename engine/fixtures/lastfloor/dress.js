@@ -22,6 +22,7 @@ import {loadItem, robloxProp, loadManifest, robloxHair} from '../../roblox.js';
 import {measureTown, placeTown} from '../../../parts/townkit.js';
 import {samplePose, applyPoseSample} from '../../poses.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {packImage6} from '../../../avatar-style/faces6.js';
 
 export const DRESS = {
   towns: {sides: [-115, 180]},                         // extra copies of the Roots town (the hook's own copy stays at side 115)
@@ -59,10 +60,11 @@ export async function installDress(c) {
   let crowdSeed = 0; const pool = crowdRows({mode: 'staged', rect: {x0: -40, x1: 40, z0: -40, z1: 40}, face: [0, 400], seed: 23, paint: true});
   // spots [{x, y, z, yaw, pose?}] in parent's local frame → instanced people + scarves (people wear `tier`'s scarf)
   async function crowdAt(parent, spots, tier, name) { const g = new T.Group(); g.name = 'dress-crowd-' + name; const by = new Map();
-    spots.forEach((s, i) => { const m0 = pool[(crowdSeed++ * 7 + 3) % pool.length], m = {...m0, x: s.x, z: s.z, yaw: s.yaw, pose: s.pose ?? POSES[(i * 5 + crowdSeed) % POSES.length], turned: false};
+    spots.forEach((s, i) => { const m0 = pool[(crowdSeed++ * 7 + 3) % pool.length], m = {...m0, x: s.x, z: s.z, yaw: s.yaw, pose: s.pose ?? POSES[(i * 5 + crowdSeed) % POSES.length], turned: false, ...(s.face ? {packFace: s.face} : {})};   // REEL v2B (opt-in spot `face`: a Face Pack name)
       const k = Math.round(s.y * 4) / 4; if (!by.has(k)) by.set(k, []); by.get(k).push(m); });
-    const S = scarfOf(tier), M = new T.Matrix4(), Q = new T.Quaternion(), Y = new T.Vector3(0, 1, 0);
-    for (const [y, list] of by) { const cg = await buildCrowd5(T, list, {brows: true, paint: true, robloxHair: rbHair.length ? rbHair : null, hairSeed: 5, facePack: FPK?.loaded ? {faces: FPK.faces, mix: FPK.mix, seed: 5} : null});
+    const S = scarfOf(tier), M = new T.Matrix4(), Q = new T.Quaternion(), Y = new T.Vector3(0, 1, 0), FF = FPK?.loaded ? {...FPK.faces} : null;
+    if (FF) for (const s of spots) if (s.face && !FF[s.face]) { const im = packImage6(s.face); if (im) FF[s.face] = im; else errors.push(`dress: crowd ${name}: Face Pack face "${s.face}" not in the pack`); }
+    for (const [y, list] of by) { const cg = await buildCrowd5(T, list, {brows: true, paint: true, robloxHair: rbHair.length ? rbHair : null, hairSeed: 5, facePack: FF ? {faces: FF, mix: FPK.mix, seed: 5} : null});
       cg.position.y = y; g.add(cg); const sc = new T.InstancedMesh(S.geo, S.mat, list.length); sc.name = 'dress-scarves'; sc.castShadow = true; sc.receiveShadow = true;
       list.forEach((m, k) => { Q.setFromAxisAngle(Y, m.yaw); M.compose(new T.Vector3(m.x, y + 3 * m.scale, m.z), Q, new T.Vector3(m.scale, m.scale, m.scale)); sc.setMatrixAt(k, M); });
       sc.instanceMatrix.needsUpdate = true; sc.computeBoundingSphere(); sc.frustumCulled = false; g.add(sc); }

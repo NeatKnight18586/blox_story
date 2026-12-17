@@ -6,7 +6,7 @@
 - pinned comment: Who's holding up YOUR town? Did you find the loophole before me?
 - comment question: Who's holding up YOUR town?
 - length target: 114.73 (the owner's voice, aligned: scripts/v2/align.py)
-SPEC FLAGS: `preset: lastfloor`, `camera: layout`, `board: layout2`, `hideNear: 6` (REEL v2: the spec is stories/last-floor/board/layout2.json (board v2, approved) + layout2-beat-expect.json; BOARD REEL used layout.json; copied shot by shot: engine/lflayout.js; the BEATS table below is kept as the REEL 2 record), `post: cine`
+SPEC FLAGS: `preset: lastfloor`, `camera: layout`, `board: layout2`, `hideNear: 6`, `townFaces: true` (REEL v2B: each extra wears its board face; the spec is stories/last-floor/board/layout2.json (board v2, approved) + layout2-beat-expect.json; BOARD REEL used layout.json; copied shot by shot: engine/lflayout.js; the BEATS table below is kept as the REEL 2 record), `post: cine`
 
 ## PREMISE
 - feeling: awe

@@ -1,1 +1,1 @@
-lfgeo lfclay2 v2c shots=4,5,6,7,10,29,32,39,41  # CLAY v2c (THE LAST FLOOR): clay gate of the 9 setups fixed after v2b (4c, 5, 6, 7, 10, 29, 32, 39, 41c) + beats, hook tiles, hide-near 6, beat-camera MATCH rows; no reel
+lfgeo lfclay2 v2d townfaces shots=4,5,6,7,10,18,41  # CLAY v2d (THE LAST FLOOR, REEL v2B): 4, 5, 6, 7, 10, 18, 41 + beats; extras measured whole (untinted ID mask) + board faces; beat key (41 FIRST = Crest)

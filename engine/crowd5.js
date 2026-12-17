@@ -228,8 +228,10 @@ export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = '
   const faces = mk('faces', fg, new T.MeshStandardMaterial({map: faceTexture(T), transparent: true, roughness: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}), n); faces.castShadow = false;
   // R2a D11 (opt-in `facePack: {faces: {name: image}, mix: [[name, weight]], seed}`): each member wears one face of AltiWyre's Face Pack (engine/facepack.js), picked by a seeded hash
   // from the weighted mix (mostly calm neutral); the pack faces carry their own brows, so the dash-brow layer is skipped. Layouts unchanged (own hash).
-  const fpNames = facePack ? facePack.mix.map(x => x[0]).filter(k => facePack.faces[k]) : [], fpW = facePack ? facePack.mix.filter(x => facePack.faces[x[0]]) : [], fpTot = fpW.reduce((a, x) => a + x[1], 0);
-  const fpOf = i => { let h = ((i + 1) * 2654435761 + (facePack.seed ?? 5) * 40503) >>> 0; h = ((h ^ (h >>> 15)) * 2246822519) >>> 0; let u = (h % 10007) / 10007 * fpTot; for (const [k, w] of fpW) { if (u < w) return k; u -= w; } return fpW[0][0]; };
+  // REEL v2B (opt-in member field `packFace`: a face name the facePack.faces map holds): that member wears THAT face (the board's per-person face); the rest keep the hash
+  const fpNames = facePack ? [...facePack.mix.map(x => x[0]), ...members.map(m => m.packFace).filter(Boolean)].filter(k => facePack.faces[k]) : [], fpW = facePack ? facePack.mix.filter(x => facePack.faces[x[0]]) : [], fpTot = fpW.reduce((a, x) => a + x[1], 0);
+  let fpOf = i => { let h = ((i + 1) * 2654435761 + (facePack.seed ?? 5) * 40503) >>> 0; h = ((h ^ (h >>> 15)) * 2246822519) >>> 0; let u = (h % 10007) / 10007 * fpTot; for (const [k, w] of fpW) { if (u < w) return k; u -= w; } return fpW[0][0]; };
+  const fpHash = fpOf; fpOf = i => { const k = members[i].packFace; return k && facePack.faces[k] ? k : fpHash(i); };
   const fpCount = k => members.filter((m, i) => fpOf(i) === k).length, fpTex = k => { const t = new T.CanvasTexture(facePack.faces[k]); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
   const fpInst = facePack ? Object.fromEntries([...new Set(fpNames)].map(k => [k, mk('faces:' + k, fg, new T.MeshStandardMaterial({map: fpTex(k), transparent: true, roughness: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}), fpCount(k))])) : null;
   if (fpInst) { faces.visible = false; for (const k in fpInst) fpInst[k].castShadow = false; }

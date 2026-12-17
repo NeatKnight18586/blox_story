@@ -52,7 +52,7 @@ export async function installLayout(host, spec) {
   // townsfolk: one dress crowd group per board shot (the board's spots; poses from look5 CROWD_POSES; the scene's scarf), hidden until its cut
   for (const z of cutsHere) { const key = `${z.n}|${z.scene}`, town = (z.insCast ?? z.cast).filter(c => c.who === 'town'); if (!town.length || crowds[key] || !HW) continue;
     if (!L.crowdAt) { errors.push('layout: no crowd builder on this page (dress.js crowdAt)'); break; }
-    const spots = town.map(c => { const p = place(`S${String(z.n).padStart(2, '0')}`, z.scene, c); return {x: p.pos[0], y: p.pos[1], z: p.pos[2], yaw: p.yaw * D, pose: CROWD_POSE[c.pose] ?? 'idle'}; });
+    const spots = town.map(c => { const p = place(`S${String(z.n).padStart(2, '0')}`, z.scene, c); return {x: p.pos[0], y: p.pos[1], z: p.pos[2], yaw: p.yaw * D, pose: CROWD_POSE[c.pose] ?? 'idle', ...(z.townFaces && c.face ? {face: faceOf2('new13', c.face)} : {})}; });   // REEL v2B (opt-in lay.townFaces): each extra wears its board face (the cast's face table)
     try { const g = await L.crowdAt(scene, spots, SCARF(z.scene), 'board-' + z.n); g.visible = false; crowds[key] = g; } catch (e) { errors.push(`layout: town crowd shot ${z.n}: ${e.message}`); } }
   // props (the board's `props`): the first leaf (the stalk's own leaf geometry, as dress.js bigLeaf), the puddle (parts/tierprops.js); the rest = logged stand-ins
   const PROPS = {}; async function propOf(kind, sc) { const key = kind + '|' + sc; if (key in PROPS) return PROPS[key]; let g = null;
@@ -92,7 +92,7 @@ export async function installLayout(host, spec) {
       else if (id === 'giant' && L.giant) tg[id] = {objects: [L.giant.group]};
       else if (id.startsWith('set:')) { const n = id.slice(4), R = reg(), u = R.units.find(q => q.name === n) ?? R.leaves.find(q => q.name === n); if (u) tg[id] = {proxies: [{c: u.c, s: u.s, yaw: u.yaw}], exclude: u.objs};
         else if (R.units.some(q => q.split === n)) { const us = R.units.filter(q => q.split === n); tg[id] = {proxies: us.map(q => ({c: q.c, s: q.s, yaw: q.yaw})), exclude: us[0].objs}; } }
-      else if (id === 'town' || id === 'crowd') { const g = Object.entries(crowds).find(([k]) => k.startsWith(z.n + '|'))?.[1]; if (g) tg[id] = {objects: [g]}; }
+      else if (id === 'town' || id === 'crowd') { const g = Object.entries(crowds).find(([k]) => k.startsWith(z.n + '|'))?.[1]; if (g) tg[id] = {objects: [g], untinted: true}; }   // REEL v2B: every part of the extras (legs, scarves, hair), as the cast
       if (!tg[id]) log(z.idd ?? '', `MATCH: expect ${id} has no object on this page`); }
     return tg; }
   function matchNow(z, L0) { const m = W2.idMeasure(wctx, targetsOf(z)); return matchShot(z.expect, m, {std: L0.std, mean: L0.mean}); }
@@ -151,7 +151,7 @@ export async function installLayout(host, spec) {
         const p = place(id, z.scene, c, (z.props ?? []).includes('firstleaf') && c.who === 'hero'); if (p.dev) devs.push({who: c.who, at: c.pos, dev: p.dev}); const verb = (z.insPose?.[c.who]) ?? POSE[c.pose] ?? 'idle';
         a.root.visible = true; staged.push({a, pos: p.pos, yaw: p.yaw * D, verb, k: staged.length, who: c.who}); try { setFace6(a, V2 ? faceOf2(c.who === 'town' ? 'new13' : c.who, c.face) : FACE[c.face] ?? 'neutral'); } catch (e) { log(id, `face ${c.face}: ${e.message}`); }
         if (!POSE[c.pose]) log(id, `pose ${c.pose}: no clip (idle)`); }
-      if (cast.some(c => c.who === 'town') && HW) log(id, `${cast.filter(c => c.who === 'town').length} townsfolk = the dressed crowd figures (look5 poses ${[...new Set(cast.filter(c => c.who === 'town').map(c => CROWD_POSE[c.pose] ?? 'idle'))].join('/')}; Face Pack mix, faces not set per person; ${SCARF(z.scene)} scarves)`);
+      if (cast.some(c => c.who === 'town') && HW) log(id, `${cast.filter(c => c.who === 'town').length} townsfolk = the dressed crowd figures (look5 poses ${[...new Set(cast.filter(c => c.who === 'town').map(c => CROWD_POSE[c.pose] ?? 'idle'))].join('/')}; ${z.townFaces ? 'board faces ' + cast.filter(c => c.who === 'town').map(c => c.face ?? '-').join('/') : 'Face Pack mix, faces not set per person'}; ${SCARF(z.scene)} scarves)`);
       const undo2 = [...emptyUndo.splice(0)]; if (V2) props2(id, z, A, cast, undo2);
       for (const k of z.props ?? []) { if (V2 && (typeof k === 'object' || PROP2.has(k))) continue; const g = PROPS[k + '|' + z.scene]; if (g) g.visible = true; else if (STANDIN_PROP[k]) log(id, 'STAND-IN prop: ' + STANDIN_PROP[k]); }
       // the camera follows a pushed-out actor it is looking at (rigid: the board picture kept), else stays exactly at the board's
