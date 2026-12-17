@@ -113,6 +113,10 @@ def draw_cam(cam, size=(270, 480)):
             if all(pts): faces.append((sum(p[2] for p in pts) / len(pts) + 5, [(p[0], p[1]) for p in pts], (128, 100, 70)))
         for cat, b in boxes(ship):
             if b['size'][2] < .3 and b['size'][0] < .3: continue
+            if cat == 'hull':   # a hull shell box may reach above the deck: draw only what is below the deck line (castles / rails / masts are their own boxes)
+                top = min(b['centre'][1] + b['size'][1] / 2, ship['deckY']); bot = b['centre'][1] - b['size'][1] / 2
+                if top - bot < .3: continue
+                b = {**b, 'centre': [b['centre'][0], (top + bot) / 2, b['centre'][2]], 'size': [b['size'][0], top - bot, b['size'][2]]}
             add(cat, b)
     for sh in W['fleet']:
         if sh['role'] != 'fleet': continue

@@ -31,12 +31,14 @@ function classify(s) {
   if (sp) { out.masts = sp.masts.map((m, k) => { const c = [m.c[0], (m.y0 + m.y1) / 2, m.c[1]], b = shipB(s, c); return {id: `${s.i}:mast${k}`, centre: b.map(r2), size: [r2(2 * m.r), r2(m.y1 - m.y0), r2(2 * m.r)], yaw: yawOf(dirShip(s, [0, 0, 1])), y0: r2(shipB(s, [c[0], m.y0, c[2]])[1]), y1: r2(shipB(s, [c[0], m.y1, c[2]])[1]), top: r2(shipB(s, [c[0], m.y1, c[2]])[1]), cells: m.cells}; });
     out.yards = sp.yards.map((q, k) => { const c = q.min.map((v, a) => (v + q.max[a]) / 2), sz = q.max.map((v, a) => v - q.min[a]); return {id: `${s.i}:yard${k}`, centre: shipB(s, c).map(r2), size: sz.map(r2), yaw: yawOf(dirShip(s, [0, 0, 1])), y0: r2(shipB(s, [c[0], q.min[1], c[2]])[1]), y1: r2(shipB(s, [c[0], q.max[1], c[2]])[1])}; }); out.sparsInfo = {yardsTotal: sp.yardsTotal, cellsAbove: sp.cellsAbove}; } else out.yards = [];
   void Y; return out; }
+const MAST_CELLS = 30;   // a mast = a vertex-column cluster of >= 30 cells (mast + its yards / rigging); thinner clusters go to `rigging`
+const splitMasts = o => { o.rigging = o.masts.filter(m => m.cells < MAST_CELLS); o.masts = o.masts.filter(m => m.cells >= MAST_CELLS).map(m => ({...m, size: [2, m.size[1], 2]})); return o; };
 const Hs = ships[W.heroI], Ns = ships[W.nbI], deckOf = s => { const rows = s.deckRows, L = rows.map(r => shipB(s, [r[1], s.deckY, r[0]])), Rr = rows.map(r => shipB(s, [r[2], s.deckY, r[0]])); return [...L, ...Rr.reverse()].map(p => [r2(p[0]), r2(p[2])]); };
 const real = s => { const cl = classify(s), top = s.top ? shipB(s, s.top) : null, rowsOk = s.deckRows?.length;
   return {id: 'ship' + s.i, shipI: s.i, model: s.model, centre: shipB(s, [0, s.deckY, 0]).map(r2), yaw: yawOf(dirShip(s, [0, 0, 1])), length: r2(s.overallL), hullLength: r2(s.L), beam: r2(s.B), overallBeam: r2(s.overallB),
     deckY: r2(shipB(s, [0, s.deckY, 0])[1]), mastTopY: top ? r2(top[1]) : null, deckOutline: rowsOk ? deckOf(s) : null, ...cl, partsTotal: s.partsTotal, partsKept: s.parts.length,
     dressing: (s.dressing ?? []).map((d, k) => { const c = d.min.map((v, a) => (v + d.max[a]) / 2); return {id: `${s.i}:d${k}`, name: d.name, kind: d.kind, centre: shipB(s, c).map(r2), size: d.max.map((v, a) => r2(v - d.min[a])), yaw: yawOf(dirShip(s, [0, 0, 1]))}; })}; };
-const hero = real(Hs), sister = real(Ns);
+const hero = splitMasts(real(Hs)), sister = splitMasts(real(Ns));
 // ---- dock checks (owner 2026-12-17): hulls / castles / masts of the two ships must not intersect (axis-aligned in the board frame: same yaw), and the deck-height difference
 const solid = o => [...o.hull, ...o.castle, ...o.masts, ...o.rails].map(b => ({id: b.id, cat: o.hull.includes(b) ? 'hull' : o.castle.includes(b) ? 'castle' : o.masts.includes(b) ? 'mast' : 'rail', lo: [0, 1, 2].map(a => b.centre[a] - b.size[a === 0 ? 0 : a === 1 ? 1 : 2] / 2), hi: [0, 1, 2].map(a => b.centre[a] + b.size[a === 0 ? 0 : a === 1 ? 1 : 2] / 2)}));
 // boxes are {centre (board), size [across-keel, h, along-keel]}; for yaw 90 the keel runs along board x: across = z, along = x
