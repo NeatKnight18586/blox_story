@@ -1,0 +1,291 @@
+{
+ "layout": "stories/last-floor/board/layout2.json",
+ "board": "board v2 (2026-12-16, drawn on world.json)",
+ "ver": "v2g",
+ "dev": false,
+ "size": [
+  270,
+  480
+ ],
+ "shots": [
+  {
+   "id": "S41a",
+   "shot": 41,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.597,
+    "std": 0.183,
+    "white": 0
+   },
+   "match": {
+    "pass": true,
+    "fails": [],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0182,
+      "dh": 0.0236,
+      "visible": 1,
+      "box": [
+       0.163,
+       0.275,
+       0.3333,
+       0.4708
+      ],
+      "expect": [
+       0.194,
+       0.286,
+       0.306,
+       0.46
+      ]
+     },
+     {
+      "id": "crest",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0385,
+      "dh": -0.1484,
+      "visible": 0.996,
+      "box": [
+       0.6667,
+       0.3042,
+       0.2148,
+       0.4667
+      ],
+      "expect": [
+       0.656,
+       0.225,
+       0.233,
+       0.548
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.183,
+     "mean": 0.597
+    }
+   },
+   "log": [
+    "the place emptied (the dressed crowd dress-crowd-gold hidden), as the board",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: instances hidden deckpad-fuzz-tufts 9",
+    "haze x0.5 for the cut (cloud clear)"
+   ],
+   "cam": [
+    68.54,
+    895,
+    156.66
+   ],
+   "fov": 62,
+   "hidden": [],
+   "tag": "41",
+   "beat": 0,
+   "word": null,
+   "kind": "base",
+   "do": null,
+   "cut": true,
+   "fogStd": 0.183,
+   "fog": false,
+   "hook": null,
+   "expectFrom": "setup camera",
+   "hard": []
+  },
+  {
+   "id": "S41b",
+   "shot": 41,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.575,
+    "std": 0.196,
+    "white": 0
+   },
+   "match": {
+    "pass": false,
+    "fails": [
+     "crest: centre off by 0.051 of frame (> 0.05; board 0.82,0.50, render 0.84,0.55)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0282,
+      "dh": 0.0551,
+      "visible": 1,
+      "box": [
+       0.0963,
+       0.2292,
+       0.3926,
+       0.5708
+      ],
+      "expect": [
+       0.14,
+       0.248,
+       0.361,
+       0.541
+      ]
+     },
+     {
+      "id": "crest",
+      "pass": false,
+      "fails": [
+       "crest: centre off by 0.051 of frame (> 0.05; board 0.82,0.50, render 0.84,0.55)"
+      ],
+      "dc": 0.0513,
+      "dh": -0.115,
+      "visible": 0.997,
+      "box": [
+       0.7037,
+       0.2625,
+       0.2667,
+       0.5708
+      ],
+      "expect": [
+       0.683,
+       0.177,
+       0.274,
+       0.645
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.196,
+     "mean": 0.575
+    }
+   },
+   "log": [
+    "the place emptied (the dressed crowd dress-crowd-gold hidden), as the board",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: instances hidden deckpad-fuzz-tufts 9; meshes hidden (lens inside) cloudvol-gold",
+    "haze x0.5 for the cut (cloud clear)"
+   ],
+   "cam": [
+    68.41,
+    895.01,
+    156.31
+   ],
+   "fov": 54.11,
+   "hidden": [],
+   "tag": "41b",
+   "beat": 1,
+   "word": "FIRST",
+   "kind": "punch",
+   "do": "punch 15 % on the two-shot",
+   "cut": true,
+   "fogStd": 0.196,
+   "fog": false,
+   "hook": null,
+   "expectFrom": "beat",
+   "matchFails": [
+    "crest: centre off by 0.051 of frame (> 0.05; board 0.82,0.50, render 0.84,0.55)"
+   ],
+   "hard": []
+  },
+  {
+   "id": "S41c",
+   "shot": 41,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.569,
+    "std": 0.2,
+    "white": 0
+   },
+   "match": {
+    "pass": false,
+    "fails": [
+     "crest: centre off by 0.056 of frame (> 0.05; board 0.68,0.50, render 0.70,0.55)"
+    ],
+    "rows": [
+     {
+      "id": "hero",
+      "pass": true,
+      "fails": [],
+      "dc": 0.0375,
+      "dh": 0.1175,
+      "visible": 0.966,
+      "box": [
+       0.0889,
+       0.2208,
+       0.4,
+       0.5833
+      ],
+      "expect": [
+       0.152,
+       0.257,
+       0.348,
+       0.522
+      ]
+     },
+     {
+      "id": "crest",
+      "pass": false,
+      "fails": [
+       "crest: centre off by 0.056 of frame (> 0.05; board 0.68,0.50, render 0.70,0.55)"
+      ],
+      "dc": 0.056,
+      "dh": -0.057,
+      "visible": 0.985,
+      "box": [
+       0.4074,
+       0.2583,
+       0.5778,
+       0.5875
+      ],
+      "expect": [
+       0.412,
+       0.188,
+       0.53,
+       0.623
+      ]
+     }
+    ],
+    "fog": {
+     "std": 0.2,
+     "mean": 0.569
+    }
+   },
+   "log": [
+    "the place emptied (the dressed crowd dress-crowd-gold hidden), as the board",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: instances hidden deckpad-fuzz-tufts 9; meshes hidden (lens inside) cloudvol-gold",
+    "haze x0.5 for the cut (cloud clear)"
+   ],
+   "cam": [
+    68.22,
+    895.01,
+    155.77
+   ],
+   "fov": 55.74,
+   "hidden": [],
+   "tag": "41c",
+   "beat": 2,
+   "word": "TOOK",
+   "kind": "punch",
+   "do": "punch 12 %: Crest reaches back and takes the hand (his arm in front, nearer the lens)",
+   "cut": true,
+   "fogStd": 0.2,
+   "fog": false,
+   "hook": null,
+   "expectFrom": "beat",
+   "matchFails": [
+    "crest: centre off by 0.056 of frame (> 0.05; board 0.68,0.50, render 0.70,0.55)"
+   ],
+   "hard": []
+  }
+ ],
+ "pages": {
+  "lfbTiers": {
+   "loadS": 16.1,
+   "errors": []
+  }
+ },
+ "hardPass": true,
+ "frames": 3,
+ "matchPass": true,
+ "note": "LAYOUT v2: hard = page / asset / black frame / camera inside geometry; MATCH rows (the setup's expect, measured on every frame, beats included) are reported, never moved: the chat fixes the board"
+}

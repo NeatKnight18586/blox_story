@@ -1,0 +1,6 @@
+beat expect: 41 beats
+clay S41a (board 41, TI-gold): ok | luma 0.597/0.183
+clay S41b (board 41, TI-gold): ok | luma 0.575/0.196
+clay S41c (board 41, TI-gold): ok | luma 0.569/0.2
+sheet review/last-floor/clay-v2g-p4.png (1254, 345)
+clay v2g: 3 shots, hard gates PASS
