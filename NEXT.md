@@ -18,8 +18,9 @@ docs/CAMERA.md v2 (2026-12-16): Gneef pace + every cut moves, the Gneef lens (wi
 ## Process (owner decision 2026-12-16, LESSONS 0)
 ONE production line for every episode: script → voice → BRIEF.md → brief2spec (new kits are opt-in presets inside it) → v2:plan → WHOLE low-res reel → owner writes ONE fix list → ONE fix round → final. Owner approves twice (reel, final). No new kit or test sheet before the reel exists. ≤ 45 shots. Farm 20 shards; the session opens its own sheet before reporting.
 
-## Where we are (2026-12-17) — CLAY CHECK of storyboard v2 (sea-rope, 45 setups)
-- DONE (farm `clay`, run 50071471645): every board camera rendered FIRST frame 270x480 in the real engine (docked world, real cast, board camera exact, nothing moved): review/sea-rope/clay-1..4.png (board panel | engine frame + flags), clay.json, clay.txt. Matching their panel 16/45; 36 flagged; 0 cameras inside geometry; 15 below luma 0.38 (night: 23, 27 darkest).
-- BIGGEST GAPS (chat fixes the BOARD, no engine change): Minnow's bow marks sit 3.3-3.9 studs too high (real deck there is lower: #2 #5 #6 #13 #14; her mark (29,0,10) has no engine ground = "floating": 3 4 10 11 12 21 25 29-31 36 37); the hook arm (#1) and the eye (#23) are not in frame (the real kraken arm/eye is pinned to a world spot, not the board's); #16 crowd hidden (9/2/6 % visible); hero off 0.13-0.24 in #3 #4 #33 #42.
-- Not drawn (listed, no new kits): drifter, baby/net, washline, classKnots, knotHand/bestKnot/knife, fogwall, sisterAway; kneel/sit = idle. Wedding + loose rope use the v2 board numbers.
-- NEXT STEP: the chat re-boards the flagged setups, re-run `clay` (about 50 min with a cold castprep), then the owner approves real frames, then the reel.
+## Where we are (2026-12-18) — CLAY CHECK 2 of storyboard v2.1 (sea-rope, 45 setups; farm run 50125759595)
+- DONE: 45/45 first frames with the board's story pieces in frame (opt-in only, docs/LIBRARY.md "CLAY CHECK 2"): kraken eye (#23 full size x1.25) / arm staging, hook rope, net+baby, washline, knots in hands, sisterAway, fog wall, held poses (sit/kneel/lean/handUp), night lanterns as PointLights. Matching their panel 12/45 (was 16); luma < 0.38: 5 (26, 27, 33, + 2 dusk: 2, 10).
+- ONE night lantern multiplier x3 (owner cap) is TOO HOT in close-ups: #16 19 20 28-30 32 34 35 37 39 42 burn to white (luma .6-.9). Next: x1.5-2 is probably the single value; owner/chat decides, then re-render DKN only.
+- NOT IN FRAME: #1 hook arm + rope, #24 eye + 2 arms (no kraken visible; the staging log is in review/sea-rope/clay.txt); #25 arm reads as a pink glow, #5 camera inside geometry (0.28), #12/#36 Minnow hidden (0 / 4 %), #16 crowd hidden.
+- Missing, no preset: drifter ship (#2), washline cloths (#7), knife blade (#35).
+- NEXT STEP: chat re-boards the flagged setups; fix kraken #1/#24 visibility; owner approves real frames; then the reel.
