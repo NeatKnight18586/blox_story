@@ -39,7 +39,7 @@ if walk:
     say('WALK MAP: %d ships, 1-stud board grid' % len(ships))
     for sh in ships: say('  %-7s #%-3s %-22s floor %5d studs2, OPEN SKY %5d studs2 (%2d%%), rail edge %4d cells, deck y %5.2f, bbox %dx%d' % (sh['role'], sh['i'], str(sh['model'])[:22], sh['walkable'], sh['openSky'], 100 * sh['openSky'] / max(1, sh['walkable']), sh['edges'], sh['deckBoardY'], sh['w'], sh['h']))
     # ---- sheet: shelf-pack the 6 tops at a common scale
-    lo = min((min((v for r in sh['floor'] for v in r if v is not None), default=0) for sh in ships)); hi = max((max((v for r in sh['floor'] for v in r if v is not None), default=1) for sh in ships))
+    lo = min((min((v for r in sh['floor'] for v in r if v is not None), default=0) for sh in ships)); hi = min(16.0, max((max((v for r in sh['floor'] for v in r if v is not None), default=1) for sh in ships)))   # masts / yards (up to 66) would wash the colour scale: clamp at 16
     def cmap(y):
         t = 0 if hi == lo else min(1, max(0, (y - lo) / (hi - lo)))
         stops = [(0.0, (40, 70, 200)), (0.35, (40, 190, 210)), (0.6, (120, 200, 70)), (0.8, (240, 200, 40)), (1.0, (220, 50, 40))]
@@ -116,7 +116,6 @@ def proof(nums, name, title, lines):
 def klines(n, R):
     K = R.get('kdiag') or {}; out = ['%s' % ('KRAKEN VISIBLE' if K.get('visible') else 'KRAKEN NOT VISIBLE') + (' (%s)' % K['fixedBy'] if K.get('fixedBy') else '')]
     if K.get('diff'): out.append('pixels changed by the kraken: %.2f%%' % (K['diff']['frac'] * 100))
-    if K.get('markers'): out.append('markers: depth-tested %d px, always-on-top %d px' % (K['markers']['depthTested'], K['markers']['always']))
     for o in (K.get('probe') or {}).get('objs', [])[:4]: out.append('%s vis=%s inFrustum=%s d=%s' % (o.get('name'), o.get('visible'), o.get('inFrustum'), o.get('dist')))
     return out
 say(); say('KRAKEN PROOFS (real engine, board cameras):'); ksz = proof([1, 23, 24, 25], 'proof-kraken.png', 'KRAKEN: #1 hook arm, #23 eye in the gap, #24 eye + arms under the hulls, #25 slim tentacle on the rope', klines)
@@ -128,9 +127,9 @@ for n in (1, 23, 24, 25):
     for o in pr.get('objs', []): say('       %-22s visible=%s inFrustum=%s dist %s ndc %s box %s' % (o.get('name'), o.get('visible'), o.get('inFrustum'), o.get('dist'), o.get('ndc'), o.get('box')))
 def nlines(n, R):
     out = ['luma %.3f (floor .38)  lamps x%s rig x%s' % (R.get('luma', -1), R.get('lampK'), R.get('rigK'))]
-    for who, f in (R.get('faces') or {}).items(): out.append('%s box: luma %.2f, white burn %.1f%%, bright %.1f%%' % (who, f['luma'], 100 * f['burn'], 100 * f['bright']))
+    for who, f in (R.get('faces') or {}).items(): out.append('%s body luma %.2f burn %.0f%% | head luma %.2f burn %.0f%%' % (who, f['luma'], 100 * f['burn'], f['head']['luma'] if f.get('head') else -1, 100 * f['head']['burn'] if f.get('head') else -1))
     return out
 say(); say('NIGHT PROOFS (lanterns x1.5 + rig x1.5, no luma chase):'); proof([16, 20, 34, 39], 'proof-night.png', 'NIGHT: #16, #20, #34, #39 - lanterns x1.5, character rig x1.5', nlines)
 for n in (16, 20, 34, 39):
-    R = S.get(n) or {}; say('  #%-2d luma %s  faces %s' % (n, R.get('luma'), {w: {'luma': f['luma'], 'burn%': round(100 * f['burn'], 2)} for w, f in (R.get('faces') or {}).items()}))
+    R = S.get(n) or {}; say('  #%-2d luma %s  faces %s' % (n, R.get('luma'), {w: {'luma': f['luma'], 'burn%': round(100 * f['burn'], 2), 'head burn%': round(100 * f['head']['burn'], 2) if f.get('head') else None} for w, f in (R.get('faces') or {}).items()}))
 open(os.path.join(a.out, 'walk.txt'), 'w').write('\n'.join(txt) + '\n')
