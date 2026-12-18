@@ -288,3 +288,8 @@ Plan: MOTION KIT session (engine opt-ins + a motion test) → chat boards v3 (ac
 - Manga effects: ban stays.
 - "Shonen" = adapt the PLOT shape (LESSONS 23, docs/STORY_CRAFT.md shonen spine). The script + voice are locked here, so in THE LAST FLOOR the shonen energy comes from staging the existing lines on the spine (rival power shots, the public humiliation with laughing kids, the climb as the trial, the yell as the turn, the crowd rally, the handshake).
 - Sound: voice only. Faces: as boarded.
+
+## MOTION TEST 2 VERDICT + BOARD v3 PROCESS (owner, 2026-12-19 06:32)
+Motion test 2 (locked R2c stack wired): walk, handshake, blinks, captions-mechanics PASS; climb (B), crowd occlusion (D) and the leaf framing (E) fail on camera/framing, not on motion. Ground flicker fixed.
+Captions: the test's white captions were NOT the locked style (the chat's MOTION prompt asked for them — chat's mistake). Owner: keep the locked pop-shorts-v7.
+Mark decided: Claude Code sets board v3 camera numbers IN-ENGINE from the chat's INTENT (board/INTENT-v3.md); up to 4 farm rounds on its own; Mark approves the clay v3 sheet (first/middle/last per setup), then the reel.
