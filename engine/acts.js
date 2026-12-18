@@ -1,218 +1,213 @@
-// engine/acts.js — the MOTION KIT (docs/MOTION.md, owner 2026-12-18). Episode-agnostic, opt-in (`acts: true` on a spec / layout `v3: true` on a board).
-// Pure core (node + browser, no three, no DOM): every function is a function of (data, t). The few three helpers at the end take `T` as an argument.
-//   ACTS     planCast(cast, ctx) → per-actor plans from `act: [...]` steps keyed to a spoken word (or `at` s from the SHOT start); sampleActor(plan, t)
-//            → {pos, yaw (board deg), sample (engine/poses.js shape), face, blink, dart, moving}. Steps: walk (planted feet, turns into the path, stops ON `to`),
-//            climb (dy, hands alternating, the gripping hand fixed on the bark), turn (yaw | lookAt [x,y,z] | lookAt '<who>', head leads), gesture (CLIPS), face.
-//   ALIVE    alive(seed, t): breathing, blinks every 2-5 s, eye darts, weight shifts, head micro-turns (every actor, on by default under acts).
-//   CROWDS   crowdAssign(members, {target}) → ≥ 4 idle variants, golden-ratio phases, talkers paired with a neighbour, lookers toward the action;
-//            crowdAlive(T, group) animates an instanced crowd group (engine/crowd5.js buildCrowd5 / dress crowds) per member, no rebuild.
-//   EYELINES yawTo(from, to) (three Ry: facing (sin yaw, cos yaw); board and engine alike), headLook(...) pitch/yaw toward a head.
-//   LIGHT    lightOf(shot.light) → {fill 0..1, key}; fillRig(T, scene) a camera-side fill (no shadows) sized from the page's sun.
-//   CAPTIONS captionChunks(words) (1-3 words, CAPS = stressed), captionLayout(chunk, t, faces) → big white outlined words in the 58-70 % band, nudged off faces.
-//   GATE v3  gateMarks(plan, dur): the FIRST frame against the start marks, the LAST frame against the end marks (after all acts); planErrors = hard reports
-//            (a walk / climb that cannot reach its end mark inside the cut is never a silent stop).
-// Rig numbers = the classic R6 actor (avatar-style/body.js PARTS): hips at 2 (legs 2 long), shoulders at (±1.51, 4.02) (arms 2 long, the right arm on local +x), neck 4.03.
-// Times inside a plan are SHOT-relative seconds (the shot's first VO word = 0 on a board; a beat cut keeps its shot's clock).
-import {samplePose} from './poses.js';
+// engine/acts.js — the board-schema → CLIP-TRACK COMPILER (docs/MOTION.md; LESSONS 24). Episode-agnostic, opt-in (`acts: true` on a spec / layout `v3: true`).
+// It owns NO motion maths: every frame of movement is the style-locked R2c stack (docs/STYLE_LOCK.md "Movement", proven in engine/fixtures/move):
+//   walk / run  → engine/rbxclips.js gait(reg, 'rbx_walk' | 'rbx_run') (constant Humanoid travel, cycle rate ∝ speed, stop on a foot plant); the speed is
+//                 solved so the gait's own travel lands ON the end mark
+//   climb       → rbx_climb, the clip phase = the climbed distance / CLIMB.ref (Roblox Animate: climb rate = speed / 5); the root travels up, the page keeps it on the bark
+//   wave / point / cheer / sit / jump / dance / laugh → the rbx clips · shrug / hug / look-up / look-down / nod / shake / reach → engine/spring6.js story poses
+//   handshake   → engine/r6.js aimArm (the stored-contact solver) aims each right arm at the clasp point; a spring6 pose plays it (pump = two spring keys)
+//   idle        → rbx_idle + this actor's seeded r6clips IDLE_VARIANT (a spring6 base pose, breathing while held)
+//   extras      → spring6 crowdTracks (≤ 10 % moving) sampled with engine/r6clips.js sampleClips, driven onto the instanced crowd (crowdLife)
+//   faces       → the board face + `face` steps + seeded blinks / eye darts (Face Pack `@blink` / `@dart` modifiers)
+// Compiler (pure): planCast(cast, {words, dur, seed, reg, builds}) → {plans, errors, soft}; sampleCast(plan, t, {reg}) → {pos, yaw, sample, face, blink, dart, moving};
+// posAt / yawAt (board marks + times), gateMarks / gateCheck (MATCH GATE v3: first frame = start marks, last frame = end marks). Without the Roblox clip cache
+// (node tests, a local page) the r6clips stand-ins play (STAND_IN) and walks travel at WALK_FALLBACK (plan.standIn says so).
+// Also here (not motion): eyeline helpers, handshake marks, captions, the light fill, face boxes.
+import {gait} from './rbxclips.js';
+import {CLIPS, sampleClips, IDLE_VARIANTS} from './r6clips.js';
+import {samplePerformance, POSES6, crowdTracks, movingAt} from './spring6.js';
+import {r6FromChannelsJ, r6Fk, aimArm} from './r6.js';
+import {R6KEYS} from './r6keys.js';
 
 export const D = Math.PI / 180;
-export const RIG = {legL: 2, hipY: 2, shX: 1.51, shY: 4.02, armL: 2, palm: 1.7, neckY: 4.03, headC: 4.6};
-export const GAIT = {walk: {A: .38, P: .75, arm: .75, lean: .05}, run: {A: .62, P: .5, arm: 1.05, lean: .16}};
-export const CLIMB = {step: 1, T: .5, hi: 1.9};        // studs per pull, s per stud-pull, the reaching hand's tip above the shoulder at the top of a reach
-export const TURN = {head: .22, body: .5, lag: .08, headMax: 75, pre: .3};
-export const ENV = {in: .2, out: .3};
-export const HANDSHAKE = {e: 1.8, d: 2.2, twist: 12, pump: 2.6, amp: .12, dur: 1.7};
+// classic R6 numbers (avatar-style/body.js PARTS) for planning geometry only (marks, clasp points, face boxes)
+export const RIG = {shX: 1.51, shY: 4.02, armL: 2, palm: 2, headC: 4.6};   // palm = the rigid R6 hand tip, 2 studs from the shoulder pivot (engine/r6.js r6Fk)
+export const TURN = {body: .5, lag: .08, pre: .3};
+export const CLIMB = {speed: 3, ref: 5, up: .2, down: .25, blend: .2, lean: -18};   // studs / s up the bark; Roblox Animate plays climb at speed / 5; lean = the climber's stance
+// (degrees, < 0 = the top leans OUT from the bark: the rigid R6 climb clip reaches 1.2-1.5 studs forward with the hands and 0.1-0.5 with the feet; leaning out 18°
+// brings the nearest hand AND the nearest foot within ~0.25 stud of one vertical surface, climbStance)
+export const WALK_FALLBACK = 6;                                          // studs / s, stand-in only (no clip cache)
+export const WALK_SPEED = [.6, 1.1];                                    // the solved walk speed range (× the clip's no-slide stride speed)
+export const HANDSHAKE = {dur: 1.7, pump: .18, hand: [-1.2, 2.95, 1.42], tol: .45};   // hand: the clasp in each actor's frame (local x, up, forward) for the ANATOMICAL
+// right hand = the rig's leftShoulder (−x: the actor faces +z; rbxclips maps Roblox 'Right Arm' → lS): the tip of that arm at shoulder x −65°, z 12° (forward-down, a little in: reachable without cutting the torso)
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), clamp01 = x => clamp(x, 0, 1), smooth = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
-const lerp = (a, b, k) => a + (b - a) * k, wrap180 = a => ((a % 360) + 540) % 360 - 180;
+const wrap180 = a => ((a % 360) + 540) % 360 - 180, S1 = x => x * x * x - x * x * x * x / 2;   // S1 = ∫ smoothstep
 export const normW = w => String(w).toLowerCase().replace(/[^a-z0-9']/g, '').replace(/'/g, '');
 export const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
 export const rnd = (seed, k) => { const x = Math.sin(seed * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 
-// ---- eyelines -------------------------------------------------------------------------------------------------------------------------------------------
+// ---- the clip vocabulary (board word → the locked stack) --------------------------------------------------------------------------------------------------
+export const STAND_IN = {rbx_idle: 'idle', rbx_walk: 'walk', rbx_run: 'run', rbx_jump: 'jump', rbx_sit: 'sit', rbx_climb: 'climb', rbx_wave: 'wave', rbx_point: 'point', rbx_cheer: 'cheer', rbx_dance: 'cheer', rbx_laugh: 'shrug'};
+export const clipIn = (reg, n) => (reg?.[n] ? n : STAND_IN[n] ?? n);
+// gesture → [rbx clip, default seconds (null = the clip's own length, Infinity = held until stand-up)]
+export const GESTURE_CLIP = {wave: ['rbx_wave', 1.6], point: ['rbx_point', 1.4], cheer: ['rbx_cheer', 1.6], jump: ['rbx_jump', null], sit: ['rbx_sit', Infinity],
+  dance: ['rbx_dance', 2.4], laugh: ['rbx_laugh', 1.4], fall: ['fall', Infinity], 'fall-in-hay': ['fall', Infinity]};
+// spring6 story poses the boards use beyond POSES6 (offsets in r6clips degrees; hug = the r6clips hug; reach = the anatomical right arm, rig lS)
+export const ACT_POSES = {...POSES6, hug: {lS: [-88, 0, 24], rS: [-88, 0, -24], lean: 6, head: [6, 0, 0]}, lookUp: {head: [-30, 0, 0], lean: -3}, lookDown: {head: [26, 0, 0], lean: 3},
+  reach: {lS: [-80, 0, -6], head: [-4, 0, 0], lean: 4}, nod: {head: [14, 0, 0]}, shakeL: {head: [0, -18, 0]}, shakeR: {head: [0, 18, 0]}};
+// gesture → [default seconds, [[pose | null, dt], ...]]
+export const GESTURE_POSE = {shrug: [1.1, [['shrug', 0]]], hug: [1.8, [['hug', 0]]], 'hug-stalk': [1.8, [['hug', 0]]], 'look-up': [1.3, [['lookUp', 0]]], lookUp: [1.3, [['lookUp', 0]]],
+  'look-down': [1.3, [['lookDown', 0]]], lookDown: [1.3, [['lookDown', 0]]], reach: [1.5, [['reach', 0]]], nod: [.9, [['nod', 0], [null, .22], ['nod', .44], [null, .66]]],
+  shake: [.9, [['shakeL', 0], ['shakeR', .2], ['shakeL', .4], [null, .6]]]};
+export const CLIP_NAMES = [...Object.keys(GESTURE_CLIP), ...Object.keys(GESTURE_POSE), 'handshake', 'stand-up', 'standUp'];
+const addPose = (a, b) => { const o = {}; for (const k of ['lS', 'rS', 'lH', 'rH', 'head']) if (a?.[k] || b?.[k]) o[k] = [0, 1, 2].map(i => (a?.[k]?.[i] ?? 0) + (b?.[k]?.[i] ?? 0));
+  for (const k of ['lean', 'roll', 'yaw', 'dy']) if (a?.[k] || b?.[k]) o[k] = (a?.[k] ?? 0) + (b?.[k] ?? 0); return o; };
+
+// ---- eyelines / geometry ------------------------------------------------------------------------------------------------------------------------------------
 export const yawTo = (from, to) => Math.atan2(to[0] - from[0], to[2] - from[2]) / D;                 // degrees, facing (sin, cos)
 export const fwdOf = yaw => [Math.sin(yaw * D), 0, Math.cos(yaw * D)];
 export const rightOf = yaw => [Math.cos(yaw * D), 0, -Math.sin(yaw * D)];                             // local +x (the R6 right arm's side)
 export const toWorld = (pos, yaw, k, l) => { const r = rightOf(yaw), f = fwdOf(yaw); return [pos[0] + (r[0] * l[0] + f[0] * l[2]) * k, pos[1] + l[1] * k, pos[2] + (r[2] * l[0] + f[2] * l[2]) * k]; };
 export const toLocal = (pos, yaw, k, w) => { const r = rightOf(yaw), f = fwdOf(yaw), d = [w[0] - pos[0], w[1] - pos[1], w[2] - pos[2]]; return [(d[0] * r[0] + d[2] * r[2]) / k, d[1] / k, (d[0] * f[0] + d[2] * f[2]) / k]; };
-// head yaw (deg, relative to the body) + pitch (rad, three: x < 0 = up) for an actor at pos/yaw looking at a world point
-export function headLook(pos, yaw, k, target, {max = TURN.headMax} = {}) { const h = [pos[0], pos[1] + RIG.headC * k, pos[2]], dy = target[1] - h[1], dh = Math.hypot(target[0] - h[0], target[2] - h[2]);
-  return {yaw: clamp(wrap180(yawTo(h, target) - yaw), -max, max), pitch: clamp(-Math.atan2(dy, Math.max(.3, dh)), -.55, .5)}; }
-// the R6 arm pivot rotation [x, 0, z] (three Euler XYZ) that points an arm (hanging along local -y) along the local unit direction u
-export function aimDir(u) { const l = Math.hypot(...u) || 1, x = u[0] / l, y = u[1] / l, z = u[2] / l; return [Math.atan2(-z, -y), 0, Math.asin(clamp(x, -1, 1))]; }
-export const armTip = (piv, len = RIG.armL) => { const [a, , c] = piv; return [Math.sin(c) * len, -Math.cos(c) * Math.cos(a) * len, -Math.cos(c) * Math.sin(a) * len]; };
 
 // ---- act timing -----------------------------------------------------------------------------------------------------------------------------------------
-// words: [{n|w, t}] shot-relative; a step keyed by `word` lands on that word's first occurrence; the k-th step of one actor on the same word = its k-th occurrence
-// (`nth: k` picks an occurrence explicitly, 1-based)
+// words: [{n|w, t}] shot-relative; a step keyed by `word` lands on that word's first occurrence; the k-th step of one kind on the same word = its k-th occurrence
 export function stepTimes(steps, words, errors = [], who = '?') { const W = words.map(w => ({n: w.n ?? normW(w.w), t: w.t})), used = {};
   return steps.map((s, i) => { if (typeof s.at === 'number') return s.at; if (s.word == null) { errors.push(`${who}: act ${i + 1} (${s.t}) has no word / at`); return null; }
     const n = normW(s.word), occ = W.filter(w => w.n === n), k = s.nth ? s.nth - 1 : (used[n + ':' + s.t] = (used[n + ':' + s.t] ?? -1) + 1);
     if (!occ[k]) { errors.push(`${who}: act ${i + 1} (${s.t}) word "${s.word}" not spoken in the shot${occ.length ? ` (only ${occ.length}×)` : ''}`); return null; } return occ[k].t; }); }
-// ---- walk: planted feet (the stance foot never slides: the body speed is the stance leg's foot speed), N whole strides that land EXACTLY on `to` -------
-export function walkPlan(from, to, {gait = 'walk', k = 1} = {}) { const G = GAIT[gait] ?? GAIT.walk, L = RIG.legL * k, dist = Math.hypot(to[0] - from[0], to[2] - from[2]);
-  if (dist < .02) return {dist: 0, N: 0, A: 0, T: 0, L, P: G.P, yaw: null, gait};
-  const N = Math.max(1, Math.ceil(dist / (2 * L * Math.sin(G.A)))), A = Math.asin(clamp(dist / (2 * L * N), 0, .95));
-  return {dist, N, A, T: N * G.P / 2, L, P: G.P, yaw: yawTo(from, to), gait}; }
-// stance angle θ (rad, + = the stance foot ahead of the hip), the stance leg ('R' first) and the distance walked at local time lt ∈ [0, T]
-export function walkPhase(W, lt) { if (!W.N) return {theta: 0, leg: 'R', s: 0, seg: 0}; const q = W.P / 4, h = W.P / 2, A = W.A, L = W.L, sA = Math.sin(A); lt = clamp(lt, 0, W.T);
-  let seg, th0, th1, u; if (lt <= q) { seg = 0; th0 = 0; th1 = -A; u = lt / q; }
-  else if (lt >= W.T - q) { seg = W.N; th0 = A; th1 = 0; u = (lt - (W.T - q)) / q; if (W.N === 1) { /* one stride: the two quarters meet */ } }
-  else { seg = 1 + Math.floor((lt - q) / h); th0 = A; th1 = -A; u = (lt - q - (seg - 1) * h) / h; }
-  const theta = th0 + (th1 - th0) * clamp01(u), done = seg === 0 ? 0 : sA + (seg - 1) * 2 * sA;   // walked before this segment, in units of L
-  return {theta, leg: seg % 2 ? 'L' : 'R', s: L * (done + Math.sin(th0) - Math.sin(theta)), seg}; }
-export function walkPose(W, lt, G = GAIT[W.gait] ?? GAIT.walk) { const {theta, leg} = walkPhase(W, lt), thR = leg === 'R' ? theta : -theta, legXR = -thR, legXL = thR, ramp = W.N ? smooth(Math.min(lt, W.T - lt) / .12) : 0;
-  return {pivots: {rightHip: [legXR, 0, 0], leftHip: [legXL, 0, 0], rightShoulder: [-legXR * G.arm, 0, .05], leftShoulder: [-legXL * G.arm, 0, -.05]},
-    root: {dy: -W.L * (1 - Math.cos(theta)), lean: G.lean * ramp}}; }
-// ---- climb: n pulls of ≤ CLIMB.step; in each pull the gripping hand's tip keeps its world height (the bark grip) while the other reaches up -------------
-export function climbPlan(dy, {k = 1} = {}) { const n = Math.max(1, Math.ceil(Math.abs(dy) / (CLIMB.step * k))), step = dy / n, Tp = Math.max(.35, CLIMB.T * Math.abs(step) / k); return {dy, n, step, Tp, T: n * Tp, k}; }
-export function climbPose(C, lt) { const k = C.k, i = Math.min(C.n - 1, Math.floor(clamp(lt, 0, C.T - 1e-9) / C.Tp)), u = clamp01((lt - i * C.Tp) / C.Tp), e = smooth(u), up = C.dy >= 0;
-  const rise = (i + e) * C.step, hi = CLIMB.hi, st = Math.abs(C.step) / k, grip = up ? hi - st * e : hi - st + st * e, reach = up ? hi - st + st * e : hi - st * e;
-  const ax = rel => -Math.acos(clamp(-rel / RIG.armL, -1, 1)), gripR = i % 2 === 0, armR = ax(gripR ? grip : reach), armL = ax(gripR ? reach : grip), arc = .12 * Math.sin(Math.PI * u);
-  const legUp = -.85, push = lerp(legUp, -.05, e), lift = lerp(-.05, legUp, e);
-  return {rise, pivots: {rightShoulder: [armR, 0, gripR ? .06 : .06 + arc], leftShoulder: [armL, 0, gripR ? -.06 - arc : -.06], rightHip: [gripR ? push : lift, 0, .03], leftHip: [gripR ? lift : push, 0, -.03], head: [-.32, 0, 0]},
-    root: {lean: -.04, dy: 0}}; }
-// ---- gesture clips (partial pivots on the gesture's local time lt; `w` = the envelope weight the sampler blends with) ------------------------------------
-const twos = t => Math.floor(t * 15) / 15;
-export const CLIPS = {
-  wave: {dur: 1.4, f: lt => { const w = Math.sin(twos(lt) * 2 * Math.PI * 1.6); return {rightShoulder: [-.2, 0, 2.45 + .32 * w], head: [0, 0, -.08]}; }},
-  point: {dur: 1.3, f: lt => { const lead = lt < .14 ? lt / .14 : 0, ext = lt < .14 ? 0 : 1 + .12 * Math.sin(Math.PI * clamp01((lt - .14) / .25)) * (lt < .39 ? 1 : 0); return {rightShoulder: [.25 * lead - 1.5 * ext, 0, .05], leftShoulder: [0, 0, -.1], head: [0, -.08, 0]}; }},
-  cheer: {dur: 1.6, f: lt => { const b = Math.abs(Math.sin(2 * Math.PI * twos(lt) / .5)); return {leftShoulder: [-.35, 0, -2.3 + .14 * b], rightShoulder: [-.35, 0, 2.3 - .14 * b], head: [-.18, 0, 0], _dy: .12 * b}; }},   // a natural V, never arms straight out
-  nod: {dur: .9, f: lt => ({head: [.24 * Math.max(0, Math.sin(2 * Math.PI * lt / .45)), 0, 0]})},
-  shake: {dur: 1, f: lt => ({head: [.05, .34 * Math.sin(2 * Math.PI * lt / .33), 0]})},
-  shrug: {dur: 1.1, f: () => { const s = samplePose('shrug', 0).pivots; return {rightShoulder: s.rightShoulder, leftShoulder: s.leftShoulder, head: s.head, _dy: .05}; }},
-  reach: {dur: 1.5, f: lt => ({rightShoulder: [-1.42 - .04 * Math.sin(lt * 3), 0, .05], head: [.05, 0, 0], _lean: .06})},
-  hug: {dur: 1.8, f: lt => { const s = .04 * Math.sin(lt * 4); return {rightShoulder: [-1.35 + s, 0, -.42], leftShoulder: [-1.35 + s, 0, .42], head: [.12, 0, 0], _lean: .08}; }},
-  'look-down': {dur: 1.3, f: () => ({head: [.5, 0, 0]})},
-  'look-up': {dur: 1.3, f: () => ({head: [-.55, 0, 0]})},
-  handshake: {dur: HANDSHAKE.dur, f: () => ({})},   // the arm is aimed at the clasp point by sampleActor (needs the partner)
-  sit: {dur: .7, hold: true, f: lt => { const k = smooth(lt / .7); return {leftHip: [-Math.PI / 2 * k, 0, -.04], rightHip: [-Math.PI / 2 * k, 0, .04], leftShoulder: [-.3 * k, 0, -.05], rightShoulder: [-.3 * k, 0, .05], _dy: -1.5 * k}; }},
-  'stand-up': {dur: .7, f: lt => { const k = 1 - smooth(lt / .7); return {leftHip: [-Math.PI / 2 * k, 0, -.04], rightHip: [-Math.PI / 2 * k, 0, .04], _dy: -1.5 * k, _lean: .25 * Math.sin(Math.PI * clamp01(lt / .7))}; }, release: true},
-  'fall-in-hay': {dur: .6, hold: true, f: lt => { const k = smooth(lt / .55); return {leftShoulder: [-2.2 * k, 0, -.6 * k], rightShoulder: [-2.2 * k, 0, .6 * k], leftHip: [-.35 * k, 0, -.2], rightHip: [-.15 * k, 0, .2], head: [-.2 * k, 0, 0], _lean: -1.45 * k, _dy: .5 * k}; }},
-};
-CLIPS.fall = CLIPS['fall-in-hay']; CLIPS['hug-stalk'] = CLIPS.hug; CLIPS.lookDown = CLIPS['look-down']; CLIPS.lookUp = CLIPS['look-up']; CLIPS.standUp = CLIPS['stand-up'];
-export const CLIP_NAMES = Object.keys(CLIPS);
-export const envelope = (lt, dur, hold = false) => lt < 0 ? 0 : hold ? smooth(lt / ENV.in) : smooth(lt / ENV.in) * (1 - smooth((lt - (dur - ENV.out)) / ENV.out));
 
-// ---- the plans -------------------------------------------------------------------------------------------------------------------------------------------
-// cast: [{who, pos, yaw, scale?, face?, act?}]; ctx: {words (shot-relative [{n|w, t}]), dur (s, the shot), seed?}. Returns {plans: {who: plan}, errors, soft}.
-export function planCast(cast, {words = [], dur = Infinity, seed = 1} = {}) { const errors = [], soft = [], plans = {};
-  for (const c of cast) { if (!c?.who || plans[c.who]) continue; const k = c.scale ?? 1, P = {who: c.who, k, seed: hash(c.who + ':' + seed), start: {pos: c.pos.slice(), yaw: c.yaw ?? 0}, face0: c.face ?? null,
-      moves: [], turns: [], gestures: [], faces: [], base: c.pose ?? 'stand'}; plans[c.who] = P;
-    const steps = c.act ?? [], ts = stepTimes(steps, words, errors, c.who); let pos = c.pos.slice(), yaw = c.yaw ?? 0, busy = 0;
-    steps.forEach((s, i) => { const t = ts[i]; if (t == null) return;
-      if (s.t === 'walk') { if (!Array.isArray(s.to) || s.to.length !== 3) { errors.push(`${c.who}: walk ${i + 1} has no to:[x,y,z]`); return; }
-        const t0 = Math.max(t, busy); if (t0 > t + 1e-6) soft.push(`${c.who}: walk on "${s.word ?? s.at}" waits ${(t0 - t).toFixed(2)} s for the previous move`);
-        const W = walkPlan(pos, s.to, {gait: s.gait ?? 'walk', k}), dyaw = W.yaw == null ? 0 : Math.abs(wrap180(W.yaw - yaw)), pre = dyaw > 5 ? TURN.pre : 0;
-        P.moves.push({kind: 'walk', t0, pre, from: pos.slice(), to: s.to.slice(), W, yaw0: yaw, yaw1: W.yaw ?? yaw, end: t0 + pre + W.T}); busy = t0 + pre + W.T; pos = s.to.slice(); if (W.yaw != null) yaw = W.yaw; }
-      else if (s.t === 'climb') { if (typeof s.dy !== 'number' || !s.dy) { errors.push(`${c.who}: climb ${i + 1} has no dy`); return; } const t0 = Math.max(t, busy), C = climbPlan(s.dy, {k});
-        P.moves.push({kind: 'climb', t0, pre: 0, from: pos.slice(), to: [pos[0], pos[1] + s.dy, pos[2]], C, yaw0: yaw, yaw1: yaw, end: t0 + C.T}); busy = t0 + C.T; pos = [pos[0], pos[1] + s.dy, pos[2]]; }
-      else if (s.t === 'turn') P.turns.push({t0: t, yaw: s.yaw, lookAt: s.lookAt, head: !!s.head, i});
-      else if (s.t === 'gesture') { const G = CLIPS[s.clip]; if (!G) { errors.push(`${c.who}: gesture "${s.clip}" is not a clip (${CLIP_NAMES.join(', ')})`); return; }
-        if (s.clip === 'handshake' && !s.with) { errors.push(`${c.who}: handshake needs with:'<who>'`); return; } P.gestures.push({t0: t, clip: s.clip, dur: s.dur ?? G.dur, with: s.with ?? null, at: s.lookAt ?? null}); }
-      else if (s.t === 'face') { if (!s.face) { errors.push(`${c.who}: face ${i + 1} has no face`); return; } P.faces.push({t0: t, face: s.face}); }
-      else errors.push(`${c.who}: act ${i + 1} kind "${s.t}" unknown (walk | climb | turn | gesture | face)`); });
-    P.end = {pos, yaw}; P.busy = busy;
-    if (busy > dur + 1e-6) errors.push(`${c.who}: ${P.moves.at(-1).kind} cannot reach its end mark ${P.moves.at(-1).to.map(v => +v.toFixed(2))} inside the cut (needs until ${busy.toFixed(2)} s, the shot ends at ${dur.toFixed(2)} s)`); }
-  // turns (second pass: a lookAt '<who>' aims at that actor's position at the turn's time); the body turn follows the head; a later move re-aims the body
+// ---- walk: the rbxclips gait, its speed solved so its own travel D lands on the mark ---------------------------------------------------------------------
+export function walkMove(reg, {who, from, to, tb, gaitName = 'rbx_walk', build = 'adult_m', k = 1}) {
+  const dist = Math.hypot(to[0] - from[0], to[2] - from[2]), dir = dist > 1e-6 ? [(to[0] - from[0]) / dist, 0, (to[2] - from[2]) / dist] : [0, 0, 1], c = reg?.[gaitName];
+  if (!c?.gPhase) {   // stand-in (no clip cache): the r6clips walk / run, linear travel
+    const T1 = dist / (WALK_FALLBACK * k), cn = STAND_IN[gaitName] ?? 'walk';
+    return {kind: 'walk', standIn: true, tb, tStop: tb + T1, dist, D: dist, dir, from, to, pos0: from.slice(), speed: WALK_FALLBACK * k, travel: t => clamp((t - tb) / (T1 || 1), 0, 1) * dist,
+      items: [[tb, cn, {blend: .15}], [tb + T1, clipIn(reg, 'rbx_idle'), {blend: .2}]]}; }
+  const g = (t1, speed = null) => { const G = gait(reg, gaitName, {t0: tb, t1, speed, build}); G.clip = reg[G.name]; delete reg[G.name]; return G; }, d = dist / k;   // the clip travel is unscaled studs; scratch gaits never stay in the registry
+  // the gait stops on a foot plant, so its D comes in intervals: the EARLIEST stop t1 whose speed (WALK_SPEED × the clip's no-slide speed; the cycle rate follows the
+  // speed, so the slide per frame scales with it: 1.1 × the walk's 2.55 cm stays ≤ 3 cm) lands within 3 cm (else the best trade of distance error vs speed; the END stays exact, the start moves)
+  let best = null; const t1max = tb + d / (WALK_SPEED[0] * c.speed) + 1.2, score = (e, sp) => 4 * Math.max(0, e - .03) + Math.abs(sp / c.speed - 1);   // inside 3 cm: the speed nearest the clip's own; past it, 1 cm of error = 4 % of speed
+  for (let t1 = tb + .35; t1 <= t1max; t1 += 1 / 30) { if (g(t1, WALK_SPEED[1] * c.speed).D < d - .03) continue;
+    for (let k = WALK_SPEED[0]; k <= WALK_SPEED[1] + 1e-9; k += .02) { const Gs = g(t1, k * c.speed), e = Math.abs(Gs.D - d), sc = score(e, Gs.speed); if (!best || sc < best.sc - 1e-9) best = {sc, e, G: Gs}; } }
+  const G = best?.G ?? g(tb + 1, c.speed);
+  const name = `${gaitName}@${who}@${tb.toFixed(3)}`; reg[name] = G.clip; const items = G.items.map(x => x[1] === G.name ? [x[0], name, x[2]] : x);
+  const Dk = G.D * k, pos0 = [to[0] - dir[0] * Dk, from[1], to[2] - dir[2] * Dk];   // the end lands EXACTLY on the mark; the start sits |D − dist| off it (logged)
+  return {kind: 'walk', standIn: false, tb, tStop: G.tStop, dist, D: Dk, dir, from, to, pos0, speed: G.speed, rate: G.rate, travel: t => G.travel(t) * k, items, startErr: Math.abs(Dk - dist)}; }
+
+// ---- climb: rbx_climb, phase = climbed distance / CLIMB.ref; the root travels a smooth trapezoid (ramp up, cruise, ramp down) -----------------------------
+export function climbMove(reg, {who, from, dy, tb, k = 1, onBark = true}) {
+  const A = Math.abs(dy), up = CLIMB.up, dn = CLIMB.down; let v = CLIMB.speed * k, Tc = A / v - (up + dn) / 2; if (Tc < 0) { v = A / ((up + dn) / 2); Tc = 0; }
+  const T = up + Tc + dn, sg = Math.sign(dy) || 1, travel = t => { const lt = t - tb; if (lt <= 0) return 0; if (lt < up) return sg * v * up * S1(lt / up); if (lt < up + Tc) return sg * (v * up / 2 + v * (lt - up));
+    if (lt < T) { const x = (lt - up - Tc) / dn; return sg * (v * up / 2 + v * Tc + v * dn * (x - S1(x))); } return dy; };
+  const base = clipIn(reg, 'rbx_climb'), c = reg[base] ?? CLIPS.climb, name = `${base}@${who}@${tb.toFixed(3)}`, L = c.T ?? 1;
+  const it0 = onBark ? -10 : tb - CLIMB.blend;   // the track item's start (the clip's local time counts from it)
+  reg[name] = {dur: 1e4, rbx: c.rbx, climb: true, fn: (lt, vv) => { const u = travel(it0 + lt) / k / CLIMB.ref / L; return c.fn(u - Math.floor(u), vv); }};   // the clip is paused when the climber stops (Roblox)
+  return {kind: 'climb', standIn: !reg.rbx_climb, tb, tStop: tb + T, dy, v, rate: v / k / CLIMB.ref, from, to: [from[0], from[1] + dy, from[2]], travel, name, onBark,
+    items: onBark ? [[it0, name]] : [[it0, name, {blend: CLIMB.blend}]]}; }
+
+// ---- the plans --------------------------------------------------------------------------------------------------------------------------------------------
+// cast: [{who, pos, yaw, scale?, face?, pose?, build?, act?}]; ctx: {words (shot-relative [{n|w, t}]), dur, seed, reg (rbxRegistry r2c; null = r6clips stand-ins)}
+export function planCast(cast, {words = [], dur = Infinity, seed = 1, reg = null, builds = {}} = {}) { const errors = [], soft = [], plans = {}, R = reg ?? {...CLIPS};
+  for (const c of cast) { if (!c?.who || plans[c.who]) continue; const k = c.scale ?? 1, sd = hash(c.who + ':' + seed), build = c.build ?? builds[c.who] ?? 'adult_m', variant = sd % IDLE_VARIANTS.length;
+    const VAR = IDLE_VARIANTS[variant], IDLE = clipIn(R, 'rbx_idle'), P = {who: c.who, k, build, seed: sd % 100000, variant, reg: R, start: {pos: c.pos.slice(), yaw: c.yaw ?? 0}, face0: c.face ?? null,
+      moves: [], turns: [], gestures: [], faces: [], clips: [[-10, IDLE]], poses: [[-10, VAR]], VAR, climber: false, standIn: [], base: c.pose ?? 'stand'}; plans[c.who] = P;
+    const steps = c.act ?? [], ts = stepTimes(steps, words, errors, c.who), order = steps.map((s, i) => i).filter(i => ts[i] != null).sort((a, b) => ts[a] - ts[b] || a - b);
+    let pos = c.pos.slice(), yaw = c.yaw ?? 0, busy = -Infinity;
+    if (c.pose === 'climb') { P.climber = true; P.poses = []; }
+    if (c.pose === 'sit') { P.clips.push([-10, clipIn(R, 'rbx_sit')]); busy = Infinity; }
+    for (const i of order) { const s = steps[i], t = ts[i];
+      if (s.t === 'walk') { if (!Array.isArray(s.to) || s.to.length !== 3) { errors.push(`${c.who}: walk ${i + 1} has no to:[x,y,z]`); continue; }
+        if (P.climber) { errors.push(`${c.who}: walk ${i + 1} while on the bark (climb first)`); continue; }
+        const t0 = Math.max(t, busy === -Infinity ? t : busy); if (t0 > t + 1e-6) soft.push(`${c.who}: walk on "${s.word ?? s.at}" waits ${(t0 - t).toFixed(2)} s for the previous move`);
+        const py = Math.hypot(s.to[0] - pos[0], s.to[2] - pos[2]) > .02 ? yawTo(pos, s.to) : yaw, pre = Math.abs(wrap180(py - yaw)) > 5 ? TURN.pre : 0;
+        const m = walkMove(R, {who: c.who, from: pos, to: s.to, tb: t0 + pre, gaitName: s.gait === 'run' ? 'rbx_run' : 'rbx_walk', build, k}); Object.assign(m, {t0, yaw0: yaw, yaw1: py, pre});
+        P.moves.push(m); P.clips.push(...m.items); P.poses.push([m.tb, null], [m.tStop + .2, VAR]); if (m.standIn) P.standIn.push('walk'); if (m.startErr > .02) soft.push(`${c.who}: the gait lands on the mark; its start sits ${m.startErr.toFixed(3)} studs off the board's`);
+        busy = m.tStop; pos = s.to.slice(); yaw = py; }
+      else if (s.t === 'climb') { if (typeof s.dy !== 'number' || !s.dy) { errors.push(`${c.who}: climb ${i + 1} has no dy`); continue; }
+        const t0 = Math.max(t, busy === -Infinity ? t : busy), onBark = P.climber || pos[1] > .5, m = climbMove(R, {who: c.who, from: pos, dy: s.dy, tb: t0, k, onBark}); Object.assign(m, {t0, yaw0: yaw, yaw1: yaw, pre: 0});
+        if (!P.climber) { P.poses.push([t0 - CLIMB.blend, null]); } P.climber = true; P.moves.push(m);
+        P.clips = onBark ? [...P.clips.filter(x => x[0] > -10 || x[1] !== IDLE), ...m.items] : [...P.clips, ...m.items]; if (m.standIn) P.standIn.push('climb'); busy = m.tStop; pos = m.to.slice(); }
+      else if (s.t === 'turn') P.turns.push({t0: t, yaw: s.yaw, lookAt: s.lookAt, i});
+      else if (s.t === 'gesture') { const g = s.clip;
+        if (g === 'handshake') { if (!s.with) { errors.push(`${c.who}: handshake needs with:'<who>'`); continue; } P.gestures.push({t0: t, clip: g, dur: s.dur ?? HANDSHAKE.dur, with: s.with}); continue; }
+        if (g === 'stand-up' || g === 'standUp') { P.clips.push([t, IDLE, {blend: .25}]); P.poses.push([t + .3, VAR]); busy = t + .4; P.gestures.push({t0: t, clip: g, dur: .4}); continue; }
+        if (GESTURE_CLIP[g]) { const [n0, d0] = GESTURE_CLIP[g], name = clipIn(R, n0), t0 = Math.max(t, busy === -Infinity ? t : busy); if (t0 > t + 1e-6) soft.push(`${c.who}: ${g} on "${s.word ?? s.at}" waits ${(t0 - t).toFixed(2)} s for the previous move`);
+          if (P.climber) { errors.push(`${c.who}: ${g} while on the bark`); continue; }
+          const d = s.dur ?? (d0 ?? R[name]?.dur ?? 1.2); P.clips.push([t0, name, {blend: .2}]); P.poses.push([t0, null]); if (!R[n0]) P.standIn.push(n0);
+          if (Number.isFinite(d)) { P.clips.push([t0 + d, IDLE, {blend: .25}]); P.poses.push([t0 + d + .2, VAR]); busy = t0 + d; } else busy = Infinity;
+          P.gestures.push({t0, clip: g, dur: d, rbx: name}); continue; }
+        if (GESTURE_POSE[g]) { const [d0, seq] = GESTURE_POSE[g], d = s.dur ?? d0; if (P.climber) { errors.push(`${c.who}: ${g} while on the bark`); continue; }
+          for (const [pn, dt] of seq) P.poses.push([t + dt, pn ? addPose(VAR, ACT_POSES[pn]) : VAR]); if (Number.isFinite(d)) P.poses.push([t + d, VAR]); P.gestures.push({t0: t, clip: g, dur: d, pose: seq.map(x => x[0]).filter(Boolean)}); continue; }
+        errors.push(`${c.who}: gesture "${g}" is not a clip (${CLIP_NAMES.join(', ')})`); }
+      else if (s.t === 'face') { if (!s.face) { errors.push(`${c.who}: face ${i + 1} has no face`); continue; } P.faces.push({t0: t, face: s.face}); }
+      else errors.push(`${c.who}: act ${i + 1} kind "${s.t}" unknown (walk | climb | turn | gesture | face)`); }
+    P.end = {pos, yaw}; P.busy = busy; P.faces.sort((a, b) => a.t0 - b.t0);
+    const last = P.moves.at(-1); if (last && last.tStop > dur + 1e-6) errors.push(`${c.who}: ${last.kind} cannot reach its end mark ${last.to.map(v => +v.toFixed(2))} inside the cut (needs until ${last.tStop.toFixed(2)} s, the shot ends at ${dur.toFixed(2)} s)`); }
+  // turns (second pass: a lookAt '<who>' aims at that actor's position at the turn's time)
   for (const P of Object.values(plans)) { for (const tn of P.turns) { const me = posAt(P, tn.t0), tgt = typeof tn.lookAt === 'string' ? plans[tn.lookAt] : null;
       if (typeof tn.lookAt === 'string' && !tgt) { errors.push(`${P.who}: turn lookAt "${tn.lookAt}" is not in the shot's cast`); continue; }
       tn.target = tgt ? (q => [q[0], q[1] + RIG.headC * tgt.k, q[2]])(posAt(tgt, tn.t0)) : Array.isArray(tn.lookAt) ? tn.lookAt.slice() : null; tn.who = tgt ? tgt.who : null;
       tn.yaw1 = tn.yaw != null ? tn.yaw : tn.target ? yawTo(me, tn.target) : null; if (tn.yaw1 == null) errors.push(`${P.who}: turn needs yaw or lookAt`); }
     P.turns = P.turns.filter(t => t.yaw1 != null).sort((a, b) => a.t0 - b.t0); P.end.yaw = yawAt(P, Infinity); }
-  // handshakes: the clasp point from both right shoulders at the gesture's time; both arms aimed there; a reach the arms cannot make is a hard report
-  for (const P of Object.values(plans)) for (const g of P.gestures.filter(g => g.clip === 'handshake')) { const Q = plans[g.with];
+  // handshakes: the clasp point from both right shoulders (handshakeAt); each right arm aimed there by engine/r6.js aimArm, played as spring6 poses (+ a pump)
+  for (const P of Object.values(plans)) for (const g of P.gestures.filter(g => g.clip === 'handshake' && !g.partner)) { const Q = plans[g.with];
     if (!Q) { errors.push(`${P.who}: handshake with "${g.with}" who is not in the shot's cast`); continue; }
-    const H = handshakeAt(P, Q, g.t0 + ENV.in); g.clasp = H; if (!H.ok) errors.push(`${P.who}: handshake with ${Q.who}: the hands cannot meet (${H.why})`);
-    if (!Q.gestures.some(q => q.clip === 'handshake' && Math.abs(q.t0 - g.t0) < .05)) Q.gestures.push({t0: g.t0, clip: 'handshake', dur: g.dur, with: P.who, clasp: H, partner: true}); }
+    const H = handshakeAt(P, Q, g.t0 + .25); g.clasp = H; if (!H.ok) { errors.push(`${P.who}: handshake with ${Q.who}: the hands cannot meet (${H.why})`); continue; }
+    const qg = Q.gestures.find(q => q.clip === 'handshake' && Math.abs(q.t0 - g.t0) < .05) ?? (Q.gestures.push({t0: g.t0, clip: 'handshake', dur: g.dur, with: P.who, partner: true}), Q.gestures.at(-1)); qg.clasp = H;
+    for (const [A, gg] of [[P, g], [Q, qg]]) { const tA = g.t0 + .25, hs = aimHand(A, tA, H.M), up = aimHand(A, tA, [H.M[0], H.M[1] + HANDSHAKE.pump * A.k, H.M[2]]), t0 = g.t0, d = g.dur;
+      gg.aim = {hand: hs.err, up: up.err}; A.poses = A.poses.filter(x => !(x[0] >= t0 && x[0] < t0 + d)); A.poses.push([t0, hs.pose], [t0 + .55, up.pose], [t0 + .75, hs.pose], [t0 + .95, up.pose], [t0 + 1.15, hs.pose], [t0 + d, A.VAR]); } }
   return {plans, errors, soft}; }
-// position (board) of a plan at t: walks interpolated along the stride distance, climbs by the pull rise
+// the anatomical right arm (rig leftShoulder) aimed at a world (board) point at t: aimArm on the clip's channels (a scratch R6KEYS entry), refined once in joint mode; → spring6 offset pose
+export function aimHand(P, t, Mw) { const base = sampleClips(P.clips, t, {seed: P.seed, build: P.build, clips: P.reg}).ch, loc = toLocal(posAt(P, t), yawAt(P, t), P.k, Mw), key = '__acts_aim', X = 'leftShoulder.x', Z = 'leftShoulder.z';
+  const solve = target => { R6KEYS[key] = {key: {...base}, settle: {...base}}; try { aimArm(key, 'left', () => target, P.build); return [R6KEYS[key].key[X], R6KEYS[key].key[Z]]; } finally { delete R6KEYS[key]; } };
+  const handJ = ([x, z]) => r6Fk(r6FromChannelsJ({...base, [X]: x, [Z]: z}, P.build), P.build).leftHand.p;
+  let a = solve(loc), h = handJ(a); const fix = loc.map((v, i) => v + (v - h[i])); a = solve(fix); h = handJ(a);
+  return {pose: {lS: [a[0] - base[X], 0, a[1] - base[Z]]}, err: +Math.hypot(...loc.map((v, i) => v - h[i])).toFixed(3)}; }
+// position (board) of a plan at t: walks along the gait's own travel, climbs along the climb travel
 export function posAt(P, t) { let pos = P.start.pos;
-  for (const m of P.moves) { if (t < m.t0 + m.pre) return pos; const lt = t - m.t0 - m.pre;
-    if (m.kind === 'walk') { if (!m.W.N) { pos = m.to; continue; } if (lt >= m.W.T) { pos = m.to; continue; } const s = walkPhase(m.W, lt).s / m.W.dist; return m.from.map((v, i) => v + (m.to[i] - v) * s); }
-    if (m.kind === 'climb') { if (lt >= m.C.T) { pos = m.to; continue; } const r = climbPose(m.C, lt).rise; return [m.from[0], m.from[1] + r, m.from[2]]; } }
+  for (const m of P.moves) { if (m.kind === 'walk') { if (t < m.tb) return m === P.moves[0] ? m.pos0 : pos; if (t >= m.tStop) { pos = m.to; continue; } const s = m.travel(t) - m.D; return [m.to[0] + m.dir[0] * s, m.from[1], m.to[2] + m.dir[2] * s]; }
+    if (m.kind === 'climb') { if (t < m.tb) return pos; if (t >= m.tStop) { pos = m.to; continue; } return [m.from[0], m.from[1] + m.travel(t), m.from[2]]; } }
   return pos; }
-// body yaw (board deg) at t: start → each move's pre-turn into its path → turns (body follows the head by TURN.lag over TURN.body)
-export function yawAt(P, t) { let yaw = P.start.yaw; const ev = [...P.moves.map(m => ({t0: m.t0, dur: m.pre || .15, y1: m.yaw1})), ...P.turns.filter(tn => !tn.head).map(tn => ({t0: tn.t0 + TURN.lag, dur: TURN.body, y1: tn.yaw1}))].sort((a, b) => a.t0 - b.t0);
+// body yaw (board deg) at t: start → each walk's pre-turn into its path → turns (smoothstep over TURN.body, Humanoid-style turn in place)
+export function yawAt(P, t) { let yaw = P.start.yaw; const ev = [...P.moves.filter(m => m.kind === 'walk').map(m => ({t0: m.t0, dur: m.pre || .15, y1: m.yaw1})), ...P.turns.map(tn => ({t0: tn.t0 + TURN.lag, dur: TURN.body, y1: tn.yaw1}))].sort((a, b) => a.t0 - b.t0);
   for (const e of ev) { if (t <= e.t0) break; yaw = yaw + wrap180(e.y1 - yaw) * smooth((t - e.t0) / e.dur); } return wrap180(yaw); }
-// the right shoulders of P and Q at t → the clasp point (midpoint, lowered so the palms reach); ok when both palms can touch it
-export function handshakeAt(P, Q, t) { const sp = toWorld(posAt(P, t), yawAt(P, t), P.k, [RIG.shX, RIG.shY, 0]), sq = toWorld(posAt(Q, t), yawAt(Q, t), Q.k, [RIG.shX, RIG.shY, 0]);
-  const half = Math.hypot(sp[0] - sq[0], sp[2] - sq[2]) / 2, reach = RIG.palm * Math.min(P.k, Q.k) * .97, drop = half < reach ? clamp(Math.sqrt(reach * reach - half * half), .5 * P.k, 1.4 * P.k) : 0;
-  const M = [(sp[0] + sq[0]) / 2, (sp[1] + sq[1]) / 2 - drop, (sp[2] + sq[2]) / 2], dP = Math.hypot(M[0] - sp[0], M[1] - sp[1], M[2] - sp[2]), dQ = Math.hypot(M[0] - sq[0], M[1] - sq[1], M[2] - sq[2]);
-  const ok = dP <= RIG.palm * P.k * 1.08 && dQ <= RIG.palm * Q.k * 1.08 && half > .3; return {ok, M, half: +half.toFixed(3), drop: +drop.toFixed(3), why: ok ? '' : `right shoulders ${(2 * half).toFixed(2)} studs apart (≤ ${(2 * RIG.palm * .97).toFixed(2)} with the arm's reach; use handshakeMarks)`}; }
-// two marks that let a handshake land: A and B face each other along `yaw` (board deg) about `centre`, offset sideways so the right hands line up
-export function handshakeMarks(centre, yaw, {k = 1, e = HANDSHAKE.e, d = HANDSHAKE.d, twist = HANDSHAKE.twist} = {}) { const f = fwdOf(yaw), r = rightOf(yaw), at = (a, b) => [centre[0] + r[0] * a * k + f[0] * b * k, centre[1], centre[2] + r[2] * a * k + f[2] * b * k];
-  return {A: {pos: at(-e / 2, -d / 2), yaw: wrap180(yaw + twist)}, B: {pos: at(e / 2, d / 2), yaw: wrap180(yaw + 180 + twist)}}; }
+// the clasp at t: the midpoint of both actors' natural hand points (HANDSHAKE.hand in each frame); ok when it is within reach of both (anatomical) right shoulders
+export function handshakeAt(P, Q, t) { const pp = posAt(P, t), yp = yawAt(P, t), pq = posAt(Q, t), yq = yawAt(Q, t), hp = toWorld(pp, yp, P.k, HANDSHAKE.hand), hq = toWorld(pq, yq, Q.k, HANDSHAKE.hand);
+  const M = hp.map((v, i) => (v + hq[i]) / 2), sp = toWorld(pp, yp, P.k, [-RIG.shX, RIG.shY, 0]), sq = toWorld(pq, yq, Q.k, [-RIG.shX, RIG.shY, 0]), d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  const gap = d3(hp, hq), dP = d3(M, sp) / P.k, dQ = d3(M, sq) / Q.k, ok = gap <= 2 * HANDSHAKE.tol * Math.min(P.k, Q.k) && dP <= RIG.palm * 1.12 && dQ <= RIG.palm * 1.12;
+  return {ok, M, gap: +gap.toFixed(3), reach: [+dP.toFixed(3), +dQ.toFixed(3)], why: ok ? '' : `the two right hands' natural points are ${gap.toFixed(2)} studs apart, the clasp ${dP.toFixed(2)} / ${dQ.toFixed(2)} studs from the shoulders (use handshakeMarks)`}; }
+// two marks that let a handshake land: A faces `yaw` (board deg), B faces back; both placed so their natural hand points (HANDSHAKE.hand) meet on ONE clasp
+// point above `centre`. `cheat` (deg) turns both toward the same side by that much (a V open to the camera, MOTION.md rule 3: ≤ 30°)
+export function handshakeMarks(centre, yaw, {k = 1, cheat = 0} = {}) { const ya = wrap180(yaw + cheat), yb = wrap180(yaw + 180 - cheat), M = [centre[0], centre[1] + HANDSHAKE.hand[1] * k, centre[2]];
+  const back = yy => { const w = toWorld([0, 0, 0], yy, k, HANDSHAKE.hand); return [M[0] - w[0], centre[1], M[2] - w[2]]; };
+  return {A: {pos: back(ya), yaw: ya}, B: {pos: back(yb), yaw: yb}, clasp: M}; }
 
-// ---- ALIVE (pure, seeded): never two actors in sync (own seed = own phases / gaps) -----------------------------------------------------------------------
-export const ALIVE = {breath: 3.6, breathAmp: .012, shift: [3, 5], shiftAmp: .03, head: .09, pitch: .035, blink: [2, 5], blinkDur: .1, dart: [1.4, 3.2], dartDur: .45};
-const noise1 = (seed, t, f) => { const a = Math.sin(t * f * 1.0 + rnd(seed, 1) * 6.28), b = Math.sin(t * f * 2.31 + rnd(seed, 2) * 6.28), c = Math.sin(t * f * .53 + rnd(seed, 3) * 6.28); return (a * .5 + b * .25 + c * .25); };
+// ---- sampling one actor: the locked stack only ------------------------------------------------------------------------------------------------------------
+export function sampleCast(P, t, {reg = null} = {}) { const R = reg ?? P.reg; let r;
+  if (P.climber) { const s = sampleClips(P.clips, t, {seed: P.seed, build: P.build, clips: R, variant: 0, phase: 0, solve: climbSolve(P.build)}); r = {sample: s.sample, clip: s.clip}; }
+  else r = samplePerformance({clips: P.clips, poses: P.poses}, t, {seed: P.seed, build: P.build, clips: R, poseTable: ACT_POSES});
+  const m = P.moves.find(q => t >= q.tb && t < q.tStop), g = P.gestures.find(q => t >= q.t0 && t < q.t0 + (Number.isFinite(q.dur) ? q.dur : 1e9)), L = faceLife(P.seed, t);
+  let face = P.face0; for (const f of P.faces) if (t >= f.t0) face = f.face;
+  return {pos: posAt(P, t), yaw: yawAt(P, t), sample: r.sample, clip: r.clip, face, blink: L.blink, dart: L.dart, moving: !!m || !!g, climbing: P.climber}; }
+// the climber's body: the clip's joints + the stance lean, not planted (the root rides the climb travel)
+export const climbSolve = build => ch => r6FromChannelsJ({...ch, 'root.lean': (ch['root.lean'] ?? 0) + CLIMB.lean}, build, {plant: false});
+// the stance on a vertical surface: the root's distance from the bark (studs, unscaled) that keeps the nearest hand and the nearest foot closest to it over one cycle
+export function climbStance(reg, build = 'adult_m') { const R = reg ?? {...CLIPS}, n = clipIn(R, 'rbx_climb'), c = R[n], H = [], F = [];
+  for (let i = 0; i < 60; i++) { const s = sampleClips([[0, n]], i / 60 * (c.T ?? 1), {seed: 1, build, clips: R, variant: 0, phase: 0, solve: climbSolve(build)}).sample, f = r6Fk(s, build);
+    H.push(Math.max(f.rightHand.p[2], f.leftHand.p[2])); F.push(Math.max(f.rightFoot.p[2], f.leftFoot.p[2])); }
+  let best = null; for (let d = 0; d < 2.5; d += .01) { const w = Math.max(...H.map(h => Math.abs(d - h)), ...F.map(f => Math.abs(d - f))); if (!best || w < best.worst) best = {standoff: +d.toFixed(2), worst: +w.toFixed(3)}; }
+  return {...best, hand: [Math.min(...H), Math.max(...H)].map(v => +v.toFixed(2)), foot: [Math.min(...F), Math.max(...F)].map(v => +v.toFixed(2))}; }
+// the right / left hands and feet of a sample in world (board / engine) units (the handshake + climb logs)
+export function contactsOf(sample, build, pos, yaw, k = 1) { const f = r6Fk(sample, build), w = p => toWorld(pos, yaw, k, p);
+  return {rightHand: w(f.rightHand.p), leftHand: w(f.leftHand.p), rightFoot: w(f.rightFoot.p), leftFoot: w(f.leftFoot.p)}; }
+
+// ---- faces: blinks every 2-5 s + eye darts (seeded: never two actors in sync) -----------------------------------------------------------------------------
+export const ALIVE = {blink: [2, 5], blinkDur: .1, dart: [1.4, 3.2], dartDur: .45};
 const eventsIn = (seed, t, gap, salt) => { let s = gap[0] * rnd(seed, salt), k = 0; const out = []; while (s <= t + 1e-9 && k < 400) { out.push({t: s, k}); s += gap[0] + (gap[1] - gap[0]) * rnd(seed, salt + 7 + k++); } return out; };
 export function blinkTimes(seed, t0, t1) { return eventsIn(seed, t1, ALIVE.blink, 40).map(e => e.t).filter(x => x >= t0); }
-export function alive(seed, t) { const br = Math.sin(2 * Math.PI * (t / (ALIVE.breath * (.9 + .2 * rnd(seed, 9))) + rnd(seed, 10))), sh = eventsIn(seed, t, ALIVE.shift, 20), side = sh.length % 2 ? 1 : -1;
-  const last = sh.at(-1)?.t ?? 0, kk = smooth((t - last) / .7), shift = !sh.length ? 0 : sh.length === 1 ? side * kk : lerp(-side, side, kk);
-  const bl = eventsIn(seed, t, ALIVE.blink, 40).at(-1), blink = !!bl && t - bl.t < ALIVE.blinkDur, da = eventsIn(seed, t, ALIVE.dart, 60).at(-1), dart = da && t - da.t < ALIVE.dartDur ? (rnd(seed, 61 + da.k) < .5 ? -1 : 1) : 0;
-  return {dy: ALIVE.breathAmp * (br * .5 + .5), shoulders: .025 * br, roll: ALIVE.shiftAmp * shift, dx: .04 * shift, hip: .03 * shift, headYaw: ALIVE.head * noise1(seed, t, .55), headPitch: ALIVE.pitch * noise1(seed + 3, t, .4), blink, dart}; }
-
-// ---- sampling one actor: base stance + alive, then gait / climb, gestures (envelope blend), head turn / look ---------------------------------------------
-const blank = () => ({pivots: {head: [0, 0, 0], leftShoulder: [0, 0, -.06], rightShoulder: [0, 0, .06], leftHip: [0, 0, -.02], rightHip: [0, 0, .02]}, root: {dx: 0, dy: 0, dz: 0, lean: 0, roll: 0, yaw: 0}});
-const mixP = (a, b, w) => a.map((v, i) => v + ((b[i] ?? v) - v) * w);
-// basePose: an engine/poses.js clip name for a held board pose (crouch → kneel ...) or null for the kit's standing stance
-export function sampleActor(P, t, {plans = null, basePose = null, alive: live = true} = {}) { const s = blank(), A = live ? alive(P.seed, t) : null;
-  if (basePose && basePose !== 'idle') { const b = samplePose(basePose, Math.max(0, t)); Object.assign(s.pivots, b.pivots); Object.assign(s.root, b.root); }
-  let pos = posAt(P, t), yaw = yawAt(P, t), moving = false, climbing = false;
-  // the active move
-  for (const m of P.moves) { const lt = t - m.t0 - m.pre; if (t < m.t0 || lt > (m.kind === 'walk' ? m.W.T : m.C.T) + .15) continue;
-    if (m.kind === 'walk' && m.W.N && lt >= 0) { const g = walkPose(m.W, Math.min(lt, m.W.T)), w = lt <= m.W.T ? 1 : 1 - smooth((lt - m.W.T) / .15); for (const [k, v] of Object.entries(g.pivots)) s.pivots[k] = mixP(s.pivots[k], v, w); s.root.dy += g.root.dy * P.k * w; s.root.lean += g.root.lean * w; moving = lt <= m.W.T; }
-    if (m.kind === 'climb' && lt >= 0) { const g = climbPose(m.C, Math.min(lt, m.C.T)); Object.assign(s.pivots, g.pivots); s.root.lean = g.root.lean; moving = lt <= m.C.T; climbing = true; } }
-  const cl = P.moves.filter(m => m.kind === 'climb');
-  if (!climbing && cl.length) { const after = cl.filter(m => t > m.t0).at(-1); climbing = true; const g = after ? climbPose(after.C, 1e9) : climbPose(cl[0].C, 0); Object.assign(s.pivots, g.pivots); s.root.lean = g.root.lean; }   // on the bark: holds the grip before / after a climb
-  // gestures (the last started wins its channels; held clips persist until a release clip)
-  const gs = [...P.gestures].sort((a, b) => a.t0 - b.t0), rel = gs.filter(g => CLIPS[g.clip].release && t >= g.t0).at(-1)?.t0 ?? -Infinity;
-  for (const g of gs) { const G = CLIPS[g.clip], lt = t - g.t0; if (lt < 0) continue; if (G.hold && g.t0 < rel) continue; if (!G.hold && lt > g.dur) continue;
-    const w = G.release ? 1 : envelope(lt, g.dur, !!G.hold), part = g.clip === 'handshake' ? handshakePivots(P, g, t, plans) : G.f(lt);
-    for (const [k, v] of Object.entries(part)) { if (k === '_dy') s.root.dy += v * P.k * w; else if (k === '_lean') s.root.lean += v * w; else s.pivots[k] = mixP(s.pivots[k], v, w); } }
-  // head: the turn leads (head reaches the target first), a lookAt keeps the eyeline (yaw + pitch) after the body arrives
-  let hy = 0, hp = 0; const tn = P.turns.filter(x => t >= x.t0).at(-1);
-  if (tn) { const kH = smooth((t - tn.t0) / TURN.head), prevYaw = yawAt(P, tn.t0), headAbs = prevYaw + wrap180(tn.yaw1 - prevYaw) * kH; hy = clamp(wrap180(headAbs - yaw), -TURN.headMax, TURN.headMax);
-    if (tn.target) { const L = headLook(pos, yaw, P.k, tn.who && plans?.[tn.who] ? (q => [q[0], q[1] + RIG.headC * plans[tn.who].k, q[2]])(posAt(plans[tn.who], t)) : tn.target); hp = L.pitch * kH; if (kH >= 1) hy = L.yaw; } }
-  s.pivots.head = [s.pivots.head[0] + hp + (A ? A.headPitch : 0), s.pivots.head[1] + hy * D + (A ? A.headYaw * (moving ? .4 : 1) : 0), s.pivots.head[2]];
-  if (A) { const k = moving || climbing ? .25 : 1; s.root.dy += A.dy * P.k; s.root.roll += A.roll * k; s.root.dx += A.dx * k; s.pivots.leftShoulder[2] -= A.shoulders * .5; s.pivots.rightShoulder[2] += A.shoulders * .5; s.pivots.leftHip[2] += A.hip * k; s.pivots.rightHip[2] += A.hip * k; }
-  let face = P.face0; for (const f of P.faces) if (t >= f.t0) face = f.face;
-  return {pos, yaw, sample: s, face, blink: !!A?.blink, dart: A?.dart ?? 0, moving, climbing}; }
-function handshakePivots(P, g, t, plans) { const H = g.clasp; if (!H?.ok) return {rightShoulder: [-1.35, 0, .05]}; const lt = t - g.t0, pump = lt > ENV.in + .15 ? HANDSHAKE.amp * Math.sin(2 * Math.PI * HANDSHAKE.pump * (lt - ENV.in - .15)) * (1 - smooth((lt - (g.dur - ENV.out - .2)) / .2)) : 0;
-  const M = [H.M[0], H.M[1] + pump * P.k, H.M[2]], loc = toLocal(posAt(P, t), yawAt(P, t), P.k, M), u = [loc[0] - RIG.shX, loc[1] - RIG.shY, loc[2]]; return {rightShoulder: aimDir(u), head: [.06, 0, 0]}; }
-// the right palm (world, board units) of an actor sample — the handshake check (both palms within a stud of each other)
-export function palmOf(P, t, sample) { const piv = sample.pivots.rightShoulder, tip = armTip(piv, RIG.palm), r = sample.root; return toWorld(posAt(P, t), yawAt(P, t), P.k, [RIG.shX + tip[0] + r.dx, RIG.shY + tip[1] + r.dy / P.k, tip[2]]); }
-
-// ---- face names (Face Pack composition modifiers: engine/facepack.js `expr|vis|@blink` / `@dart:±1`) ----------------------------------------------------
+export function faceLife(seed, t) { const bl = eventsIn(seed, t, ALIVE.blink, 40).at(-1), da = eventsIn(seed, t, ALIVE.dart, 60).at(-1);
+  return {blink: !!bl && t - bl.t < ALIVE.blinkDur, dart: da && t - da.t < ALIVE.dartDur ? (rnd(seed, 61 + da.k) < .5 ? -1 : 1) : 0}; }
+// face names (Face Pack composition modifiers: engine/facepack.js `expr|vis|@blink` / `@dart:±1`)
 export function faceVariant(name, {blink = false, dart = 0} = {}) { if (!name || (!blink && !dart)) return name; const [e, v = ''] = String(name).split('|'); return `${e}|${v}|${blink ? '@blink' : '@dart:' + (dart > 0 ? 1 : -1)}`; }
 
-// ---- CROWDS: ≥ 4 idle variants, golden-ratio phases, talk pairs, lookers; never two neighbours in the same variant AND phase -------------------------------
-export const CROWD_VARIANTS = ['breathe', 'talk', 'look', 'shift', 'fidget'];
-export function crowdAssign(members, {seed = 7, target = null, near = 4} = {}) { const n = members.length, out = members.map(() => ({variant: null, phase: 0, partner: -1, lookAt: null}));
-  const dist = (i, j) => Math.hypot(members[i].x - members[j].x, members[i].z - members[j].z), nb = i => members.map((_, j) => j).filter(j => j !== i && dist(i, j) < near).sort((a, b) => dist(i, a) - dist(i, b));
-  const order = members.map((_, i) => i).sort((a, b) => rnd(seed, a) - rnd(seed, b));
-  for (const i of order) { if (out[i].variant) continue; const N = nb(i), free = N.find(j => !out[j].variant), r = rnd(seed, 100 + i);
-    if (free != null && r < .35) { out[i].variant = out[free].variant = 'talk'; out[i].partner = free; out[free].partner = i; continue; }
-    const used = new Set(N.map(j => out[j].variant).filter(Boolean)), pool = (target && r < .7 ? ['look'] : []).concat(CROWD_VARIANTS.filter(v => v !== 'talk'));
-    out[i].variant = pool.find(v => !used.has(v)) ?? pool[Math.floor(r * pool.length) % pool.length]; }
-  out.forEach((o, i) => { o.phase = ((i + 1) * .6180339887 + rnd(seed, 300 + i) * .25) % 1; if (o.variant === 'look' && target) o.lookAt = target; if (o.variant === 'talk' && o.partner < 0) o.variant = 'breathe'; });
-  return out; }
-// the per-member motion at t (member-local: yaw/pitch in rad about the neck, sway about the feet, an arm lift about the shoulder) — pure
-export function crowdMotion(m, a, t, {seed = 7} = {}) { const ph = a.phase, sd = hash(seed + ':' + m.i), T = t + ph * 7;
-  const br = Math.sin(2 * Math.PI * (T / (3.3 + ph))), base = {roll: .012 * noise1(sd, T, .5), pitch: .008 * br, dy: .01 * (br * .5 + .5), headYaw: .1 * noise1(sd + 1, T, .45), headPitch: .03 * noise1(sd + 2, T, .35), armR: 0, armL: 0};
-  if (a.variant === 'talk' && a.partner >= 0 && a.toPartner != null) { base.headYaw = clamp(a.toPartner, -1.1, 1.1) + .06 * Math.sin(T * 2.2); base.headPitch = .07 * Math.max(0, Math.sin(2 * Math.PI * T / 1.3)); base.armR = -.35 * Math.max(0, Math.sin(2 * Math.PI * T / 2.4)); }
-  if (a.variant === 'look' && a.toTarget != null) { base.headYaw = clamp(a.toTarget, -1.2, 1.2) + .05 * noise1(sd, T, .6); base.headPitch = a.pitchTarget ?? 0; }
-  if (a.variant === 'shift') { const s = Math.sin(2 * Math.PI * T / 4.2); base.roll = .035 * s; base.dx = .07 * s; }
-  if (a.variant === 'fidget') { base.headYaw = .45 * Math.sin(2 * Math.PI * T / 5.5) * smooth(Math.abs(Math.sin(2 * Math.PI * T / 11))); base.armL = -.2 * Math.max(0, Math.sin(2 * Math.PI * T / 3.1)); }
-  return base; }
-// two motions "in sync" = the same variant with phases closer than .08 (the gate the test runs on neighbours)
-export function crowdSyncPairs(members, asg, {near = 4} = {}) { const bad = []; for (let i = 0; i < members.length; i++) for (let j = i + 1; j < members.length; j++) { if (Math.hypot(members[i].x - members[j].x, members[i].z - members[j].z) >= near) continue;
-  const d = Math.abs(asg[i].phase - asg[j].phase), dd = Math.min(d, 1 - d); if (asg[i].variant === asg[j].variant && dd < .08 && asg[i].variant !== 'talk') bad.push([i, j]); } return bad; }
+// ---- CROWDS: spring6 crowdTracks (≤ 10 % moving, idle variants + phases per member) → per-member r6clips samples ------------------------------------------
+export function crowdPlan(n, {reg = null, seed = 7, dur = 120} = {}) { const R = reg ?? {...CLIPS};
+  return crowdTracks(n, dur, {seed, idle: 'idle'}).map(tr => tr.map(([t, c]) => [t, c === 'idle' ? 'idle' : clipIn(R, c)])); }
+export const crowdMoving = (tracks, t) => movingAt(tracks, t);
 
 // ---- LIGHT ------------------------------------------------------------------------------------------------------------------------------------------------
 export const FILL = {sunK: .55, keyK: 1.4, up: 3, side: .35};
-export function lightOf(L) { if (L == null) return null; const fill = clamp(+(L.fill ?? 0), 0, 1); if (!(fill > 0)) return null; const key = L.key === 'sun' ? 'sun' : L.key === 'front' ? 'front' : 'front'; return {fill, key}; }
+export function lightOf(L) { if (L == null) return null; const fill = clamp(+(L.fill ?? 0), 0, 1); if (!(fill > 0)) return null; const key = L.key === 'sun' ? 'sun' : 'front'; return {fill, key}; }
 
 // ---- CAPTIONS (word by word, 1-3 words on screen, CAPS on the board = stressed) -----------------------------------------------------------------------------
 export const CAPTION = {band: [.58, .70], y: .64, size: .062, pop: 1.18, maxW: .88, maxWords: 3, maxChars: 16, tail: .35, outline: .14};
@@ -243,36 +238,32 @@ export function gateCheck(marks, measured, {drift = GATE3.drift, yawTol = GATE3.
   for (const [who, m] of Object.entries(marks)) { const q = measured[who]; if (!q) { fails.push(`${frame}: ${who} not measured`); continue; } const d = Math.hypot(q.pos[0] - m.pos[0], q.pos[1] - m.pos[1], q.pos[2] - m.pos[2]), dy = Math.abs(wrap180(q.yaw - m.yaw));
     if (d > drift) fails.push(`${frame}: ${who} ${d.toFixed(2)} studs off its ${frame === 'first' ? 'start' : 'end'} mark`); if (dy > yawTol) fails.push(`${frame}: ${who} faces ${dy.toFixed(0)}° off its ${frame === 'first' ? 'start' : 'end'} mark`); }
   return {pass: !fails.length, fails}; }
-// the engine/poses.js clip under a board pose (board vocabulary → a held base; stand = the kit's own stance)
-export const BASE_POSE = {stand: null, crouch: 'kneel', cross: 'armsCrossed', wring: 'shiver', lookUp: 'lookUp', hug: 'eggHold'};
 
 // ======================== three helpers (T passed in; browser only) ========================
-// CROWDS: animate every member of an instanced crowd group (buildCrowd5 / a dress crowd group with its scarves) about its own feet / neck / shoulders.
-// Members are found from the torso instances; every other instance joins the nearest torso. target(): the shot's subject (world) for the lookers.
-export function crowdAlive(T, group, {seed = 7, near = 4} = {}) { group.updateMatrixWorld(true); const G = new T.Matrix4().copy(group.matrixWorld).invert(), M = new T.Matrix4(), W = new T.Matrix4(), meshes = [];
+// CROWDS: drive every member of an instanced crowd group (buildCrowd5 / a dress crowd group with its scarves) with its own crowdTracks track: the member's R6
+// sample (engine/r6clips.js sampleClips, joint mode, planted) moves its torso / scarf (root), head (neck), arms (shoulders) and legs (hips) about the classic
+// R6 pivots, on top of the member's built rest pose. Members are found from the torso instances; every other instance joins the nearest torso.
+export function crowdLife(T, group, {reg = null, seed = 7, dur = 120, build = 'adult_m'} = {}) { group.updateMatrixWorld(true); const R = reg ?? {...CLIPS}, G = new T.Matrix4().copy(group.matrixWorld).invert(), M = new T.Matrix4(), W = new T.Matrix4(), meshes = [];
   group.traverse(o => { if (o.isInstancedMesh && o.count > 0) meshes.push(o); }); const rel = im => new T.Matrix4().multiplyMatrices(G, im.matrixWorld), P = new T.Vector3(), Q = new T.Quaternion(), S = new T.Vector3();
-  const torsos = []; for (const im of meshes) { if (!/:torso/.test(im.name)) continue; const R = rel(im); for (let k = 0; k < im.count; k++) { im.getMatrixAt(k, M); W.multiplyMatrices(R, M); W.decompose(P, Q, S); const e = new T.Euler().setFromQuaternion(Q, 'YXZ'); const s = S.y / 2;
-      if (s < 1e-4) continue; torsos.push({x: P.x, y: P.y - 3.02 * s / 1.0 + 0, z: P.z, yaw: e.y, s, i: torsos.length}); } }
-  const members = torsos.map(t => ({...t, y: t.y})), A = crowdAssign(members, {seed, near, target: true}), parts = [];
-  for (const im of meshes) { const R = rel(im), Ri = new T.Matrix4().copy(R).invert(), kind = /:head|:faces|:brows|roblox-hair|:hair/.test(im.name) ? 'head' : /:arms/.test(im.name) ? 'arm' : /:legs/.test(im.name) ? 'leg' : 'body', list = [];
-    for (let k = 0; k < im.count; k++) { im.getMatrixAt(k, M); const rest = new T.Matrix4().multiplyMatrices(R, M); rest.decompose(P, Q, S); if (S.x < 1e-6) continue; let bi = -1, bd = 1e9;
+  const members = []; for (const im of meshes) { if (!/:torso/.test(im.name)) continue; const Rm = rel(im); for (let k = 0; k < im.count; k++) { im.getMatrixAt(k, M); W.multiplyMatrices(Rm, M); W.decompose(P, Q, S); const e = new T.Euler().setFromQuaternion(Q, 'YXZ'), s = S.y / 2;
+      if (s < 1e-4) continue; members.push({x: P.x, y: P.y - 3.02 * s, z: P.z, yaw: e.y, s, i: members.length}); } }
+  const tracks = crowdPlan(members.length, {reg: R, seed, dur}), parts = [], piv = {head: [0, 4.03, 0], R: [1.51, 4.02, 0], L: [-1.51, 4.02, 0], legR: [.505, 2, 0], legL: [-.505, 2, 0]};
+  for (const im of meshes) { const Rm = rel(im), Ri = new T.Matrix4().copy(Rm).invert(), kind = /:head|:faces|:brows|roblox-hair|:hair/.test(im.name) ? 'head' : /:arms/.test(im.name) ? 'arm' : /:legs/.test(im.name) ? 'leg' : 'body', list = [];
+    for (let k = 0; k < im.count; k++) { im.getMatrixAt(k, M); const rest = new T.Matrix4().multiplyMatrices(Rm, M); rest.decompose(P, Q, S); if (S.x < 1e-6) continue; let bi = -1, bd = 1e9;
       for (const t of members) { const d = Math.hypot(P.x - t.x, P.z - t.z); if (d < bd) { bd = d; bi = t.i; } } if (bi < 0 || bd > 3 * members[bi].s + 1) continue; const mm = members[bi], lx = (P.x - mm.x) * Math.cos(mm.yaw) - (P.z - mm.z) * Math.sin(mm.yaw);
       list.push({k, rest, m: bi, side: lx >= 0 ? 'R' : 'L'}); } parts.push({im, Ri, kind, list}); }
-  const tmp = new T.Matrix4(), rot = new T.Matrix4(), tr = new T.Matrix4(), V = new T.Vector3();
-  function pivotRot(out, px, py, pz, yaw, ex, ey, ez) { // out = T(p) Ry(yaw) R(ex, ey, ez) Ry(-yaw) T(-p)
-    out.makeTranslation(px, py, pz); rot.makeRotationY(yaw); out.multiply(rot); rot.makeRotationFromEuler(new T.Euler(ex, ey, ez, 'YXZ')); out.multiply(rot); rot.makeRotationY(-yaw); out.multiply(rot); tr.makeTranslation(-px, -py, -pz); out.multiply(tr); return out; }
-  let tgtLocal = null;
-  return {members: members.length, variants: [...new Set(A.map(a => a.variant))], assign: A,
-    update(t, targetWorld = null) { if (targetWorld && (!tgtLocal || tgtLocal.distanceTo(V.set(...targetWorld).applyMatrix4(G)) > .01)) { tgtLocal = new T.Vector3(...targetWorld).applyMatrix4(G);
-        members.forEach((m, i) => { const a = A[i], dx = tgtLocal.x - m.x, dz = tgtLocal.z - m.z; a.toTarget = wrap180((Math.atan2(dx, dz) - m.yaw) / D) * D; a.pitchTarget = clamp(-Math.atan2(tgtLocal.y - (m.y + 4.6 * m.s), Math.hypot(dx, dz) + .1), -.4, .4) * .7;
-          if (a.partner >= 0) { const p = members[a.partner]; a.toPartner = wrap180((Math.atan2(p.x - m.x, p.z - m.z) - m.yaw) / D) * D; } }); }
-      if (!tgtLocal) members.forEach((m, i) => { const a = A[i]; if (a.partner >= 0 && a.toPartner == null) { const p = members[a.partner]; a.toPartner = wrap180((Math.atan2(p.x - m.x, p.z - m.z) - m.yaw) / D) * D; } });
-      const mot = members.map((m, i) => crowdMotion(m, A[i], t, {seed})), body = members.map((m, i) => { const q = mot[i], b = new T.Matrix4(); pivotRot(b, m.x, m.y, m.z, m.yaw, q.pitch, 0, q.roll); if (q.dx) b.premultiply(tr.makeTranslation(Math.cos(m.yaw) * q.dx * m.s, 0, -Math.sin(m.yaw) * q.dx * m.s)); if (q.dy) b.premultiply(tr.makeTranslation(0, q.dy * m.s, 0)); return b; });
-      for (const p of parts) { for (const it of p.list) { const m = members[it.m], q = mot[it.m]; tmp.copy(body[it.m]);
-          if (p.kind === 'head' && (q.headYaw || q.headPitch)) { const h = new T.Matrix4(); pivotRot(h, m.x, m.y + 4.02 * m.s, m.z, m.yaw, q.headPitch, q.headYaw, 0); tmp.multiply(h); }
-          if (p.kind === 'arm' && (it.side === 'R' ? q.armR : q.armL)) { const sx = (it.side === 'R' ? 1.51 : -1.51) * m.s, h = new T.Matrix4(); pivotRot(h, m.x + Math.cos(m.yaw) * sx, m.y + 4.02 * m.s, m.z - Math.sin(m.yaw) * sx, m.yaw, it.side === 'R' ? q.armR : q.armL, 0, 0); tmp.multiply(h); }
-          p.im.getMatrixAt(it.k, M); if (M.elements[0] === 0 && M.elements[5] === 0 && M.elements[10] === 0) continue;   // hidden for the cut (hide-near zero scale): stays hidden
-          tmp.multiply(it.rest); M.multiplyMatrices(p.Ri, tmp); p.im.setMatrixAt(it.k, M); } p.im.instanceMatrix.needsUpdate = true; } },
+  const F = new T.Matrix4(), Fi = new T.Matrix4(), root = new T.Matrix4(), tmp = new T.Matrix4(), A = new T.Matrix4(), B = new T.Matrix4(), E = new T.Euler(), V3 = new T.Vector3();
+  const limb = (out, base, p, off, rot) => { out.copy(base); A.makeTranslation(p[0] + (off?.[0] ?? 0), p[1] + (off?.[1] ?? 0), p[2] + (off?.[2] ?? 0)); out.multiply(A); A.makeRotationFromEuler(E.set(rot[0], rot[1], rot[2], 'XYZ')); out.multiply(A); A.makeTranslation(-p[0], -p[1], -p[2]); return out.multiply(A); };
+  return {members: members.length, tracks, variants: [...new Set(tracks.flatMap(tr => tr.map(x => x[1])))], moving: t => movingAt(tracks, t),
+    update(t) { const mats = members.map((m, i) => { const s = sampleClips(tracks[i], t, {seed: seed * 101 + i, build, clips: R}).sample, r = s.root, c = Math.cos(r.yaw), sn = Math.sin(r.yaw);
+        F.compose(V3.set(m.x, m.y, m.z), Q.setFromEuler(E.set(0, m.yaw, 0)), S.set(m.s, m.s, m.s)); Fi.copy(F).invert();
+        root.makeTranslation(r.dx * c + r.dz * sn, r.dy, -r.dx * sn + r.dz * c); A.makeRotationFromEuler(E.set(r.lean, r.yaw, r.roll, 'YXZ')); root.multiply(A);
+        const o = s.offsets ?? {}, one = loc => new T.Matrix4().multiplyMatrices(F, loc).multiply(Fi);
+        return {body: one(root), head: one(limb(B, root, piv.head, o.head, s.pivots.head)), R: one(limb(tmp, root, piv.R, o.rightShoulder, s.pivots.rightShoulder)), L: one(limb(tmp, root, piv.L, o.leftShoulder, s.pivots.leftShoulder)),
+          legR: one(limb(tmp, root, piv.legR, o.rightHip, s.pivots.rightHip)), legL: one(limb(tmp, root, piv.legL, o.leftHip, s.pivots.leftHip))}; });
+      for (const p of parts) { for (const it of p.list) { p.im.getMatrixAt(it.k, M); if (M.elements[0] === 0 && M.elements[5] === 0 && M.elements[10] === 0) continue;   // hidden for the cut (hide-near zero scale): stays hidden
+          const q = mats[it.m], X = p.kind === 'head' ? q.head : p.kind === 'arm' ? q[it.side] : p.kind === 'leg' ? q['leg' + it.side] : q.body; tmp.multiplyMatrices(X, it.rest); M.multiplyMatrices(p.Ri, tmp); p.im.setMatrixAt(it.k, M); }
+        p.im.instanceMatrix.needsUpdate = true; } },
     reset() { for (const p of parts) { for (const it of p.list) { M.multiplyMatrices(p.Ri, it.rest); p.im.setMatrixAt(it.k, M); } p.im.instanceMatrix.needsUpdate = true; } } }; }
 // LIGHT: one camera-side directional fill (no shadows) toward the subject's head; key 'front' adds it slightly off-axis and stronger; 'sun' = fill only
 export function fillRig(T, scene, {sunI = 3.2, color = '#fff6ea'} = {}) { const L = new T.DirectionalLight(color, 0); L.name = 'acts-fill'; L.castShadow = false; scene.add(L, L.target);

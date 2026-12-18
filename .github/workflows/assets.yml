@@ -1755,10 +1755,10 @@ jobs:
           git add review/last-floor
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "REEL v2 (THE LAST FLOOR, board v2): farm reel + match + vs-board sheets + reel.txt (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
-  # MOTION TEST (THE LAST FLOOR, the MOTION KIT proof, docs/MOTION.md; request keyword `lfmotion`): scripts/v2/lf-motion-test.js (board v3 + retimed cues + spec,
+  # MOTION TEST 2 (THE LAST FLOOR, MOTION WIRE: board acts through the locked R2c stack, docs/MOTION.md; request keyword `lfmotion`): scripts/v2/lf-motion-test.js (board v3 + retimed cues + spec + movegate on every actor,
   #   --check = every act plans) -> 4 shards on the reel pages (270x480, every frame: foot slide is judged frame by frame) + plan (MATCH GATE v3: first frame vs the
   #   start marks, last frame vs the end marks) -> collect (scripts/v2/acts-captions.js + lf-motion-collect.py: captions burned into shot F, motion-test.mp4 with
-  #   the spliced voice, motion-test-sheet.png first / middle / last per shot); ALWAYS commits review/last-floor/motion-test* (never assets/roblox).
+  #   the spliced voice, motion-test-sheet.png first / middle / last per shot); ALWAYS commits review/last-floor/motion-test2* (never assets/roblox).
   lfmprep:
     needs: lfsetsreq
     if: contains(needs.lfsetsreq.outputs.line, 'lfmotion')
@@ -1791,6 +1791,7 @@ jobs:
       - id: m
         run: |
           node scripts/v2/lf-motion-test.js --check | tee renders/lfmprep/motion-test-check.txt
+          cp review/last-floor/motion-test2/movegate.txt review/last-floor/motion-test2/movegate.json renders/lfmprep/ 2>/dev/null || true
           echo "matrix=$(node scripts/v2/reel-shards.js --spec stories/last-floor/board/motion-test.episode.json --n 4 --every 1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -1868,19 +1869,19 @@ jobs:
           mkdir -p renders/lfm review/last-floor; cp -r art-c/cache renders/lfm/ 2>/dev/null || true
           node scripts/v2/render.js --spec stories/last-floor/board/motion-test.episode.json --out renders/lfm --width 270 --height 480 --every 1 --link-only | tail -3
           node scripts/v2/acts-captions.js --spec stories/last-floor/board/motion-test.episode.json --out renders/lfm/captions.json
-          python3 scripts/v2/lf-motion-collect.py --frames renders/lfm/frames --spec stories/last-floor/board/motion-test.episode.json --captions renders/lfm/captions.json --out review/last-floor
+          python3 scripts/v2/lf-motion-collect.py --frames renders/lfm/frames --spec stories/last-floor/board/motion-test.episode.json --captions renders/lfm/captions.json --out review/last-floor --tag motion-test2 --hints stories/last-floor/board/motion-test-hints.json
       - name: MOTION TEST commit (always) - mp4, sheet, plan + gate, logs
         if: always()
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
-          mkdir -p review/last-floor/motion-test
-          cp art-plan/motion-test-plan.json review/last-floor/motion-test/plan.json 2>/dev/null || true; cp art-plan/plan-log.txt review/last-floor/motion-test/plan-log.txt 2>/dev/null || true
-          cat art-c/log-*.txt > review/last-floor/motion-test/render-log.txt 2>/dev/null || true; cp art-p/motion-test-check.txt review/last-floor/motion-test/ 2>/dev/null || true
-          cp renders/lfm/captions.json review/last-floor/motion-test/captions.json 2>/dev/null || true
-          find review/last-floor/motion-test -type f -size +20M -print -delete
-          git add review/last-floor/motion-test review/last-floor/motion-test.mp4 review/last-floor/motion-test-sheet.png 2>/dev/null || git add review/last-floor/motion-test
+          mkdir -p review/last-floor/motion-test2
+          cp art-plan/motion-test-plan.json review/last-floor/motion-test2/plan.json 2>/dev/null || true; cp art-plan/plan-log.txt review/last-floor/motion-test2/plan-log.txt 2>/dev/null || true
+          cat art-c/log-*.txt > review/last-floor/motion-test2/render-log.txt 2>/dev/null || true; cp art-p/motion-test-check.txt art-p/movegate.txt art-p/movegate.json review/last-floor/motion-test2/ 2>/dev/null || true
+          cp renders/lfm/captions.json review/last-floor/motion-test2/captions.json 2>/dev/null || true
+          find review/last-floor/motion-test2 -type f -size +20M -print -delete
+          git add review/last-floor/motion-test2 review/last-floor/motion-test2.mp4 review/last-floor/motion-test2-sheet.png 2>/dev/null || git add review/last-floor/motion-test2
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
-          git diff --cached --quiet || { git commit -m "MOTION TEST (THE LAST FLOOR, MOTION KIT proof): motion-test.mp4 + sheet + gate v3 (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
+          git diff --cached --quiet || { git commit -m "MOTION TEST 2 (THE LAST FLOOR, MOTION WIRE: the locked R2c stack): motion-test2.mp4 + sheet + strips + movegate + gate v3 (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
   # BOARD v2 PREP (THE LAST FLOOR; request keyword `lfgeo`): ONE job on the board reel's pages (lfbBase / lfbTiers / lfbSky, &dress=1&board=1): restores the BOARD REEL
   #   cache + fetches what the pages need, then scripts/v2/lf-world-export.js (stories/last-floor/board/world.json + review/last-floor/world-check.json, the self-check),
   #   scripts/v2/lf-props-faces.js (review/last-floor/props-faces.png) and scripts/v2/lf-clay.js on board v1 shots 1-12 (review/last-floor/clay-v1-p1.png); NO reel.

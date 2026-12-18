@@ -1,0 +1,9 @@
+PASS R2b move gate (library): clips 11 (tse idle, tse walk, tse run, tse jump, tse sit, tse climb, tse wave, tse point, tse cheer, tse dance, tse laugh), poses 10; slide rbx_walk 2.55 cm, rbx_run 3.65 cm; crowd 4/40
+PASS shot 101: hero [rbx_idle,rbx_walk@hero@0.000,rbx_wave] gap 0 pen 0.0172 slide 2.61 cm
+PASS shot 102: new13 [rbx_climb@new13@0.000] gap 0 pen 0 climb hand 0.014,0.217 foot 0.001,0.211
+PASS shot 103: hero [rbx_idle] gap 0 pen 0.0685 · crest [rbx_idle] gap 0 pen 0.0794 | handshake hero-crest 0.201..0.289 stud
+PASS shot 104: goldkid [rbx_idle,rbx_cheer] gap 0 pen 0.0547
+PASS shot 105: hero [rbx_idle] gap 0 pen 0
+PASS shot 106: hero [rbx_idle] gap 0 pen 0
+PASS shot 107: hero [rbx_idle,rbx_walk@hero@0.000,rbx_wave] gap 0 pen 0.0151 slide 2.61 cm
+clips: the TSE r6.json cache (locked R2c registry)

@@ -3,7 +3,7 @@ engine/acting6-reel.js — P3 review reel (pure): what the acting6 stage draws f
 engine/acting6-stage.js — P3 plain set for the acting v6 review (verbs.png, cycles.png, silhouettes, demo.mp4). Actors are
 engine/acting6.js — P3 acting library for Actor v6 (R15, avatar-style/body6.js). Pure: every sampler is a function of t only.
 engine/actors.js — builds v2 actors from data (docs/V2_BRIEF.md §6, §11.3) and drives them per frame.
-engine/acts.js — the MOTION KIT (docs/MOTION.md, owner 2026-12-18). Episode-agnostic, opt-in (`acts: true` on a spec / layout `v3: true` on a board).
+engine/acts.js — the board-schema → CLIP-TRACK COMPILER (docs/MOTION.md; LESSONS 24). Episode-agnostic, opt-in (`acts: true` on a spec / layout `v3: true`).
 engine/aerial.js — AERIAL PERSPECTIVE (opt-in look preset; HOOK-WORLD-2, owner 2026-12-10 scale rule 2): ONE haze model for every shot of an episode, never per
 engine/anchorlock.js — ANCHOR LOCK (Phase 1F; RULEBOOK §4 "the rule object sits in a fixed screen zone"). Opt-in spec
 engine/bake.js — format v4 Phase 2: baked light for everything static. Once per episode, at world build, every static
@@ -572,7 +572,7 @@ scripts/v2/lf-cast5.js — THE LAST FLOOR CAST 5 candidate renders (farm word lf
 scripts/v2/lf-clay.js — BOARD v2 PREP (THE LAST FLOOR): the CLAY CHECK. Given a board layout.json, every shot's FIRST frame is rendered in the real engine at 270x48
 scripts/v2/lf-dress.js — WORLD DRESSING proof (THE LAST FLOOR): the 5 ESTABLISH frames Reel 3 opens each place with, rendered THROUGH the reel pages
 scripts/v2/lf-hook-previs.js — HOOK PREVIS (THE LAST FLOOR, PICTURE_LOCK rows 1–3; the plan stories/last-floor/hook-shots.json), modelled on the sea-rope
-scripts/v2/lf-motion-test.js — THE LAST FLOOR MOTION TEST (the MOTION KIT proof, docs/MOTION.md; NOT the episode). Writes:
+scripts/v2/lf-motion-test.js — THE LAST FLOOR MOTION TEST 2 (MOTION WIRE: the board acts played through the LOCKED R2c stack, docs/MOTION.md; NOT the episode). Writes:
 scripts/v2/lf-props-faces.js — BOARD v2 PREP (THE LAST FLOOR): the proof of the five new props + the face map v2, rendered in the REAL engine through the same clay path
 scripts/v2/lf-sets.js — W-SETS look-dev frames (THE LAST FLOOR; stories/last-floor/PROMPT-SETS.md), rendered THROUGH the hook-world page
 scripts/v2/lf-sets2.js — W-SETS 2 look-dev frames (THE LAST FLOOR; stories/last-floor/PROMPT-SETS2.md), rendered THROUGH the hook-world page

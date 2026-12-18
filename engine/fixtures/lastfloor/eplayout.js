@@ -20,6 +20,14 @@ export async function installLayout(host, spec) {
   const V2 = !!(spec.v2 || spec.clay), W2 = V2 ? await import('./lfworld.js') : null, P2 = V2 ? await import('./lfprops.js') : null, wctx = {T, scene, renderer, camera, L, errors, TD: null};
   // MOTION KIT (opt-in spec.acts + lay.v3, layout v3): acts / alive / crowd idles / eyelines / light fill from engine/acts.js; every other cut is unchanged
   const V3 = !!spec.acts && !spec.clay, AK = V3 ? await import('../../acts.js') : null, F6 = V3 ? await import('../../../avatar-style/faces6.js') : null, acting = (z, c) => V3 && z.v3 && c.who === 'town' && Array.isArray(c.act) && c.act.length;
+  // MOTION WIRE (LESSONS 24): the movement is the style-locked R2c stack, loaded exactly as engine/fixtures/move does: real Roblox R6 clips from the clip cache
+  // (TSE anims/r6.json + KeyframeSequences by id) → engine/rbxclips.js rbxRegistry({r2c: true}); engine/acts.js only compiles the board's acts onto it
+  let REG = null; if (V3) { const RB = await import('../../roblox.js'), RC = await import('../../rbxclips.js'), base = new URL('../../../', import.meta.url), json = async u => { const r = await fetch(u); if (!r.ok) throw Error(u); return r.json(); };
+    const M = await RB.loadManifest(base), tse = await json(new URL('assets/roblox/anims/r6.json', base)).catch(() => null), byId = {};
+    for (const e of Object.values(M.animations?.play ?? {})) if (e?.id && !(e.tse && tse?.[e.tse])) { const c = await json(new URL(`assets/roblox/anims/${e.id}.json`, base)).catch(() => null); if (c) byId[e.id] = c; }
+    REG = RC.rbxRegistry({tse, byId}, M.animations?.play, {r2c: true}); const have = Object.entries(REG._sources);
+    (LOG.motion ??= []).push(`the locked R2c stack: rbxRegistry r2c, ${have.length} Roblox clips (${have.map(([k, v]) => k + ' = ' + v).join(', ')}); spring6 poses + crowdTracks; r6clips IDLE_VARIANTS`);
+    if (!have.length) errors.push('acts: no Roblox clips in the clip cache (assets/roblox/anims): the locked movement cannot play (r6clips stand-ins are not the approved motion)'); }
   L.setSun?.();
   // ---- anchors (board origin + the engine azimuth of the board's -z), one per scene ----
   const {DRESS} = HW ? await import('./dress.js') : {DRESS: null}, SETS2 = HW && L.SETSR ? (await import('./sets2.js')).SETS2 : null, TD = HW ? await import('../../../parts/tierdeck.js') : null; wctx.TD = TD;
@@ -192,22 +200,52 @@ export async function installLayout(host, spec) {
   const PLANS = new Map(), CROWD_ALIVE = new Map(); let FILL = null;
   function planOf(id, z) { const key = `${z.n}|${z.scene}`; if (PLANS.has(key)) return PLANS.get(key); const cast = (z.insCast ?? z.cast).filter(c => c.who !== 'giant' && (c.who !== 'town' || acting(z, c)) && Array.isArray(c.pos));
     const seen = new Set(), list = cast.map(c => ({...c, who: c.who === 'town' ? 'new13' : c.who})).filter(c => !seen.has(c.who) && seen.add(c.who));
-    const R = AK.planCast(list, {words: (z.words ?? []).map(w => ({n: w.n, t: w.t - z.shotT0})), dur: z.shotDur, seed: z.n}); for (const e of R.errors) log(id, 'ACTS HARD: ' + e); for (const e of R.soft) log(id, 'acts: ' + e);
-    const n = list.reduce((a, c) => a + (c.act?.length ?? 0), 0); log(id, `acts (v3): ${n} step(s) on ${list.filter(c => c.act?.length).map(c => c.who).join(', ') || 'nobody'}; alive layer on ${list.length} cast`); PLANS.set(key, R); return R; }
+    const builds = Object.fromEntries(list.map(c => [c.who, actorOf(c.who)?.build ?? 'adult_m']));
+    const R = AK.planCast(list, {words: (z.words ?? []).map(w => ({n: w.n, t: w.t - z.shotT0})), dur: z.shotDur, seed: z.n, reg: REG, builds}); for (const e of R.errors) log(id, 'ACTS HARD: ' + e); for (const e of R.soft) log(id, 'acts: ' + e);
+    const n = list.reduce((a, c) => a + (c.act?.length ?? 0), 0); log(id, `acts (v3): ${n} step(s) on ${list.filter(c => c.act?.length).map(c => c.who).join(', ') || 'nobody'}; idle = rbx_idle + IDLE_VARIANT on ${list.length} cast`);
+    for (const P of Object.values(R.plans)) { const parts = [];
+      for (const m of P.moves) parts.push(m.kind === 'walk' ? `walk ${m.standIn ? 'STAND-IN r6clips' : 'gait rbx_walk'} ${m.dist.toFixed(2)} studs, ${m.speed.toFixed(2)} studs/s (rate ${(m.rate ?? 1).toFixed(2)}), ${m.tb.toFixed(2)}-${m.tStop.toFixed(2)} s, start ${(m.startErr ?? 0).toFixed(3)} off`
+        : `climb ${m.standIn ? 'STAND-IN r6clips' : 'rbx_climb'} dy ${m.dy}, ${m.v.toFixed(2)} studs/s (clip rate ${m.rate.toFixed(2)}), ${m.tb.toFixed(2)}-${m.tStop.toFixed(2)} s`);
+      for (const g of P.gestures) parts.push(g.clip === 'handshake' ? `handshake with ${g.with} (aimArm, clasp gap ${g.clasp?.gap}, aim err ${g.aim?.hand}/${g.aim?.up})` : `${g.clip} → ${g.rbx ?? 'spring6 ' + (g.pose ?? []).join('+')} @ ${g.t0.toFixed(2)} s`);
+      log(id, `motion ${P.who} (${P.build}, idle variant ${P.variant}): ${parts.join('; ') || 'idle'}${P.standIn.length ? ' | STAND-INS ' + P.standIn.join(',') : ''}`); }
+    PLANS.set(key, R); return R; }
   function setupActs(id, z, C) { const R = planOf(id, z), crowdsA = [], undo = C.undo2;
     for (const b of C.staged) { const w = b.who === 'town' ? 'new13' : b.who; if (R.plans[w]) { b.plan = R.plans[w]; b.base = b.verb === 'idle' ? null : b.verb; } }
     const groups = []; scene.traverse(o => { if (o.isGroup && /^dress-crowd-/.test(o.name ?? '') && shownUp(o)) groups.push(o); });
-    for (const g of groups) { let ca = CROWD_ALIVE.get(g); if (!ca) { try { ca = AK.crowdAlive(T, g, {seed: 7 + CROWD_ALIVE.size}); CROWD_ALIVE.set(g, ca); } catch (e) { log(id, 'acts: crowd alive ' + g.name + ': ' + e.message); continue; } } crowdsA.push(ca); undo.push(() => ca.reset()); }
-    if (groups.length) log(id, `alive crowds: ${crowdsA.map(ca => ca.members).reduce((a, b) => a + b, 0)} extras in ${crowdsA.length} group(s), variants ${[...new Set(crowdsA.flatMap(ca => ca.variants))].join('/')}`);
+    for (const g of groups) { let ca = CROWD_ALIVE.get(g); if (!ca) { try { ca = AK.crowdLife(T, g, {reg: REG, seed: 7 + CROWD_ALIVE.size}); CROWD_ALIVE.set(g, ca); } catch (e) { log(id, 'acts: crowd life ' + g.name + ': ' + e.message); continue; } } crowdsA.push(ca); undo.push(() => ca.reset()); }
+    if (groups.length) { let mv = 0; for (let t = 0; t < z.shotDur; t += 1 / 30) mv = Math.max(mv, crowdsA.reduce((a, ca) => a + ca.moving(t), 0));
+      log(id, `crowds (spring6 crowdTracks): ${crowdsA.map(ca => ca.members).reduce((a, b) => a + b, 0)} extras in ${crowdsA.length} group(s), clips ${[...new Set(crowdsA.flatMap(ca => ca.variants))].join('/')}, at most ${mv} moving at once in the cut`); }
+    for (const b of C.staged) if (b.plan?.climber) { b.stance = AK.climbStance(REG, b.plan.build); log(id, `climb stance ${b.who}: ${b.stance.standoff} studs off the bark, lean ${AK.CLIMB.lean}° + the bark's own tilt (clip: nearest hand ${b.stance.hand.join('..')}, foot ${b.stance.foot.join('..')} forward; flat-wall worst ${b.stance.worst})`); }
     let fill = null; const LS = AK.lightOf(z.fill); if (LS) { FILL ??= AK.fillRig(T, scene, {sunI: 3.2}); fill = {rig: FILL, spec: LS}; undo.push(() => FILL.off()); log(id, `light fill ${LS.fill} (${LS.key}) toward the subject's face`); }
     const lead = C.staged.find(b => b.plan?.moves.length || b.plan?.gestures.length || b.plan?.turns.length) ?? C.staged[0];
     C.acts = {R, crowds: crowdsA, fill, subject: lead ? () => { const p = lead.a.root.position; return [p.x, p.y + AK.RIG.headC * (lead.a.root.scale.y || 1), p.z]; } : null}; }
-  const S0 = b => b.plan.moves.some(m => m.kind === 'climb') ? null : b.base;
-  function stepActs(z, C, tt) { for (const b of C.staged) { if (!b.plan) continue; const S = AK.sampleActor(b.plan, Math.max(0, tt), {plans: C.acts.R.plans, basePose: S0(b)});
-      const p = place(C.id, z.scene, {...b.c, pos: S.pos, yaw: S.yaw, pose: S.climbing ? 'climb' : b.c.pose}, b.onLeaf, true); b.now = {pos: p.pos, yaw: p.yaw};
-      applyPoseSample(b.a, S.sample, {position: p.pos, yaw: p.yaw * D}); b.a.root.updateMatrixWorld(true);
+  // the climber on the bark: the root at the stance standoff from the surface (radial, at the body's mid height), facing the stalk axis, tilted with the bark;
+  // → the engine pos / yaw + the measured contact gaps (signed: < 0 = inside the bark) of the nearest hand and the nearest foot
+  function barkStand(C, b, S) { const A = anchorOf(C.scene), k = b.a.root.scale.y || 1, pe = toEngine(A, S.pos), ax = A.o, az = Math.atan2(pe[0] - ax[0], pe[2] - ax[2]);
+    const r0 = barkR(ax, az, pe[1] + 2.5 * k), rF = barkR(ax, az, pe[1] + .5 * k), rH = barkR(ax, az, pe[1] + 4.5 * k); if (r0 == null) return null;
+    const tilt = rF != null && rH != null ? Math.atan2(rF - rH, 4 * k) : 0, r = r0 + b.stance.standoff * k, pos = [ax[0] + Math.sin(az) * r, pe[1], ax[2] + Math.cos(az) * r], yaw = az + Math.PI;
+    return {pos, yaw, tilt, gaps: sample => { const c = AK.contactsOf(sample, b.plan.build, pos, yaw / D, k), g = p => { const a2 = Math.atan2(p[0] - ax[0], p[2] - ax[2]), rb = barkR(ax, a2, p[1]); return rb == null ? null : Math.hypot(p[0] - ax[0], p[2] - ax[2]) - rb; };
+      const nearest = arr => arr.filter(v => v != null).sort((x, y) => x - y)[0] ?? null; return {hand: nearest([g(c.rightHand), g(c.leftHand)]), foot: nearest([g(c.rightFoot), g(c.leftFoot)])}; }}; }
+  function stepActs(z, C, tt) { const out = [];
+    for (const b of C.staged) { if (!b.plan) continue; const S = AK.sampleCast(b.plan, Math.max(0, tt), {reg: REG}); let pos, yaw, m = {who: b.who, sample: S.sample};
+      const bs = S.climbing && b.stance ? barkStand(C, b, S) : null;
+      if (bs) { pos = bs.pos; yaw = bs.yaw; S.sample.root.lean += bs.tilt; m.gaps = bs.gaps; m.tilt = bs.tilt; }
+      else { const p = place(C.id, z.scene, {...b.c, pos: S.pos, yaw: S.yaw, pose: b.c.pose === 'climb' ? 'stand' : b.c.pose}, b.onLeaf, true); pos = p.pos; yaw = p.yaw * D; }
+      b.now = {pos, yaw: yaw / D}; applyPoseSample(b.a, S.sample, {position: pos, yaw}); b.a.root.updateMatrixWorld(true); m.pos = pos; m.yaw = yaw / D; m.k = b.a.root.scale.y || 1; out.push(m);
       const base = faceOf2(b.who === 'town' ? 'new13' : b.who, S.face ?? b.face), vv = AK.faceVariant(base, {blink: S.blink, dart: S.dart}), use = vv !== base && F6.packImage6(vv) ? vv : base;
-      if (use !== b.faceNow) { try { setFace6(b.a, use); b.faceNow = use; } catch (e) { /* the base face stays */ } } } }
+      if (use !== b.faceNow) { try { setFace6(b.a, use); b.faceNow = use; } catch (e) { /* the base face stays */ } } }
+    return out; }
+  // MOTION AUDIT (plan): every frame of the cut (no draw): R6 joint gaps of every cast sample, the climbers' contact gaps on the bark, the handshake hands' distance
+  async function motionAudit(s) { if (!cur?.acts) return null; const z = s.lay, R6 = await import('../../r6.js'), hs = []; const A = {frames: 0, jointGap: 0, climb: {}, hands: {}};
+    for (const P of Object.values(cur.acts.R.plans)) for (const g of P.gestures) if (g.clip === 'handshake' && !g.partner) hs.push([P.who, g.with, g.t0 + .3, g.t0 + g.dur - .15]);
+    for (let f = s.start; f < s.start + s.frames; f++) { const tt = f / fps - z.shotT0, ms = stepActs(z, cur, tt); A.frames++;
+      for (const m of ms) { A.jointGap = Math.max(A.jointGap, ...Object.values(R6.jointGaps(m.sample, cur.acts.R.plans[m.who === 'town' ? 'new13' : m.who]?.build ?? 'adult_m')));
+        if (m.gaps) { const g = m.gaps(m.sample), q = A.climb[m.who] ??= {hand: [Infinity, -Infinity], foot: [Infinity, -Infinity], tilt: +(m.tilt / D).toFixed(1)}; for (const k of ['hand', 'foot']) if (g[k] != null) { q[k][0] = Math.min(q[k][0], g[k]); q[k][1] = Math.max(q[k][1], g[k]); } } }
+      for (const [a, b, t0, t1] of hs) { if (tt < t0 || tt > t1) continue; const ma = ms.find(m => (m.who === 'town' ? 'new13' : m.who) === a), mb = ms.find(m => (m.who === 'town' ? 'new13' : m.who) === b); if (!ma || !mb) continue;
+        const ha = AK.contactsOf(ma.sample, cur.acts.R.plans[a].build, ma.pos, ma.yaw, ma.k).leftHand, hb = AK.contactsOf(mb.sample, cur.acts.R.plans[b].build, mb.pos, mb.yaw, mb.k).leftHand, d = Math.hypot(ha[0] - hb[0], ha[1] - hb[1], ha[2] - hb[2]);
+        const q = A.hands[a + '+' + b] ??= [Infinity, -Infinity]; q[0] = Math.min(q[0], d); q[1] = Math.max(q[1], d); } }
+    const r3 = v => +v.toFixed(3); A.jointGap = r3(A.jointGap); for (const q of Object.values(A.climb)) { q.hand = q.hand.map(r3); q.foot = q.foot.map(r3); } for (const k in A.hands) A.hands[k] = A.hands[k].map(r3);
+    return A; }
   // GATE v3: the engine actor (as placed) on the FIRST frame vs its start mark, on the LAST frame vs its end mark (the same placement: deck / ground / bark)
   function gateActs(C, frame) { const marks = AK.gateMarks(C.acts.R.plans)[frame], meas = {}, exp = {};
     for (const b of C.staged) { if (!b.plan || !b.now) continue; const m = marks[b.plan.who]; if (!m) continue; const climber = b.plan.moves.some(q => q.kind === 'climb') && (frame === 'last' || b.c.pose === 'climb');
@@ -223,7 +261,7 @@ export async function installLayout(host, spec) {
     catch (e) { errors.push(`${s.id} frame ${f}: ${e.message}`); log(s.id, 'RENDER ERROR: ' + e.message); info = e.message; renderer.setClearColor(0xff00ff, 1); renderer.clear(); }   // a loud magenta fail card, listed (never a silent fallback)
     return {ms: Math.round(performance.now() - t0), shot: s.id, triangles: renderer.info.render.triangles, calls: renderer.info.render.calls, cam: camera.position.toArray().map(v => +v.toFixed(1)), ...(info ? {error: info} : {})}; }
   function limbGap(A) { if (!A?.pivots) return null; let worst = 0, at = null; for (const p of PIVOTS) { const pv = A.pivots[p], rest = A.restPositions?.[p]; if (!pv || !rest) continue; const d = pv.position.distanceTo(new T.Vector3(...rest)) * (A.root.scale.y || 1); if (d > worst) { worst = d; at = p; } } return {gap: +worst.toFixed(3), at}; }
-  function planShot(i, w = 180, h = 320) { const s = shots[i], hard = [], soft = [], frames = [];
+  async function planShot(i, w = 180, h = 320) { const s = shots[i], hard = [], soft = [], frames = [];
     for (const f of [s.start, s.start + Math.floor(s.frames / 2), s.start + s.frames - 1]) { let g;
       try { const {r, post} = setupCut(s, f, w, h); drawCut(w, h, r, post); const Lm = luma(90, 160), cl = host.clearance?.() ?? {min: null}, lg = (cur?.staged ?? []).map(b => limbGap(b.a)).filter(Boolean).sort((a, b) => b.gap - a.gap)[0] ?? null;
         g = {f, luma: Lm, clear: cl.min, limb: lg, cam: camera.position.toArray().map(v => +v.toFixed(1)), fov: +camera.fov.toFixed(1)};
@@ -236,8 +274,11 @@ export async function installLayout(host, spec) {
         if (V3 && s.lay.v3 && cur?.acts && (fFirst || fLast)) { const G = gateActs(cur, fFirst ? 'first' : 'last'); g.gate3 = G; for (const x of G.fails) hard.push(`GATE v3 at ${f}: ${x}`); } }
       catch (e) { hard.push(String(e.message)); g = {f, error: e.message}; }
       frames.push(g); }
+    let motion = null; if (V3 && s.lay.v3) { try { setupCut(s, s.start, w, h); motion = await motionAudit(s); if (motion) { log(s.id, 'MOTION AUDIT ' + JSON.stringify(motion));
+        for (const [who, q] of Object.entries(motion.climb)) { const worst = Math.max(Math.abs(q.hand[0]), Math.abs(q.hand[1]), Math.abs(q.foot[0]), Math.abs(q.foot[1])); if (worst > .3) soft.push(`climb ${who}: a contact ${worst.toFixed(2)} stud off the bark (> 0.3)`); }
+        for (const [pr, q] of Object.entries(motion.hands)) if (q[1] > .35) soft.push(`handshake ${pr}: the hands ${q[1].toFixed(2)} studs apart (> 0.35)`); if (motion.jointGap > .02) hard.push(`R6 joint gap ${motion.jointGap}`); } } catch (e) { soft.push('motion audit: ' + e.message); } }
     for (const m of LOG[s.id] ?? []) if (/RENDER ERROR|MISSING|ACTS HARD/.test(m)) hard.push(m);
-    close(); return {id: s.id, loc: spec.location, setup: `board ${s.lay.n} ${s.lay.name}`, move: s.move, size: s.size, hard: [...new Set(hard)], soft: [...new Set(soft)], frames, log: [...new Set(LOG[s.id] ?? [])], standin: s.lay.standin,
+    close(); return {id: s.id, ...(motion ? {motion} : {}), loc: spec.location, setup: `board ${s.lay.n} ${s.lay.name}`, move: s.move, size: s.size, hard: [...new Set(hard)], soft: [...new Set(soft)], frames, log: [...new Set(LOG[s.id] ?? [])], standin: s.lay.standin,
       ...(V2 && s.lay.expect?.length ? {match: {shot: s.lay.n, pass: !frames.some(q => q.match && !q.match.pass), first: frames[0]?.match ?? null, last: frames[2]?.match ?? null}} : {})}; }
   // ---- BOARD v2 PREP (opt-in): the clay frame of a cut (its FIRST frame) + its match; world.json of this page's scenes; the engine pixel boxes for the export self-check ----
   function clayShot(i, w = 270, h = 480) { const s = shots[i]; let png = null, err = null, match = null, Lm = null;
