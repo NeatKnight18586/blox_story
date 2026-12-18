@@ -1,0 +1,17 @@
+shot 101: hero walk+gesture:wave+face | end hero 0,0,-150 yaw -180 | hero: the gait lands on the mark; its start sits 0.085 studs off the board's; hero: wave on "roots" waits 0.31 s for the previous move
+  movegate 101: PASS | hero [rbx_idle,rbx_walk@hero@0.000,rbx_wave] gap 0 pen 0.0172 slide 2.61 cm (66 f)
+shot 102: new13 climb+face | end new13 9.65,7,-138.06 yaw 0
+  movegate 102: PASS | new13 [rbx_climb@new13@0.000] gap 0 pen 0 climb hand 0.014,0.217 foot 0.001,0.211
+shot 103: hero turn+gesture:reach+gesture:handshake+face · crest turn+face | end hero 0.92,1.3,-158.39 yaw -110 · crest -1.74,1.3,-160.64 yaw 110
+  movegate 103: PASS | hero [rbx_idle] gap 0 pen 0.0685 · crest [rbx_idle] gap 0 pen 0.0794 | hands 0.201-0.289
+shot 104: goldkid gesture:cheer+face | end goldkid -4,1.3,-172 yaw 0
+  movegate 104: PASS | goldkid [rbx_idle,rbx_cheer] gap 0 pen 0.0547
+shot 105: hero gesture:nod+face | end hero 19.9,0,-141.6 yaw -176
+  movegate 105: PASS | hero [rbx_idle] gap 0 pen 0
+shot 106: hero gesture:nod+face | end hero 19.9,0,-141.6 yaw -176
+  movegate 106: PASS | hero [rbx_idle] gap 0 pen 0
+shot 107: hero walk+gesture:wave+face | end hero 0,0,-150 yaw -180 | hero: the gait lands on the mark; its start sits 0.085 studs off the board's
+  movegate 107: PASS | hero [rbx_idle,rbx_walk@hero@0.000,rbx_wave] gap 0 pen 0.0151 slide 2.61 cm (66 f)
+hints: 9 blink(s) 101/hero@0.705 102/new13@1.155 103/hero@1.504 103/crest@0.312 103/crest@3.144 104/goldkid@1.037 105/hero@1.558 106/hero@0.078 107/hero@1.607; crowd frames 258,329
+PASS R2b move gate (library): clips 11 (tse idle, tse walk, tse run, tse jump, tse sit, tse climb, tse wave, tse point, tse cheer, tse dance, tse laugh), poses 10; slide rbx_walk 2.55 cm, rbx_run 3.65 cm; crowd 4/40
+motion test: 7 shots, 7 cuts, 17.8 s, locations lfbBase, lfbTiers
