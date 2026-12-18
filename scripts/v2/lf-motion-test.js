@@ -31,19 +31,19 @@ const testCues = {story: 'last-floor', audio: 'motion-test (spliced from voice.f
 const C = (pos, look, vfov, roll = 0) => ({pos, look, vfov, roll});
 const town = (pos, yaw, face = 'open') => ({who: 'town', pos, yaw, scale: 1, pose: 'stand', face});
 const H = K.handshakeMarks([0, 1.3, -160], 90, {cheat: 20});   // Crest = A (yaw 110), the hero = B (yaw 250): both cheated 20° toward the camera (-z), the anatomical right hands meet
-const leafHero = [19.9, 0, -141.6], leafCam = [19.6, 4.5, -145.4], walkA = [0, 0, -144], walkEnd = [0, 0, -150], camA = C([-1.4, 4.9, -161], [0, 3.4, -149], 50);
+const leafHero = [19.9, 0, -141.6], leafCam = [19.47, 4.4, -147.1], walkA = [0, 0, -144], walkEnd = [0, 0, -150], camA = C([-1.4, 4.9, -161], [0, 3.4, -149], 50);
 const extrasA = [town([5, 0, -139], 200), town([-6, 0, -140], 160, 'smile'), town([9, 0, -136], 215), town([-10.5, 0, -135], 150, 'smile'), town([4, 0, -133], 190)];
-const heroE = (fill, shot) => ({shot, scene: 'RT', size: 'MCU', move: 'push in', captions: false, props: ['firstleaf'], light: {fill, key: 'front'}, camera: C(leafCam, [leafHero[0], 4.55, leafHero[2]], 44),
+const heroE = (fill, shot) => ({shot, scene: 'RT', size: 'MCU', move: 'push in', captions: false, props: ['firstleaf'], light: {fill, key: 'front'}, camera: C(leafCam, [leafHero[0], 4.3, leafHero[2]], 40),
   cast: [{who: 'hero', pos: leafHero, yaw: +K.yawTo(leafHero, leafCam).toFixed(1), scale: 1, pose: 'stand', face: 'determined', act: [{t: 'gesture', clip: 'nod', word: 'down'}, {t: 'face', face: 'wide', word: 'notice'}]}],
   note: `MOTION TEST E${fill ? '' : '0'}: the hero's face under the first leaf, level camera at eye height (the leaf above the frame), light.fill ${fill} (key front); a spring6 nod on DOWN, blinks`});
 const shots = [
   {shot: 101, scene: 'RT', size: 'MS', move: 'push in', captions: false, camera: camA,
     cast: [{who: 'hero', pos: walkA, yaw: 180, scale: 1, pose: 'stand', face: 'calm', act: [{t: 'walk', to: walkEnd, word: 'now'}, {t: 'gesture', clip: 'wave', word: 'roots'}, {t: 'face', face: 'smile', word: 'starts'}]}, ...extrasA],
     note: 'MOTION TEST A: the hero walks 6 studs straight TOWARD the camera (rbx_walk gait, planted feet, lands on the mark), rbx_wave on ROOTS; the extras on rbx_idle + spring6 idle variants'},
-  {shot: 102, scene: 'RT', size: 'MS', move: 'rise', captions: false, camera: C([2.6, 6.4, -140.4], [9.65, 6.2, -138.1], 56),
+  {shot: 102, scene: 'RT', size: 'MS', move: 'rise', captions: false, camera: C([.9, 8.2, -141.2], [9.65, 7.6, -138.1], 62),
     cast: [{who: 'town', pos: [9.65, 3, -138.06], yaw: 0, scale: 1, pose: 'climb', face: 'determined', act: [{t: 'climb', dy: 4, word: 'everybody'}, {t: 'face', face: 'scared', word: 'higher'}]}],
     note: 'MOTION TEST B: a town kid (the NEW13 actor) climbs 4 studs up the bark on rbx_climb, the root travelling up (hands + feet on the bark ≤ .3 stud), seen 3/4 from the side'},
-  {shot: 103, scene: 'TI-gold', size: 'MS', move: 'push in', captions: false, hideNear: 8, camera: C([.6, 4.9, -171.5], [0, 3.9, -160], 40),
+  {shot: 103, scene: 'TI-gold', size: 'MS', move: 'push in', captions: false, hideNear: 8, camera: C([.4, 5.2, -174.5], [-.4, 3.9, -159.6], 44),
     cast: [{who: 'hero', pos: H.B.pos, yaw: 215, scale: 1, pose: 'stand', face: 'calm', act: [{t: 'turn', yaw: H.B.yaw, lookAt: 'crest', word: 'held'}, {t: 'gesture', clip: 'reach', word: 'out'}, {t: 'gesture', clip: 'handshake', with: 'crest', word: 'took'}, {t: 'face', face: 'smile', word: 'took'}]},
       {who: 'crest', pos: H.A.pos, yaw: 145, scale: 1, pose: 'stand', face: 'sad', act: [{t: 'turn', yaw: H.A.yaw, lookAt: 'hero', word: 'held'}, {t: 'face', face: 'smile', word: 'it'}]}],
     note: 'MOTION TEST C: the hero and Crest turn to face each other (cheated 20° to the lens, both faces), the hero reaches on OUT, they SHAKE HANDS on TOOK (aimArm on the clip channels, the anatomical right hands meet, pump)'},
@@ -64,7 +64,8 @@ for (const s of shots) { const W = words(s.shot).map(w => ({w: w.w, t: w.start -
   const cast = s.cast.filter(c => c.act).map(c => ({...c, who: c.who === 'town' ? 'new13' : c.who})), R = K.planCast(cast, {words: W, dur, seed: s.shot, reg: REG});
   const AG = actsGate(R.plans, {dur, reg: REG ?? undefined, label: `${s.shot}`}); GATES.push(AG); if (!AG.pass && process.argv.includes('--check')) process.exitCode = 1;
   if (R.errors.length) { console.error(`shot ${s.shot}: ${R.errors.join('; ')}`); if (process.argv.includes('--check')) process.exitCode = 1; }
-  const box = (m, cam) => projectBox(cam, boxCorners({c: [m.pos[0], m.pos[1] + 2.625, m.pos[2]], s: [2, 5.25, 1], yaw: m.yaw}))?.box.map(v => +v.toFixed(3));
+  const clip01 = b => { if (!b) return null; const x0 = Math.max(0, b[0]), y0 = Math.max(0, b[1]), x1 = Math.min(1, b[0] + b[2]), y1 = Math.min(1, b[1] + b[3]); return x1 > x0 && y1 > y0 ? [x0, y0, x1 - x0, y1 - y0] : null; };   // the part in frame (the render measures visible pixels: an MCU cuts the legs)
+  const box = (m, cam) => clip01(projectBox(cam, boxCorners({c: [m.pos[0], m.pos[1] + 2.625, m.pos[2]], s: [2, 5.25, 1], yaw: m.yaw}))?.box)?.map(v => +v.toFixed(3));
   const G = K.gateMarks(R.plans), c0 = camAt(s.camera, s.move, 0), c1 = camAt(s.camera, s.move, 1);
   s.expect = Object.keys(G.first).map(id => ({id, box: box(G.first[id], c0), minVisible: .6})).filter(e => e.box);
   s.expectEnd = Object.keys(G.last).map(id => ({id, box: box(G.last[id], c1), minVisible: .6})).filter(e => e.box);

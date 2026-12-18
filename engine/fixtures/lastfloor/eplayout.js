@@ -231,7 +231,7 @@ export async function installLayout(host, spec) {
       const bs = S.climbing && b.stance ? barkStand(C, b, S) : null;
       if (bs) { pos = bs.pos; yaw = bs.yaw; S.sample.root.lean += bs.tilt; m.gaps = bs.gaps; m.tilt = bs.tilt; }
       else { const p = place(C.id, z.scene, {...b.c, pos: S.pos, yaw: S.yaw, pose: b.c.pose === 'climb' ? 'stand' : b.c.pose}, b.onLeaf, true); pos = p.pos; yaw = p.yaw * D; }
-      b.now = {pos, yaw: yaw / D}; applyPoseSample(b.a, S.sample, {position: pos, yaw}); b.a.root.updateMatrixWorld(true); m.pos = pos; m.yaw = yaw / D; m.k = b.a.root.scale.y || 1; out.push(m);
+      b.now = {pos, yaw: yaw / D}; b.off = S.sample.offsets ?? null; applyPoseSample(b.a, S.sample, {position: pos, yaw}); b.a.root.updateMatrixWorld(true); m.pos = pos; m.yaw = yaw / D; m.k = b.a.root.scale.y || 1; out.push(m);
       const base = faceOf2(b.who === 'town' ? 'new13' : b.who, S.face ?? b.face), vv = AK.faceVariant(base, {blink: S.blink, dart: S.dart}), use = vv !== base && F6.packImage6(vv) ? vv : base;
       if (use !== b.faceNow) { try { setFace6(b.a, use); b.faceNow = use; } catch (e) { /* the base face stays */ } } }
     return out; }
@@ -260,10 +260,10 @@ export async function installLayout(host, spec) {
     let info = null; try { const {r, post} = setupCut(s, f, w, h); renderer.info.reset?.(); drawCut(w, h, r, post); }
     catch (e) { errors.push(`${s.id} frame ${f}: ${e.message}`); log(s.id, 'RENDER ERROR: ' + e.message); info = e.message; renderer.setClearColor(0xff00ff, 1); renderer.clear(); }   // a loud magenta fail card, listed (never a silent fallback)
     return {ms: Math.round(performance.now() - t0), shot: s.id, triangles: renderer.info.render.triangles, calls: renderer.info.render.calls, cam: camera.position.toArray().map(v => +v.toFixed(1)), ...(info ? {error: info} : {})}; }
-  function limbGap(A) { if (!A?.pivots) return null; let worst = 0, at = null; for (const p of PIVOTS) { const pv = A.pivots[p], rest = A.restPositions?.[p]; if (!pv || !rest) continue; const d = pv.position.distanceTo(new T.Vector3(...rest)) * (A.root.scale.y || 1); if (d > worst) { worst = d; at = p; } } return {gap: +worst.toFixed(3), at}; }
+  function limbGap(A, off = null) { if (!A?.pivots) return null; let worst = 0, at = null; for (const p of PIVOTS) { const pv = A.pivots[p], rest = A.restPositions?.[p]; if (!pv || !rest) continue; const o = off?.[p] ?? [0, 0, 0], d = pv.position.distanceTo(new T.Vector3(rest[0] + o[0], rest[1] + o[1], rest[2] + o[2])) * (A.root.scale.y || 1); if (d > worst) { worst = d; at = p; } } return {gap: +worst.toFixed(3), at}; }   // off: the R6 joint-mode pivot offsets the sample itself set (acts actors; their joints are gated by R6 jointGaps)
   async function planShot(i, w = 180, h = 320) { const s = shots[i], hard = [], soft = [], frames = [];
     for (const f of [s.start, s.start + Math.floor(s.frames / 2), s.start + s.frames - 1]) { let g;
-      try { const {r, post} = setupCut(s, f, w, h); drawCut(w, h, r, post); const Lm = luma(90, 160), cl = host.clearance?.() ?? {min: null}, lg = (cur?.staged ?? []).map(b => limbGap(b.a)).filter(Boolean).sort((a, b) => b.gap - a.gap)[0] ?? null;
+      try { const {r, post} = setupCut(s, f, w, h); drawCut(w, h, r, post); const Lm = luma(90, 160), cl = host.clearance?.() ?? {min: null}, lg = (cur?.staged ?? []).map(b => limbGap(b.a, b.off)).filter(Boolean).sort((a, b) => b.gap - a.gap)[0] ?? null;
         g = {f, luma: Lm, clear: cl.min, limb: lg, cam: camera.position.toArray().map(v => +v.toFixed(1)), fov: +camera.fov.toFixed(1)};
         if (Lm.mean < .04 || Lm.std < .012) hard.push(`black / empty frame at ${f} (luma mean ${Lm.mean}, std ${Lm.std})`);
         if (typeof cl.min === 'number' && cl.min < .3) hard.push(`camera inside geometry at ${f} (nearest surface ${cl.min} stud)`); else if (typeof cl.min === 'number' && cl.min < 2) soft.push(`camera clearance ${cl.min} < 2 studs at ${f}`);
