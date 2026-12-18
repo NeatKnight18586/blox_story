@@ -567,9 +567,11 @@ scripts/v2/kit2-sheet.js — tuft 2B: ONE sheet + phone read + demo → review/b
 scripts/v2/kraken-prep.js — KRAKEN-1b: the base of the kraken tentacle = ONE arm of the CC-BY-4.0 "Octopus rig" by Dirk.z
 scripts/v2/kraken.js — KRAKEN-1b renders (engine/fixtures/fleet/?kraken; farm job `kraken`, 20 shards). The fleet must be prepared first (ship-real-prep.js + ocean
 scripts/v2/layout.js — node scripts/v2/layout.js <episode.json> → the laid-out shots (engine/timeline.js) as JSON on stdout, for the Python tools.
+scripts/v2/lf-board3.js — BOARD v3 builder (THE LAST FLOOR): layout2.json + stories/last-floor/board/shots3.js (the DP's per-setup changes from INTENT-v3.md)
 scripts/v2/lf-cast.js — THE LAST FLOOR CAST look-dev frames (farm). Reads cast/lastfloor.json (scripts/v2/lf-cast-pick.py) + cast/hero-beanie.json, drives
 scripts/v2/lf-cast5.js — THE LAST FLOOR CAST 5 candidate renders (farm word lfcast5; owner 2026-12-15, LESSONS 19: see before you pin).
 scripts/v2/lf-clay.js — BOARD v2 PREP (THE LAST FLOOR): the CLAY CHECK. Given a board layout.json, every shot's FIRST frame is rendered in the real engine at 270x48
+scripts/v2/lf-clay3.js — CLAY v3 (THE LAST FLOOR, board v3 = docs/STORYBOARD.md "Who sets the camera numbers"): every cut of the listed setups is played through the
 scripts/v2/lf-dress.js — WORLD DRESSING proof (THE LAST FLOOR): the 5 ESTABLISH frames Reel 3 opens each place with, rendered THROUGH the reel pages
 scripts/v2/lf-hook-previs.js — HOOK PREVIS (THE LAST FLOOR, PICTURE_LOCK rows 1–3; the plan stories/last-floor/hook-shots.json), modelled on the sea-rope
 scripts/v2/lf-motion-test.js — THE LAST FLOOR MOTION TEST 2 (MOTION WIRE: the board acts played through the LOCKED R2c stack, docs/MOTION.md; NOT the episode). Writes:

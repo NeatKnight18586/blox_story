@@ -1921,7 +1921,11 @@ jobs:
         run: |
           pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
           node scripts/v2/lf-world-export.js 2>&1 | tail -40 | tee review/last-floor/world-export-log.txt || true
-          if echo "$LINE" | grep -qE 'lfclay2 v2[bcdefg]'; then   # CLAY v2b / v2c (request `lfgeo lfclay2 v2b|v2c shots=1,2,...`): the listed setups + their beats, hook tiles, hide-near 6, beat-camera MATCH rows
+          if echo "$LINE" | grep -qw lfclay3; then   # CLAY v3 (request `lfgeo lfclay3 ver=v3 [shots=1,2,...]`): board v3 built with the real R2c clips (scripts/v2/lf-board3.js: acts, marks, per-cut boxes, movegate), then every cut's first / middle / last frame through the reel path
+            SH=$(echo "$LINE" | grep -o 'shots=[0-9,-]*' | cut -d= -f2); CV=$(echo "$LINE" | grep -o 'ver=v3[a-z]*' | cut -d= -f2); CV=${CV:-v3}
+            node scripts/v2/lf-board3.js --ver $CV 2>&1 | tail -80 | tee review/last-floor/clay-$CV-board-log.txt || true
+            node scripts/v2/lf-clay3.js --layout stories/last-floor/board/layout3.json --ver $CV ${SH:+--shots $SH} 2>&1 | tail -200 | tee review/last-floor/clay-$CV-log.txt || true
+          elif echo "$LINE" | grep -qE 'lfclay2 v2[bcdefg]'; then   # CLAY v2b / v2c (request `lfgeo lfclay2 v2b|v2c shots=1,2,...`): the listed setups + their beats, hook tiles, hide-near 6, beat-camera MATCH rows
             SH=$(echo "$LINE" | grep -o 'shots=[0-9,-]*' | cut -d= -f2); CV=$(echo "$LINE" | grep -oE 'lfclay2 v2[bcdefg]' | cut -d' ' -f2); TF=$(echo "$LINE" | grep -qw townfaces && echo --town-faces)   # REEL v2B: `townfaces` = each extra wears its board face
             node scripts/v2/lf-clay.js --layout stories/last-floor/board/layout2.json --ver $CV ${SH:+--shots $SH} --hooks --hide-near 6 --beat-expect $TF 2>&1 | tail -140 | tee review/last-floor/clay-$CV-log.txt || true
           elif echo "$LINE" | grep -q lfclay2; then   # CLAY v2 (request `lfgeo lfclay2`): board v2, all 45 setups + every beat (layout2.json), sheets clay-v2-p<k>.png + clay-v2.json
@@ -1936,9 +1940,9 @@ jobs:
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           cat renders/lfgeo/*.txt > review/last-floor/world-prep-log.txt 2>/dev/null || true
           find review/last-floor -type f -size +20M -print -delete
-          git add review/last-floor stories/last-floor/board/world.json 2>/dev/null || git add review/last-floor
+          git add review/last-floor stories/last-floor/board/world.json stories/last-floor/board/layout3.json 2>/dev/null || git add review/last-floor
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
-          git diff --cached --quiet || { git commit -m "BOARD v2 PREP (THE LAST FLOOR): world.json + self-check, $(echo '${{ needs.lfsetsreq.outputs.line }}' | grep -qE 'lfclay2 v2[bcdefg]' && echo 'CLAY v2b-v2e (fixed setups + beats)' || (echo '${{ needs.lfsetsreq.outputs.line }}' | grep -q lfclay2 && echo 'CLAY v2 (board v2, 45 setups + beats)' || echo 'props-faces, clay v1')) (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
+          git diff --cached --quiet || { git commit -m "BOARD v2 PREP (THE LAST FLOOR): world.json + self-check, $(echo '${{ needs.lfsetsreq.outputs.line }}' | grep -qw lfclay3 && echo 'CLAY v3 (board v3: first / middle / last per cut)' || (echo '${{ needs.lfsetsreq.outputs.line }}' | grep -qE 'lfclay2 v2[bcdefg]' && echo 'CLAY v2b-v2e (fixed setups + beats)') || (echo '${{ needs.lfsetsreq.outputs.line }}' | grep -q lfclay2 && echo 'CLAY v2 (board v2, 45 setups + beats)' || echo 'props-faces, clay v1')) (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
   # WORLD DRESSING (THE LAST FLOOR; request keyword `lfdress`): ONE job. Restores the REEL 2 cache, fetches what the reel pages need (Face Pack, hero, cast pins,
   #   Roots town, the W-SETS 2 sections) + the Roots market stalls (--towns-discover --section dressMarket), then scripts/v2/lf-dress.js renders the 5 ESTABLISH
   #   frames through the reel pages (engine/presets/lastfloor.js PAGES, &dress=1) → review/last-floor/dress-establish.png (<= 1600 px) + dress/dress.json + logs;

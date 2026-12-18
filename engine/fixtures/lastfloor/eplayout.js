@@ -247,7 +247,7 @@ export async function installLayout(host, spec) {
     const r3 = v => +v.toFixed(3); A.jointGap = r3(A.jointGap); for (const q of Object.values(A.climb)) { q.hand = q.hand.map(r3); q.foot = q.foot.map(r3); } for (const k in A.hands) A.hands[k] = A.hands[k].map(r3);
     return A; }
   // GATE v3: the engine actor (as placed) on the FIRST frame vs its start mark, on the LAST frame vs its end mark (the same placement: deck / ground / bark)
-  function gateActs(C, frame) { const marks = AK.gateMarks(C.acts.R.plans)[frame], meas = {}, exp = {};
+  function gateActs(C, frame, tt = null) { const marks = tt == null ? AK.gateMarks(C.acts.R.plans)[frame] : Object.fromEntries(Object.values(C.acts.R.plans).map(P => [P.who, {pos: AK.posAt(P, Math.max(0, tt)), yaw: AK.yawAt(P, Math.max(0, tt))}])), meas = {}, exp = {};   // BOARD v3 (opt-in lay.cutGate): tt = the plan's marks at this frame
     for (const b of C.staged) { if (!b.plan || !b.now) continue; const m = marks[b.plan.who]; if (!m) continue; const climber = b.plan.moves.some(q => q.kind === 'climb') && (frame === 'last' || b.c.pose === 'climb');
       const e = place(C.id, C.scene, {...b.c, pos: m.pos, yaw: m.yaw, pose: climber ? 'climb' : b.c.pose}, b.onLeaf, true); meas[b.plan.who] = {pos: b.now.pos, yaw: b.now.yaw}; exp[b.plan.who] = {pos: e.pos, yaw: e.yaw}; }
     const G = AK.gateCheck(exp, meas, {frame}); return {pass: G.pass, fails: G.fails, marks: Object.fromEntries(Object.entries(marks).map(([k, v]) => [k, {pos: v.pos, yaw: +(+v.yaw).toFixed(1)}]))}; }
@@ -261,17 +261,17 @@ export async function installLayout(host, spec) {
     catch (e) { errors.push(`${s.id} frame ${f}: ${e.message}`); log(s.id, 'RENDER ERROR: ' + e.message); info = e.message; renderer.setClearColor(0xff00ff, 1); renderer.clear(); }   // a loud magenta fail card, listed (never a silent fallback)
     return {ms: Math.round(performance.now() - t0), shot: s.id, triangles: renderer.info.render.triangles, calls: renderer.info.render.calls, cam: camera.position.toArray().map(v => +v.toFixed(1)), ...(info ? {error: info} : {})}; }
   function limbGap(A, off = null) { if (!A?.pivots) return null; let worst = 0, at = null; for (const p of PIVOTS) { const pv = A.pivots[p], rest = A.restPositions?.[p]; if (!pv || !rest) continue; const o = off?.[p] ?? [0, 0, 0], d = pv.position.distanceTo(new T.Vector3(rest[0] + o[0], rest[1] + o[1], rest[2] + o[2])) * (A.root.scale.y || 1); if (d > worst) { worst = d; at = p; } } return {gap: +worst.toFixed(3), at}; }   // off: the R6 joint-mode pivot offsets the sample itself set (acts actors; their joints are gated by R6 jointGaps)
-  async function planShot(i, w = 180, h = 320) { const s = shots[i], hard = [], soft = [], frames = [];
+  async function planShot(i, w = 180, h = 320, opt = {}) { const s = shots[i], hard = [], soft = [], frames = [];   // CLAY v3 (opt-in opt.png): each of the 3 frames also returns its PNG
     for (const f of [s.start, s.start + Math.floor(s.frames / 2), s.start + s.frames - 1]) { let g;
-      try { const {r, post} = setupCut(s, f, w, h); drawCut(w, h, r, post); const Lm = luma(90, 160), cl = host.clearance?.() ?? {min: null}, lg = (cur?.staged ?? []).map(b => limbGap(b.a, b.off)).filter(Boolean).sort((a, b) => b.gap - a.gap)[0] ?? null;
-        g = {f, luma: Lm, clear: cl.min, limb: lg, cam: camera.position.toArray().map(v => +v.toFixed(1)), fov: +camera.fov.toFixed(1)};
+      try { const {r, post} = setupCut(s, f, w, h); drawCut(w, h, r, post); const png = opt.png ? renderer.domElement.toDataURL('image/png') : null, Lm = luma(90, 160), cl = host.clearance?.() ?? {min: null}, lg = (cur?.staged ?? []).map(b => limbGap(b.a, b.off)).filter(Boolean).sort((a, b) => b.gap - a.gap)[0] ?? null;
+        g = {f, luma: Lm, clear: cl.min, limb: lg, cam: camera.position.toArray().map(v => +v.toFixed(1)), fov: +camera.fov.toFixed(1), ...(png ? {png} : {}), ...(opt.png && cur?.hidden ? {hidden: cur.hidden} : {})};
         if (Lm.mean < .04 || Lm.std < .012) hard.push(`black / empty frame at ${f} (luma mean ${Lm.mean}, std ${Lm.std})`);
         if (typeof cl.min === 'number' && cl.min < .3) hard.push(`camera inside geometry at ${f} (nearest surface ${cl.min} stud)`); else if (typeof cl.min === 'number' && cl.min < 2) soft.push(`camera clearance ${cl.min} < 2 studs at ${f}`);
         if (lg && lg.gap > .3) hard.push(`detached limb at ${f} (${lg.at} ${lg.gap} stud off its socket)`);
         if (Lm.white > .3) soft.push(`white-out ${(Lm.white * 100).toFixed(0)} % at ${f}`); if (Lm.mean < .38) soft.push(`luma ${Lm.mean} < .38 at ${f}`);
         const fFirst = f === s.start, fLast = f === s.start + s.frames - 1, X = V3 && s.lay.v3 && fLast && s.lay.expectEnd ? s.lay.expectEnd : s.lay.expect;
         if (V2 && X?.length && f !== s.start + Math.floor(s.frames / 2)) { const M = matchNow({...s.lay, expect: X, idd: s.id}, Lm); g.match = M; for (const x of M.fails) hard.push(`MATCH at ${f}: ${x}`); }
-        if (V3 && s.lay.v3 && cur?.acts && (fFirst || fLast)) { const G = gateActs(cur, fFirst ? 'first' : 'last'); g.gate3 = G; for (const x of G.fails) hard.push(`GATE v3 at ${f}: ${x}`); } }
+        if (V3 && s.lay.v3 && cur?.acts && (fFirst || fLast)) { const G = gateActs(cur, fFirst ? 'first' : 'last', s.lay.cutGate ? f / fps - s.lay.shotT0 : null); g.gate3 = G; for (const x of G.fails) hard.push(`GATE v3 at ${f}: ${x}`); } }
       catch (e) { hard.push(String(e.message)); g = {f, error: e.message}; }
       frames.push(g); }
     let motion = null; if (V3 && s.lay.v3) { try { setupCut(s, s.start, w, h); motion = await motionAudit(s); if (motion) { log(s.id, 'MOTION AUDIT ' + JSON.stringify(motion));

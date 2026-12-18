@@ -1,1 +1,1 @@
-lfmotion  # MOTION TEST 2 (MOTION WIRE: board acts through the locked R2c stack; THE LAST FLOOR, NOT the episode): scripts/v2/lf-motion-test.js -> 7 shots A B C D E0 E F (run 2: dress.js syntax fix, joint-mode limb check, reframed B C E) + movegate, 270x480 every frame, gate v3, motion-test2.mp4 + sheet + crowd / face strips
+lfgeo lfclay3 ver=v3  # CLAY v3 round 1 (THE LAST FLOOR, board v3 set in-engine from INTENT-v3): all 45 setups, first / middle / last frame per cut through the reel path (acts on), movegate

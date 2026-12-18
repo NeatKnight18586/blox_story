@@ -1,0 +1,5496 @@
+{
+ "title": "THE LAST FLOOR",
+ "version": "board v3 (2026-12-19, set in-engine by the DP session from INTENT-v3.md; cameras from layout2 / the clay frames that passed)",
+ "v2": true,
+ "clear": 40,
+ "units": "studs, BOARD scene-local (world.json units; yaw 0 = facing +z, three Ry)",
+ "anchors": "world.json scenes[*].anchor (the same as v1 / engine/lflayout.js)",
+ "beatsSchema": "beats[k] = {word (spoken, case-insensitive), do (human note), punch (0..0.3, same camera, fov narrowed), camera (optional NEW camera on the same marks), cast (optional {who: {pose, face}} changes from that word)}; the shot camera = the cut on the shot's first VO word",
+ "shots": [
+  {
+   "shot": 1,
+   "rows": "1",
+   "vo": "In this town, how high you climb is who you are.",
+   "size": "WS",
+   "scene": "SK",
+   "cast": [],
+   "props": [],
+   "camera": {
+    "pos": [
+     180,
+     14,
+     -800
+    ],
+    "look": [
+     0,
+     380,
+     0
+    ],
+    "vfov": 72,
+    "roll": -6
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "climb",
+     "do": "cut on CLIMB: the camera close on the bark, looking up the stalk past Mist",
+     "camera": {
+      "pos": [
+       60,
+       170,
+       -230
+      ],
+      "look": [
+       0,
+       520,
+       -60
+      ],
+      "roll": -8,
+      "fov": 74
+     },
+     "expect": [],
+     "expectEnd": []
+    }
+   ],
+   "note": "COPY R1a (approved hook).",
+   "clear": 40,
+   "tilt": {
+    "to": 820,
+    "word": "climb"
+   },
+   "note3": "scene RT -> SK: the base page carries only the Mist cloud; the whole tower (five clouds) lives on the tiers page. The rise on CLIMB = a new camera low on the bark looking up past Mist (engine moves are 6-8 % of the lens distance, so a fast rise = a cut + the tilt).",
+   "expect": [],
+   "expectEnd": []
+  },
+  {
+   "shot": 2,
+   "rows": "2",
+   "vo": "I've never made it past the first leaf.",
+   "size": "CU",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      90,
+      17.2,
+      -158
+     ],
+     "yaw": 228,
+     "scale": 1,
+     "pose": "crouch",
+     "face": "scared",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "never",
+       "clip": "look-down"
+      },
+      {
+       "t": "face",
+       "word": "past",
+       "face": "scared"
+      },
+      {
+       "t": "gesture",
+       "word": "leaf",
+       "clip": "nod"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     83.2,
+     25.6,
+     -166.8
+    ],
+    "look": [
+     90,
+     16.6,
+     -156.5
+    ],
+    "vfov": 70,
+    "roll": -6
+   },
+   "move": "push in",
+   "beats": [],
+   "note": "COPY R2b (approved hook). KEY CU 1.",
+   "clear": 40,
+   "note3": "scene SK -> RT (the first leaf + the square below are on the base page, the setup of shot 10); the \"gulp\" = a small spring6 nod on LEAF (no swallow clip).",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.286,
+      0.306,
+      0.218,
+      0.233
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.261,
+      0.284,
+      0.243,
+      0.259
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "rows": "3",
+   "vo": "Our beanstalk goes up through five clouds.",
+   "size": "WS",
+   "scene": "SK",
+   "cast": [],
+   "props": [],
+   "camera": {
+    "pos": [
+     150,
+     150,
+     -300
+    ],
+    "look": [
+     70,
+     330,
+     -140
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "clouds",
+     "do": "punch 15 % as the tilt lands on the top clouds",
+     "punch": 0.15,
+     "expect": [],
+     "expectEnd": []
+    }
+   ],
+   "note": "COPY R3b (approved hook).",
+   "clear": 40,
+   "tilt": {
+    "to": 1000,
+    "word": "clouds"
+   },
+   "note3": "the rise past each deck = a low camera under the Mist deck tilting up the stalk (Mist -> Gold stacked overhead): an engine move is 6 % of the lens distance, it cannot travel 650 studs in one cut.",
+   "expect": [],
+   "expectEnd": []
+  },
+  {
+   "shot": 4,
+   "rows": "4+5",
+   "vo": "On your thirteenth birthday, you climb it. Once. In front of everyone. Wherever you stop, that's you. For life.",
+   "size": "WS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "new13",
+     "pos": [
+      2,
+      0,
+      -148.5
+     ],
+     "yaw": 178,
+     "scale": 1,
+     "pose": "stand",
+     "face": "scared",
+     "act": [
+      {
+       "t": "walk",
+       "word": "birthday",
+       "to": [
+        2,
+        0,
+        -146.5
+       ]
+      },
+      {
+       "t": "gesture",
+       "word": "climb",
+       "clip": "look-up"
+      },
+      {
+       "t": "turn",
+       "word": "front",
+       "yaw": 178
+      },
+      {
+       "t": "face",
+       "word": "wherever",
+       "face": "scared"
+      },
+      {
+       "t": "face",
+       "word": "life",
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      -9,
+      0,
+      -168
+     ],
+     "yaw": 20,
+     "scale": 1,
+     "pose": "wave",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      13,
+      0,
+      -170
+     ],
+     "yaw": 340,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -12,
+      0,
+      -176
+     ],
+     "yaw": 20,
+     "scale": 1,
+     "pose": "armsUp",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      15,
+      0,
+      -179
+     ],
+     "yaw": 340,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "props": [
+    {
+     "kind": "balloons",
+     "pos": [
+      3.4,
+      0,
+      -147.5
+     ]
+    }
+   ],
+   "camera": {
+    "pos": [
+     3,
+     3,
+     -178
+    ],
+    "look": [
+     2,
+     9,
+     -140
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "once",
+     "punch": 0.15,
+     "expect": [
+      {
+       "id": "new13",
+       "box": [
+        0.46,
+        0.57,
+        0.097,
+        0.144
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "new13",
+       "box": [
+        0.46,
+        0.571,
+        0.099,
+        0.146
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    },
+    {
+     "word": "front",
+     "punch": 0.25,
+     "expect": [
+      {
+       "id": "new13",
+       "box": [
+        0.454,
+        0.58,
+        0.112,
+        0.166
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "new13",
+       "box": [
+        0.472,
+        0.579,
+        0.073,
+        0.17
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    },
+    {
+     "word": "everyone",
+     "punch": 0.35,
+     "expect": [
+      {
+       "id": "new13",
+       "box": [
+        0.471,
+        0.592,
+        0.082,
+        0.196
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "new13",
+       "box": [
+        0.445,
+        0.595,
+        0.133,
+        0.197
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    },
+    {
+     "word": "wherever",
+     "punch": 0.45,
+     "expect": [
+      {
+       "id": "new13",
+       "box": [
+        0.435,
+        0.612,
+        0.157,
+        0.232
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "new13",
+       "box": [
+        0.432,
+        0.617,
+        0.164,
+        0.243
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "ESTABLISH the square: low behind the crowd, the birthday kid (balloons) at the stalk foot, the stalk rising out of frame. Crowd backs in front, town behind.",
+   "clear": 40,
+   "note3": "as INTENT-v3",
+   "expect": [
+    {
+     "id": "new13",
+     "box": [
+      0.466,
+      0.555,
+      0.087,
+      0.128
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "new13",
+     "box": [
+      0.466,
+      0.559,
+      0.083,
+      0.123
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "rows": "6",
+   "vo": "Mist kids live in shacks on the leaves.",
+   "size": "WS",
+   "scene": "TI-mist",
+   "cast": [
+    {
+     "who": "town",
+     "pos": [
+      -40,
+      1.6,
+      -156
+     ],
+     "yaw": 195.2,
+     "scale": 1,
+     "pose": "stand",
+     "face": "sad"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -46,
+      1.6,
+      -160
+     ],
+     "yaw": 92.1,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -39.5,
+     2.6,
+     -162
+    ],
+    "look": [
+     -42,
+     5.5,
+     -148
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "tilt up",
+   "beats": [
+    {
+     "word": "leaves",
+     "do": "punch 15 %",
+     "punch": 0.15,
+     "expect": [
+      {
+       "id": "town",
+       "box": [
+        0,
+        0.2,
+        0.7778,
+        0.6208
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "town",
+       "box": [
+        0,
+        0.2,
+        0.7778,
+        0.6208
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "MIST ESTABLISH: two mist kids in front, both shacks up on their leaves behind them, grey mist, the stalk. clear 40.",
+   "clear": 40,
+   "note3": "the Mist kid stays a dressed extra (crowd idles + sad board face, the push-in): the only extra that can walk / gesture is the NEW13 actor, who is the birthday kid, so she cannot double as a Mist kid.",
+   "expect": [
+    {
+     "id": "town",
+     "box": [
+      0,
+      0.2458,
+      0.7407,
+      0.5292
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "town",
+     "box": [
+      0,
+      0.2458,
+      0.7407,
+      0.5292
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "rows": "7",
+   "vo": "Rain kids have wet socks forever.",
+   "size": "MWS",
+   "scene": "TI-rain",
+   "cast": [
+    {
+     "who": "town",
+     "pos": [
+      -6,
+      1.2,
+      -142
+     ],
+     "yaw": 197.1,
+     "scale": 1,
+     "pose": "stand",
+     "face": "sad"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -8,
+     2.2,
+     -148.5
+    ],
+    "look": [
+     -4,
+     5,
+     -128
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "socks",
+     "do": "punch 20 %",
+     "punch": 0.2,
+     "expect": [
+      {
+       "id": "town",
+       "box": [
+        0,
+        0,
+        0.595,
+        0.807
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "town",
+       "box": [
+        0,
+        0.1042,
+        0.7926,
+        0.6833
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "town",
+       "box": [
+        0,
+        0,
+        0.616,
+        0.877
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "town",
+       "box": [
+        0,
+        0.1042,
+        0.7926,
+        0.6833
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "Gneef lens: a rain kid full figure, a rain house + the rain crowd packed behind, grey light. Rain + puddles (stand-in: wet grade).",
+   "clear": 40,
+   "note3": "the Rain kid stays a dressed extra (crowd idles, sad face): no puddle step / foot shake (the acting extra = the birthday kid, see 5).",
+   "expect": [
+    {
+     "id": "town",
+     "box": [
+      0.147,
+      0.137,
+      0.42,
+      0.58
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "town",
+     "box": [
+      0.103,
+      0.096,
+      0.473,
+      0.647
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "rows": "8",
+   "vo": "White cloud gets real houses.",
+   "size": "WS",
+   "scene": "TI-white",
+   "cast": [
+    {
+     "who": "town",
+     "pos": [
+      2,
+      1,
+      -110
+     ],
+     "yaw": 169.7,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     3,
+     2.6,
+     -115.5
+    ],
+    "look": [
+     1,
+     5.5,
+     -100
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [],
+   "note": "WHITE ESTABLISH: low on the white deck, the ring of real houses round the stalk, a white kid in front smiling.",
+   "clear": 40,
+   "note3": "the White kid stays a dressed extra (crowd idles, smile, the push-in): no walk toward camera (the acting extra = the birthday kid, see 5).",
+   "expect": [
+    {
+     "id": "town",
+     "box": [
+      0.303,
+      0.16,
+      0.54,
+      0.722
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "town",
+     "box": [
+      0.232,
+      0.061,
+      0.741,
+      0.939
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "rows": "9",
+   "vo": "Gold cloud gets the sun.",
+   "size": "WS",
+   "scene": "TI-gold",
+   "cast": [
+    {
+     "who": "goldkid",
+     "pos": [
+      4,
+      1.3,
+      -178
+     ],
+     "yaw": 189.3,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile",
+     "act": [
+      {
+       "t": "turn",
+       "word": "cloud",
+       "yaw": 165
+      },
+      {
+       "t": "gesture",
+       "word": "sun",
+       "clip": "cheer"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      -6,
+      1.3,
+      -172
+     ],
+     "yaw": 135.2,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     6,
+     3.4,
+     -198
+    ],
+    "look": [
+     0,
+     26,
+     -120
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "tilt up",
+   "beats": [
+    {
+     "word": "sun",
+     "do": "punch 15 %",
+     "punch": 0.15,
+     "expect": [
+      {
+       "id": "goldkid",
+       "box": [
+        0.452,
+        0.598,
+        0.164,
+        0.234
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "goldkid",
+       "box": [
+        0.452,
+        0.598,
+        0.164,
+        0.234
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "GOLD ESTABLISH: the gold kid in front at the rope line, the crowd, the golden castle, warm sun. Low = this is the top of the town.",
+   "clear": 40,
+   "note3": "as INTENT-v3",
+   "expect": [
+    {
+     "id": "goldkid",
+     "box": [
+      0.459,
+      0.583,
+      0.143,
+      0.199
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "goldkid",
+     "box": [
+      0.459,
+      0.583,
+      0.14,
+      0.199
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 9,
+   "rows": "10+11",
+   "vo": "Root kids get the mud. That's me.",
+   "size": "WS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -200
+     ],
+     "yaw": 10,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "root",
+       "clip": "look-down"
+      },
+      {
+       "t": "face",
+       "word": "mud",
+       "face": "sad"
+      },
+      {
+       "t": "gesture",
+       "word": "me",
+       "clip": "wave"
+      },
+      {
+       "t": "face",
+       "word": "thats",
+       "face": "smile"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      -9,
+      0,
+      -212
+     ],
+     "yaw": 160,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open"
+    },
+    {
+     "who": "town",
+     "pos": [
+      8,
+      0,
+      -214
+     ],
+     "yaw": 200,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     1.29,
+     5.6,
+     -192.7
+    ],
+    "look": [
+     0,
+     1.6,
+     -200
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "me",
+     "do": "the CU: he looks up and grins, a small wave",
+     "camera": {
+      "pos": [
+       0.68,
+       4.74,
+       -196.16
+      ],
+      "look": [
+       0,
+       4.6,
+       -200
+      ],
+      "roll": 0,
+      "fov": 62
+     },
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.025,
+        0.331,
+        0.949,
+        0.669
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.018,
+        0.329,
+        0.965,
+        0.671
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "HIGH angle on the mud (a root kid, looked down on), stalk roots + mud behind him; then the CU on ME.",
+   "clear": 40,
+   "note3": "the boot pulled from the mud = a look down at his boots + a sad face on MUD (no boot-pull clip).",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.304,
+      0.167,
+      0.391,
+      0.462
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.285,
+      0.139,
+      0.43,
+      0.499
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "rows": "12",
+   "vo": "On my birthday, I climbed one leaf. Then I looked down.",
+   "size": "MWS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      90,
+      17.2,
+      -158
+     ],
+     "yaw": 225,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "leaf",
+       "clip": "jump"
+      },
+      {
+       "t": "gesture",
+       "word": "looked",
+       "clip": "look-down"
+      },
+      {
+       "t": "face",
+       "word": "down",
+       "face": "scared"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     85.6,
+     22.6,
+     -167.4
+    ],
+    "look": [
+     90,
+     18.8,
+     -158
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "down",
+     "camera": {
+      "pos": [
+       88.02,
+       24.4,
+       -162.25
+      ],
+      "look": [
+       90,
+       15.2,
+       -158
+      ],
+      "roll": 8,
+      "fov": 74
+     },
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.268,
+        0,
+        0.732,
+        0.474
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.262,
+        0,
+        0.738,
+        0.474
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "Younger birthday: he crouches on the first leaf, proud; the town + square below behind him. DOWN = the drop.",
+   "clear": 40,
+   "note3": "as INTENT-v3",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.363,
+      0.258,
+      0.277,
+      0.355
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.351,
+      0.237,
+      0.302,
+      0.385
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 11,
+   "rows": "13",
+   "vo": "My mom had to come get me. With a ladder.",
+   "size": "WS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      90,
+      17.2,
+      -158
+     ],
+     "yaw": 200,
+     "scale": 1,
+     "pose": "crouch",
+     "face": "scared",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "ladder",
+       "clip": "look-down"
+      }
+     ]
+    },
+    {
+     "who": "mom",
+     "pos": [
+      84,
+      9,
+      -156
+     ],
+     "yaw": 60,
+     "scale": 1,
+     "pose": "reach",
+     "face": "worried",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "get",
+       "clip": "reach"
+      },
+      {
+       "t": "face",
+       "word": "mom",
+       "face": "worried"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      70,
+      0,
+      -176
+     ],
+     "yaw": 60,
+     "scale": 1,
+     "pose": "point",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      74,
+      0,
+      -181
+     ],
+     "yaw": 40,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "props": [
+    {
+     "kind": "ladder",
+     "pos": [
+      84,
+      0,
+      -156
+     ],
+     "yaw": 60
+    }
+   ],
+   "camera": {
+    "pos": [
+     66.08,
+     6.7,
+     -170.55
+    ],
+    "look": [
+     84,
+     11,
+     -158
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "ladder",
+     "punch": 0.2,
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.259,
+        0.208,
+        0.097,
+        0.137
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "mom",
+       "box": [
+        0.539,
+        0.381,
+        0.152,
+        0.207
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.254,
+        0.202,
+        0.099,
+        0.14
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "mom",
+       "box": [
+        0.54,
+        0.378,
+        0.156,
+        0.213
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "LOW angle from the square: mom up the ladder to the leaf, kids pointing and laughing in front.",
+   "clear": 40,
+   "light": {
+    "fill": 0.5,
+    "key": "front"
+   },
+   "note3": "mom does not climb the ladder: rbx_climb plays on the bark only (the climber is snapped to the trunk, 50 studs away from the leaf); she stands on the ladder and reaches up to him on GET. The laughing kids = dressed extras pointing (crowd idles; no laugh clip on the instanced crowd).",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.316,
+      0.277,
+      0.074,
+      0.105
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mom",
+     "box": [
+      0.53,
+      0.41,
+      0.115,
+      0.157
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.308,
+      0.267,
+      0.078,
+      0.11
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mom",
+     "box": [
+      0.531,
+      0.405,
+      0.121,
+      0.166
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 12,
+   "rows": "14",
+   "vo": "But down here, you notice things.",
+   "size": "MWS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -140
+     ],
+     "yaw": 285,
+     "scale": 1,
+     "pose": "crouch",
+     "face": "determined",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "down",
+       "clip": "look-down",
+       "dur": 1.6
+      },
+      {
+       "t": "face",
+       "word": "notice",
+       "face": "wide"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      14,
+      0,
+      -150
+     ],
+     "yaw": 160,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open"
+    },
+    {
+     "who": "town",
+     "pos": [
+      18,
+      0,
+      -156
+     ],
+     "yaw": 170,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -6.75,
+     2.49,
+     -141.81
+    ],
+    "look": [
+     0,
+     2,
+     -140
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "notice",
+     "punch": 0.2,
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.303,
+        0.218,
+        0.392,
+        0.566
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.293,
+        0.203,
+        0.411,
+        0.597
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "He crouches at the stalk foot, eyes sharp; kids walk past behind him to the square (backs ok).",
+   "clear": 40,
+   "note3": "the ear to the ground = a crouch + a long look down (no ear-press clip).",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.348,
+      0.284,
+      0.302,
+      0.435
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.342,
+      0.275,
+      0.313,
+      0.451
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 13,
+   "rows": "15",
+   "vo": "The stalk hums when you touch it.",
+   "size": "INSERT",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -136
+     ],
+     "yaw": 25,
+     "scale": 1,
+     "pose": "reach",
+     "face": "closed",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "stalk",
+       "clip": "reach",
+       "dur": 2.4
+      },
+      {
+       "t": "face",
+       "word": "hums",
+       "face": "closed"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     3.38,
+     4.32,
+     -132.55
+    ],
+    "look": [
+     0.6,
+     4.2,
+     -134.5
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "hums",
+     "punch": 0.15,
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.429,
+        0.27,
+        0.571,
+        0.73
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.426,
+        0.254,
+        0.574,
+        0.746
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "INSERT: his palm flat on the bark, eyes closed, listening; the roots and mud below.",
+   "clear": 40,
+   "note3": "as INTENT-v3",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.44,
+      0.306,
+      0.56,
+      0.694
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.44,
+      0.304,
+      0.56,
+      0.696
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 14,
+   "rows": "16",
+   "vo": "The puddles shake every time someone climbs.",
+   "size": "WS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "town",
+     "pos": [
+      9.65,
+      12,
+      -138.06
+     ],
+     "yaw": 355,
+     "scale": 1,
+     "pose": "climb",
+     "face": "open",
+     "act": [
+      {
+       "t": "climb",
+       "word": "shake",
+       "dy": 2.5
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      -10.69,
+      6,
+      -122.13
+     ],
+     "yaw": 5,
+     "scale": 1,
+     "pose": "climb",
+     "face": "open"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      6,
+      0,
+      -160
+     ],
+     "yaw": 200,
+     "scale": 1,
+     "pose": "crouch",
+     "face": "open",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "puddles",
+       "clip": "look-down",
+       "dur": 1.8
+      },
+      {
+       "t": "face",
+       "word": "climbs",
+       "face": "wide"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     0.94,
+     1.83,
+     -163.55
+    ],
+    "look": [
+     3,
+     10,
+     -140
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [],
+   "note": "LOW at the mud (puddle stand-in): climbers on the bark above, the hero crouched by the puddle watching it ripple.",
+   "clear": 40,
+   "note3": "as INTENT-v3",
+   "expect": [
+    {
+     "id": "new13",
+     "box": [
+      0.205,
+      0.378,
+      0.103,
+      0.119
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "new13",
+     "box": [
+      0.229,
+      0.347,
+      0.098,
+      0.115
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 15,
+   "rows": "17",
+   "vo": "And in every birthday photo on the town wall, the stalk leans a little more.",
+   "size": "OTS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      12,
+      0,
+      -243.8
+     ],
+     "yaw": 2,
+     "scale": 1,
+     "pose": "stand",
+     "face": "determined",
+     "act": [
+      {
+       "t": "walk",
+       "word": "birthday",
+       "to": [
+        12,
+        0,
+        -241.6
+       ]
+      },
+      {
+       "t": "gesture",
+       "word": "leans",
+       "clip": "point"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     10.2,
+     4.3,
+     -249.3
+    ],
+    "look": [
+     12.3,
+     4.2,
+     -241
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "leans",
+     "punch": 0.3,
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.261,
+        0.343,
+        0.53,
+        0.657
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.253,
+        0.337,
+        0.548,
+        0.663
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "Over his shoulder at the photo wall (5 frames, no text), the market behind; LEANS = the punch into the frames.",
+   "clear": 40,
+   "hideNear": 7,
+   "note3": "the marks + camera moved 5 studs to the photo side of the wall (the photos face the square-side; v2 15 looked through the wall's back, which covered him).",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.158,
+      0.358,
+      0.487,
+      0.642
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.333,
+      0.39,
+      0.371,
+      0.554
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 16,
+   "rows": "18",
+   "vo": "Nobody climbs past Gold.",
+   "size": "WS",
+   "scene": "TI-gold",
+   "cast": [
+    {
+     "who": "goldkid",
+     "pos": [
+      -4,
+      1.3,
+      -176
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smug",
+     "act": [
+      {
+       "t": "turn",
+       "word": "nobody",
+       "yaw": 150
+      },
+      {
+       "t": "gesture",
+       "word": "past",
+       "clip": "look-up"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      4,
+      1.3,
+      -177
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     1.19,
+     3.09,
+     -189.64
+    ],
+    "look": [
+     0,
+     14,
+     -176
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [],
+   "note": "LOW at the rope line: Gold kids at the rim, the drop below them, the Last Floor cloud above.",
+   "clear": 40,
+   "note3": "as INTENT-v3",
+   "expect": [],
+   "expectEnd": []
+  },
+  {
+   "shot": 17,
+   "rows": "19",
+   "vo": "Above Gold is the Last Floor. And above that, the giant.",
+   "size": "MCU",
+   "scene": "TI-gold",
+   "cast": [
+    {
+     "who": "goldkid",
+     "pos": [
+      -4,
+      1.3,
+      -176
+     ],
+     "yaw": 215,
+     "scale": 1,
+     "pose": "stand",
+     "face": "scared",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "above",
+       "clip": "look-up"
+      },
+      {
+       "t": "face",
+       "word": "floor",
+       "face": "scared"
+      },
+      {
+       "t": "walk",
+       "word": "that",
+       "to": [
+        -4.3,
+        1.3,
+        -177.3
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -4.92,
+     2.68,
+     -181.21
+    ],
+    "look": [
+     -4,
+     6.2,
+     -176
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "tilt up",
+   "beats": [
+    {
+     "word": "giant",
+     "camera": {
+      "pos": [
+       -11.98,
+       1.43,
+       -195.26
+      ],
+      "look": [
+       -4,
+       120,
+       -150
+      ],
+      "roll": 0,
+      "fov": 74
+     },
+     "expect": [],
+     "expectEnd": []
+    }
+   ],
+   "note": "LOW angle on the gold kid looking up (fear); GIANT = the tilt into the cloud.",
+   "clear": 40,
+   "note3": "as INTENT-v3",
+   "expect": [
+    {
+     "id": "goldkid",
+     "box": [
+      0.127,
+      0.408,
+      0.751,
+      0.592
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "goldkid",
+     "box": [
+      0,
+      0.316,
+      1,
+      0.684
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 18,
+   "rows": "20",
+   "vo": "Climb too high, and a hand the size of a barn reaches out of the clouds.",
+   "size": "WS",
+   "scene": "LF",
+   "cast": [],
+   "props": [],
+   "camera": {
+    "pos": [
+     -23.23,
+     -4.93,
+     -93.82
+    ],
+    "look": [
+     0,
+     18,
+     -30
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "barn",
+     "do": "punch 20 % on the hand",
+     "punch": 0.2,
+     "expect": [
+      {
+       "id": "giant.head",
+       "box": [
+        0.52,
+        0.037,
+        0.343,
+        0.291
+       ],
+       "minVisible": 0.5
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "giant.head",
+       "box": [
+        0.52,
+        0.027,
+        0.35,
+        0.298
+       ],
+       "minVisible": 0.5
+      }
+     ]
+    }
+   ],
+   "note": "The giant's barn-sized hand comes round the stalk out of the cloud (no climber: the stand-in could not reach the bark). Camera low, south side.",
+   "clear": 40,
+   "giant": "hug",
+   "note3": "the hand does not slide round the stalk: the giant on the Last Floor page has the locked hug / wave poses only (no reach clip); the barn-sized hand reads in the hug + the BARN punch.",
+   "expect": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.515,
+      0.14,
+      0.268,
+      0.226
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.516,
+      0.13,
+      0.274,
+      0.232
+     ],
+     "minVisible": 0.5
+    }
+   ]
+  },
+  {
+   "shot": 19,
+   "rows": "21+22",
+   "vo": "It plucks you off and sets you down in the hay. With me. They call it getting thrown down. Nothing is worse.",
+   "size": "WS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "town",
+     "pos": [
+      30,
+      2.2,
+      -219
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "stand",
+     "face": "scared",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "hay",
+       "clip": "fall-in-hay"
+      }
+     ]
+    },
+    {
+     "who": "hero",
+     "pos": [
+      24,
+      0,
+      -222
+     ],
+     "yaw": 150,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "me",
+       "clip": "wave"
+      },
+      {
+       "t": "face",
+       "word": "with",
+       "face": "smile"
+      },
+      {
+       "t": "face",
+       "word": "worse",
+       "face": "sad"
+      },
+      {
+       "t": "gesture",
+       "word": "nothing",
+       "clip": "look-down"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      20,
+      0,
+      -226
+     ],
+     "yaw": 60,
+     "scale": 1,
+     "pose": "point",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      35,
+      0,
+      -227
+     ],
+     "yaw": 300,
+     "scale": 1,
+     "pose": "point",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     22.8,
+     4.4,
+     -233
+    ],
+    "look": [
+     25.4,
+     2.8,
+     -221
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "down",
+     "punch": 0.2,
+     "expect": [
+      {
+       "id": "new13",
+       "box": [
+        0,
+        0.196,
+        0.206,
+        0.322
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "hero",
+       "box": [
+        0.51,
+        0.31,
+        0.318,
+        0.446
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "new13",
+       "box": [
+        0,
+        0.179,
+        0.191,
+        0.34
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "hero",
+       "box": [
+        0.511,
+        0.295,
+        0.342,
+        0.481
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    },
+    {
+     "word": "nothing",
+     "punch": 0.32,
+     "expect": [
+      {
+       "id": "new13",
+       "box": [
+        0,
+        0.123,
+        0.136,
+        0.4
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "hero",
+       "box": [
+        0.513,
+        0.258,
+        0.403,
+        0.566
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "new13",
+       "box": [
+        0,
+        0.119,
+        0.133,
+        0.404
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "hero",
+       "box": [
+        0.513,
+        0.254,
+        0.409,
+        0.575
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "The thrown-down kid in the hay, the hero beside him (two root kids), kids pointing; the market behind.",
+   "clear": 40,
+   "note3": "the pointing kids are dressed extras (point pose + crowd idles; no laugh clip on the instanced crowd).",
+   "expect": [
+    {
+     "id": "new13",
+     "box": [
+      0.062,
+      0.259,
+      0.204,
+      0.255
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0.508,
+      0.35,
+      0.252,
+      0.353
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "new13",
+     "box": [
+      0.059,
+      0.257,
+      0.205,
+      0.257
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0.508,
+      0.348,
+      0.254,
+      0.356
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 20,
+   "rows": "23",
+   "vo": "Then there's Crest.",
+   "size": "MS",
+   "scene": "TI-gold",
+   "cast": [
+    {
+     "who": "crest",
+     "pos": [
+      6,
+      1.3,
+      -166
+     ],
+     "yaw": 160,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smug",
+     "act": [
+      {
+       "t": "turn",
+       "word": "then",
+       "yaw": 192
+      },
+      {
+       "t": "gesture",
+       "word": "crest",
+       "clip": "nod"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      -2,
+      1.3,
+      -174
+     ],
+     "yaw": 40,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      14,
+      1.3,
+      -175
+     ],
+     "yaw": 320,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     4.79,
+     3.67,
+     -172.86
+    ],
+    "look": [
+     6,
+     5,
+     -166
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "crest",
+     "punch": 0.15,
+     "expect": [
+      {
+       "id": "crest",
+       "box": [
+        0.238,
+        0.293,
+        0.529,
+        0.707
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "crest",
+       "box": [
+        0.224,
+        0.283,
+        0.559,
+        0.717
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "LOW angle (power): Crest, arms crossed, the golden castle behind him, fans at the frame edges.",
+   "clear": 40,
+   "note3": "the hat adjust = a chin-up nod on CREST (no hat clip).",
+   "expect": [
+    {
+     "id": "crest",
+     "box": [
+      0.281,
+      0.313,
+      0.443,
+      0.638
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "crest",
+     "box": [
+      0.278,
+      0.325,
+      0.448,
+      0.624
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 21,
+   "rows": "24",
+   "vo": "Crest reached Gold. Highest climb in a hundred years.",
+   "size": "MWS",
+   "scene": "TI-gold",
+   "cast": [
+    {
+     "who": "crest",
+     "pos": [
+      20,
+      1.3,
+      -179.5
+     ],
+     "yaw": 190,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile",
+     "act": [
+      {
+       "t": "walk",
+       "word": "crest",
+       "to": [
+        20,
+        1.3,
+        -182
+       ]
+      },
+      {
+       "t": "gesture",
+       "word": "hundred",
+       "clip": "cheer"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      12,
+      1.3,
+      -170
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "armsUp",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      28,
+      1.3,
+      -170
+     ],
+     "yaw": 190,
+     "scale": 1,
+     "pose": "armsUp",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     21.39,
+     4.88,
+     -189.87
+    ],
+    "look": [
+     20,
+     4.6,
+     -182
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "hundred",
+     "do": "punch 15 %",
+     "punch": 0.15,
+     "expect": [
+      {
+       "id": "crest",
+       "box": [
+        0.293,
+        0.261,
+        0.432,
+        0.642
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "crest",
+       "box": [
+        0.29,
+        0.256,
+        0.44,
+        0.654
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "Crest at the rim, arms up, the cheering crowd and the castle behind (camera just over the drop).",
+   "clear": 40,
+   "note3": "Crest does not climb over the rim (rbx_climb plays on the bark only): he strides up to the rim and throws his arms up (rbx_cheer) on HUNDRED.",
+   "expect": [
+    {
+     "id": "crest",
+     "box": [
+      0.313,
+      0.35,
+      0.27,
+      0.387
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "crest",
+     "box": [
+      0.324,
+      0.297,
+      0.367,
+      0.545
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 22,
+   "rows": "25",
+   "vo": "He built a palace up there. Then a pool.",
+   "size": "WS",
+   "scene": "TI-gold",
+   "cast": [
+    {
+     "who": "town",
+     "pos": [
+      0,
+      1.3,
+      -170
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     39.92,
+     30.02,
+     -212.98
+    ],
+    "look": [
+     20,
+     24,
+     -100
+    ],
+    "vfov": 66,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "pool",
+     "do": "the roof tub, floaties, towel (high, close)",
+     "camera": {
+      "pos": [
+       60,
+       47,
+       -128
+      ],
+      "look": [
+       66,
+       39,
+       -106
+      ],
+      "fov": 66,
+      "roll": 0
+     },
+     "expect": [],
+     "expectEnd": []
+    }
+   ],
+   "note": "The whole golden castle from the rope line, then the roof tub.",
+   "clear": 40,
+   "note3": "as INTENT-v3",
+   "expect": [],
+   "expectEnd": []
+  },
+  {
+   "shot": 23,
+   "rows": "26",
+   "vo": "Next, he says, the Last Floor. Then the sky.",
+   "size": "MS",
+   "scene": "TI-gold",
+   "cast": [
+    {
+     "who": "crest",
+     "pos": [
+      6,
+      1.3,
+      -166
+     ],
+     "yaw": 205,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smug",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "floor",
+       "clip": "point"
+      },
+      {
+       "t": "gesture",
+       "word": "sky",
+       "clip": "look-up"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     3.79,
+     3.92,
+     -172.07
+    ],
+    "look": [
+     6,
+     5.6,
+     -166
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "sky",
+     "do": "punch 20 %",
+     "punch": 0.2,
+     "expect": [
+      {
+       "id": "crest",
+       "box": [
+        0.171,
+        0.339,
+        0.675,
+        0.661
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "crest",
+       "box": [
+        0.163,
+        0.336,
+        0.691,
+        0.664
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "LOW: Crest points up past the camera, the castle and the Last Floor cloud above.",
+   "clear": 40,
+   "note3": "rbx_point points ahead, not up: he points on FLOOR and lifts his chin to the sky on SKY.",
+   "expect": [
+    {
+     "id": "crest",
+     "box": [
+      0.259,
+      0.38,
+      0.495,
+      0.62
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "crest",
+     "box": [
+      0.237,
+      0.372,
+      0.539,
+      0.628
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 24,
+   "rows": "27",
+   "vo": "Kids say the giant always looks at me. Maybe I'm its son.",
+   "size": "MWS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -8,
+      0,
+      -232
+     ],
+     "yaw": 238,
+     "scale": 1,
+     "pose": "stand",
+     "face": "worried",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "giant",
+       "clip": "look-down"
+      },
+      {
+       "t": "gesture",
+       "word": "son",
+       "clip": "shrug"
+      },
+      {
+       "t": "face",
+       "word": "maybe",
+       "face": "calm"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      -15,
+      0,
+      -232
+     ],
+     "yaw": 90,
+     "scale": 1,
+     "pose": "point",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -17,
+      0,
+      -228
+     ],
+     "yaw": 110,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -11.56,
+     3.63,
+     -239.84
+    ],
+    "look": [
+     -8.8,
+     3,
+     -231
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "son",
+     "do": "punch 15 %; the kids laugh",
+     "punch": 0.15,
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.07,
+        0.233,
+        0.434,
+        0.637
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.067,
+        0.231,
+        0.437,
+        0.642
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "At the market stalls: two kids tease him (hero screen-left), stalls + crowd behind.",
+   "clear": 40,
+   "note3": "the teasing kids are dressed extras (point pose + idles): no laugh clip on the instanced crowd.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.165,
+      0.294,
+      0.338,
+      0.493
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.135,
+      0.274,
+      0.369,
+      0.541
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 25,
+   "rows": "28",
+   "vo": "I'm not. My dad sells turnips.",
+   "size": "MWS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "dad",
+     "pos": [
+      -5,
+      0,
+      -260
+     ],
+     "yaw": 149.7,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "turnips",
+       "clip": "reach"
+      }
+     ]
+    },
+    {
+     "who": "hero",
+     "pos": [
+      1,
+      0,
+      -262
+     ],
+     "yaw": 214.3,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile",
+     "act": [
+      {
+       "t": "turn",
+       "word": "not",
+       "lookAt": "dad"
+      },
+      {
+       "t": "face",
+       "word": "dad",
+       "face": "smile"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     2.5,
+     3,
+     -277
+    ],
+    "look": [
+     -2,
+     4,
+     -257
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "turnips",
+     "do": "punch 20 % on the cart",
+     "punch": 0.2,
+     "expect": [
+      {
+       "id": "dad",
+       "box": [
+        0.73,
+        0.425,
+        0.202,
+        0.287
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "hero",
+       "box": [
+        0.194,
+        0.391,
+        0.202,
+        0.367
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "dad",
+       "box": [
+        0.739,
+        0.422,
+        0.21,
+        0.298
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "hero",
+       "box": [
+        0.18,
+        0.386,
+        0.211,
+        0.386
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "Dad at his turnip cart, offering one; the hero beside him; the stalk huge behind them.",
+   "clear": 40,
+   "note3": "the turnip held up = a reach (arm out) on TURNIPS (no openHand clip in the acts kit).",
+   "expect": [
+    {
+     "id": "dad",
+     "box": [
+      0.674,
+      0.443,
+      0.153,
+      0.216
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0.247,
+      0.42,
+      0.189,
+      0.271
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "dad",
+     "box": [
+      0.684,
+      0.44,
+      0.162,
+      0.229
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0.256,
+      0.413,
+      0.161,
+      0.293
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 26,
+   "rows": "29",
+   "vo": "On Crest's big day, everyone climbed up to watch.",
+   "size": "WS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "new13",
+     "pos": [
+      12.37,
+      10,
+      -141.36
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "smile",
+     "act": [
+      {
+       "t": "climb",
+       "dy": 3,
+       "word": "on"
+      }
+     ]
+    },
+    {
+     "who": "mom",
+     "pos": [
+      -13.86,
+      18,
+      -131.83
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "smile",
+     "act": [
+      {
+       "t": "climb",
+       "dy": 3,
+       "word": "big"
+      }
+     ]
+    },
+    {
+     "who": "dad",
+     "pos": [
+      24.33,
+      26,
+      -138
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "smile",
+     "act": [
+      {
+       "t": "climb",
+       "dy": 3,
+       "word": "everyone"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      -26.99,
+      34,
+      -126.98
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      0,
+      44,
+      -123.7
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      13.06,
+      56,
+      -124.24
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     0,
+     2.5,
+     -185
+    ],
+    "look": [
+     0,
+     26,
+     -132
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "move": "tilt up",
+   "beats": [
+    {
+     "word": "everyone",
+     "do": "punch 15 %",
+     "punch": 0.15,
+     "expect": [
+      {
+       "id": "new13",
+       "box": [
+        0.122,
+        0.576,
+        0.078,
+        0.086
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "mom",
+       "box": [
+        0.763,
+        0.542,
+        0.06,
+        0.067
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "new13",
+       "box": [
+        0.122,
+        0.576,
+        0.078,
+        0.086
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "mom",
+       "box": [
+        0.752,
+        0.534,
+        0.057,
+        0.065
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "LOW from the empty square: the whole town climbing the bark above, up into the mist.",
+   "clear": 40,
+   "note3": "three cast actors climb (new13, mom, dad on rbx_climb, staggered); the rest of the town are dressed extras posed on the bark (the instanced crowd cannot climb).",
+   "expect": [
+    {
+     "id": "new13",
+     "box": [
+      0.147,
+      0.594,
+      0.074,
+      0.08
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mom",
+     "box": [
+      0.738,
+      0.545,
+      0.054,
+      0.06
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "new13",
+     "box": [
+      0.178,
+      0.565,
+      0.067,
+      0.073
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mom",
+     "box": [
+      0.725,
+      0.536,
+      0.051,
+      0.057
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 27,
+   "rows": "30",
+   "vo": "I stayed at the roots. And the roots were groaning.",
+   "size": "WS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -200
+     ],
+     "yaw": 95,
+     "scale": 1,
+     "pose": "stand",
+     "face": "worried",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "stayed",
+       "clip": "look-up"
+      },
+      {
+       "t": "face",
+       "word": "groaning",
+       "face": "wide"
+      },
+      {
+       "t": "walk",
+       "word": "were",
+       "to": [
+        1.2,
+        0,
+        -201.6
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    "empty"
+   ],
+   "camera": {
+    "pos": [
+     7.78,
+     3.63,
+     -195.51
+    ],
+    "look": [
+     0,
+     4,
+     -200
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push out",
+   "beats": [
+    {
+     "word": "groaning",
+     "do": "DUTCH low on the roots, him small behind",
+     "camera": {
+      "pos": [
+       6,
+       1.2,
+       -146
+      ],
+      "look": [
+       0,
+       4,
+       -200
+      ],
+      "fov": 74,
+      "roll": 12
+     },
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.466,
+        0.485,
+        0.057,
+        0.063
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.489,
+        0.488,
+        0.063,
+        0.061
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "Alone in the empty square, looking at the stalk; GROANING = low dutch on the roots.",
+   "clear": 40,
+   "note3": "no hand on the bark: the empty-square frame is shot from the bark side (the bark is behind the lens); he looks up at the stalk, then startles back on GROANING.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.338,
+      0.386,
+      0.318,
+      0.474
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.358,
+      0.391,
+      0.27,
+      0.449
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 28,
+   "rows": "31",
+   "vo": "The stalk bent. The clouds tilted. Crest's pool slid off.",
+   "size": "WS",
+   "scene": "TI-gold",
+   "cast": [
+    {
+     "who": "crest",
+     "pos": [
+      14,
+      1.3,
+      -170
+     ],
+     "yaw": 148.4,
+     "scale": 1,
+     "pose": "stand",
+     "face": "wide",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "tilted",
+       "clip": "reach"
+      },
+      {
+       "t": "face",
+       "word": "off",
+       "face": "wide"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      2,
+      1.3,
+      -174
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "armsUp",
+     "face": "scared"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     8,
+     3.5,
+     -198
+    ],
+    "look": [
+     36,
+     24,
+     -110
+    ],
+    "vfov": 70,
+    "roll": 8
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "tilted",
+     "punch": 0.15,
+     "expect": [
+      {
+       "id": "crest",
+       "box": [
+        0.533,
+        0.612,
+        0.162,
+        0.187
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "crest",
+       "box": [
+        0.54,
+        0.635,
+        0.198,
+        0.235
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    },
+    {
+     "word": "off",
+     "camera": {
+      "pos": [
+       76,
+       30,
+       -140
+      ],
+      "look": [
+       66,
+       38,
+       -110
+      ],
+      "roll": 12,
+      "fov": 70
+     },
+     "expect": [],
+     "expectEnd": []
+    }
+   ],
+   "note": "DUTCH: the castle tilts, the roof tub slides (state tubSlide 0 -> 1), Crest stares.",
+   "clear": 40,
+   "state": {
+    "tubSlide": [
+     0,
+     1
+    ]
+   },
+   "note3": "the banner grab = a reach (no banner prop on the palace).",
+   "expect": [
+    {
+     "id": "crest",
+     "box": [
+      0.525,
+      0.587,
+      0.126,
+      0.144
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "crest",
+     "box": [
+      0.528,
+      0.594,
+      0.137,
+      0.158
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 29,
+   "rows": "32",
+   "vo": "Everybody panicked and climbed higher.",
+   "size": "WS",
+   "scene": "TI-gold",
+   "cast": [
+    {
+     "who": "goldkid",
+     "pos": [
+      1.2,
+      3,
+      -66.8
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "climb",
+     "face": "scared",
+     "act": [
+      {
+       "t": "climb",
+       "word": "everybody",
+       "dy": 3
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      4.6,
+      6,
+      -65.76
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "scared"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -6.85,
+      11,
+      -65.2
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "scared"
+    },
+    {
+     "who": "town",
+     "pos": [
+      11.26,
+      16,
+      -63.88
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "scared"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -11.37,
+      22,
+      -64.47
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "scared"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -8,
+      1.3,
+      -150
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "armsUp",
+     "face": "scared"
+    },
+    {
+     "who": "town",
+     "pos": [
+      6,
+      1.3,
+      -152
+     ],
+     "yaw": 350,
+     "scale": 1,
+     "pose": "armsUp",
+     "face": "scared"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     3.5,
+     4.2,
+     -84
+    ],
+    "look": [
+     0.5,
+     9,
+     -66
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "move": "tilt up",
+   "beats": [],
+   "note": "Gold panics: kids run for the bark and climb HIGHER, past the castle corner; low from the Gold deck.",
+   "clear": 40,
+   "note3": "no run -> climb in one cut: a planned climber is on the bark from its first frame (engine/acts.js samples the climb clip for the whole shot), so the gold kid is already on the bark and scrambles up on EVERYBODY; closer than v2c 29 (from 100 studs she was a speck).",
+   "expect": [
+    {
+     "id": "goldkid",
+     "box": [
+      0.387,
+      0.511,
+      0.152,
+      0.216
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "goldkid",
+     "box": [
+      0.392,
+      0.403,
+      0.145,
+      0.202
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 30,
+   "rows": "33",
+   "vo": "So for the first time in my life, I climbed.",
+   "size": "CU",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -37.885,
+      0,
+      -141.387
+     ],
+     "yaw": -107.379,
+     "scale": 1,
+     "pose": "stand",
+     "face": "determined",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "first",
+       "clip": "nod"
+      },
+      {
+       "t": "face",
+       "word": "life",
+       "face": "determined"
+      },
+      {
+       "t": "gesture",
+       "word": "climbed",
+       "clip": "reach",
+       "dur": 1.2
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -42.518,
+     4.55,
+     -142.837
+    ],
+    "look": [
+     -37.885,
+     4.4,
+     -141.387
+    ],
+    "vfov": 62,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "climbed",
+     "camera": {
+      "pos": [
+       -42.058,
+       0.8,
+       -148.613
+      ],
+      "look": [
+       -37.885,
+       9,
+       -141.387
+      ],
+      "roll": 0,
+      "fov": 74
+     },
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.215,
+        0.669,
+        0.544,
+        0.331
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.201,
+        0.674,
+        0.57,
+        0.326
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "KEY CU 3: his face set at the foot of the stalk; CLIMBED = the low angle up the stalk as he starts.",
+   "clear": 40,
+   "note3": "setting the beanie = a breath (spring6 nod); on CLIMBED he reaches up to the bark under the low angle, and the climb itself plays in 31: a planned climber is on the bark from the first frame of its shot (acts.js), so stand -> climb cannot play inside one cut. The setup is turned 15 deg round the stalk to a vertical bark face.",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.158,
+      0.34,
+      0.683,
+      0.66
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.134,
+      0.328,
+      0.733,
+      0.672
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 31,
+   "rows": "34",
+   "vo": "Past Mist. Past Rain. I didn't look down once.",
+   "size": "WS",
+   "scene": "SK",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -4.33,
+      250,
+      -124.05
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "determined",
+     "act": [
+      {
+       "t": "climb",
+       "word": "past",
+       "dy": 5
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     2.4,
+     251.2,
+     -131.4
+    ],
+    "look": [
+     -4.33,
+     253.6,
+     -124.05
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "move": "tilt up",
+   "beats": [
+    {
+     "word": "rain",
+     "do": "punch 20 %",
+     "punch": 0.2,
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.095,
+        0.338,
+        0.294,
+        0.363
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.13,
+        0.444,
+        0.296,
+        0.354
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "He climbs past the Mist deck rim (shack legs, mist kids looking up) — the deck edge + the drop in frame.",
+   "clear": 40,
+   "tilt": {
+    "to": 258.5
+   },
+   "note3": "as INTENT-v3",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.216,
+      0.41,
+      0.245,
+      0.333
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.177,
+      0.369,
+      0.235,
+      0.292
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 32,
+   "rows": "35",
+   "vo": "Okay, twice.",
+   "size": "TOP",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -4.33,
+      22,
+      -123.94
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "scared",
+     "act": [
+      {
+       "t": "face",
+       "word": "okay",
+       "face": "scared"
+      },
+      {
+       "t": "climb",
+       "word": "twice",
+       "dy": 1.5
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -29.08,
+     30,
+     -136.82
+    ],
+    "look": [
+     0,
+     0,
+     -191.2
+    ],
+    "vfov": 76,
+    "roll": 6
+   },
+   "move": "push in",
+   "beats": [],
+   "note": "HIGH ANGLE over him, low on the stalk (below the leaves): the drop to the square under his feet (vertigo).",
+   "clear": 40,
+   "note3": "no glance down: a gesture cannot play on the bark (the climb clip owns the body); his face goes scared on OKAY, then he climbs on.",
+   "expect": [],
+   "expectEnd": []
+  },
+  {
+   "shot": 33,
+   "rows": "36",
+   "vo": "At the Last Floor, I finally saw him.",
+   "size": "OTS",
+   "scene": "LF",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -4,
+      0,
+      -46.5
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "stand",
+     "face": "wide",
+     "act": [
+      {
+       "t": "walk",
+       "word": "last",
+       "to": [
+        -4,
+        0,
+        -44
+       ]
+      },
+      {
+       "t": "gesture",
+       "word": "finally",
+       "clip": "look-up"
+      },
+      {
+       "t": "face",
+       "word": "saw",
+       "face": "wide"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -7,
+     2.6,
+     -52
+    ],
+    "look": [
+     0,
+     70,
+     16
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [],
+   "note": "Over his shoulder, LOW: he steps onto the Last Floor; the giant's face looms above the stalk.",
+   "clear": 40,
+   "giant": "hug",
+   "note3": "no pull-over: the Last Floor top is a cloud, 13 studs from the bark (no climbable edge there); he steps up onto it and looks up on FINALLY.",
+   "expect": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.33,
+      0.33,
+      0.316,
+      0.252
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.314,
+      0.316,
+      0.344,
+      0.272
+     ],
+     "minVisible": 0.5
+    }
+   ]
+  },
+  {
+   "shot": 34,
+   "rows": "37",
+   "vo": "An old giant. Both arms around the stalk. Shaking.",
+   "size": "WS",
+   "scene": "LF",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -4,
+      0,
+      -44
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "stand",
+     "face": "scared",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "old",
+       "clip": "look-up",
+       "dur": 2
+      },
+      {
+       "t": "face",
+       "word": "shaking",
+       "face": "scared"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -31.02,
+     60.68,
+     -145.92
+    ],
+    "look": [
+     0,
+     28,
+     0
+    ],
+    "vfov": 68,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "shaking",
+     "do": "punch 15 %, roll 4° (shake)",
+     "punch": 0.15,
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.406,
+        0.761,
+        0.033,
+        0.046
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "giant.head",
+       "box": [
+        0.389,
+        0.074,
+        0.279,
+        0.192
+       ],
+       "minVisible": 0.5
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.404,
+        0.766,
+        0.034,
+        0.047
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "giant.head",
+       "box": [
+        0.387,
+        0.068,
+        0.282,
+        0.196
+       ],
+       "minVisible": 0.5
+      }
+     ]
+    }
+   ],
+   "note": "The whole giant hugging the stalk, the hero tiny at his feet: scale.",
+   "clear": 40,
+   "giant": "hug",
+   "note3": "the giant does not tremble (no giant motion on the page beyond the locked hug); SHAKING = the punch + the hero's scared face.",
+   "expect": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.412,
+      0.165,
+      0.221,
+      0.148
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.406,
+      0.138,
+      0.237,
+      0.163
+     ],
+     "minVisible": 0.5
+    }
+   ]
+  },
+  {
+   "shot": 35,
+   "rows": "38",
+   "vo": "He wasn't throwing kids down.",
+   "size": "CU",
+   "scene": "LF",
+   "cast": [],
+   "props": [],
+   "camera": {
+    "pos": [
+     -12,
+     80,
+     -110
+    ],
+    "look": [
+     0,
+     80,
+     16
+    ],
+    "vfov": 54,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [],
+   "note": "KEY CU 4: the giant's face at HIS eye level (honesty): tired, gentle, not a monster.",
+   "clear": 40,
+   "giant": "hug",
+   "note3": "no giant blink (the giant face has no blink rig): the push-in on his tired face.",
+   "expect": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.322,
+      0.39,
+      0.33,
+      0.228
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.305,
+      0.38,
+      0.359,
+      0.25
+     ],
+     "minVisible": 0.5
+    }
+   ]
+  },
+  {
+   "shot": 36,
+   "rows": "39+40",
+   "vo": "He was holding us up. And every climber made it heavier.",
+   "size": "INSERT",
+   "scene": "LF",
+   "cast": [],
+   "props": [],
+   "camera": {
+    "pos": [
+     -16,
+     14,
+     -62
+    ],
+    "look": [
+     0,
+     20,
+     -20
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "heavier",
+     "do": "punch 25 % on the hands",
+     "punch": 0.25,
+     "expect": [],
+     "expectEnd": []
+    }
+   ],
+   "note": "INSERT: his huge hands locked round the stalk, the bark creaking.",
+   "clear": 40,
+   "giant": "hug",
+   "note3": "the hands do not tighten (locked hug pose): the HEAVIER punch on the hands.",
+   "expect": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.476,
+      0,
+      0.401,
+      0.22
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.475,
+      0,
+      0.415,
+      0.211
+     ],
+     "minVisible": 0.5
+    }
+   ]
+  },
+  {
+   "shot": 37,
+   "rows": "41",
+   "vo": "So I did what root kids do best. I listened. Then I yelled.",
+   "size": "CU",
+   "scene": "LF",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -5.609,
+      0,
+      -33.656
+     ],
+     "yaw": 9.462,
+     "scale": 1,
+     "pose": "stand",
+     "face": "closed",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "listened",
+       "clip": "reach",
+       "dur": 1.4
+      },
+      {
+       "t": "turn",
+       "word": "then",
+       "yaw": -170.538
+      },
+      {
+       "t": "gesture",
+       "word": "yelled",
+       "clip": "cheer"
+      },
+      {
+       "t": "face",
+       "word": "yelled",
+       "face": "yell"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -10.146,
+     4.6,
+     -35.333
+    ],
+    "look": [
+     -5.609,
+     4.5,
+     -33.656
+    ],
+    "vfov": 62,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "yelled",
+     "camera": {
+      "pos": [
+       -5.05,
+       0.6,
+       -40.035
+      ],
+      "look": [
+       -5.609,
+       6,
+       -33.656
+      ],
+      "roll": 0,
+      "fov": 74
+     },
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.222,
+        0.486,
+        0.616,
+        0.514
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "giant.head",
+       "box": [
+        0.19,
+        0.187,
+        0.341,
+        0.273
+       ],
+       "minVisible": 0.5
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.179,
+        0.51,
+        0.673,
+        0.49
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "giant.head",
+       "box": [
+        0.189,
+        0.187,
+        0.342,
+        0.273
+       ],
+       "minVisible": 0.5
+      }
+     ]
+    }
+   ],
+   "note": "KEY CU 5: hand on the bark, eyes closed, listening; YELLED = the low angle.",
+   "clear": 40,
+   "giant": "hug",
+   "note3": "as INTENT-v3",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.247,
+      0.337,
+      0.58,
+      0.663
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.174,
+      0.32,
+      0.557,
+      0.68
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 38,
+   "rows": "42+43",
+   "vo": "Everybody, down! A root kid at the top? They believed me.",
+   "size": "MS",
+   "scene": "TI-gold",
+   "cast": [
+    {
+     "who": "goldkid",
+     "pos": [
+      -4,
+      1.3,
+      -172
+     ],
+     "yaw": 355,
+     "scale": 1,
+     "pose": "stand",
+     "face": "wide",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "everybody",
+       "clip": "look-up"
+      },
+      {
+       "t": "gesture",
+       "word": "believed",
+       "clip": "nod"
+      },
+      {
+       "t": "face",
+       "word": "believed",
+       "face": "smile"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      4,
+      1.3,
+      -184
+     ],
+     "yaw": 10,
+     "scale": 1,
+     "pose": "stand",
+     "face": "wide"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -12,
+      1.3,
+      -186
+     ],
+     "yaw": 350,
+     "scale": 1,
+     "pose": "stand",
+     "face": "wide"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -6.88,
+     2.75,
+     -167.01
+    ],
+    "look": [
+     -4,
+     5.4,
+     -172
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "believed",
+     "punch": 0.2,
+     "expect": [
+      {
+       "id": "goldkid",
+       "box": [
+        0.095,
+        0.283,
+        0.816,
+        0.717
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "goldkid",
+       "box": [
+        0.088,
+        0.28,
+        0.829,
+        0.72
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "The Gold crowd looks UP at the voice (low angle), the gold kid in front; BELIEVED = her smile.",
+   "clear": 40,
+   "note3": "the kids starting toward the bark are dressed extras (they cannot walk); the rally reads in her smile + nod.",
+   "expect": [
+    {
+     "id": "goldkid",
+     "box": [
+      0.206,
+      0.339,
+      0.591,
+      0.661
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "goldkid",
+     "box": [
+      0.176,
+      0.326,
+      0.652,
+      0.674
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 39,
+   "rows": "44a",
+   "vo": "The whole town climbed down.",
+   "size": "WS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "new13",
+     "pos": [
+      12.37,
+      10,
+      -141.36
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "determined",
+     "act": [
+      {
+       "t": "climb",
+       "dy": -3,
+       "word": "the"
+      }
+     ]
+    },
+    {
+     "who": "mom",
+     "pos": [
+      -13.86,
+      18,
+      -131.83
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "determined",
+     "act": [
+      {
+       "t": "climb",
+       "dy": -3,
+       "word": "whole"
+      }
+     ]
+    },
+    {
+     "who": "dad",
+     "pos": [
+      24.33,
+      26,
+      -138
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "determined",
+     "act": [
+      {
+       "t": "climb",
+       "dy": -3,
+       "word": "town"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      -26.99,
+      34,
+      -126.98
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      0,
+      44,
+      -123.7
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "climb",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     1,
+     2.5,
+     -185
+    ],
+    "look": [
+     0,
+     26,
+     -132
+    ],
+    "vfov": 74,
+    "roll": 0
+   },
+   "move": "tilt up",
+   "beats": [],
+   "note": "From the square: the whole town coming DOWN the bark, the bent stalk easing.",
+   "clear": 40,
+   "note3": "three cast actors climb down (new13, mom, dad), the rest are dressed extras posed on the bark.",
+   "expect": [
+    {
+     "id": "new13",
+     "box": [
+      0.149,
+      0.593,
+      0.074,
+      0.08
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mom",
+     "box": [
+      0.735,
+      0.546,
+      0.054,
+      0.06
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "new13",
+     "box": [
+      0.126,
+      0.632,
+      0.079,
+      0.085
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "mom",
+     "box": [
+      0.758,
+      0.567,
+      0.059,
+      0.064
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 40,
+   "rows": "44b",
+   "vo": "Everyone but Crest.",
+   "size": "WS",
+   "scene": "TI-gold",
+   "cast": [
+    {
+     "who": "crest",
+     "pos": [
+      6,
+      1.3,
+      -168
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "stand",
+     "face": "sad",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "but",
+       "clip": "look-down",
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "props": [
+    "empty"
+   ],
+   "camera": {
+    "pos": [
+     3.44,
+     12.24,
+     -197.23
+    ],
+    "look": [
+     6,
+     6,
+     -168
+    ],
+    "vfov": 68,
+    "roll": 0
+   },
+   "move": "push out",
+   "beats": [],
+   "note": "Crest alone on the empty Gold deck, the castle behind, small in frame (high angle: the bully is small now).",
+   "clear": 40,
+   "note3": "no arms-crossed start: the acts idle owns the arms; he looks down, alone.",
+   "expect": [
+    {
+     "id": "crest",
+     "box": [
+      0.454,
+      0.484,
+      0.092,
+      0.131
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "crest",
+     "box": [
+      0.457,
+      0.485,
+      0.085,
+      0.122
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 41,
+   "rows": "45+46",
+   "vo": "I held out my hand. You can be first on the way down. He took it.",
+   "size": "OTS",
+   "scene": "TI-gold",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      2.424,
+      1.3,
+      -158.187
+     ],
+     "yaw": 270,
+     "scale": 1,
+     "pose": "stand",
+     "face": "calm",
+     "act": [
+      {
+       "t": "walk",
+       "to": [
+        0.924,
+        1.3,
+        -158.387
+       ],
+       "word": "held"
+      },
+      {
+       "t": "turn",
+       "yaw": -110,
+       "lookAt": "crest",
+       "word": "out"
+      },
+      {
+       "t": "gesture",
+       "clip": "reach",
+       "word": "hand"
+      },
+      {
+       "t": "face",
+       "face": "smile",
+       "word": "first"
+      },
+      {
+       "t": "gesture",
+       "clip": "handshake",
+       "with": "crest",
+       "word": "took"
+      }
+     ]
+    },
+    {
+     "who": "crest",
+     "pos": [
+      -1.745,
+      1.3,
+      -160.642
+     ],
+     "yaw": 145,
+     "scale": 1,
+     "pose": "stand",
+     "face": "sad",
+     "act": [
+      {
+       "t": "turn",
+       "yaw": 110,
+       "lookAt": "hero",
+       "word": "hand"
+      },
+      {
+       "t": "gesture",
+       "clip": "look-down",
+       "word": "first",
+       "dur": 1.1
+      },
+      {
+       "t": "face",
+       "face": "smile",
+       "word": "took"
+      }
+     ]
+    }
+   ],
+   "props": [
+    "empty"
+   ],
+   "camera": {
+    "pos": [
+     0.4,
+     5.2,
+     -174.5
+    ],
+    "look": [
+     -0.4,
+     3.9,
+     -159.6
+    ],
+    "vfov": 44,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "first",
+     "punch": 0.15,
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.119,
+        0.232,
+        0.286,
+        0.523
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "crest",
+       "box": [
+        0.598,
+        0.207,
+        0.364,
+        0.611
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.101,
+        0.219,
+        0.299,
+        0.547
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "crest",
+       "box": [
+        0.602,
+        0.191,
+        0.384,
+        0.644
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    },
+    {
+     "word": "took",
+     "punch": 0.12,
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.114,
+        0.229,
+        0.289,
+        0.529
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "crest",
+       "box": [
+        0.599,
+        0.201,
+        0.372,
+        0.623
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.111,
+        0.226,
+        0.292,
+        0.533
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "crest",
+       "box": [
+        0.599,
+        0.199,
+        0.375,
+        0.628
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "The standoff on the empty Gold deck: hero screen-left, the castle behind Crest. FIRST = reverse; TOOK = the hands.",
+   "clear": 40,
+   "note3": "as INTENT-v3",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.009,
+      0.28,
+      0.182,
+      0.426
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "crest",
+     "box": [
+      0.544,
+      0.262,
+      0.36,
+      0.495
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.176,
+      0.272,
+      0.243,
+      0.444
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "crest",
+     "box": [
+      0.583,
+      0.251,
+      0.309,
+      0.519
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 42,
+   "rows": "47",
+   "vo": "The stalk straightened.",
+   "size": "WS",
+   "scene": "SK",
+   "cast": [],
+   "props": [],
+   "camera": {
+    "pos": [
+     0,
+     30,
+     -900
+    ],
+    "look": [
+     0,
+     600,
+     0
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "tilt up",
+   "beats": [],
+   "note": "The whole stalk from far out over the town, standing straight up through all five clouds.",
+   "clear": 40,
+   "note3": "as INTENT-v3",
+   "expect": [],
+   "expectEnd": []
+  },
+  {
+   "shot": 43,
+   "rows": "48",
+   "vo": "The giant let go with one hand. And waved.",
+   "size": "OTS",
+   "scene": "LF",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -8,
+      0,
+      -40
+     ],
+     "yaw": 20,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile",
+     "act": [
+      {
+       "t": "gesture",
+       "word": "giant",
+       "clip": "look-up"
+      },
+      {
+       "t": "gesture",
+       "word": "hand",
+       "clip": "wave"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -12,
+     2.6,
+     -48
+    ],
+    "look": [
+     20,
+     80,
+     20
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "waved",
+     "do": "KEY CU 6: the giant's smile (v2 giant smile)",
+     "camera": {
+      "pos": [
+       -8,
+       88,
+       -90
+      ],
+      "look": [
+       0,
+       98,
+       40
+      ],
+      "fov": 52,
+      "roll": 0
+     },
+     "expect": [
+      {
+       "id": "giant.head",
+       "box": [
+        0.323,
+        0.366,
+        0.344,
+        0.235
+       ],
+       "minVisible": 0.5
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "giant.head",
+       "box": [
+        0.319,
+        0.363,
+        0.351,
+        0.24
+       ],
+       "minVisible": 0.5
+      }
+     ]
+    }
+   ],
+   "note": "Over the hero's shoulder LOW: the giant lets go with one hand and waves; the hero waves back.",
+   "clear": 40,
+   "giant": "wave",
+   "note3": "the giant does not animate the let-go: he is in the locked wave pose from the first frame (the page has no hug -> wave blend); the hero waves back on HAND.",
+   "expect": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.623,
+      0.373,
+      0.3,
+      0.216
+     ],
+     "minVisible": 0.5
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "giant.head",
+     "box": [
+      0.629,
+      0.366,
+      0.317,
+      0.227
+     ],
+     "minVisible": 0.5
+    }
+   ]
+  },
+  {
+   "shot": 44,
+   "rows": "49",
+   "vo": "Now every kid starts at the roots.",
+   "size": "MWS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -37.755,
+      0,
+      -140.904
+     ],
+     "yaw": 15,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile",
+     "act": [
+      {
+       "t": "turn",
+       "word": "kid",
+       "lookAt": "new13"
+      },
+      {
+       "t": "gesture",
+       "word": "roots",
+       "clip": "reach"
+      }
+     ]
+    },
+    {
+     "who": "new13",
+     "pos": [
+      -33.682,
+      0,
+      -142.736
+     ],
+     "yaw": 13.277,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile",
+     "act": [
+      {
+       "t": "walk",
+       "word": "now",
+       "to": [
+        -29.219,
+        0,
+        -137.537
+       ]
+      },
+      {
+       "t": "gesture",
+       "word": "roots",
+       "clip": "reach"
+      }
+     ]
+    },
+    {
+     "who": "town",
+     "pos": [
+      -43.379,
+      0,
+      -144.488
+     ],
+     "yaw": 16.711,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    },
+    {
+     "who": "town",
+     "pos": [
+      -30.908,
+      0,
+      -145.195
+     ],
+     "yaw": 12.017,
+     "scale": 1,
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -46.492,
+     4.2,
+     -148.398
+    ],
+    "look": [
+     -36.365,
+     3.2,
+     -141.898
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "beats": [
+    {
+     "word": "roots",
+     "do": "punch 15 %",
+     "punch": 0.15,
+     "expect": [
+      {
+       "id": "hero",
+       "box": [
+        0.576,
+        0.331,
+        0.285,
+        0.451
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "new13",
+       "box": [
+        0.36,
+        0.376,
+        0.182,
+        0.249
+       ],
+       "minVisible": 0.6
+      }
+     ],
+     "expectEnd": [
+      {
+       "id": "hero",
+       "box": [
+        0.577,
+        0.327,
+        0.291,
+        0.462
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "new13",
+       "box": [
+        0.399,
+        0.379,
+        0.171,
+        0.235
+       ],
+       "minVisible": 0.6
+      }
+     ]
+    }
+   ],
+   "note": "The kids gathered at the stalk foot round the hero, hands on the bark; the square behind.",
+   "clear": 40,
+   "note3": "one kid (the birthday kid) walks to the bark and puts her hand on it beside the hero; the others are dressed extras behind (they cannot walk).",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.554,
+      0.367,
+      0.254,
+      0.356
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "new13",
+     "box": [
+      0.209,
+      0.381,
+      0.191,
+      0.289
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.564,
+      0.357,
+      0.242,
+      0.382
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "new13",
+     "box": [
+      0.376,
+      0.395,
+      0.156,
+      0.214
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  },
+  {
+   "shot": 45,
+   "rows": "50",
+   "vo": "Someone has to listen to what's holding us up.",
+   "size": "WS",
+   "scene": "RT",
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -38.351,
+      0,
+      -143.126
+     ],
+     "yaw": 15,
+     "scale": 1,
+     "pose": "stand",
+     "face": "calm",
+     "act": [
+      {
+       "t": "turn",
+       "word": "someone",
+       "yaw": -160.912
+      },
+      {
+       "t": "face",
+       "word": "listen",
+       "face": "smile"
+      },
+      {
+       "t": "gesture",
+       "word": "holding",
+       "clip": "look-up"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -40.646,
+     2,
+     -149.758
+    ],
+    "look": [
+     -38.351,
+     4,
+     -143.126
+    ],
+    "vfov": 72,
+    "roll": 0
+   },
+   "move": "rise",
+   "beats": [],
+   "note": "BOOKEND of R1a: the rise up the straight stalk into the clouds (the giant's wave is already 43).",
+   "clear": 40,
+   "tilt": {
+    "to": 280,
+    "word": "up"
+   },
+   "note3": "no hook tile: a board camera low in front of him at the roots, tilting up the stalk into the Mist cloud (the engine rise is 6 % of the lens distance).",
+   "expect": [
+    {
+     "id": "hero",
+     "box": [
+      0.282,
+      0.368,
+      0.426,
+      0.581
+     ],
+     "minVisible": 0.6
+    }
+   ],
+   "expectEnd": [
+    {
+     "id": "hero",
+     "box": [
+      0.282,
+      0.41,
+      0.437,
+      0.59
+     ],
+     "minVisible": 0.6
+    }
+   ]
+  }
+ ],
+ "v3": true,
+ "hooks": false,
+ "cutGate": true,
+ "captionStyle": "pop-shorts-v7",
+ "hideNear": 6,
+ "acts": "docs/MOTION.md (cast act: [...], shot light); engine/acts.js; built by scripts/v2/lf-board3.js from layout2.json + shots3.js"
+}
