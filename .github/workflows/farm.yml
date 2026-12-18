@@ -1238,26 +1238,26 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: s0, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 0/20'}
-          - {name: s1, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 1/20'}
-          - {name: s2, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 2/20'}
-          - {name: s3, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 3/20'}
-          - {name: s4, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 4/20'}
-          - {name: s5, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 5/20'}
-          - {name: s6, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 6/20'}
-          - {name: s7, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 7/20'}
-          - {name: s8, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 8/20'}
-          - {name: s9, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 9/20'}
-          - {name: s10, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 10/20'}
-          - {name: s11, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 11/20'}
-          - {name: s12, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 12/20'}
-          - {name: s13, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 13/20'}
-          - {name: s14, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 14/20'}
-          - {name: s15, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 15/20'}
-          - {name: s16, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 16/20'}
-          - {name: s17, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 17/20'}
-          - {name: s18, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 18/20'}
-          - {name: s19, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 19/20'}
+          - {name: s0, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 0/20 --walk --scout'}
+          - {name: s1, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 1/20 --walk --scout'}
+          - {name: s2, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 2/20 --walk --scout'}
+          - {name: s3, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 3/20 --walk --scout'}
+          - {name: s4, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 4/20 --walk --scout'}
+          - {name: s5, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 5/20 --walk --scout'}
+          - {name: s6, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 6/20 --walk --scout'}
+          - {name: s7, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 7/20 --walk --scout'}
+          - {name: s8, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 8/20 --walk --scout'}
+          - {name: s9, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 9/20 --walk --scout'}
+          - {name: s10, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 10/20 --walk --scout'}
+          - {name: s11, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 11/20 --walk --scout'}
+          - {name: s12, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 12/20 --walk --scout'}
+          - {name: s13, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 13/20 --walk --scout'}
+          - {name: s14, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 14/20 --walk --scout'}
+          - {name: s15, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 15/20 --walk --scout'}
+          - {name: s16, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 16/20 --walk --scout'}
+          - {name: s17, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 17/20 --walk --scout'}
+          - {name: s18, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 18/20 --walk --scout'}
+          - {name: s19, cmd: 'node scripts/v2/searope-clay.js --out renders/cl --w 270 --h 480 --shard 19/20 --walk --scout'}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/farm-setup
@@ -1295,14 +1295,15 @@ jobs:
       - name: Join the shards; clay-1..4.png + clay.json + clay.txt
         run: |
           mkdir -p renders/clayj review/sea-rope; rc=0
-          for d in art-cl/clayshard-*/; do cp -n "$d"C*.png renders/clayj/ 2>/dev/null || true; cp "$d"clay-*.json renders/clayj/ 2>/dev/null || true; done
+          for d in art-cl/clayshard-*/; do cp -n "$d"C*.png "$d"S*.png renders/clayj/ 2>/dev/null || true; cp "$d"clay-*.json "$d"walk-raw.json renders/clayj/ 2>/dev/null || true; done
           echo "frames joined: $(ls renders/clayj/C*.png 2>/dev/null | wc -l) of 45"
           python3 scripts/v2/searope-clay-join.py --frames renders/clayj --out review/sea-rope | tee review/sea-rope/clay-join.txt || rc=1
+          python3 scripts/v2/searope-walk-sheets.py --frames renders/clayj --out review/sea-rope | tee review/sea-rope/walk-join.txt || rc=1   # clay 7: walk.json + walk-sheet.png + scout.png + proof-kraken.png + proof-night.png + walk.txt
           node scripts/v2/farminputs.js stamp clay || true
           exit $rc
       - name: Stage the results (artifact root = the repo root)
         if: always()
-        run: mkdir -p out && cp --parents review/sea-rope/clay-*.png review/sea-rope/clay.json review/sea-rope/clay.txt review/sea-rope/clay-join.txt review/sea-rope/.inputs-clay out/ 2>/dev/null || true; ls -R out | head -14
+        run: mkdir -p out && cp --parents review/sea-rope/clay-*.png review/sea-rope/clay.json review/sea-rope/clay.txt review/sea-rope/clay-join.txt review/sea-rope/walk.json review/sea-rope/walk-sheet.png review/sea-rope/scout.png review/sea-rope/proof-kraken.png review/sea-rope/proof-night.png review/sea-rope/walk.txt review/sea-rope/walk-join.txt review/sea-rope/.inputs-clay out/ 2>/dev/null || true; ls -R out | head -14
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: clay-out, path: out, retention-days: 3}

@@ -22,7 +22,8 @@ L = json.load(open(os.path.join(a.board, 'layout.json')))['shots']
 S = {}; errs = []
 for f in sorted(glob.glob(os.path.join(a.frames, 'clay-*.json'))):
     j = json.load(open(f)); errs += j.get('errors', [])
-    for k, v in j.get('setups', {}).items(): S[int(k)] = v
+    for k, v in j.get('setups', {}).items():
+        if int(k) < 100: S[int(k)] = v   # 101+ = the location scout frames (searope-walk-sheets.py)
 pages = {}
 def panel(n):
     k = (n - 1) // 12 + 1; i = (n - 1) % 12
