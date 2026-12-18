@@ -72,7 +72,7 @@ export function buildExtras(ctx, spec = {}) {
   // ---- A. TENTACLE on HER rope: rises out of the water at the neighbour hull, curls round the rope and wraps it (pure in t) ---------------------------------------------------------
   if (spec.tentacle) {
     const tc = spec.tentacle, rp = (spec.ropes ?? []).find(r => r.id === tc.on) ?? spec.ropes?.[0], mat = patch(new T.MeshStandardMaterial({color: '#ffffff', vertexColors: true, roughness: .42, metalness: 0})), mesh = new T.Mesh(new T.BufferGeometry(), mat);
-    mesh.frustumCulled = false; mesh.castShadow = true; addTo(root, mesh); const colour = [.30, .17, .34], dark = [.16, .08, .2];
+    mesh.frustumCulled = false; mesh.castShadow = true; mesh.name = 'sea-tentacle'; addTo(root, mesh); const colour = [.30, .17, .34], dark = [.16, .08, .2];
     anims.push(t => { if (!rp) return; const st = rp.states ?? [[0, 'taut']], L0 = P(rp.from).distanceTo(P(rp.to)), sh = ropeShape(st, t, L0), A = P(rp.from).clone(), B = P(rp.to).clone(); B.x += nbOffset(drift, t) * side; B.y += sh.lift;
       const RS = {a: A.toArray(), b: B.toArray(), slack: sh.slack, sag: L0 * SAG, twitch: sh.twitch}, pts = ropeLine(RS, t, 48).pts, f = tc.f ?? .6, at = tc.t0 ?? 0, grow = sm((t - at) / (tc.dur ?? 1.6)), wr = (tc.wraps ?? 2.5) * sm((t - at - .5) / (tc.dur ?? 1.6));
       const idx = Math.round(f * 48), c = new T.Vector3(...pts[idx]), c2 = new T.Vector3(...pts[Math.min(48, idx + 1)]), c0 = new T.Vector3(...pts[Math.max(0, idx - 1)]), ax = c2.clone().sub(c0).normalize();

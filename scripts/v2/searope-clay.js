@@ -3,7 +3,10 @@
 // the board camera EXACTLY (pos / look / vfov / roll: layClear is NOT called, a camera is never moved) beside its board panel. Reports (blocks nothing): camera inside geometry, an expect box below
 // minVisible (ID buffer), an actor's centre off by > 0.05, luma < 0.38. Placement: board -> hull frame by the reel's ONE anchor (engine/sealayout.js = world.json frame.toWorld), then each actor is SNAPPED to the real
 // deck / castle top under its mark by a downward raycast (the y change is logged, > 0.5 stud flagged).
-//   node scripts/v2/searope-clay.js --out renders/clay [--w 270 --h 480] --shard i/N
+//   node scripts/v2/searope-clay.js --out renders/clay [--w 270 --h 480] --shard i/N [--sync] [--walk] [--scout]
+// CLAY 7 (opt-in flags, none changes a default run): --sync renders each setup at its SYNC moment (the stressed CAPS word's time, seaReel.shots[k].wordT from cues.json, with the reel's own cuts: the pose / action / punch-in at that time) instead of frame 0;
+// --walk exports the engine's own walk raster (parts/seastage.js frame, engine fixture walk() + col()) of the hero ship, Minnow's ship and the 4 nearest fleet ships on a 1-stud BOARD grid (floor height, open sky = nothing within 7 studs above, rail edges) -> <out>/walk-raw.json (shard 0);
+// --scout renders the location scout: the hero on 16 different open-sky floor spots of those 6 ships, a low wide (vFOV 72, camera 6 studs away, 2 up, facing him), dusk -> <out>/S01..S16.png (shard k renders spot k). Night (DKN): ONE lantern multiplier x1.5 + the character rig x1.5, no luma chase (luma + white-burn are reported).
 // CLAY CHECK 2 (board v2.1): the story pieces the board names are IN FRAME at the board's own numbers (stories/sea-rope/board/extra2.py): the kraken arm / eye at their board spots (opt-in kraken.js place() eyeAt / reach), the hook rope, net + baby, washing line + pot,
 // knots in hands, the sister's ship sailing out, a fog wall, the lanterns as practical PointLights at night, the held poses from the existing acting library (sit / kneel / lean / handUp ...). Nothing is moved to match.
 // Writes <out>/C<NN>.png + <out>/clay-<i>.json {setups: {n: {...}}, errors}. Join: scripts/v2/searope-clay-join.py.
@@ -15,6 +18,7 @@ import {decodePng} from './png.js';
 import {layoutSpec, VERB2, HELD} from '../../engine/sealayout.js';
 import {actingOf} from '../../engine/seapresets.js';
 const A = process.argv.slice(2), arg = (k, d) => { const i = A.indexOf('--' + k); return i >= 0 ? A[i + 1] : d; };
+const SYNC = A.includes('--sync'), WALK = A.includes('--walk'), SCOUT = A.includes('--scout');
 const out = arg('out', 'renders/clay'), W = +arg('w', 270), H = +arg('h', 480), [si, sn] = arg('shard', '0/1').split('/').map(Number), FPS = 60;
 const LAY = JSON.parse(readFileSync('stories/sea-rope/board/layout.json', 'utf8')).shots, EP = JSON.parse(readFileSync('stories/sea-rope/episode.json', 'utf8')), SETS = JSON.parse(readFileSync('stories/sea-rope/sets.json', 'utf8'));
 const WORLD = JSON.parse(readFileSync('stories/sea-rope/board/world.json', 'utf8')), BASE = SETS.sets[0], LIGHT = SETS.light;
@@ -22,6 +26,12 @@ const {seaFlights, shots: _s, seaReel, seaCast, seaStages, ...world} = EP; void 
 const mine = LAY.filter((L, k) => k % sn === si), OLD = {tentacle: {on: 'r1', f: .7, t0: .1, wraps: 1.5, dur: 1.2}};
 // the setup's first frame = the start of its reel shot (episode.json seaReel.shots[n-1].t0); the clay frame is the cut's frame 0
 const T0 = Object.fromEntries(LAY.map((L, k) => [L.shot, seaReel.shots[k]?.t0 ?? 0]));
+// --sync: the SYNC moment of a setup = its stressed CAPS word (seaReel.shots[k].wordT, from cues.json) and the reel's own cuts (move / punch-in) frame-exact, the same f0 / f1 rule as scripts/v2/searope-reel.js
+const SH = Object.fromEntries(LAY.map((L, k) => { const s = seaReel.shots[k], nx = seaReel.shots[k + 1], f0 = Math.round((s?.t0 ?? 0) * FPS), f1 = nx ? Math.round(nx.t0 * FPS) : Math.round(EP.end * FPS);
+  const cuts = (s?.cuts ?? []).map(c => ({...c, f0: Math.max(f0, Math.round(c.t0 * FPS)), f1: Math.min(f1, Math.round(c.t1 * FPS))})); if (cuts.length) { cuts[0].f0 = f0; cuts[cuts.length - 1].f1 = f1; for (let q = 1; q < cuts.length; q++) cuts[q].f0 = cuts[q - 1].f1; }
+  return [L.shot, {f0, f1, t1: f1 / FPS, wordT: s?.wordT ?? s?.t0 ?? 0, words: s?.words ?? [], cuts}]; }));
+const TF = Object.fromEntries(LAY.map(L => [L.shot, SYNC ? SH[L.shot].wordT : T0[L.shot]]));
+const wordFn = n => tok => { const q = String(tok).toLowerCase().replace(/[^a-z']/g, ''); return SH[n].words.find(w => String(w.word).toLowerCase().replace(/[^a-z']/g, '') === q)?.t ?? null; };
 const LIGHTOF = {DK: 'dusk', DKN: 'night', DKM: 'morning', DKD: 'morning', UW: 'dusk'}, SIZEOF = {ESTABLISH: 'wide', WIDE: 'wide', MEDIUM: 'medium', CLOSE: 'close', INSERT: 'insert'};
 const CH = [30, -2.3, 5.9], CS = [29, 7.8, 1.0];   // the rope: our forecastle rail cleat -> her rail cleat in sealine's [a = board x, b = board z, y] (board README: CH (30, 5.9, -2.3) -> CS (29, 1.0, 7.8))
 // the kraken is staged per setup in WORLD coordinates (page: Q.kstage -> SEA.krakenAt, opt-in kraken.js place() eyeAt / reach): the spec starts with none
@@ -29,6 +39,11 @@ const krakenAt = [];
 mkdirSync(out, {recursive: true}); mkdirSync('stories/sea-rope/smoke', {recursive: true});
 const server = await startServer(process.cwd()), browser = await launch(), res = {setups: {}, gates: {assets: []}}, errors = [];
 const statsOf = b => { const im = decodePng(b); let s = 0, s2 = 0; const n = im.w * im.h; for (let k = 0; k < n; k++) { const y = (.299 * im.rgb[k * 3] + .587 * im.rgb[k * 3 + 1] + .114 * im.rgb[k * 3 + 2]) / 255; s += y; s2 += y * y; } const m = s / n; return {luma: +m.toFixed(4), std: +Math.sqrt(Math.max(0, s2 / n - m * m)).toFixed(4)}; };
+const pixDiff = (a, b) => { const A1 = decodePng(a), B1 = decodePng(b); let n = 0; const N = A1.w * A1.h; for (let k = 0; k < N; k++) if (Math.abs(A1.rgb[k * 3] - B1.rgb[k * 3]) + Math.abs(A1.rgb[k * 3 + 1] - B1.rgb[k * 3 + 1]) + Math.abs(A1.rgb[k * 3 + 2] - B1.rgb[k * 3 + 2]) > 24) n++; return {px: n, frac: +(n / N).toFixed(5)}; };
+const markCount = b => { const im = decodePng(b); let mg = 0, cy = 0; for (let k = 0; k < im.w * im.h; k++) { const r = im.rgb[k * 3], g = im.rgb[k * 3 + 1], bl = im.rgb[k * 3 + 2]; if (r > 200 && bl > 200 && g < 90) mg++; else if (g > 200 && bl > 200 && r < 90) cy++; } return {depthTested: mg, always: cy}; };   // magenta = a marker that must pass the depth test (not behind water / hulls); cyan = always on top (only the frustum decides)
+const boxStats = (b, box) => { const im = decodePng(b), x0 = Math.max(0, Math.floor(box[0] * im.w)), x1 = Math.min(im.w, Math.ceil((box[0] + box[2]) * im.w)), y0 = Math.max(0, Math.floor(box[1] * im.h)), y1 = Math.min(im.h, Math.ceil((box[1] + box[3]) * im.h)); let n = 0, burn = 0, s = 0, hi = 0;
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const k = (y * im.w + x) * 3, r = im.rgb[k], g = im.rgb[k + 1], bl = im.rgb[k + 2], l = (.299 * r + .587 * g + .114 * bl) / 255; n++; s += l; if (Math.min(r, g, bl) >= 235) burn++; if (l > .85) hi++; }
+  return n ? {px: n, luma: +(s / n).toFixed(3), burn: +(burn / n).toFixed(4), bright: +(hi / n).toFixed(4)} : null; };   // burn = share of the box with every channel >= 235 (white), bright = share with luma > .85
 const png = p => async () => Buffer.from((await p.evaluate(() => { const c = document.querySelector('canvas'); if (!window.__flipX) return c.toDataURL('image/png'); const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const x = o.getContext('2d'); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(c, 0, 0); return o.toDataURL('image/png'); })).split(',')[1], 'base64');   // window.__flipX: the layout mode's mirrored world is flipped back to the board's picture
 // the reel's page library: PAGE is extracted from scripts/v2/searope-reel.js (same code, same posing, same layout camera mode)
 const reelSrc = readFileSync('scripts/v2/searope-reel.js', 'utf8'), m0 = reelSrc.indexOf('const PAGE = async () => {'), m1 = reelSrc.indexOf('window.__A = Q; return rep;\n  };', m0);
@@ -57,7 +72,24 @@ const CLAYPAGE = async () => {
   Q.kstage = d => { if (!d) { S.krakenAt = []; return null; } const G = S.stage.last(), cw = G.S.group.localToWorld(new T3.Vector3(...Q.layCam[0].p)).toArray(), wl = W([0, WATER, 0])[1], out = {};
     if (d.reach) out.reach = d.reach.map(r => { const a = W([r.at[0], WATER, r.at[1]]), tp = W(r.tip); return {at: [a[0], a[2]], tip: tp, vis: r.vis, wl: r.wlY != null ? W([0, r.wlY, 0])[1] : wl}; });   // r.wlY: a deeper 'water' for the arm's own FK (an arm that stays below the real surface)
     if (d.eyeAt) { const e = d.eyeAt, a = W([e.at[0], e.y ?? WATER, e.at[1]]); out.eyeAt = {at: [a[0], a[2]], y: e.y != null ? a[1] : undefined, scale: e.scale, face: e.face === 'cam' ? cw : Array.isArray(e.face) ? W(e.face) : e.face, open: e.open}; }
-    S.krakenAt = [{t0: d.t0, t1: d.t0 + 1, stage: out}]; return {wl, out}; };
+    // the real WORLD positions it is placed at (logged, marked in the frame by Q.mark): eye centre, arm base + tip(s)
+    const marks = []; if (out.eyeAt) marks.push({n: 'eye', p: [out.eyeAt.at[0], out.eyeAt.y ?? wl, out.eyeAt.at[1]], r: 7.5 * (out.eyeAt.scale ?? 1)});
+    (out.reach ?? []).forEach((r, k) => { marks.push({n: 'arm' + k + ' base', p: [r.at[0], r.wl ?? wl, r.at[1]]}); marks.push({n: 'arm' + k + ' tip', p: r.tip}); });
+    S.krakenAt = [{t0: d.t0, t1: d.t1 ?? d.t0 + 1, stage: out}]; return {wl, out, marks}; };
+  // KRAKEN DIAGNOSTICS (clay 7): where every kraken mesh really is vs the camera frustum, and whether a marker at the placed point is in view
+  Q.kprobe = () => { const K = S.FX.kraken, cam = C.camera; cam.updateMatrixWorld(true); cam.updateProjectionMatrix(); const inv = cam.matrixWorldInverse, fr = new T3.Frustum().setFromProjectionMatrix(new T3.Matrix4().multiplyMatrices(cam.projectionMatrix, inv));
+    const chain = o => { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; }, out = {cam: {pos: cam.getWorldPosition(new T3.Vector3()).toArray().map(v => +v.toFixed(1)), dir: cam.getWorldDirection(new T3.Vector3()).toArray().map(v => +v.toFixed(2)), fov: cam.fov, aspect: +cam.aspect.toFixed(3)}, objs: []};
+    const grp = K?.group; if (!grp) { out.noGroup = true; return out; } out.inScene = (() => { for (let p = grp; p; p = p.parent) if (p === C.scene) return true; return false; })();
+    const ndc = v => { const q = v.clone().applyMatrix4(inv); if (q.z > -.05) return null; const r = q.applyMatrix4(cam.projectionMatrix); return [r.x, r.y]; };
+    grp.traverse(o => { if (!(o.isMesh || o.isInstancedMesh)) return; const b = new T3.Box3().setFromObject(o, true); if (b.isEmpty()) { out.objs.push({name: o.name || o.type, visible: chain(o), empty: true}); return; }
+      const cs = []; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) cs.push(ndc(new T3.Vector3(x, y, z)));
+      const ok = cs.filter(Boolean), r = ok.length ? {x: [Math.min(...ok.map(q => q[0])), Math.max(...ok.map(q => q[0]))].map(v => +v.toFixed(2)), y: [Math.min(...ok.map(q => q[1])), Math.max(...ok.map(q => q[1]))].map(v => +v.toFixed(2))} : null;
+      out.objs.push({name: o.name || o.type, visible: chain(o), box: [b.min, b.max].map(v => v.toArray().map(q => +q.toFixed(1))), inFrustum: fr.intersectsBox(b), behind: cs.length - ok.length, ndc: r, dist: +b.getCenter(new T3.Vector3()).distanceTo(cam.position).toFixed(1)}); });
+    return out; };
+  Q.markers = []; Q.unmark = () => { for (const m of Q.markers) { C.scene.remove(m); m.geometry.dispose(); } Q.markers = []; };
+  Q.mark = pts => { Q.unmark(); for (const q of pts) for (const [col, dt] of [[new T3.Color(6, 0, 6), true], [new T3.Color(0, 6, 6), false]]) { const m = new T3.Mesh(new T3.SphereGeometry(q.r ?? 1.6, 10, 8), new T3.MeshBasicMaterial({color: col, toneMapped: false, depthTest: dt, fog: false})); m.position.set(...q.p); m.frustumCulled = false; m.renderOrder = 999; m.name = 'kmark'; C.scene.add(m); Q.markers.push(m); } return Q.markers.length; };
+  Q.tentMesh = () => { let t = null; C.scene.traverse(o => { if (o.name === 'sea-tentacle') t = o; }); return t; };
+  Q.force = () => { let n = 0; const g = S.FX.kraken?.group; if (!g) return 0; for (let p = g; p; p = p.parent) p.visible = true; g.traverse(o => { o.frustumCulled = false; n++; }); return n; };
   // the board's lanterns (extra2.py lanternsFC: 3 on our forecastle rail, 2 on hers) as practical key lights: a warm PointLight (the fleet's own lamp recipe: #ffb766, distance 48, decay 2) + an emissive core; always 5 lights (intensity 0 off) so no shader changes between setups
   const LAMPS = [[26, -2.4, 7.18], [33, -2.4, 7.18], [40, -2.4, 7.18], [24, 8.0, -1.1], [31, 8.0, -1.1]];
   Q.lamps = LAMPS.map(() => { const l = new T3.PointLight('#ffb766', 0, 48, 2); C.scene.add(l); const m = new T3.Mesh(new T3.SphereGeometry(.38, 12, 8), new T3.MeshBasicMaterial({color: new T3.Color(3.2, 1.9, .8), toneMapped: false})); m.frustumCulled = false; m.visible = false; C.scene.add(m); return {l, m}; });
@@ -67,9 +99,52 @@ const CLAYPAGE = async () => {
   Q.swirl = s => { const OC = C.OC; if (!OC.__orig) { OC.__orig = OC.setSwirl; OC.setSwirl = v => OC.__orig.call(OC, v === null && OC.__swirl ? OC.__swirl : v); } OC.__swirl = s; };
   return true; };
 
+// ---- WALK MAP (clay 7): the engine's own walk raster (fixture walk(): the first flat hit from the top with 6 studs of headroom whose 4 neighbours 1.2 studs away are flat; the grounding enterLayout / the clay snap use) of the hero ship, Minnow's ship and the
+// 4 fleet ships nearest to them, sampled on a 1-stud grid in BOARD coordinates (x = along the keel toward the bow, z = across the gap, y up from the hero deck): floor y, open sky (col(): no hit within 7 studs above the floor), rail edges (walkable next to not walkable)
+const WALKPAGE = async ([t, nNear]) => {
+  const S = window.__episode.sea, C = S.FX.core, T3 = await import('three'), L = await import('/engine/sealayout.js');
+  if (!C.col || !C.walk) throw Error('walk map: FX.core.col / walk missing');
+  const E = await S.stage.enterLayout(t, []), F = E.F; C.scene.updateMatrixWorld(true);
+  const hero = C.hero, nb = C.nb, V = (...a) => new T3.Vector3(...a), mid = hero.group.position.clone().add(nb.group.position).multiplyScalar(.5);
+  const others = C.ships.filter(s => s !== hero && s !== nb).sort((a, b) => a.group.position.distanceTo(mid) - b.group.position.distanceTo(mid)).slice(0, nNear);
+  const list = [[hero, 'hero'], [nb, 'minnow'], ...others.map((s, k) => [s, 'fleet' + (k + 1)])];
+  const toW = (x, z) => { const h = L.toHull(F, [x, 0, z]); return hero.group.localToWorld(V(h[0], F.deckY, h[2])); };
+  const toB = w => { const h = hero.group.worldToLocal(w.clone()); return [F.bowSign * (h.z - F.zA), h.y - F.deckY, F.side * h.x - F.B / 2]; };
+  const ships = [], cells = [];
+  for (const [sh, role] of list) { sh.group.updateMatrixWorld(true);
+    const d = sh.md.dims, hl = d.overallL / 2 + 2, hb = d.overallB / 2 + 2; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+    for (const [a, b] of [[-hb, -hl], [hb, -hl], [hb, hl], [-hb, hl]]) { const bb = toB(sh.group.localToWorld(V(a, 0, b))); x0 = Math.min(x0, bb[0]); x1 = Math.max(x1, bb[0]); z0 = Math.min(z0, bb[2]); z1 = Math.max(z1, bb[2]); }
+    x0 = Math.floor(x0); z0 = Math.floor(z0); const W = Math.ceil(x1) - x0, H = Math.ceil(z1) - z0, Y = new Array(W * H).fill(null), SK = new Uint8Array(W * H), LX = new Float32Array(W * H), LZ = new Float32Array(W * H);
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const l = sh.group.worldToLocal(toW(x0 + i + .5, z0 + j + .5)); if (Math.abs(l.x) > hb || Math.abs(l.z) > hl) continue;
+      const g = C.walk(sh.md, l.x, l.z); if (!g) continue; const hits = C.col(sh.md, l.x, l.z), k = j * W + i; SK[k] = hits.some(h => h.y > g.y + .05 && h.y < g.y + 7) ? 0 : 1; Y[k] = +toB(sh.group.localToWorld(V(l.x, g.y, l.z)))[1].toFixed(2); LX[k] = l.x; LZ[k] = l.z; }
+    const EDGE = new Uint8Array(W * H), at = (i, j) => (i < 0 || j < 0 || i >= W || j >= H) ? null : Y[j * W + i];
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (Y[j * W + i] != null && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => at(i + a, j + b) == null)) EDGE[j * W + i] = 1;
+    const rows = (f) => Array.from({length: H}, (_, j) => Array.from({length: W}, (_, i) => f(j * W + i)).join(''));
+    let nW = 0, nO = 0, nE = 0; const cl = []; for (let k = 0; k < W * H; k++) if (Y[k] != null) { nW++; if (SK[k]) nO++; if (EDGE[k]) nE++; cl.push([x0 + (k % W) + .5, z0 + Math.floor(k / W) + .5, Y[k], +LX[k].toFixed(2), +LZ[k].toFixed(2), SK[k], EDGE[k]]); }
+    ships.push({role, i: sh.i, model: sh.model, at: sh.at, yawDeg: sh.yaw, overall: [+d.overallL.toFixed(1), +d.overallB.toFixed(1)], deckBoardY: +toB(sh.group.localToWorld(V(0, sh.md.deckY, 0)))[1].toFixed(2), x0, z0, w: W, h: H,
+      floor: Array.from({length: H}, (_, j) => Y.slice(j * W, j * W + W)), sky: rows(k => Y[k] == null ? '.' : SK[k] ? 'o' : 'x'), edge: rows(k => EDGE[k] ? 'e' : '.'), walkable: nW, openSky: nO, edges: nE}); cells.push(cl); }
+  return {frame: {side: F.side, B: F.B, zA: F.zA, bowSign: F.bowSign, deckY: F.deckY, flip: F.flip}, grid: 1, units: 'studs; board x = along the keel toward the bow, z = across the gap toward Minnow, y = up from the hero deck top (md.deckY)', ships, cells}; };
+// the 16 scout spots (deterministic from the walk map): [ship role, kind]; the pick = the open-sky cell with the most clearance in that kind's region (>= 1.5 studs of open floor around, else the best there is)
+const SPOTS = [['hero', 'bow'], ['hero', 'stern'], ['hero', 'waist'], ['hero', 'forecastle top'], ['hero', 'aft castle top'], ['hero', 'bowsprit'], ['hero', 'gap canyon'], ['hero', 'lowest floor'],
+  ['minnow', 'bow'], ['minnow', 'waist'], ['minnow', 'castle top'], ['fleet1', 'waist'], ['fleet2', 'bow'], ['fleet3', 'stern'], ['fleet4', 'castle top'], ['fleet1', 'lowest floor']];
+const pickSpots = wk => { const chosen = [], out = [];
+  wk.ships.forEach((sh, si2) => { const idx = new Map(); wk.cells[si2].forEach(c => idx.set(Math.floor(c[0]) + ',' + Math.floor(c[1]), c)); sh._idx = idx; sh._open = wk.cells[si2].filter(c => c[5]); });
+  const clr = (sh, c) => { let r = 0; for (; r < 6; r++) { for (let a = -r - 1; a <= r + 1; a++) for (let b = -r - 1; b <= r + 1; b++) { if (Math.max(Math.abs(a), Math.abs(b)) !== r + 1) continue; const q = sh._idx.get((Math.floor(c[0]) + a) + ',' + (Math.floor(c[1]) + b)); if (!q || !q[5] || Math.abs(q[2] - c[2]) > .6) return r; } } return r; };
+  for (const [role, kind] of SPOTS) { const si2 = wk.ships.findIndex(q => q.role === role), sh = wk.ships[si2]; if (!sh) { out.push({role, kind, missing: 'no such ship'}); continue; }
+    const rel = c => c[2] - sh.deckBoardY, open = sh._open.map(c => ({c, clr: clr(sh, c)})), main = o => Math.abs(rel(o.c)) <= 1.5, high = o => rel(o.c) >= 2.5;
+    const rules = {bow: [o => main(o) && o.c[4] > 0, o => o.c[4]], stern: [o => main(o) && o.c[4] < 0, o => -o.c[4]], waist: [o => main(o), o => -Math.abs(o.c[4]) * 2 - Math.abs(o.c[3])],
+      'forecastle top': [o => high(o) && o.c[4] > 0, o => o.clr * 10 + o.c[4] * .01], 'aft castle top': [o => high(o) && o.c[4] < 0, o => o.clr * 10 - o.c[4] * .01], 'castle top': [o => high(o), o => o.clr * 10 + rel(o.c) * .1],
+      bowsprit: [o => true, o => o.c[4] * 10 - Math.abs(o.c[3])], 'gap canyon': [o => main(o), o => o.c[1] * 10 - Math.abs(o.c[4]) * .1], 'lowest floor': [o => true, o => -o.c[2] * 10 + o.clr * .01]};
+    const [pred, score] = rules[kind]; const far = o => chosen.every(q => q.role !== role || Math.hypot(q.c[0] - o.c[0], q.c[1] - o.c[1]) >= 4);
+    const cand = open.filter(o => pred(o) && far(o) && (kind === 'bowsprit' || kind === 'lowest floor' || kind === 'gap canyon' ? o.clr >= 1 : o.clr >= 1.5)); let pool = cand, fb = null;
+    if (!pool.length) { pool = open.filter(o => pred(o) && far(o)); fb = 'clearance < 1.5'; } if (!pool.length) { pool = open.filter(o => far(o)); fb = 'no cell of this kind: the ship\'s best open cell'; }
+    if (!pool.length) { out.push({role, kind, missing: 'no open-sky floor on this ship'}); continue; }
+    pool.sort((a, b) => score(b) - score(a) || a.c[0] - b.c[0] || a.c[1] - b.c[1]); const o = pool[0]; chosen.push({role, c: o.c}); out.push({role, ship: sh.i, model: sh.model, kind, x: o.c[0], z: o.c[1], y: o.c[2], rel: +rel(o.c).toFixed(2), clr: o.clr, lx: o.c[3], lz: o.c[4], fallback: fb}); }
+  return out; };
 const ACTORS = ['HERO', 'SISTER', 'KNOTMASTER', 'CREW01', 'TODDLER', 'KID01', 'KID02', 'KID03'], KIDS = ACTORS.slice(4);
 const LUMA_FLOOR = .38, LUMA_AIM = .41, TRIM_MAX = Math.SQRT2, LP = {bloomK: 1.6, rigMax: 2.2, keyCol: {dusk: [1.0, 0.82, 0.55], night: [1.0, 0.74, 0.45]}, fillCol: {night: 1.25}};
-const T = Date.now(), WATER = -17.23, LAMP_K = 3;   // the one night lantern multiplier (owner: pick the one that lights most night setups, cap x3; more light = more luma, so the cap)   // the board's water level
+const T = Date.now(), WATER = -17.23, LAMP_K = 1.5, NIGHT_RIG = 1.5;   // the one night lantern multiplier (owner 2026-12-18: x1.5, x3 burnt the faces white) and the same factor on the character rig   // the board's water level
+let todo = mine;
 async function run() {
   if (!mine.length) return;
   const SET = {...BASE, actors: [...BASE.actors, {actor: 'CREW01', a: -10.5, b: 0}, ...KIDS.map(id => ({actor: id, a: -30, b: 0}))], frames: [...BASE.frames]};
@@ -97,10 +172,23 @@ async function run() {
   const grid = k => Math.pow(2, k / 6), k0 = Math.round(Math.log2(e) * 6), ad = SET.frames.find(f => f.id === 'DS-Ad'); await enter(ad); await camFor(ad, 'dusk'); let best = null;
   for (let k = k0 - 4; k <= k0 + 4; k++) { await p.evaluate(v => window.__episode.sea.stage.setExposure(v), grid(k)); await render(); const L = lumaOf(await shoot()); if (!best || Math.abs(L - .485) < Math.abs(best.L - .485)) best = {k, L}; }
   const ex = grid(best.k); res.exposure = {k: best.k, value: +ex.toFixed(4)};
+  // ---- walk map + location scout (opt-in --walk / --scout): the raster of the 6 ships, the 16 spots, one scout frame per shard (spot k = shard k)
+  if (WALK || SCOUT) { const wk = await p.evaluate(WALKPAGE, [BASE.t, 4]), plan = pickSpots(wk); res.walk = {frame: wk.frame, ships: wk.ships.map(q => ({role: q.role, i: q.i, model: q.model, walkable: q.walkable, openSky: q.openSky, edges: q.edges, deckBoardY: q.deckBoardY})), spots: plan};
+    if (WALK && si === 0) writeFileSync(`${out}/walk-raw.json`, JSON.stringify({frame: wk.frame, grid: wk.grid, units: wk.units, ships: wk.ships.map(({_idx, _open, ...q}) => q), spots: plan}));
+    if (SCOUT) { const sc = []; for (let k = 0; k < plan.length; k++) { if (k % sn !== si) continue; const sp0 = plan[k]; if (sp0.missing) { errors.push(`scout ${k + 1} (${sp0.role} ${sp0.kind}): ${sp0.missing}`); continue; }
+        const cs = wk.cells[wk.ships.findIndex(q => q.role === sp0.role)], cx = cs.reduce((a, c) => a + c[0], 0) / cs.length, cz = cs.reduce((a, c) => a + c[1], 0) / cs.length; let ux = cx - sp0.x, uz = cz - sp0.z; const ln = Math.hypot(ux, uz);
+        if (ln < 4 || sp0.kind === 'gap canyon') { ux = 0; uz = 1; } else { ux /= ln; uz /= ln; } const a0 = Math.atan2(ux, uz) * 180 / Math.PI; let pick = null;
+        for (const off of [0, 45, -45, 90, -90, 135, -135, 180]) { const a = (a0 + off) * Math.PI / 180, dx = Math.sin(a), dz = Math.cos(a), cam = [sp0.x + 6 * dx, sp0.y + 2, sp0.z + 6 * dz], w = await p.evaluate(b => window.__A.bw(b), cam), cl = await p.evaluate(p0 => window.__episode.sea.stage.clearAt(p0), w).catch(() => null);
+          if (!pick || (cl ?? -1) > pick.cl) pick = {cam, dx, dz, cl: cl ?? -1, off}; if ((cl ?? -1) >= 1.2) break; }
+        const id = 101 + k; T0[id] = 0; TF[id] = 0;
+        sc.push({shot: id, scout: {k, ...sp0, camBoard: pick.cam.map(v => +v.toFixed(2)), camClear: pick.cl, camOff: pick.off}, vo: '', size: 'WIDE', scene: 'DK', opts: {}, props: [], move: 'static', cuts: '', ncuts: 1, note: 'location scout',
+          cast: [{who: 'hero', pos: [sp0.x, sp0.y, sp0.z], yaw: Math.round(Math.atan2(pick.dx, pick.dz) * 180 / Math.PI), scale: 1, pose: 'stand', face: 'open'}],
+          camera: {pos: pick.cam.map(v => +v.toFixed(2)), look: [sp0.x, +(sp0.y + 3).toFixed(2), sp0.z], vfov: 72, roll: 0}, expect: []}); }
+      todo = [...mine, ...sc]; } }
   // ---- one setup after the other
-  for (const L of mine) { const n0 = L.shot, R = {shot: n0, scene: L.scene, size: L.size, vo: L.vo, light: LIGHTOF[L.scene] ?? 'dusk', flags: [], props: {drawn: [], notDrawn: []}}; res.setups[n0] = R;
+  for (const L of todo) { const n0 = L.shot, R = {shot: n0, scene: L.scene, size: L.size, vo: L.vo, light: LIGHTOF[L.scene] ?? 'dusk', flags: [], props: {drawn: [], notDrawn: []}, ...(L.scout ? {scout: L.scout} : {})}; res.setups[n0] = R;
     try {
-      const light = R.light, nF = Math.round(T0[n0] * FPS), o = L.opts ?? {}, sp = layoutSpec(L, {t0: T0[n0], t1: T0[n0] + 1}, () => null, OLD), ids = sp.cast.map(c => c.id).filter(Boolean);
+      const light = R.light, nF = SYNC && SH[n0] ? Math.min(SH[n0].f1 - 1, Math.max(SH[n0].f0, Math.round(TF[n0] * FPS))) : Math.round(T0[n0] * FPS), tF = nF / FPS, o = L.opts ?? {}, sp = layoutSpec(L, SYNC && SH[n0] ? {t0: T0[n0], t1: SH[n0].t1} : {t0: T0[n0], t1: T0[n0] + 1}, SYNC && SH[n0] ? wordFn(n0) : () => null, OLD), ids = sp.cast.map(c => c.id).filter(Boolean);
       // ---- extras: the board rope (CH -> CS of the docked world), no rope when noRope; then every story piece the board names, at the board's own numbers (extra2.py; sealine coordinates [a = board x, b = board z, y])
       const exs = {...sp.extras}; if (exs.ropes) { exs.ropes = exs.ropes.map(r => r.id === 'r1' ? {...r, from: CH, to: CS, states: [[0, (o.sag ?? .6) >= .5 ? 'slack' : 'taut', {}]]} : r); if (o.noRope) exs.ropes = exs.ropes.filter(r => r.id !== 'r1'); if (!exs.ropes.length) delete exs.ropes; }
       const PR = L.props ?? [], has = q => PR.includes(q), idOf = w => sp.cast.find(c => c.who === w)?.id ?? null, drawn = R.props.drawn, notDrawn = R.props.notDrawn;
@@ -141,8 +229,8 @@ async function run() {
         if (a?.src === 'acting6') (acts[c.id] ??= []).push({t: HELD.includes(c.pose) ? -1.4 : -.6, ...a, intensity: 1}); else if (a?.src === 'animlib') { engine[c.id] = 'animlib'; tracks[c.id] = [[0, a.clip]]; (R.clips ??= []).push(a.clip); } else miss.push(`${c.who}: ${c.pose} (${v}) has no clip`); });
       for (const c of R.clips ?? []) if ((res.lib.missing ?? []).includes(c)) miss.push(`clip ${c} is MISSING from the library (the actor would stand)`);
       R.poseNotes = miss; R.cast = sp.cast.map(c => ({who: c.who, id: c.id, pose: c.pose, face: c.face}));
-      const sj = {id: 'C' + String(n0).padStart(2, '0'), t0: T0[n0], wordT: T0[n0], hide: ACTORS.filter(id => !ids.includes(id)), here: ids, subjects: ids.slice(0, 1), acts, tracks, engine: Object.fromEntries(ids.map(id => [id, engine[id] ?? 'acting6'])), extras: exs, cam: null,
-        layout: sp, cuts: [{k: 0, id: `C${n0}c1`, f0: nF, f1: nF + 60, punch: 0, move: 'static', amount: 0, ins: null}], fg: null, dof: ({wide: 'two', medium: 'mcu', close: 'close', insert: 'ecu'})[SIZEOF[L.size] ?? 'wide']};
+      const sj = {id: 'C' + String(n0).padStart(2, '0'), t0: T0[n0], wordT: TF[n0], hide: ACTORS.filter(id => !ids.includes(id)), here: ids, subjects: ids.slice(0, 1), acts, tracks, engine: Object.fromEntries(ids.map(id => [id, engine[id] ?? 'acting6'])), extras: exs, cam: null,
+        layout: sp, cuts: SYNC && SH[n0]?.cuts?.length ? SH[n0].cuts : [{k: 0, id: `C${n0}c1`, f0: nF, f1: nF + 60, punch: 0, move: 'static', amount: 0, ins: null}], fg: null, dof: ({wide: 'two', medium: 'mcu', close: 'close', insert: 'ecu'})[SIZEOF[L.size] ?? 'wide']};
       await p.evaluate(() => { window.__A?.end?.(); window.__A.nbAway(null); window.__A.lampsOn(false); window.__A.kstage(null); window.__A.fog = null; }); await warm('dusk');
       const En = await p.evaluate(([t, cast]) => window.__episode.sea.stage.enterLayout(t, cast).then(r => JSON.parse(JSON.stringify(r))), [BASE.t, sp.cast.filter(q => q.id).map(q => ({id: q.id, pos: q.pos, yaw: q.yaw, face: q.face}))]);
       const LF = En.F, rep = En.rep; if (rep.fails?.length) throw Error('layout: ' + rep.fails.join(' | ').slice(0, 300));
@@ -153,17 +241,35 @@ async function run() {
       await p.evaluate(o => window.__episode.sea.camMod(o), {bloomK: LP.bloomK}); await p.evaluate(s => window.__A.swirl(s), o.whirl ? {at: WORLDSPIRAL, radius: 260, t0: 0, strength: .2} : null);
       const pre = await p.evaluate(([sj, F]) => window.__A.layPre(sj, F), [sj, LF]); const fade = await p.evaluate(poses => window.__episode.sea.stage.layoutDress(poses), pre.poses);   // NO layClear: the board camera is never moved
       const bg = await p.evaluate(([sj, F]) => window.__A.layBegin(sj, F), [sj, LF]); R.fade = {parts: fade.parts, dressing: fade.dressing};
-      if (kstage) R.kraken = await p.evaluate(d => window.__A.kstage(d), {...kstage, t0: T0[n0]}).catch(e => ({error: String(e.message).slice(0, 200)}));
+      if (kstage) R.kraken = await p.evaluate(d => window.__A.kstage(d), {...kstage, t0: tF - .5, t1: tF + 1}).catch(e => ({error: String(e.message).slice(0, 200)}));
       if (fogWall) await p.evaluate(() => { window.__A.fog = {near: 150, far: 520}; });
       if (away) R.away = await p.evaluate(() => window.__A.nbAway([60, 260], 25));
       // night (owner): ONE lantern intensity for every DKN setup (LAMP_K, cap x3, no per-setup scaling), plus the approved character rig; the +-0.5 stop trim as before; setups still under 0.38 are REPORTED, not chased
       const lampK = lamps && light === 'night' ? LAMP_K : 0; if (lampK) { await p.evaluate(k2 => window.__A.lampsOn(true, k2), lampK); }
       // exposure trim (+-0.5 stop) + the rig boost on the first frame, the same rule as the reel
-      let f = 1; for (let it = 0; it < 3; it++) { await p.evaluate(([n, l, v]) => { window.__A.stepOf(n, l); window.__episode.sea.stage.setExposure(v); }, [nF, light, ex * f]); await render(nF); const Lm = lumaOf(await shoot()); if (Lm >= LUMA_FLOOR || f >= TRIM_MAX - 1e-6) break; f = Math.min(TRIM_MAX, f * Math.pow(LUMA_AIM / Math.max(.02, Lm), .8)); }
-      await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex * f); let rigK = 1;
-      for (const k of [1, 1.35, 1.75, LP.rigMax]) { rigK = k; await p.evaluate(r => window.__episode.sea.stage.setRig(r), rigOf(light, k)); await p.evaluate(([n, l]) => window.__A.stepOf(n, l), [nF, light]); await render(nF); if (lumaOf(await shoot()) >= LUMA_FLOOR) break; }
+      // NIGHT (owner 2026-12-18, x3 burnt the faces white): lanterns x1.5 + the character rig x1.5, NO luma chase (no trim, no rig escalation): faces must read; luma + white-burn are reported, a dark frame is reported, not chased
+      const isNight = light === 'night'; let f = 1, rigK = 1;
+      if (isNight) { rigK = NIGHT_RIG; await p.evaluate(r => window.__episode.sea.stage.setRig(r), rigOf(light, NIGHT_RIG)); await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex); }
+      else { for (let it = 0; it < 3; it++) { await p.evaluate(([n, l, v]) => { window.__A.stepOf(n, l); window.__episode.sea.stage.setExposure(v); }, [nF, light, ex * f]); await render(nF); const Lm = lumaOf(await shoot()); if (Lm >= LUMA_FLOOR || f >= TRIM_MAX - 1e-6) break; f = Math.min(TRIM_MAX, f * Math.pow(LUMA_AIM / Math.max(.02, Lm), .8)); }
+        await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex * f);
+        for (const k of [1, 1.35, 1.75, LP.rigMax]) { rigK = k; await p.evaluate(r => window.__episode.sea.stage.setRig(r), rigOf(light, k)); await p.evaluate(([n, l]) => window.__A.stepOf(n, l), [nF, light]); await render(nF); if (lumaOf(await shoot()) >= LUMA_FLOOR) break; } }
       const clear = await p.evaluate(p0 => window.__episode.sea.stage.clearAt(p0), bg.camWorld).catch(() => null);
-      await p.evaluate(([n, l]) => window.__A.stepOf(n, l), [nF, light]); await render(nF); const img = await shoot(); writeFileSync(`${out}/C${String(n0).padStart(2, '0')}.png`, img); const st = statsOf(img);
+      await p.evaluate(([n, l]) => window.__A.stepOf(n, l), [nF, light]); await render(nF); const img = await shoot(); const fname = L.scout ? `S${String(L.scout.k + 1).padStart(2, '0')}` : `C${String(n0).padStart(2, '0')}`; writeFileSync(`${out}/${fname}.png`, img); const st = statsOf(img);
+      R.t = +tF.toFixed(3); R.sync = SYNC;
+      // ---- KRAKEN DIAGNOSTICS (setups that stage a kraken / the slim tentacle): where it really is vs the frustum, a marker at the placed point, and the pixel diff with the kraken off = visible yes / no; then a ladder of fixes, logged
+      if (kstage || exs.tentacle) { const K = R.kdiag = {marks: R.kraken?.marks ?? null, wl: R.kraken?.wl ?? null}; const diffOf = async off => { await off(); await p.evaluate(([n, l]) => window.__A.stepOf(n, l), [nF, light]); await render(nF); const b = await shoot(); return pixDiff(img, b); };
+        const frame = async () => { await p.evaluate(([n, l]) => window.__A.stepOf(n, l), [nF, light]); await render(nF); return shoot(); };
+        K.probe = await p.evaluate(() => window.__A.kprobe()); K.tent = exs.tentacle ? await p.evaluate(() => { const m = window.__A.tentMesh(); if (!m) return null; return {found: true, visible: (() => { for (let q = m; q; q = q.parent) if (q.visible === false) return false; return true; })(), verts: m.geometry.attributes.position?.count ?? 0}; }) : null;
+        const pts = (K.marks ?? []).map(m => ({p: m.p, r: m.r ? Math.min(2.2, m.r * .3) : 1.6}));
+        if (exs.tentacle) { const tb = exs.tentacle.base, rp = await p.evaluate(([a, b, c]) => window.__A.bw([a, b, c]), [tb[0], tb[2], tb[1]]); pts.push({p: rp, r: 1.2}); K.tentBase = rp.map(v => +v.toFixed(1)); }
+        if (pts.length) { await p.evaluate(P => window.__A.mark(P), pts); const mk = await frame(); await p.evaluate(() => window.__A.unmark()); K.markers = markCount(mk); }
+        if (kstage) { K.diff = await diffOf(async () => { await p.evaluate(() => window.__A.kstage(null)); }); await p.evaluate(d => window.__A.kstage(d), {...kstage, t0: tF - .5, t1: tF + 1}); }
+        else if (exs.tentacle) { K.diff = await diffOf(async () => { await p.evaluate(() => { window.__A.tentMesh().visible = false; }); }); await p.evaluate(() => { window.__A.tentMesh().visible = true; }); }
+        K.visible = K.diff != null && K.diff.frac > .0015; K.tries = [{try: 'as staged', diff: K.diff?.frac ?? null}];
+        if (!K.visible && kstage) { const nf = await p.evaluate(() => window.__A.force()); const alt = await diffOf(async () => { await p.evaluate(() => { window.__A.kstage(null); }); }); await p.evaluate(d => window.__A.kstage(d), {...kstage, t0: tF - .5, t1: tF + 1}); await p.evaluate(() => window.__A.force()); K.tries.push({try: 'forced visible + frustumCulled off (' + nf + ' objects)', diff: alt?.frac ?? null}); if (alt && alt.frac > .0015) { K.visible = true; K.fixedBy = 'force'; } }
+        R.flags.push(K.visible ? 'kraken visible (diff ' + (K.diff.frac * 100).toFixed(2) + '% of pixels)' : 'KRAKEN NOT VISIBLE (diff ' + ((K.diff?.frac ?? 0) * 100).toFixed(2) + '%; markers ' + JSON.stringify(K.markers) + ')'); }
+      // ---- the faces (night proof): white burn + mean luma inside each actor's screen box, on the saved frame
+      R.faces = {}; for (const x of L.expect ?? []) { const k2 = sp.cast.findIndex(c => c.who === x.id), id = k2 >= 0 ? sp.cast[k2].id : null; if (!id) continue; const bx = await p.evaluate(id2 => window.__A.boxOf(id2), id).catch(() => null); let box = bx?.box ?? null; if (box && LF.flip) box = [+(1 - box[0] - box[2]).toFixed(4), box[1], box[2], box[3]]; if (box) R.faces[x.id] = boxStats(img, box); }
       R.luma = st.luma; R.std = st.std; R.trim = +f.toFixed(3); R.rigK = rigK; R.lampK = lampK; R.clear = clear; R.camera = L.camera; R.flip = LF.flip;
       if (kstage) { R.krakenErr = await p.evaluate(() => window.__episode.sea.krakenErr ?? null); if (R.krakenErr) R.flags.push('kraken staging FAILED: ' + R.krakenErr.slice(0, 160)); }
       if (clear != null && clear < .3) R.flags.push(`camera inside geometry (clearance ${clear} studs)`);
@@ -183,8 +289,8 @@ async function run() {
 }
 const WORLDSPIRAL = WORLD.spiral?.params?.at ?? [0, 0];
 try { await run(); } catch (e) { errors.push('page: ' + String(e.stack ?? e.message).slice(0, 600)); }
-const bad = mine.filter(L => !res.setups[L.shot] || res.setups[L.shot].error);
+const bad = todo.filter(L => !res.setups[L.shot] || res.setups[L.shot].error);
 writeFileSync(`${out}/clay-${si}.json`, JSON.stringify({shard: `${si}/${sn}`, setups: Object.keys(res.setups).map(Number), errors: errors.slice(0, 12), missing: bad.length, sec: +((Date.now() - T) / 1000).toFixed(1), ...res}, null, 1));
-console.log(`clay shard ${si}/${sn}: ${mine.length} setups, rendered ${mine.length - bad.length}, errors ${errors.length}`, errors.slice(0, 3).join(' | '));
+console.log(`clay shard ${si}/${sn}: ${todo.length} setups (${todo.length - mine.length} scouts), rendered ${todo.length - bad.length}, errors ${errors.length}`, errors.slice(0, 3).join(' | '));
 await browser.close(); server.close?.();
 process.exit(bad.length || errors.length ? 1 : 0);
