@@ -1,0 +1,14 @@
+frames joined: 360 video + 19 sheet + 19 seam
+anim-sheet.png (1318, 1570)
+frames rendered: sheet 19/19, video 360/360 | joint gap max 2.23e-15 | seams 19 compared | mp4 {'frames': 360, 'w': 540, 'h': 960, 'fps': '60/1', 'duration': '6.000000'}
+PASS
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15851.333085
+PASS npm test
+PASS no Roblox files tracked (D6)

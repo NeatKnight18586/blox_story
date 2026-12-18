@@ -1,0 +1,7 @@
+REEL sea-rope: 45 shots, 6830 frames at 60 fps, end 113.838 s; lock rows covered 72
+HARD GATES: FAIL
+SOFT FLAGS: 120 (shots with a flag: 40/45)
+STORYBOARD (docs/STORYBOARD.md): setups matched 36/45 (camera + cast exactly the board's); nudged on a HARD gate (<= 1.5 studs, logged): [2, 14, 19, 37]; rough panels on the closest real view: [23, 24, 26, 27, 43]; insert cameras missing: []
+CAMERA.md: 45 setups, 88 cuts, average cut 1.29 s; faces in 45/80 cuts with people (56 %); foreground 0/88; cuts below luma .38: 32; moves push-in 87, push-out 1, tilt 0, pan 0; dutch 5
+  HARD 13 black / empty frames (first 2788 shot S19)
+{"pass": false, "frames": 6830, "expected": 6830, "black": 13, "clearMin": 0.01, "gap": 0.0}

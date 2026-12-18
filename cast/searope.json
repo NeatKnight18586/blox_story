@@ -1,0 +1,2900 @@
+{
+ "SISTER_CANDIDATES": [
+  {
+   "n": 1,
+   "locked": true,
+   "shirt": {
+    "id": 112556484120874,
+    "name": "Girl t shirt",
+    "hex": "#47352e",
+    "link": "https://www.roblox.com/catalog/112556484120874"
+   },
+   "pants": {
+    "id": 15785072199,
+    "name": "Girl pants",
+    "hex": "#aeaeae",
+    "link": "https://www.roblox.com/catalog/15785072199"
+   },
+   "hair": {
+    "id": 74376697048250,
+    "name": "Accessory (MeshPartAccessory)",
+    "link": "https://www.roblox.com/catalog/74376697048250"
+   },
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "youth",
+     "age": 11,
+     "scale": 0.85,
+     "skin": "#F1C27D",
+     "face": "happy",
+     "faceStyle": "v6",
+     "hair": null
+    },
+    "shirt": 112556484120874,
+    "pants": 15785072199,
+    "hair": {
+     "id": 74376697048250,
+     "name": "Accessory (MeshPartAccessory)"
+    },
+    "hat": null,
+    "extras": [],
+    "weapons": [],
+    "bodyAcc": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "happy"
+     ],
+     "lifts": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    }
+   }
+  }
+ ],
+ "_doc": "CAST-2 (owner 2026-12-08): the SEA-ROPE cast on GENUINE R6 from imported Creator Store models (ids only, D6; scripts/v2/cast-remix.py on the farm). HERO = cast/hero.json; KNOTMASTER = THE CAPTAIN (cast/captain.json).",
+ "CAST": {
+  "HERO": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "hero": true,
+   "fromHeroJson": true
+  },
+  "SISTER": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "youth",
+    "age": 11,
+    "scale": 0.85,
+    "skin": "#F1C27D",
+    "face": "happy",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 112556484120874,
+   "pants": 15785072199,
+   "hair": {
+    "id": 74376697048250,
+    "name": "Accessory (MeshPartAccessory)"
+   },
+   "hat": null,
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "happy"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "candidate": 1,
+   "locked": true
+  },
+  "KNOTMASTER": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.08,
+    "face": "smug",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#ffcc99"
+   },
+   "body": {
+    "from": 148476815
+   },
+   "hair": null,
+   "hat": {
+    "id": "s148476815_1",
+    "name": "Hat",
+    "scale": 1,
+    "lift": 0,
+    "roll": 9
+   },
+   "extras": [],
+   "bodyAcc": [],
+   "weapons": [
+    {
+     "key": "s9746574539_4",
+     "kind": "sword",
+     "name": "Anglers SabreAccessory",
+     "rest": {
+      "size": [
+       0.437,
+       1.101,
+       4.558
+      ],
+      "axis": 2,
+      "dir": [
+       0,
+       0,
+       1
+      ],
+      "centre": [
+       1.435,
+       -1.231,
+       -1.521
+      ],
+      "grip": [
+       1.435,
+       -1.231,
+       -1.521
+      ],
+      "length": 4.558
+     },
+     "from": 9746574539
+    }
+   ],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "smug"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 148476815,
+   "captain": {
+    "hatRoll": 9,
+    "colors": {
+     "coat": "#1F5659",
+     "sash": "#6A3434",
+     "plume": "#E9E2D2",
+     "brass": "#A8834E",
+     "gold": "#D9AE3E"
+    }
+   },
+   "id": "CAPTAIN",
+   "shirt": 169978193,
+   "coatFrom": 9062853442
+  },
+  "TODDLER": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "child": true,
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.55,
+    "skin": "#F1C27D",
+    "face": "happy",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 6002849536,
+   "pants": 8006011,
+   "hat": null,
+   "hair": {
+    "id": 14852631216,
+    "name": "Meshes/HAIRAccessory"
+   },
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "happy"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "hair",
+   "top": "work",
+   "recipe": {
+    "shirt": "work: Plain Tee catalog 6002849536",
+    "pants": "8006011 from #6",
+    "hat": null,
+    "hair": "Meshes/HAIRAccessory 14852631216",
+    "skin": "#F1C27D",
+    "face": "happy",
+    "scale": 0.55,
+    "colors": {
+     "shirt": "#ffffff",
+     "pants": "#1f1f1f"
+    }
+   }
+  },
+  "KID01": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "child": true,
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.8,
+    "skin": "#C68642",
+    "face": "happy",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 563950749,
+   "pants": 169978310,
+   "hat": null,
+   "hair": {
+    "id": 14390235242,
+    "name": "Black messy hair"
+   },
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "happy"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "hair",
+   "top": "work",
+   "recipe": {
+    "shirt": "work: plain tee catalog 563950749",
+    "pants": "169978310 from #10",
+    "hat": null,
+    "hair": "Black messy hair 14390235242",
+    "skin": "#C68642",
+    "face": "happy",
+    "scale": 0.8,
+    "colors": {
+     "shirt": "#bdbeb9",
+     "pants": "#1c222a"
+    }
+   }
+  },
+  "KID02": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "child": true,
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.8,
+    "skin": "#6B4423",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 5446948369,
+   "pants": 169978310,
+   "hat": null,
+   "hair": {
+    "id": 76930005586224,
+    "name": "Accessory (a)"
+   },
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "hair",
+   "top": "work",
+   "recipe": {
+    "shirt": "work: Plain Tee catalog 5446948369",
+    "pants": "169978310 from #4",
+    "hat": null,
+    "hair": "Accessory (a) 76930005586224",
+    "skin": "#6B4423",
+    "face": "neutral",
+    "scale": 0.8,
+    "colors": {
+     "shirt": "#ffffff",
+     "pants": "#1c222a"
+    }
+   }
+  },
+  "KID03": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "child": true,
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.8,
+    "skin": "#FFCC99",
+    "face": "determined",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 8397017408,
+   "pants": 169978310,
+   "hat": null,
+   "hair": {
+    "id": 86901372504546,
+    "name": "Accessory (Meshes/Sleepy hair (1)Accessory)"
+   },
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "determined"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "hair",
+   "top": "work",
+   "recipe": {
+    "shirt": "work: \ud835\udd6f\ud835\udd86\ud835\udd97\ud835\udd90 \ud835\udd6c\ud835\udd93\ud835\udd8c\ud835\udd8a\ud835\udd91 Plain Tee catalog 8397017408",
+    "pants": "169978310 from #9",
+    "hat": null,
+    "hair": "Accessory (Meshes/Sleepy hai 86901372504546",
+    "skin": "#FFCC99",
+    "face": "determined",
+    "scale": 0.8,
+    "colors": {
+     "shirt": "#f3f3f3",
+     "pants": "#1c222a"
+    }
+   }
+  },
+  "CREW01": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.99,
+    "skin": "#FFCC99",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 185799058,
+   "pants": 169978310,
+   "hat": {
+    "id": 13354632892,
+    "name": "beigebandana",
+    "scale": 1,
+    "lift": 0
+   },
+   "hair": null,
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "bandana",
+   "top": "work",
+   "recipe": {
+    "shirt": "work: Shirt #7",
+    "pants": "169978310 from #4",
+    "hat": "bandana: beigebandana catalog 13354632892 (crewwear n5)",
+    "hair": null,
+    "extra": null,
+    "weapon": null,
+    "skin": "#FFCC99",
+    "face": "neutral",
+    "colors": {
+     "shirt": "#85765e",
+     "pants": "#1c222a"
+    }
+   }
+  },
+  "CREW02": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.01,
+    "skin": "#6B4423",
+    "face": "happy",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 5765047899,
+   "pants": 169978310,
+   "hat": {
+    "id": 5164280141,
+    "name": "BlackHairWhiteKnit",
+    "scale": 1,
+    "lift": 0
+   },
+   "hair": null,
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "happy"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "knitcap",
+   "top": "striped",
+   "recipe": {
+    "shirt": "striped: striped shirt catalog 5765047899 (crewwear n61)",
+    "pants": "169978310 from #11",
+    "hat": "knitcap: BlackHairWhiteKnit catalog 5164280141 (crewwear n24)",
+    "hair": null,
+    "extra": null,
+    "weapon": null,
+    "skin": "#6B4423",
+    "face": "happy",
+    "colors": {
+     "shirt": "#9a7f78",
+     "pants": "#1c222a"
+    }
+   }
+  },
+  "CREW03": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.96,
+    "skin": "#8D5524",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 620849469,
+   "pants": 169978310,
+   "hat": null,
+   "hair": {
+    "id": "s10483006031_3",
+    "name": "NerdHair"
+   },
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "hair",
+   "top": "striped",
+   "recipe": {
+    "shirt": "striped: striped shirt catalog 620849469 (crewwear n62)",
+    "pants": "169978310 from #9",
+    "hat": null,
+    "hair": "NerdHair #13",
+    "extra": null,
+    "weapon": null,
+    "skin": "#8D5524",
+    "face": "neutral",
+    "colors": {
+     "shirt": "#c0bfb9",
+     "pants": "#1c222a"
+    }
+   }
+  },
+  "CREW04": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.98,
+    "skin": "#C68642",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 93368785158549,
+   "pants": 8006011,
+   "hat": {
+    "id": 7335785829,
+    "name": "CommandoBandanaWoodland",
+    "scale": 1,
+    "lift": 0
+   },
+   "hair": null,
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "bandana",
+   "top": "work",
+   "recipe": {
+    "shirt": "work: plain shirt catalog 93368785158549 (crewwear n85)",
+    "pants": "8006011 from #6",
+    "hat": "bandana: CommandoBandanaWoodland catalog 7335785829 (crewwear n10)",
+    "hair": null,
+    "extra": null,
+    "weapon": null,
+    "skin": "#C68642",
+    "face": "neutral",
+    "colors": {
+     "shirt": "#ffffff",
+     "pants": "#1f1f1f"
+    }
+   }
+  },
+  "CREW05": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.98,
+    "skin": "#E0AC69",
+    "face": "smug",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 2062851297,
+   "pants": 169978310,
+   "hat": {
+    "id": 13655181911,
+    "name": "007_beanieAccessory",
+    "scale": 1,
+    "lift": 0
+   },
+   "hair": null,
+   "extras": [
+    {
+     "id": "s72445839506815_1",
+     "name": "EyePatch"
+    }
+   ],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "smug"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "knitcap",
+   "top": "striped",
+   "recipe": {
+    "shirt": "striped: striped shirt catalog 2062851297 (crewwear n64)",
+    "pants": "169978310 from #12",
+    "hat": "knitcap: 007_beanieAccessory catalog 13655181911 (crewwear n29)",
+    "hair": null,
+    "extra": "EyePatch from #10",
+    "weapon": null,
+    "skin": "#E0AC69",
+    "face": "smug",
+    "colors": {
+     "shirt": "#e4e5e0",
+     "pants": "#1c222a"
+    }
+   }
+  },
+  "CREW06": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.99,
+    "skin": "#F1C27D",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 7651267494,
+   "pants": 169978310,
+   "hat": {
+    "id": 140204910093001,
+    "name": "Accessory (Sailor Cap)",
+    "scale": 1,
+    "lift": 0
+   },
+   "hair": null,
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "sailorcap",
+   "top": "work",
+   "recipe": {
+    "shirt": "work: Plain shirt\ud83e\udd0d catalog 7651267494 (crewwear n86)",
+    "pants": "169978310 from #10",
+    "hat": "sailorcap: Accessory (Sailor Cap) catalog 140204910093001 (crewwear n36)",
+    "hair": null,
+    "extra": null,
+    "weapon": null,
+    "skin": "#F1C27D",
+    "face": "neutral",
+    "colors": {
+     "shirt": "#ffffff",
+     "pants": "#1c222a"
+    }
+   }
+  },
+  "CREW07": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.0,
+    "skin": "#FFCC99",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 96097750319752,
+   "pants": 185799203,
+   "hat": null,
+   "hair": {
+    "id": 17868227639,
+    "name": "Accessory (defaultAccessory)"
+   },
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "hair",
+   "top": "work",
+   "recipe": {
+    "shirt": "work: Plain shirt catalog 96097750319752 (crewwear n87)",
+    "pants": "185799203 from #7",
+    "hat": null,
+    "hair": "Accessory (defaultAccessory) catalog 17868227639 (crewwear n44)",
+    "extra": null,
+    "weapon": null,
+    "skin": "#FFCC99",
+    "face": "neutral",
+    "colors": {
+     "shirt": "#000000",
+     "pants": "#303030"
+    }
+   }
+  },
+  "CREW08": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.01,
+    "skin": "#6B4423",
+    "face": "happy",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 4907604402,
+   "pants": 169978310,
+   "hat": {
+    "id": 9435607595,
+    "name": "Sailor Cap",
+    "scale": 1,
+    "lift": 0
+   },
+   "hair": null,
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "happy"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "sailorcap",
+   "top": "striped",
+   "recipe": {
+    "shirt": "striped: striped shirt catalog 4907604402 (crewwear n65)",
+    "pants": "169978310 from #4",
+    "hat": "sailorcap: Sailor Cap catalog 9435607595 (crewwear n37)",
+    "hair": null,
+    "extra": null,
+    "weapon": null,
+    "skin": "#6B4423",
+    "face": "happy",
+    "colors": {
+     "shirt": "#1f1f1f",
+     "pants": "#1c222a"
+    }
+   }
+  },
+  "CREW09": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.97,
+    "skin": "#8D5524",
+    "face": "determined",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 11364550370,
+   "pants": 169978310,
+   "hat": null,
+   "hair": {
+    "id": 17868988189,
+    "name": "Accessory (defaultAccessory)"
+   },
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "determined"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "hair",
+   "top": "work",
+   "recipe": {
+    "shirt": "work: plain shirt catalog 11364550370 (crewwear n88)",
+    "pants": "169978310 from #11",
+    "hat": null,
+    "hair": "Accessory (defaultAccessory) catalog 17868988189 (crewwear n46)",
+    "extra": null,
+    "weapon": null,
+    "skin": "#8D5524",
+    "face": "determined",
+    "colors": {
+     "shirt": "#1d1d1d",
+     "pants": "#1c222a"
+    }
+   }
+  },
+  "CREW10": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.0,
+    "skin": "#C68642",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 6217598261,
+   "pants": 169978310,
+   "hat": {
+    "id": 81984713093402,
+    "name": "Accessory (Sailor Cap)",
+    "scale": 1,
+    "lift": 0
+   },
+   "hair": null,
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "sailorcap",
+   "top": "work",
+   "recipe": {
+    "shirt": "work: Plain shirt catalog 6217598261 (crewwear n90)",
+    "pants": "169978310 from #9",
+    "hat": "sailorcap: Accessory (Sailor Cap) catalog 81984713093402 (crewwear n38)",
+    "hair": null,
+    "extra": null,
+    "weapon": null,
+    "skin": "#C68642",
+    "face": "neutral",
+    "colors": {
+     "shirt": "#ffffff",
+     "pants": "#1c222a"
+    }
+   }
+  },
+  "CREW11": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.03,
+    "skin": "#E0AC69",
+    "face": "worried",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 10777421296,
+   "pants": 8006011,
+   "hat": {
+    "id": 10058505,
+    "name": "SailorCap",
+    "scale": 1,
+    "lift": 0
+   },
+   "hair": null,
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "worried"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "sailorcap",
+   "top": "work",
+   "recipe": {
+    "shirt": "work: Plain Shirt [+] catalog 10777421296 (crewwear n91)",
+    "pants": "8006011 from #6",
+    "hat": "sailorcap: SailorCap catalog 10058505 (crewwear n39)",
+    "hair": null,
+    "extra": null,
+    "weapon": null,
+    "skin": "#E0AC69",
+    "face": "worried",
+    "colors": {
+     "shirt": "#717171",
+     "pants": "#1f1f1f"
+    }
+   }
+  },
+  "CREW12": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.96,
+    "skin": "#F1C27D",
+    "face": "smug",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 17074094848,
+   "pants": 169978310,
+   "hat": null,
+   "hair": {
+    "id": 17869402732,
+    "name": "Accessory (defaultAccessory)"
+   },
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "smug"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "head": "hair",
+   "top": "work",
+   "recipe": {
+    "shirt": "work: Plain shirt catalog 17074094848 (crewwear n92)",
+    "pants": "169978310 from #12",
+    "hat": null,
+    "hair": "Accessory (defaultAccessory) catalog 17869402732 (crewwear n47)",
+    "extra": null,
+    "weapon": null,
+    "skin": "#F1C27D",
+    "face": "smug",
+    "colors": {
+     "shirt": "#d3d3d3",
+     "pants": "#1c222a"
+    }
+   }
+  }
+ },
+ "SOURCES": {
+  "1": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#ffcc99"
+   },
+   "body": {
+    "from": 148476815
+   },
+   "hair": null,
+   "hat": {
+    "id": "s148476815_1",
+    "name": "Hat",
+    "scale": 1,
+    "lift": 0
+   },
+   "extras": [],
+   "bodyAcc": [],
+   "weapons": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 148476815,
+   "n": 1,
+   "id": 148476815,
+   "name": "Pirate Captain"
+  },
+  "2": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#cc8e69"
+   },
+   "body": {
+    "from": 9746574539
+   },
+   "hair": {
+    "id": "s9746574539_2",
+    "name": "blondeAccessory"
+   },
+   "hat": {
+    "id": "s9746574539_1",
+    "name": "LadyPirateHat",
+    "scale": 1,
+    "lift": 0
+   },
+   "extras": [],
+   "bodyAcc": [
+    {
+     "key": "s9746574539_3",
+     "part": "torso",
+     "name": "Lovebird"
+    }
+   ],
+   "weapons": [
+    {
+     "key": "s9746574539_4",
+     "kind": "sword",
+     "name": "Anglers SabreAccessory",
+     "rest": {
+      "size": [
+       0.437,
+       1.101,
+       4.558
+      ],
+      "axis": 2,
+      "dir": [
+       0,
+       0,
+       1
+      ],
+      "centre": [
+       1.435,
+       -1.231,
+       -1.521
+      ],
+      "grip": [
+       1.435,
+       -1.231,
+       -1.521
+      ],
+      "length": 4.558
+     }
+    }
+   ],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 9746574539,
+   "shirt": 6636232134,
+   "pants": 6636229385,
+   "n": 2,
+   "id": 9746574539,
+   "name": "PIRATE GIRL"
+  },
+  "4": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#cc8e69"
+   },
+   "body": {
+    "from": 9062853442
+   },
+   "hair": null,
+   "hat": {
+    "id": "s9062853442_1",
+    "name": "PirateHat",
+    "scale": 1,
+    "lift": 0
+   },
+   "extras": [],
+   "bodyAcc": [],
+   "weapons": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 9062853442,
+   "shirt": 169978193,
+   "pants": 169978310,
+   "n": 4,
+   "id": 9062853442,
+   "name": "Pirate Attacks "
+  },
+  "5": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#f8f8f8"
+   },
+   "body": {
+    "from": 24059013
+   },
+   "hair": null,
+   "hat": {
+    "id": "s24059013_1",
+    "name": "Part",
+    "scale": 1,
+    "lift": 0
+   },
+   "extras": [],
+   "bodyAcc": [],
+   "weapons": [
+    {
+     "key": "s24059013_2",
+     "kind": "sword",
+     "name": "Handle",
+     "rest": {
+      "size": [
+       1.045,
+       2.385,
+       1.171
+      ],
+      "axis": 1,
+      "dir": [
+       0,
+       1,
+       0
+      ],
+      "centre": [
+       1.102,
+       0.004,
+       0.02
+      ],
+      "grip": [
+       1.1,
+       0,
+       0
+      ],
+      "length": 2.385
+     }
+    }
+   ],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 24059013,
+   "shirt": 13561104,
+   "pants": 11316978,
+   "n": 5,
+   "id": 24059013,
+   "name": "Pirate Bot"
+  },
+  "6": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#ffcc99"
+   },
+   "body": {
+    "from": 277266789
+   },
+   "hair": null,
+   "hat": {
+    "id": "s277266789_1",
+    "name": "Top Hat",
+    "scale": 1,
+    "lift": 0
+   },
+   "extras": [],
+   "bodyAcc": [],
+   "weapons": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 277266789,
+   "shirt": 8807382,
+   "pants": 8006011,
+   "n": 6,
+   "id": 277266789,
+   "name": "Moving Pirate"
+  },
+  "7": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "body": {
+    "from": 92425329109234
+   },
+   "hair": null,
+   "hat": null,
+   "extras": [],
+   "bodyAcc": [
+    {
+     "key": "s92425329109234_1",
+     "part": "torso",
+     "name": "EyePatch"
+    },
+    {
+     "key": "s92425329109234_2",
+     "part": "torso",
+     "name": "TriconWithPonytail"
+    },
+    {
+     "key": "s92425329109234_3",
+     "part": "torso",
+     "name": "..."
+    }
+   ],
+   "weapons": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 92425329109234,
+   "shirt": 185799058,
+   "pants": 185799203,
+   "n": 7,
+   "id": 92425329109234,
+   "name": "Pirate Character Model NPC Morph Rig Pirates R6 RP"
+  },
+  "8": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#ffcc99"
+   },
+   "body": {
+    "from": 78647369494182
+   },
+   "hair": null,
+   "hat": {
+    "id": "s78647369494182_1",
+    "name": "PirateHat",
+    "scale": 1,
+    "lift": 0
+   },
+   "extras": [],
+   "bodyAcc": [],
+   "weapons": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 78647369494182,
+   "shirt": 467720337,
+   "pants": 467720539,
+   "n": 8,
+   "id": 78647369494182,
+   "name": "Pirate Dummy NPC Character Pirates Model Rig R6"
+  },
+  "9": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#cc8e69"
+   },
+   "body": {
+    "from": 78785171058444
+   },
+   "hair": null,
+   "hat": {
+    "id": "s78785171058444_1",
+    "name": "PirateHat",
+    "scale": 1,
+    "lift": 0
+   },
+   "extras": [],
+   "bodyAcc": [],
+   "weapons": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 78785171058444,
+   "shirt": 169978193,
+   "pants": 169978310,
+   "n": 9,
+   "id": 78785171058444,
+   "name": "Pirate Enemy NPC Captain One Soldier AI Morph"
+  },
+  "10": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#ffcc99"
+   },
+   "body": {
+    "from": 72445839506815
+   },
+   "hair": null,
+   "hat": {
+    "id": "s72445839506815_2",
+    "name": "PirateHat",
+    "scale": 1,
+    "lift": 0
+   },
+   "extras": [
+    {
+     "id": "s72445839506815_1",
+     "name": "EyePatch"
+    },
+    {
+     "id": "s72445839506815_3",
+     "name": "Beard"
+    }
+   ],
+   "bodyAcc": [],
+   "weapons": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 72445839506815,
+   "shirt": 169978193,
+   "pants": 169978310,
+   "n": 10,
+   "id": 72445839506815,
+   "name": "Pirate Character NPC Model Low Poly R6 Rigged Hat"
+  },
+  "11": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#ffcc99"
+   },
+   "body": {
+    "from": 10795343195
+   },
+   "hair": null,
+   "hat": {
+    "id": "s10795343195_2",
+    "name": "PirateHat",
+    "scale": 1,
+    "lift": 0
+   },
+   "extras": [
+    {
+     "id": "s10795343195_1",
+     "name": "EyePatch"
+    },
+    {
+     "id": "s10795343195_3",
+     "name": "Beard"
+    }
+   ],
+   "bodyAcc": [],
+   "weapons": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 10795343195,
+   "shirt": 169978193,
+   "pants": 169978310,
+   "n": 11,
+   "id": 10795343195,
+   "name": "Pirate"
+  },
+  "12": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#cc8e69"
+   },
+   "body": {
+    "from": 16307433058
+   },
+   "hair": null,
+   "hat": {
+    "id": "s16307433058_1",
+    "name": "PirateHat",
+    "scale": 1,
+    "lift": 0
+   },
+   "extras": [],
+   "bodyAcc": [],
+   "weapons": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 16307433058,
+   "shirt": 169978193,
+   "pants": 169978310,
+   "n": 12,
+   "id": 16307433058,
+   "name": "Pirate NPC (Attacks)"
+  },
+  "13": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#ffcc99"
+   },
+   "body": {
+    "from": 10483006031
+   },
+   "hair": {
+    "id": "s10483006031_3",
+    "name": "NerdHair"
+   },
+   "hat": {
+    "id": "s10483006031_2",
+    "name": "Captain's Tricorn",
+    "scale": 1,
+    "lift": 0
+   },
+   "extras": [
+    {
+     "id": "s10483006031_1",
+     "name": "StitchedEyepath"
+    }
+   ],
+   "bodyAcc": [],
+   "weapons": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 10483006031,
+   "shirt": 970817782,
+   "pants": 970817861,
+   "n": 13,
+   "id": 10483006031,
+   "name": "Pirate guy and pirate duck"
+  },
+  "14": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#cc8e69"
+   },
+   "body": {
+    "from": 102078468780857
+   },
+   "hair": null,
+   "hat": {
+    "id": "s102078468780857_1",
+    "name": "PirateHat",
+    "scale": 1,
+    "lift": 0
+   },
+   "extras": [],
+   "bodyAcc": [],
+   "weapons": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 102078468780857,
+   "shirt": 169978193,
+   "pants": 169978310,
+   "n": 14,
+   "id": 102078468780857,
+   "name": " Pirata ferido"
+  }
+ },
+ "STATS": {
+  "models_ok": 13,
+  "pool_models": 10,
+  "hats": 7,
+  "hairs": 1,
+  "extras": 5,
+  "shirts": 1,
+  "pants": 7,
+  "weapons": 0,
+  "crew_garments": 24,
+  "crew_accent_garments": 0,
+  "crew_accent_share": 0.0,
+  "crew_skin_tones": 6,
+  "skin_pool": [
+   "#FFCC99",
+   "#F1C27D",
+   "#E0AC69",
+   "#C68642",
+   "#8D5524",
+   "#6B4423"
+  ],
+  "crew_unique": 12,
+  "crew4": {
+   "heads": {
+    "CREW01": "bandana",
+    "CREW02": "knitcap",
+    "CREW03": "hair",
+    "CREW04": "bandana",
+    "CREW05": "knitcap",
+    "CREW06": "sailorcap",
+    "CREW07": "hair",
+    "CREW08": "sailorcap",
+    "CREW09": "hair",
+    "CREW10": "sailorcap",
+    "CREW11": "sailorcap",
+    "CREW12": "hair"
+   },
+   "tops": {
+    "CREW01": "work",
+    "CREW02": "striped",
+    "CREW03": "striped",
+    "CREW04": "work",
+    "CREW05": "striped",
+    "CREW06": "work",
+    "CREW07": "work",
+    "CREW08": "striped",
+    "CREW09": "work",
+    "CREW10": "work",
+    "CREW11": "work",
+    "CREW12": "work"
+   },
+   "found": {
+    "heads": {
+     "bandana": 2,
+     "headscarf": 0,
+     "knitcap": 2,
+     "sailorcap": 7,
+     "tiedcloth": 0,
+     "hair": 20,
+     "plainhat": 0
+    },
+    "tops": {
+     "vest": 0,
+     "striped": 9,
+     "work": 20
+    },
+    "rejected": 103
+   },
+   "bare_heads": 4,
+   "pool_hat_heads": 0,
+   "plain_hats": 0,
+   "coats": 0,
+   "captain_hats_on_crew": 0,
+   "heads_distinct": 12,
+   "head_kinds": 4,
+   "red_garments": {},
+   "pool_tops": 1,
+   "pool_heads": 1,
+   "pool_pants": 7,
+   "excluded_by_owner": [
+    "76395967556758 Accessory (defaultAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "18664908871 Accessory (Meshes/f5 (1)Access: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "76025097721444 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "104323382225377 Accessory (OG Head Bandana (Yw: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): bright yellow bandana",
+    "16615420993 Accessory (ccAccessory): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): modern black cap",
+    "76527548743414 Accessory (MeshPartAccessory): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black band cap (modern)",
+    "16220003931 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "80026179874343 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "86725266172881 Accessory (gun): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "16974705892 Accessory (uzis): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "86639063893461 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "18573684019 Accessory (pattern): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "17233778914 Accessory (beanie with goggles: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beanie with goggles",
+    "79055365070199 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "17038813685 Accessory (SleptBeanie): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black cap with a logo (modern cap)",
+    "15091010571 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "101634405481984 Accessory (<3_hat): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "127480470528213 Accessory (Meshes/\u738b\u51a0\u6bdb\u5462\u5e3dAccesso: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "109426935515004 Accessory (Wool HeadscarfAcces: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): headscarf that renders as a beard shape under the face (misfit)",
+    "121287962883341 Accessory (Meshes/beanie4Acces: excluded: CAST-5 lineup-c (owner: no logos / goggles): loud patterned logo beanie",
+    "116345044522556 Accessory (Marine_Hat_Blue.001: neon / anime colour 32% (owner: natural hair only)",
+    "18238547576 Accessory (hair): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): neon purple anime hair",
+    "135500234281256 sailor shirt: a tie / chest stripe (centre vs sides 0.32)",
+    "132221858075815 sailor shirt: a tie / chest stripe (centre vs sides 0.39)",
+    "11524781811 Work shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beige button-down shirt",
+    "16841833184 Work shirt: a tie / chest stripe (centre vs sides 0.50)",
+    "11322415950 work shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white button-down dress shirt",
+    "2720960026 Work Shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white button-down shirt",
+    "100096346199802 Work Shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): grey uniform shirt with a belt buckle",
+    "6246730559 Flannel Shirt: a tie / chest stripe (centre vs sides 0.42)",
+    "15479729003 flannel shirt +: a tie / chest stripe (centre vs sides 0.38)",
+    "10682072180 [+] Flannel Shirt: a tie / chest stripe (centre vs sides 0.32)",
+    "15624543996 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "4577257312 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "1395711215 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "6413914370 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "10549802043 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "2842247320 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "97994656172509 Denim shirt: a tie / chest stripe (centre vs sides 0.34)",
+    "6025295445 Denim shirt: a tie / chest stripe (centre vs sides 0.80)",
+    "13911434925 Meshes/sshcover3Accessory: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "138660679039251 Accessory (Fisherman Beanie): excluded: CAST-5 lineup-c (owner: no logos / goggles): beanie with a brand swoosh logo",
+    "86443320762907 Accessory (defaultAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "138304395356413 Linen shirt : a tie / chest stripe (centre vs sides 0.47)",
+    "130390121174789 Accessory (mar): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "123964908327954 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "125749824444139 Accessory (c3ear): owner exclusion by name (goggles / cat ears / modern cap / logo / neon)",
+    "15326781043 Accessory (hat): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "88402921946955 Accessory (c3ear): owner exclusion by name (goggles / cat ears / modern cap / logo / neon)",
+    "118128794922297 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "15326783694 Accessory (hat): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "6700105307 Low White Cloth Headband: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "128675465915125 Accessory (Satin Cloth Headban: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)"
+   ],
+   "captain_coat_on_crew": []
+  },
+  "notes": [
+   "crew: pool shirt 169978193 (Clothing) kept off (a tie / chest stripe, a red belt band or bright yellow: tie 0.09, red band 0.23)",
+   "crew: pool shirt 13561104 (Clothing) kept off (a tie / chest stripe, a red belt band or bright yellow: tie 0.43, red band 0.00)",
+   "crew: red pants 11316978 (Clothing, #402105) kept off the crew (the hero's red beanie is the only strong red; red share 23%)",
+   "crew: weapon s24059013_2 (Handle) kept off: not elongated (block-like, [1.04, 1.17, 2.38])",
+   "crew: pool shirt 8807382 (Shirt) kept off (a tie / chest stripe, a red belt band or bright yellow: tie 0.03, red band 0.32)",
+   "crew: pool shirt 467720337 (Clothing) kept off (a tie / chest stripe, a red belt band or bright yellow: tie 0.29, red band 0.39)",
+   "crew: red pants 467720539 (Clothing, #753a34) kept off the crew (the hero's red beanie is the only strong red; red share 28%)",
+   "crew: pool shirt 169978193 (Clothing) kept off (a tie / chest stripe, a red belt band or bright yellow: tie 0.09, red band 0.23)",
+   "crew: pool shirt 169978193 (Shirt) kept off (a tie / chest stripe, a red belt band or bright yellow: tie 0.09, red band 0.23)",
+   "crew: pool shirt 169978193 (Shirt) kept off (a tie / chest stripe, a red belt band or bright yellow: tie 0.09, red band 0.23)",
+   "crew: pool shirt 169978193 (Clothing) kept off (a tie / chest stripe, a red belt band or bright yellow: tie 0.09, red band 0.23)",
+   "crew: big / captain hat s10483006031_2 Captain's Tricorn kept off the crew",
+   "crew: pool shirt 970817782 (Shirt) kept off (a tie / chest stripe, a red belt band or bright yellow: tie 0.05, red band 0.31)",
+   "crew: red pants 970817861 (Clothing, #2a1d1e) kept off the crew (the hero's red beanie is the only strong red; red share 27%)",
+   "crew: pool hat s9062853442_1 PirateHat kept off (captain / excluded by name)",
+   "crew: pool hat s277266789_1 Top Hat kept off (not a soft deckhand head piece)",
+   "crew: pool hat s78647369494182_1 PirateHat kept off (captain / excluded by name)",
+   "crew: pool hat s78785171058444_1 PirateHat kept off (captain / excluded by name)",
+   "crew: pool hat s72445839506815_2 PirateHat kept off (captain / excluded by name)",
+   "crew: pool hat s10795343195_2 PirateHat kept off (captain / excluded by name)",
+   "crew: pool hat s16307433058_1 PirateHat kept off (captain / excluded by name)",
+   "crew head/top kept off: 14214360221 Meshes/bandanaseemlessAccessory (red / coral 40%)",
+   "crew head/top kept off: 76395967556758 Accessory (defaultAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 18664908871 Accessory (Meshes/f5 (1)Accessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 76025097721444 Accessory (MeshPartAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 18664738315 Accessory (Meshes/f5 (1)Accessory) (red / coral 6%)",
+   "crew head/top kept off: 104323382225377 Accessory (OG Head Bandana (Ywllow)) (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): bright yellow bandana)",
+   "crew head/top kept off: 16615420993 Accessory (ccAccessory) (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): modern black cap)",
+   "crew head/top kept off: 76527548743414 Accessory (MeshPartAccessory) (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black band cap (modern))",
+   "crew head/top kept off: 98761489652035 Accessory (defaultAccessory) (excluded: CAST-4 run 48230037893 lineup-c: a face mask over the nose and mouth (face_visible FAIL))",
+   "crew head/top kept off: 16220003931 Accessory (MeshPartAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 80026179874343 Accessory (MeshPartAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 86725266172881 Accessory (gun) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 16974705892 Accessory (uzis) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 86639063893461 Accessory (MeshPartAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 120418234220238 Accessory (Pink Head Scarf Wrap \ud83e\uded0) (red / coral 37%)",
+   "crew head/top kept off: 18573684019 Accessory (pattern) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 17233778914 Accessory (beanie with goggles) (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beanie with goggles)",
+   "crew head/top kept off: 127934006730183 Accessory (Pink Knitted Blinged Out Cap) (excluded: CAST-4 run 48230037893 lineup-c: loud pink logo cap (calm palette))",
+   "crew head/top kept off: 16150990347 Accessory (Beanie_stars) (red / coral 21%)",
+   "crew head/top kept off: 79055365070199 Accessory (MeshPartAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 14090587482 MeshPartAccessory (red / coral 58%)",
+   "crew head/top kept off: 17038813685 Accessory (SleptBeanie) (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black cap with a logo (modern cap))",
+   "crew head/top kept off: 15091010571 Accessory (MeshPartAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 101634405481984 Accessory (<3_hat) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 127480470528213 Accessory (Meshes/\u738b\u51a0\u6bdb\u5462\u5e3dAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 109426935515004 Accessory (Wool HeadscarfAccessory) (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): headscarf that renders as a beard shape under the face (misfit))",
+   "crew head/top kept off: 121287962883341 Accessory (Meshes/beanie4Accessory) (excluded: CAST-5 lineup-c (owner: no logos / goggles): loud patterned logo beanie)",
+   "crew head/top kept off: 116345044522556 Accessory (Marine_Hat_Blue.001) (neon / anime colour 32% (owner: natural hair only))",
+   "crew head/top kept off: 18238547576 Accessory (hair) (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): neon purple anime hair)",
+   "crew head/top kept off: 17886461932 Accessory (4) (red / coral 70%)",
+   "crew head/top kept off: 11547552478 Short Hair Brown (red / coral 19%)",
+   "crew head/top kept off: 14808657533 Plane.004_Plane.007Accessory (red / coral 7%)",
+   "crew head/top kept off: 6314247554 Striped Shirt (red / coral (#d5d9d3, 41%))",
+   "crew head/top kept off: 1290544581 Striped shirt (red / coral (#e9d7c0, 17%))",
+   "crew head/top kept off: 88581802092512 sailor shirt ! (too saturated 0.64 (calm palette))",
+   "crew head/top kept off: 130598094970429 Sailor Shirt (excluded: CAST-4 run 48230037893 lineup-c: red neckerchief bow (no red on the crew))",
+   "crew head/top kept off: 135500234281256 sailor shirt (a tie / chest stripe (centre vs sides 0.32))",
+   "crew head/top kept off: 404438091 Sailor Shirt (excluded: CAST-4 run 48230037893 lineup-c: red neckerchief bow (no red on the crew))",
+   "crew head/top kept off: 132221858075815 sailor shirt (a tie / chest stripe (centre vs sides 0.39))",
+   "crew head/top kept off: 11524781811 Work shirt (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beige button-down shirt)",
+   "crew head/top kept off: 16841833184 Work shirt (a tie / chest stripe (centre vs sides 0.50))",
+   "crew head/top kept off: 5991697580 Work Shirt (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 11322415950 work shirt (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white button-down dress shirt)",
+   "crew head/top kept off: 2720960026 Work Shirt (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white button-down shirt)",
+   "crew head/top kept off: 80275202425329 Work Shirt (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 100096346199802 Work Shirt (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): grey uniform shirt with a belt buckle)",
+   "crew head/top kept off: 74391869600190 Work Shirt (red / coral (#c4d246, 16%))",
+   "crew head/top kept off: 6471807792 plain shirt. (template not opaque on the torso)",
+   "crew head/top kept off: 7444471847 Flannel Shirt (red / coral (#482022, 29%))",
+   "crew head/top kept off: 135967737114109 Flannel Shirt (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 6246730559 Flannel Shirt (a tie / chest stripe (centre vs sides 0.42))",
+   "crew head/top kept off: 15479729003 flannel shirt + (a tie / chest stripe (centre vs sides 0.38))",
+   "crew head/top kept off: 6091481805 Flannel shirt (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 17476696606 Flannel shirt  (red / coral (#828385, 14%))",
+   "crew head/top kept off: 11138506309 Flannel Shirt (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 10682072180 [+] Flannel Shirt (a tie / chest stripe (centre vs sides 0.32))",
+   "crew head/top kept off: 15624543996 Waistcoat (owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup))",
+   "crew head/top kept off: 10127287823 Waistcoat [+] (red / coral (#1c1616, 21%))",
+   "crew head/top kept off: 4577257312 Waistcoat (owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup))",
+   "crew head/top kept off: 1395711215 Waistcoat (owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup))",
+   "crew head/top kept off: 6413914370 Waistcoat (owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup))",
+   "crew head/top kept off: 6449117755 Waistcoat (too saturated 0.67 (calm palette))",
+   "crew head/top kept off: 10549802043 Waistcoat (owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup))",
+   "crew head/top kept off: 2842247320 Waistcoat (owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup))",
+   "crew head/top kept off: 97994656172509 Denim shirt (a tie / chest stripe (centre vs sides 0.34))",
+   "crew head/top kept off: 2566579862 Denim Shirt (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 93328326499510 Denim shirt  (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 111860714087237 denim shirt (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 6025295445 Denim shirt (a tie / chest stripe (centre vs sides 0.80))",
+   "crew head/top kept off: 364673409 Denim Shirt (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 15007585899 denim shirt (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 109332129158583 DENIM SHIRT  (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 130565333789908 Accessory (Canvas_Head) (red / coral 4%)",
+   "crew head/top kept off: 13911434925 Meshes/sshcover3Accessory (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 18771878205 Accessory (hair 2) (red / coral 12%)",
+   "crew head/top kept off: 138332213451880 Accessory (Handle1Accessory) (red / coral 31%)",
+   "crew head/top kept off: 13557693178 Meshes/MessySideTails (1)Accessory (red / coral 40%)",
+   "crew head/top kept off: 90867953827404 Accessory (Hair) (red / coral 40%)",
+   "crew head/top kept off: 13262385663 MeshPartAccessory (red / coral 92%)",
+   "crew head/top kept off: 13293366840 MeshPartAccessory (red / coral 92%)",
+   "crew head/top kept off: 13550300280 plain tee (red / coral (#9f9f9f, 7%))",
+   "crew head/top kept off: 6728691278 Peasant Shirt (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 543091184 Peasant Shirt (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 2554375126 Peasant Shirt (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 138660679039251 Accessory (Fisherman Beanie) (excluded: CAST-5 lineup-c (owner: no logos / goggles): beanie with a brand swoosh logo)",
+   "crew head/top kept off: 86443320762907 Accessory (defaultAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 15731673609 Tunic [+] (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 5712810923 Tunic [+] (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 3247214053 Tunic (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 693091052 Tunic [+] (red / coral (#280b04, 4%))",
+   "crew head/top kept off: 5107915930 Tunic [+] (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 11468339385 Patched Shirt (red / coral (#735232, 7%))",
+   "crew head/top kept off: 138304395356413 Linen shirt  (a tie / chest stripe (centre vs sides 0.47))",
+   "crew head/top kept off: 130390121174789 Accessory (mar) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 123964908327954 Accessory (MeshPartAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 125749824444139 Accessory (c3ear) (owner exclusion by name (goggles / cat ears / modern cap / logo / neon))",
+   "crew head/top kept off: 15326781043 Accessory (hat) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 88402921946955 Accessory (c3ear) (owner exclusion by name (goggles / cat ears / modern cap / logo / neon))",
+   "crew head/top kept off: 118128794922297 Accessory (MeshPartAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 15326783694 Accessory (hat) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 17441037879 Accessory (Cloth Headband) (red / coral 98%)",
+   "crew head/top kept off: 6700105307 Low White Cloth Headband (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 128675465915125 Accessory (Satin Cloth Headband (White)) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew: pool body piece s92425329109234_1 EyePatch kept off (not a sash / belt / strap)",
+   "crew: pool body piece s92425329109234_2 TriconWithPonytail kept off (not a sash / belt / strap)",
+   "crew: pool body piece s92425329109234_3 ... kept off (not a sash / belt / strap)"
+  ]
+ }
+}

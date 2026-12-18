@@ -7,7 +7,7 @@ import {readGlb, HAIR_GLB, buildHat} from '../../avatar-style/herohead.js';
 import {faceItems6, setFaceSet6, setDashBrows6, HERO_FACES} from '../../avatar-style/faces6.js';
 
 const HEADW = 1.2, zFront = x => .55 * Math.sqrt(Math.max(0, 1 - (x / .6) ** 2)) + .008;
-export function browReport({drop = JSON.parse(readFileSync('cast/hero.json', 'utf8')).HERO.faceDrop ?? 0, yaws = [-75, -60, -45, -30, -15, 0, 15, 30, 45, 60, 75]} = {}) {
+export function browReport({drop = JSON.parse(readFileSync('cast/hero-bucket.json', 'utf8')).HERO.faceDrop ?? 0, yaws = [-75, -60, -45, -30, -15, 0, 15, 30, 45, 60, 75]} = {}) {
   const g = readGlb(readFileSync(HAIR_GLB)), meshes = [];
   for (const m of g.meshes) { const bg = new T.BufferGeometry(); bg.setAttribute('position', new T.Float32BufferAttribute(m.position, 3)); if (m.index) bg.setIndex([...m.index]); meshes.push(new T.Mesh(bg, new T.MeshBasicMaterial({side: T.DoubleSide}))); }
   const {hat} = buildHat(); hat.traverse(o => { if (o.isMesh) { o.material = new T.MeshBasicMaterial({side: T.DoubleSide}); meshes.push(o); } });

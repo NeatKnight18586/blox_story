@@ -1,0 +1,569 @@
+{
+ "spec": "stories/sea-rope/episode.json",
+ "motionThreshold": 0.021,
+ "shots": [
+  {
+   "id": "F1",
+   "size": "wide",
+   "t": 0,
+   "dur": 9.57,
+   "subject": null,
+   "moves": {
+    "motion": 0.0874,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 9.57,
+    "max": 4.5,
+    "ok": false,
+    "msg": "moving framing held 9.57 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F2",
+   "size": "close",
+   "t": 9.57,
+   "dur": 11.47,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.0758,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 11.47,
+    "max": 4.5,
+    "ok": false,
+    "msg": "moving framing held 11.47 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F3a",
+   "size": "close",
+   "t": 21.03,
+   "dur": 3.32,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.0565,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 3.32,
+    "max": 4.5,
+    "ok": true,
+    "msg": "moving framing held 3.32 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F3b",
+   "size": "close",
+   "t": 24.35,
+   "dur": 2.58,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.0404,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 2.58,
+    "max": 4.5,
+    "ok": true,
+    "msg": "moving framing held 2.58 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F4",
+   "size": "close",
+   "t": 26.93,
+   "dur": 4.67,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.0856,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 4.67,
+    "max": 4.5,
+    "ok": false,
+    "msg": "moving framing held 4.67 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F5",
+   "size": "close",
+   "t": 31.6,
+   "dur": 2.93,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.0779,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 2.93,
+    "max": 4.5,
+    "ok": true,
+    "msg": "moving framing held 2.93 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F6",
+   "size": "wide",
+   "t": 34.53,
+   "dur": 5.88,
+   "subject": null,
+   "moves": {
+    "motion": 0.1354,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 5.88,
+    "max": 4.5,
+    "ok": false,
+    "msg": "moving framing held 5.88 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F7",
+   "size": "close",
+   "t": 40.42,
+   "dur": 4.2,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.0783,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 4.2,
+    "max": 4.5,
+    "ok": true,
+    "msg": "moving framing held 4.20 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F8",
+   "size": "wide",
+   "t": 44.62,
+   "dur": 5.7,
+   "subject": null,
+   "moves": {
+    "motion": 0.1315,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 5.7,
+    "max": 4.5,
+    "ok": false,
+    "msg": "moving framing held 5.70 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F9a",
+   "size": "close",
+   "t": 50.32,
+   "dur": 3.47,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.1476,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 3.47,
+    "max": 4.5,
+    "ok": true,
+    "msg": "moving framing held 3.47 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F9b",
+   "size": "close",
+   "t": 53.78,
+   "dur": 3.07,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.1378,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 3.07,
+    "max": 4.5,
+    "ok": true,
+    "msg": "moving framing held 3.07 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F10",
+   "size": "close",
+   "t": 56.85,
+   "dur": 6.92,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.1329,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 6.92,
+    "max": 4.5,
+    "ok": false,
+    "msg": "moving framing held 6.92 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F11",
+   "size": "wide",
+   "t": 63.77,
+   "dur": 7.98,
+   "subject": null,
+   "moves": {
+    "motion": 0,
+    "need": 0.021,
+    "ok": false,
+    "msg": "motion 0.0000 < 0.0210"
+   },
+   "hold": {
+    "held": 7.98,
+    "max": 3,
+    "ok": false,
+    "msg": "static framing held 7.98 s (≤ 3)"
+   }
+  },
+  {
+   "id": "F12a",
+   "size": "close",
+   "t": 71.75,
+   "dur": 1.62,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.0087,
+    "need": 0.021,
+    "ok": false,
+    "msg": "motion 0.0087 < 0.0210"
+   },
+   "hold": {
+    "held": 1.62,
+    "max": 3,
+    "ok": true,
+    "msg": "static framing held 1.62 s (≤ 3)"
+   }
+  },
+  {
+   "id": "F12b",
+   "size": "close",
+   "t": 73.37,
+   "dur": 2.4,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.0684,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 2.4,
+    "max": 4.5,
+    "ok": true,
+    "msg": "moving framing held 2.40 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F12c",
+   "size": "close",
+   "t": 75.77,
+   "dur": 1.43,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.0114,
+    "need": 0.021,
+    "ok": false,
+    "msg": "motion 0.0114 < 0.0210"
+   },
+   "hold": {
+    "held": 1.43,
+    "max": 3,
+    "ok": true,
+    "msg": "static framing held 1.43 s (≤ 3)"
+   }
+  },
+  {
+   "id": "F12d",
+   "size": "wide",
+   "t": 77.2,
+   "dur": 1.72,
+   "subject": null,
+   "moves": {
+    "motion": 0.0585,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 1.72,
+    "max": 4.5,
+    "ok": true,
+    "msg": "moving framing held 1.72 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F13",
+   "size": "close",
+   "t": 78.92,
+   "dur": 6.93,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.1647,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 6.93,
+    "max": 4.5,
+    "ok": false,
+    "msg": "moving framing held 6.93 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F14a",
+   "size": "close",
+   "t": 85.85,
+   "dur": 4.07,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.0801,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 4.07,
+    "max": 4.5,
+    "ok": true,
+    "msg": "moving framing held 4.07 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F14b",
+   "size": "close",
+   "t": 89.92,
+   "dur": 0.68,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.1644,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 0.68,
+    "max": 4.5,
+    "ok": true,
+    "msg": "moving framing held 0.68 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F14c",
+   "size": "close",
+   "t": 90.6,
+   "dur": 0.75,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.0137,
+    "need": 0.021,
+    "ok": false,
+    "msg": "motion 0.0137 < 0.0210"
+   },
+   "hold": {
+    "held": 0.75,
+    "max": 3,
+    "ok": true,
+    "msg": "static framing held 0.75 s (≤ 3)"
+   }
+  },
+  {
+   "id": "F14d",
+   "size": "close",
+   "t": 91.35,
+   "dur": 5.67,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.0795,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 5.67,
+    "max": 4.5,
+    "ok": false,
+    "msg": "moving framing held 5.67 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F15",
+   "size": "wide",
+   "t": 97.02,
+   "dur": 8.78,
+   "subject": null,
+   "moves": {
+    "motion": 0.1618,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 8.78,
+    "max": 4.5,
+    "ok": false,
+    "msg": "moving framing held 8.78 s (≤ 4.5)"
+   }
+  },
+  {
+   "id": "F16",
+   "size": "close",
+   "t": 105.8,
+   "dur": 8.03,
+   "subject": null,
+   "faceShown": {
+    "ok": false,
+    "msg": "no subject named"
+   },
+   "moves": {
+    "motion": 0.0683,
+    "need": 0.021,
+    "ok": true,
+    "msg": ""
+   },
+   "hold": {
+    "held": 7.2,
+    "max": 4.5,
+    "ok": false,
+    "msg": "moving framing held 7.20 s (≤ 4.5)"
+   }
+  }
+ ],
+ "errors": [
+  "F1: hold FAIL moving framing held 9.57 s (≤ 4.5)",
+  "F2: faceShown FAIL no subject named",
+  "F2: hold FAIL moving framing held 11.47 s (≤ 4.5)",
+  "F3a: faceShown FAIL no subject named",
+  "F3b: faceShown FAIL no subject named",
+  "F4: faceShown FAIL no subject named",
+  "F4: hold FAIL moving framing held 4.67 s (≤ 4.5)",
+  "F5: faceShown FAIL no subject named",
+  "F6: hold FAIL moving framing held 5.88 s (≤ 4.5)",
+  "F7: faceShown FAIL no subject named",
+  "F8: hold FAIL moving framing held 5.70 s (≤ 4.5)",
+  "F9a: faceShown FAIL no subject named",
+  "F9b: faceShown FAIL no subject named",
+  "F10: faceShown FAIL no subject named",
+  "F10: hold FAIL moving framing held 6.92 s (≤ 4.5)",
+  "F11: moves FAIL motion 0.0000 < 0.0210",
+  "F11: hold FAIL static framing held 7.98 s (≤ 3)",
+  "F12a: faceShown FAIL no subject named",
+  "F12a: moves FAIL motion 0.0087 < 0.0210",
+  "F12b: faceShown FAIL no subject named",
+  "F12c: faceShown FAIL no subject named",
+  "F12c: moves FAIL motion 0.0114 < 0.0210",
+  "F13: faceShown FAIL no subject named",
+  "F13: hold FAIL moving framing held 6.93 s (≤ 4.5)",
+  "F14a: faceShown FAIL no subject named",
+  "F14b: faceShown FAIL no subject named",
+  "F14c: faceShown FAIL no subject named",
+  "F14c: moves FAIL motion 0.0137 < 0.0210",
+  "F14d: faceShown FAIL no subject named",
+  "F14d: hold FAIL moving framing held 5.67 s (≤ 4.5)",
+  "F15: hold FAIL moving framing held 8.78 s (≤ 4.5)",
+  "F16: faceShown FAIL no subject named",
+  "F16: hold FAIL moving framing held 7.20 s (≤ 4.5)"
+ ]
+}

@@ -1,0 +1,36 @@
+PASS frames_rendered 
+PASS asset_loaded 
+PASS face_visible 
+REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW02", {"pixels": 226767, "p98": 0.531, "mean": 0.068, "strongShare": 0.0685}], "note": "REPORT: the owner decides if it fails"}
+PASS hero_no_clipping 
+PASS weapons_rest 
+PASS no_scripts_imported 
+PASS surface_gate 
+PASS r6_genuine_joints 
+PASS deck_placement 
+PASS crew_palette 
+PASS crew_no_two_alike 
+PASS visibility 
+REPORT-FAIL phone_trio {"report": true, "rendered": true, "fails": ["group silhouette 18.5 % < 25 %", "HERO: body 81.7 % unoccluded < 85 %", "KNOTMASTER: body 59.2 % unoccluded < 85 %"], "numbers": {"sil": 0.1848, "unocc": 0.9515, "clear": 99, "pick": "L_GROUP_phone_s240_20"}, "rule": "REPORT-ONLY cast review crop (owner CAST-6, LESSONS 11): sister front-centre, hero + captain one step behind, all faces visible; shown on the cast sheet with its numbers, never blocks the chain"}
+PASS sister_locked 
+PASS crew_heads 
+PASS crew_tops 
+PASS crew_no_red 
+PASS crew_deckhands 
+PASS crew_pirate_parts 
+PASS hook_cast 
+PASS captain_unique 
+  duration_ms: 0.495886
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 855.042092
+PASS npm test
+PASS no Roblox files tracked (D6)

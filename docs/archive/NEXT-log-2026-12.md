@@ -6,6 +6,7 @@ Quality bar: Volze / SensBloxx. Blocky R6 Roblox kids in a world that looks rend
 Owner: Mark. He gives the idea and approves every decision; Claude proposes options. Narration is written in chat, never by Claude Code.
 
 ## Where we are (update this block every session)
+- SEA-ROPE CAST (branch claude/gallant-ptolemy-j8rs30, NOT merged): hero = beanie hero (D16, hat-fit solved), pirate catalog (D17, farm `cast`: castprep fetches + picks, 20 shards render, join -> review/cast/: pirate-candidates*.png/.md, searope-lineup*.png, searope-faces.png, searope-phone390.png, hero-closeup.png, gates.json). Cast data cast/searope.json. Owner: look at review/cast, swap items by number. The golden baseline needs the farm `rebaseline` run for the new hero.
 - STORY CRAFT (2026-12-04, owner-approved): docs/STORY_CRAFT.md is required reading for every episode session (hook, middle, end, sound, 12-point script scorecard). Owner decisions D16 hero = the red-bear-beanie candidate (fix accessory fit + update style lock/baseline first), D17 crowd = real Roblox outfits per episode, D18 frame-0 spectacle, D19 echo-and-invert endings + optional opener, D20 Mark decides every open choice. Fool Night PAUSED; next = pirate episode (detailed fleet, one kraken that makes the whirlpool), story ideation first.
 - Last shipped: E2 "99 Nights in the Forest" (2026-12-03). 60 % stayed-to-watch, felt boring → post-mortem in PRODUCTION §G2–G3.
 - NOW: R2a faces + fixes built (below), then R2b animations; look/camera sprint S1–S3 (docs/STUDY_VOLZE.md §9), engine freeze lifted for it. S1 LOOK + S1b done; S2 CAMERA built (below); next S3 DENSITY + HOOK.
@@ -68,3 +69,47 @@ Before ending: update "Where we are" above and add any new lesson as one numbere
     - look5 DOF too strong in D5/R8 (background ships mush): lower it for ship shots (shots.json size / DOF_SIZE key).
     - REF shot renders the pinnace with LOD/alpha artifacts (blotchy hull, see-through sails, sea patch): use the full model for REF.
     - noLandSky still false-positives on ROPE (rigging): widen the mask (seaStats ship mask dilation).
+
+
+## Sea-Rope one-pass (branch claude/gallant-ptolemy-j8rs30, not merged)
+P1-P6 done in one pass: see docs/LIBRARY.md (SEA-ROPE camera + animatic). `v2:plan` PASS; `v2:stability` (5 views > 2 %) and `v2:read` (faceShown/hold, kids-format rules on stand-ins) FAIL and were not chased (no fix round). Farm: `searope searopeanim lock` -> review/sea-rope/. Next: read the report, pick fixes, real-ship quality pass.
+
+## 2026-12-09 CAST-4 + SHOT KIT + HOOK PREVIS (session)
+- A: data/roblox.json sister.locked/pin (#1) + crewwear (catalog search, excludes by id with lineup-c evidence, accentRedShare .04, maxStriped 4); roblox-fetch.js pins / --crewwear; cast-remix.py CAST-4 crew (head plan, hue-based red/coral, captain coatFrom), captain.json lean dropped; cast-join lineup-c + gates crew_heads / crew_tops / crew_no_red / captain_unique / sister_locked (lean gate removed with the pose, owner); seagate verdict m.each; seawire gate.each / offs / dEls / scales.
+- Runs: 48230037893 (face-covering hood + mask, red bows, phone trio staggered: sister hid the hero), 48234940286 (only phone: side-on yaw 100), 48240475998 (only phone: front-only search, yaw 148, hero 78 % / sister 72 % unoccluded).
+- B: engine/shotkit.js (groupFrame dolly fit + re-centre, anchorFrame, fitFov, deocclude along the view ray, movePose push/rise/orbit/drift, solveShot, sequenceRules, pickVariants) + tests/v2/shotkit.test.js (11 pass).
+- C: parts/seashot.js (subjects as world boxes, ray deoccluder test + 26-ray clearance, measureView gate, anchor height), seawire cam.shot + viewOverride, seacast onShip (sister on nb) + hideStandIns, kraken fixture exposes group, hook-shots.json (18 rows x 3), hook-previs.js / -join.py, farm hookprevis jobs. Not rendered yet (chain stopped by the cast gate).
+- Weak spots seen on the sheets: office ties on CREW09/10, a bright yellow bandana CREW05, cat-ear beanie CREW11; red belt band on pool pants 169978310 (most crew); no vests in the catalog results.
+
+## 2026-12-09 CAST-5 notes
+Retries 1-8 history: crew palette fixed (tie/logo/goggle/yellow rejects), shot-kit phone sweep (yaw 20 deg x el 8/20/34, faceCamera), ray-based face test. Retry 8 best candidate sil 27.4 
+## 2026-12-10 STAGES-1 notes (stage-marks, run 48429317321)
+- Commits: STAGES-1 data (stages.json, shotlist.json), a40c3f3 engine (parts/seastage.js, ocean.js ocSkyTilt + world.js env tilt for dusk raiseTo, opt-in; scripts/v2/stage-marks.js + stage-marks-join.py; tests/v2/seastage.test.js 7 tests), 8d57fd3 farm job stagemarks (20 shards + join) + request "cast stagemarks force", 43c20fc farm results.
+- Shards: all 20 green, frames per shard 1-5 (86 of 94). Join exit 1 (gates fail); tests 25/25 pass, D6 PASS. npm test green locally.
+- Per stage (pass / join suggestions): DECK 0/12 (01 03 04 07 09 11); SISTER 1/12 (09 01 11 05 12 04); GAP 0/12 (04 03 05 06 07 09); SPIRAL 0/12 (03 01 09 10 04 02); KRAKEN 0/12 (07 09 12 10 04 06); FOG 0/12 (03 04 07 08 10 05); KNOTS 0/12 (06 07 05 08; 01 02 not rendered); UNDER 0/5; WHIRL 0/5 (kit views, no anchor by design).
+- What the sheets show: DECK-02/05/06 cameras inside wood (unoccluded 0 %); DECK-03/04 knot class readable but dark and far; DECK-07 toddler CU is a head filling the frame. SISTER CUs (01, 02, 07, 09) are the best frames of the run, luma 0.25-0.40; SIS-05/06/12 are sky + rigging with no sister. GAP-01/02/12 show the rope between hulls with the fleet behind (good composition, people tiny); GAP-03/04 are back-of-head CUs (facing wrong for the cam); GAP-11 black. SPIRAL-01/03/05 show hero/sister in the foreground corner with the fleet ahead, close to passing (luma 0.32-0.36); SPI-09/10 spiral top-down reads. KRAKEN: arm not visible in most frames (it sits behind the hulls at t 1.2); KRA-12 top-down shows the arm between the hulls. FOG at night: SISTER CUs lit well, two black frames (FOG-02, 11), drone marks are sky only. KNOTS: k_perfect renders, small (sil 2-5 %).
+- Root causes to fix: actor mark search accepts any open spot within 4 studs at any height; solver distance not clamped to camDist; anchor gate counts the anchor actor but drone cams look away from it; faces: face 'other'/'away' turns characters away from several cams; knots exist only around their beat times.
+
+## 2026-12-15 reel
+### Previous Where we are (2026-12-15)
+- Golden shots SAVED (owner-approved, dressed): DS-Ad, DS-A2d, DS-B, DS-C, DS-E2. Run 49435341194 (worldFix): D FAIL luma 0.38, D2 FAIL luma 0.29; edge stacks cover the pair, no lantern/kraken in view (see Later).
+- ANIM-1 (this session): animation kit built. engine/animlib.js + data/animlib.json (Roblox R6 Animate/emote clips via farm cache + 6 authored acting poses), player = 0.2 s crossfade, pure in t; scripts/v2/anim-fetch.js; farm keyword `anim` -> review/sea-rope/anim-sheet.png + anim.mp4.
+- Farm round 5 PASS: 360/360 video + 19/19 sheet frames, joint gap 0, shard seams exact (cause of earlier fails: camera solved from the previous frame's pose), video luma 0.40-0.43. Official Roblox ids (11 Animate/emote KeyframeSequences) fetched + parsed; same length/keys/loop as the TSE clips we play (review/sea-rope/anim-fetch.json).
+- Next: owner looks at anim-sheet.png / anim.mp4; then SHOT KIT + HOOK previs F1-F4 with these clips.
+
+Reel run 49595208676: PASS, 45 shots, s/frame 4.66, exposure 1.26 (luma .488), seams 19 (max 20.96 at 3755).
+
+## 2026-12-16 fix round notes
+See NEXT.md Where we are; presets in parts/sealine.js, engine/seapresets.js, scripts/v2/reel2spec.js.
+
+
+## 2026-12-16 CAMERA.md round (sea-rope reel re-shoot)
+- Merged origin/main (CAMERA.md, LESSONS 0); conflicts: LESSONS = main; LIBRARY/roblox.json/log = union; NEXT = main + branch "Where we are".
+- Kit: engine/camrecipe.js + tests/v2/camrecipe.test.js; world.js CAMMOD (opt-in lens push / roll / bloomK); seawire SEA.camMod; reel2spec gneef cuts; searope-reel per-cut poses, fg layer, light pass, per-cut stats; join per-cut reel.txt.
+- BRIEF 45 setups / 101 cuts (calm 33 @1.61 s, story 48 @1.02 s, action 20 @0.59 s). Run 49719358763: hard FAIL S29c3 clearance 0.22; fg layer unusable as rendered (sharp, huge); HANDF framing misses faces on 21/35/45.
+- Could not preview locally: the deck needs the Roblox cast cache + renders/cache/ships|ocean (farm only).
+
+## 2026-12-17 clay check (sea-rope board v2) — session notes
+- scripts/v2/searope-clay.js (+ searope-clay-join.py, farm keyword `clay`, tests/v2/searope-clay.test.js): reel layout path, PAGE extracted from searope-reel.js; first frame of each of the 45 setups, 270x480, same exposure calibration + trim + rig boost as the reel, layClear NOT called.
+- Run 1: renderFrameSea is on window.__episode (not .sea). Run 2: Raycaster vs Sprite (meshes only). Run 3: the 4.5-stud raycast sank Minnow 3.2 studs onto a hull floor -> window 1 stud; engine walk-raster grounding (enterLayout, y <= 0.5 marks) is what moves the actors; castle tops keep the board y.
+- Run 4 result: 16/45 match, 36 flagged (see review/sea-rope/clay.txt). Pre-existing: tests/v2/sealayout.test.js case 33 fails on the new layout.json (shot 38 has props.sisterAway, not opts.sisterGone): not touched.

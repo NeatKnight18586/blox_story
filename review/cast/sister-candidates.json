@@ -1,0 +1,25 @@
+{
+ "candidates": [
+  {
+   "n": 1,
+   "locked": true,
+   "shirt": {
+    "id": 112556484120874,
+    "name": "Girl t shirt",
+    "hex": "#47352e",
+    "link": "https://www.roblox.com/catalog/112556484120874"
+   },
+   "pants": {
+    "id": 15785072199,
+    "name": "Girl pants",
+    "hex": "#aeaeae",
+    "link": "https://www.roblox.com/catalog/15785072199"
+   },
+   "hair": {
+    "id": 74376697048250,
+    "name": "Accessory (MeshPartAccessory)",
+    "link": "https://www.roblox.com/catalog/74376697048250"
+   }
+  }
+ ]
+}

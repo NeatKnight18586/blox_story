@@ -18,10 +18,9 @@ docs/MOTION.md (2026-12-18): every cut carries an ACTION, everyone ALIVE, eyelin
 ## Process (owner decision 2026-12-16, LESSONS 0)
 ONE production line for every episode: script → voice → BRIEF.md → brief2spec (new kits are opt-in presets inside it) → v2:plan → WHOLE low-res reel → owner writes ONE fix list → ONE fix round → final. Owner approves twice (reel, final). No new kit or test sheet before the reel exists. ≤ 45 shots. Farm 20 shards; the session opens its own sheet before reporting.
 
-## Where we are (2026-12-09)
-- main: ocean, realistic fleet (look5 re-base), kraken kit, underwater + whirlpool (SEA-2b), LESSONS.md, this brief.
-- Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): voice + cues, PREFLIGHT.md, wiring (parts/seawire.js, match gate 0/255), knots + props kit, Creator Store importer + r6genuine (engine/store6.js), cast data (cast/searope.json, cast/captain.json).
-- Last result: CAST-2 lineup failed (cameras inside walls/behind the wheel, black squares on crew chests, red coats compete with the hero, 6 crew faces covered).
-- NEXT STEP: CAST-3 fix (visibility gate, sister candidates, captain visible). THEN: SHOT KIT (shot menu + group framing + deoccluder) + HOOK previs F1–F4.
-- store6 transplanted to main (PR #60); farm --store wiring + HERO v3 swap pending (arrive with the pirate merge or own phase).
-- Episode plan rules: the kids-format plan rules (pan cap, moving-shot cap, hero-first) do not fit this episode; use an episode rule profile approved by the owner, never switch rules off silently.
+## Where we are (2026-12-18) — CLAY CHECK 2 of storyboard v2.1 (sea-rope, 45 setups; farm run 50125759595)
+- DONE: 45/45 first frames with the board's story pieces in frame (opt-in only, docs/LIBRARY.md "CLAY CHECK 2"): kraken eye (#23 full size x1.25) / arm staging, hook rope, net+baby, washline, knots in hands, sisterAway, fog wall, held poses (sit/kneel/lean/handUp), night lanterns as PointLights. Matching their panel 12/45 (was 16); luma < 0.38: 5 (26, 27, 33, + 2 dusk: 2, 10).
+- ONE night lantern multiplier x3 (owner cap) is TOO HOT in close-ups: #16 19 20 28-30 32 34 35 37 39 42 burn to white (luma .6-.9). Next: x1.5-2 is probably the single value; owner/chat decides, then re-render DKN only.
+- NOT IN FRAME: #1 hook arm + rope, #24 eye + 2 arms (no kraken visible; the staging log is in review/sea-rope/clay.txt); #25 arm reads as a pink glow, #5 camera inside geometry (0.28), #12/#36 Minnow hidden (0 / 4 %), #16 crowd hidden.
+- Missing, no preset: drifter ship (#2), washline cloths (#7), knife blade (#35).
+- NEXT STEP: chat re-boards the flagged setups; fix kraken #1/#24 visibility; owner approves real frames; then the reel.

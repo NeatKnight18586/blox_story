@@ -1,0 +1,24 @@
+frames joined: 10 of 10
+1 DS-A    PASS luma 0.477 
+2 DS-B    PASS luma 0.428 
+3 DS-C    PASS luma 0.55 
+4 DS-D    FAIL luma 0.383 luma 0.38 outside 0.42-0.55 | HERO eyes+mouth 0% visible < 100% | HERO body 10% unoccluded < 85% | SISTER face luma 0.15 outside 0.30-0.85 | SISTER eyes+mouth 0% visible < 100% | SISTER body 18% unoccluded < 85%
+5 DS-E    PASS luma 0.55 
+6 DS-A2   PASS luma 0.428 
+7 DS-D2   FAIL luma 0.295 luma 0.29 outside 0.42-0.55 | HERO eyes+mouth 0% visible < 100% | HERO body 18% unoccluded < 85% | SISTER face luma 0.19 outside 0.30-0.85 | SISTER eyes+mouth 0% visible < 100% | SISTER body 37% unoccluded < 85%
+8 DS-E2   PASS luma 0.431 
+9 DS-Ad   PASS luma 0.467 
+10 DS-A2d  PASS luma 0.432 
+unmet set needs: none
+set fails: none
+rendered all True
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 210.342737
+golden shots: none approved yet, nothing to compare
+PASS no Roblox files tracked (D6)

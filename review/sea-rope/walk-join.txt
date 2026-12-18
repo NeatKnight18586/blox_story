@@ -1,0 +1,90 @@
+WALK MAP: 6 ships, 1-stud board grid
+  hero    #12  0                      floor  2280 studs2, OPEN SKY  2149 studs2 (94%), rail edge  551 cells, deck y  0.00, bbox 148x39
+  minnow  #13  1                      floor  1015 studs2, OPEN SKY  1004 studs2 (98%), rail edge  428 cells, deck y  0.11, bbox 132x36
+  fleet1  #11  2                      floor  1000 studs2, OPEN SKY  1000 studs2 (100%), rail edge  439 cells, deck y -6.74, bbox 141x64
+  fleet2  #14  2                      floor  1005 studs2, OPEN SKY  1004 studs2 (99%), rail edge  446 cells, deck y -6.29, bbox 139x86
+  fleet3  #10  1                      floor   977 studs2, OPEN SKY   969 studs2 (99%), rail edge  456 cells, deck y -2.34, bbox 136x85
+  fleet4  #15  0                      floor  2275 studs2, OPEN SKY  2138 studs2 (93%), rail edge  504 cells, deck y  0.54, bbox 144x113
+
+SCOUT SPOTS (board x, z, floor y; rel = above the ship's own deck):
+   1 hero    #12  bow            x    43.5 z  -21.5 floor y   0.99 (rel +0.99) clr 2
+   2 hero    #12  stern          x   -19.5 z   -1.5 floor y   0.36 (rel +0.36) clr 0  [clearance < 1.5]
+   3 hero    #12  waist          x    29.5 z  -15.5 floor y   0.66 (rel +0.66) clr 2
+   4 hero    #12  forecastle top x    47.5 z  -15.5 floor y   2.76 (rel +2.76) clr 0  [clearance < 1.5]
+   5 hero    #12  aft castle top x   -54.5 z  -15.5 floor y  12.45 (rel +12.45) clr 3
+   6 hero    #12  bowsprit       x    44.5 z  -10.5 floor y   1.01 (rel +1.01) clr 1
+   7 hero    #12  gap canyon     x    26.5 z   -4.5 floor y   0.64 (rel +0.64) clr 1
+   8 hero    #12  lowest floor   x    20.5 z  -17.5 floor y -11.36 (rel -11.36) clr 1
+   9 minnow  #13  bow            x    29.5 z   14.5 floor y  -0.81 (rel -0.92) clr 2
+  10 minnow  #13  waist          x   -11.5 z   16.5 floor y  -0.47 (rel -0.58) clr 2
+  11 minnow  #13  castle top     x   -43.5 z   19.5 floor y  14.31 (rel +14.20) clr 1  [clearance < 1.5]
+  12 fleet1  #11  waist          x   -18.5 z  -62.5 floor y  -7.60 (rel -0.86) clr 0  [clearance < 1.5]
+  13 fleet2  #14  bow            x    25.5 z   94.5 floor y  -4.83 (rel +1.46) clr 0  [clearance < 1.5]
+  14 fleet3  #10  stern          x   -53.5 z  -89.5 floor y  -2.19 (rel +0.15) clr 2
+  15 fleet4  #15  castle top     x   -68.5 z   93.5 floor y  12.83 (rel +12.29) clr 3
+  16 fleet1  #11  lowest floor   x    -9.5 z  -72.5 floor y  -9.07 (rel -2.33) clr 1
+
+scout.png: 776x1566
+
+KRAKEN PROOFS (real engine, board cameras):
+  #1  visible=True diff=0.0172 markers={'depthTested': 0, 'always': 0} tries=[('as staged', 0.0172)]
+       placed arm0 base    world [-298.0, -0.1, -118.7]
+       placed arm0 tip     world [-292.4, 51.5, -113.9]
+       camera world [-269.8, 22.6, -49.4] dir [-0.42, 0.41, -0.81] fov 80; kraken in scene=True
+       Mesh                   visible=True inFrustum=True dist 77.9 ndc {'x': [-0.23, 1.09], 'y': [-1.18, -0.87]} box [[-312.2, 0.1, -132.9], [-283.8, 1.9, -104.5]]
+       arm                    visible=True inFrustum=True dist 139.8 ndc {'x': [-0.43, 0.74], 'y': [-0.13, 0.19]} box [[-314.1, -244.4, -136.7], [-280.6, 54, -102.2]]
+       arm-wet                visible=True inFrustum=True dist 139.8 ndc {'x': [-0.43, 0.74], 'y': [-0.13, 0.19]} box [[-314.1, -244.4, -136.7], [-280.6, 54, -102.2]]
+       arm-suckers            visible=True inFrustum=True dist 136.3 ndc {'x': [-0.47, 0.31], 'y': [-0.16, 0.01]} box [[-316, -234, -124.3], [-296, 49.5, -102.2]]
+       Mesh                   visible=False inFrustum=False dist 275.2 ndc None box [[-7.5, -7.5, -7.5], [7.5, 7.5, 7.5]]
+       Mesh                   visible=False inFrustum=False dist 274.9 ndc None box [[-7.9, 0, -7.9], [7.9, 7.9, 7.9]]
+       Mesh                   visible=False inFrustum=False dist 275.5 ndc None box [[-7.9, -7.9, -7.9], [7.9, 0, 7.9]]
+       Mesh                   visible=False inFrustum=False dist 274.2 ndc None box [[-22.8, -23.3, -18], [23.2, 23.3, 3.3]]
+       Mesh                   visible=False inFrustum=False dist 273.8 ndc None box [[-19.5, -12.8, -28.5], [19.5, 4.5, 6]]
+  #23 visible=True diff=0.44742 markers={'depthTested': 0, 'always': 0} tries=[('as staged', 0.44742)]
+       placed eye          world [-260.4, -2.7, -60.5]
+       camera world [-260.6, 25.8, -59.3] dir [0.01, -1, -0.04] fov 46; kraken in scene=True
+       Mesh                   visible=False inFrustum=None dist None ndc None box None
+       arm                    visible=False inFrustum=False dist 268.5 ndc {'x': [44.57, 44.57], 'y': [-1.79, -1.79]} box [[0, 0, 0], [0, 0, 0]]
+       arm-wet                visible=False inFrustum=False dist 268.5 ndc {'x': [44.57, 44.57], 'y': [-1.79, -1.79]} box [[0, 0, 0], [0, 0, 0]]
+       arm-suckers            visible=False inFrustum=False dist 268.5 ndc {'x': [44.57, 44.57], 'y': [-1.79, -1.79]} box [[0, 0, 0], [0, 0, 0]]
+       Mesh                   visible=True inFrustum=True dist 28.5 ndc {'x': [-2.31, 2.38], 'y': [-1.29, 1.34]} box [[-269.8, -12, -69.9], [-251, 6.7, -51.2]]
+       Mesh                   visible=True inFrustum=True dist 32.3 ndc {'x': [-1.78, 1.81], 'y': [-0.99, 1.01]} box [[-270.2, -12.5, -70.4], [-250.5, -0.4, -51]]
+       Mesh                   visible=True inFrustum=True dist 32.3 ndc {'x': [-1.77, 1.81], 'y': [-1.01, 0.98]} box [[-270.2, -12.5, -70.1], [-250.5, -0.5, -50.7]]
+       Mesh                   visible=True inFrustum=True dist 38.2 ndc {'x': [-5.54, 6.08], 'y': [-3.33, 3.23]} box [[-288.9, -26.7, -90.7], [-231.2, 2, -32.6]]
+       Mesh                   visible=True inFrustum=True dist 42.9 ndc {'x': [-4.94, 5.27], 'y': [-2.12, 1.15]} box [[-284.9, -38.5, -67.1], [-236.2, 4.5, -45.3]]
+  #24 visible=True diff=0.28011 markers={'depthTested': 0, 'always': 0} tries=[('as staged', 0.28011)]
+       placed eye          world [-260.6, -27.7, -60.5]
+       placed arm0 base    world [-235.0, -62.8, 17.2]
+       placed arm0 tip     world [-239.3, -18.8, -44.2]
+       placed arm1 base    world [-214.9, -62.8, -131.5]
+       placed arm1 tip     world [-242.7, -18.8, -73.1]
+       camera world [-291.4, -123.8, -131.1] dir [0.38, 0.78, 0.5] fov 70; kraken in scene=True
+       Mesh                   visible=True inFrustum=None dist None ndc None box None
+       arm                    visible=True inFrustum=True dist 140.3 ndc {'x': [-0.1, 0.96], 'y': [-0.5, -0.03]} box [[-252.1, -280, -44.2], [-217.1, -14.9, 34.2]]
+       arm-wet                visible=True inFrustum=True dist 140.3 ndc {'x': [-0.1, 0.96], 'y': [-0.5, -0.03]} box [[-252.1, -280, -44.2], [-217.1, -14.9, 34.2]]
+       arm-suckers            visible=True inFrustum=True dist 134.1 ndc {'x': [0.08, 0.78], 'y': [-0.42, -0.13]} box [[-248, -269.6, -33.9], [-223.5, -17.5, 12.6]]
+       Mesh                   visible=True inFrustum=True dist 123.2 ndc {'x': [-0.16, 1.01], 'y': [-0.33, 0.4]} box [[-278.6, -45.7, -78.5], [-242.6, -9.7, -42.5]]
+       Mesh                   visible=True inFrustum=True dist 127.6 ndc {'x': [-0.15, 0.97], 'y': [-0.26, 0.4]} box [[-279.1, -37, -77.3], [-241.7, -8.8, -41.6]]
+       Mesh                   visible=True inFrustum=True dist 126.5 ndc {'x': [-0.09, 1], 'y': [-0.31, 0.35]} box [[-278.5, -43.3, -72.7], [-241.7, -8.8, -41.6]]
+       Mesh                   visible=True inFrustum=True dist 158 ndc {'x': [-1.05, 1.96], 'y': [-0.71, 0.82]} box [[-305, -46.7, -87], [-195.8, 41.3, 10.5]]
+       Mesh                   visible=True inFrustum=True dist 150.4 ndc {'x': [-0.65, 1.7], 'y': [-0.65, 0.58]} box [[-296, -47.7, -71.1], [-206.3, 21.3, -3.9]]
+       arm1                   visible=True inFrustum=True dist 77.2 ndc {'x': [-1.94, -0.06], 'y': [-0.11, 0.87]} box [[-243, -277.1, -149.1], [-197.2, -14.4, -73]]
+       arm1-wet               visible=False inFrustum=True dist 77.2 ndc {'x': [-1.94, -0.06], 'y': [-0.11, 0.87]} box [[-243, -277.1, -149.1], [-197.2, -14.4, -73]]
+       arm1-suckers           visible=True inFrustum=True dist 74.2 ndc {'x': [-1.41, -0.24], 'y': [-0.01, 0.57]} box [[-239.1, -266.7, -129], [-209.1, -17.1, -82.5]]
+  #25 visible=True diff=0.07007 markers={'depthTested': 0, 'always': 0} tries=[('as staged', 0.07007)]
+       camera world [-239.4, 22.4, -57.7] dir [-0.99, -0.04, -0.16] fov 74; kraken in scene=True
+       Mesh                   visible=False inFrustum=None dist None ndc None box None
+       arm                    visible=False inFrustum=False dist 247.2 ndc None box [[0, 0, 0], [0, 0, 0]]
+       arm-wet                visible=False inFrustum=False dist 247.2 ndc None box [[0, 0, 0], [0, 0, 0]]
+       arm-suckers            visible=False inFrustum=False dist 247.2 ndc None box [[0, 0, 0], [0, 0, 0]]
+       Mesh                   visible=False inFrustum=False dist 247.2 ndc None box [[-7.5, -7.5, -7.5], [7.5, 7.5, 7.5]]
+       Mesh                   visible=False inFrustum=False dist 246.9 ndc None box [[-7.9, 0, -7.9], [7.9, 7.9, 7.9]]
+       Mesh                   visible=False inFrustum=False dist 247.6 ndc None box [[-7.9, -7.9, -7.9], [7.9, 0, 7.9]]
+       Mesh                   visible=False inFrustum=False dist 245.8 ndc None box [[-22.8, -23.3, -18], [23.2, 23.3, 3.3]]
+       Mesh                   visible=False inFrustum=False dist 245.2 ndc None box [[-19.5, -12.8, -28.5], [19.5, 4.5, 6]]
+
+NIGHT PROOFS (lanterns x1.5 + rig x1.5, no luma chase):
+  #16 luma 0.6398  faces {'crew': {'luma': 0.838, 'burn%': 18.4}, 'kid': {'luma': 0.834, 'burn%': 15.26}, 'hero': {'luma': 0.648, 'burn%': 5.83}}
+  #20 luma 0.832  faces {'hero': {'luma': 0.832, 'burn%': 49.67}}
+  #34 luma 0.8011  faces {'hero': {'luma': 0.813, 'burn%': 48.06}}
+  #39 luma 0.8493  faces {'hero': {'luma': 0.849, 'burn%': 40.29}}

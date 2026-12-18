@@ -65,7 +65,7 @@ export async function mountSea2(X) {
     const o = V3(out(70, -95)), m1 = V3(out(30, -40, zc + 20)), m2 = knot.clone().add(new T.Vector3(sideAway * 6, -6, 4)), J0 = curveJoints([o.toArray(), m1.toArray(), m2.toArray(), knot.clone().add(new T.Vector3(sideAway * 1.6, -.4, 1.2)).toArray()]);
     const q = tents[0]; q.set(fabrik(J0, spec.bones, knot.clone().add(new T.Vector3(sideAway * .9, .2, .6)).toArray(), 40)); q.mesh.visible = q.suckers.visible = true; return knot; }
   // ---- rendering: draw + god rays when the camera is under the surface (strength fades in over UNDER2.enter studs: no jump)
-  function sunUV() { const s = sunUnder(OC.key.position.clone().normalize().toArray()); if (!s) return null; const vd = V3(s).transformDirection(camera.matrixWorldInverse);
+  function sunUV() { const s = sunUnder(OC.uniforms.ocKeyDir.value.clone().normalize().toArray()); if (!s) return null; const vd = V3(s).transformDirection(camera.matrixWorldInverse);
     if (vd.z < -1e-3) { const q = camera.position.clone().addScaledVector(V3(s), 1000).project(camera); let x = q.x, y = q.y; const l = Math.hypot(x, y); if (l > 6) { x *= 6 / l; y *= 6 / l; } return [x / 2 + .5, y / 2 + .5, -vd.z]; }
     const l = Math.hypot(vd.x, vd.y) || 1; return [.5 + vd.x / l * 3, .5 + vd.y / l * 3, -vd.z]; }
   function render(w, h, tw, sz, focus) { scene.updateMatrixWorld(true); OC.update(tw, camera); renderer.info.reset(); const t0 = performance.now(); draw(w, h, sz, focus);

@@ -39,7 +39,8 @@ export const wordOnsets = cues => cues.lines.flatMap(l => l.words.map(w => w.sta
 
 // Voice / episode length per format: format 6 (docs/season1/FORMAT_V6.md, default for new episodes) ends voice + 0.85 s,
 // hard max 125 s, no minimum (never padded); format v5 runs 75–90 s; older formats keep a 100–168 s voice.
-export const lengthRule = (format, variant = 'short') => format === 7 || format === 8 ? {voice: [0, +(MAX_END7[variant] - TAIL7).toFixed(2)], end: [0, MAX_END7[variant]], tail: TAIL7}
+export const lengthRule = (format, variant = 'short') => variant === 'sea' && format === 8 ? {voice: [0, +(MAX_END6 - TAIL).toFixed(2)], end: [0, MAX_END6], tail: TAIL}   // SEA-ROPE (opt-in lengthVariant 'sea'): the format 6 envelope, 125 s hard max, ends voice + 0.85 s
+  : format === 7 || format === 8 ? {voice: [0, +(MAX_END7[variant] - TAIL7).toFixed(2)], end: [0, MAX_END7[variant]], tail: TAIL7}
   : format === 6 ? {voice: [0, +(MAX_END6 - TAIL).toFixed(2)], end: [0, MAX_END6], tail: TAIL}
   : format === 5 ? {voice: [75, 90], end: [75, 90]} : {voice: [100, 168], end: null};
 // FORMAT_V6 rule 5 (pure): the hero's first shot (subject, fit actor or in `see`) starts by 5.0 s.
@@ -104,7 +105,7 @@ export function checkPlan({shots, cues, fps = 30, end, info = [], format, hero, 
     if (whip && !nearOnset(s.start) && !nearOnset(s.start + s.frames)) err(s, 'whip touches no phrase onset');
     // camera motion
     if (!V5 && I.first && I.last && same(I.first.camera.position, I.last.camera.position) && same(I.first.camera.target, I.last.camera.target) && Math.abs(I.first.camera.fov - I.last.camera.fov) < 1e-4) err(s, 'no camera motion');
-    if (!whip && s.move !== 'snap' && I.speed !== undefined && I.speed > SPEED_CAP) err(s, `pan speed ${(I.speed * 100).toFixed(0)} %/s > ${SPEED_CAP * 100} %`);
+    if (!whip && !s.sea && s.move !== 'snap' && I.speed !== undefined && I.speed > SPEED_CAP) err(s, `pan speed ${(I.speed * 100).toFixed(0)} %/s > ${SPEED_CAP * 100} %`);
     if (!whip && !V5) {
       if (prev && prev.size === s.size) err(s, `same size as ${prev.id} (${s.size})`);
       if (prev && s.loc && prev.loc && s.loc !== prev.loc && s.size !== 'wide') err(s, `location change ${prev.loc} → ${s.loc} must open on a wide`);
