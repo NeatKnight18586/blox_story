@@ -36,7 +36,7 @@ The reel path's opt-in "layout" camera mode copies layout.json exactly (cast mar
 ## Episodes already in flight
 Switch at the next reel or fix round: board the remaining reel in the chat session first, then render from the board. Never start another guessed-camera render round.
 
-## Every cut carries an ACTION (owner 2026-12-18, after The Last Floor reel v2: 62 of 83 cuts frozen)
+## Every cut carries an ACTION — full rules + schema in docs/MOTION.md (owner 2026-12-18, after The Last Floor reel v2: 62 of 83 cuts frozen)
 "Copy the board" means copy the marks, cameras and timing, NOT freeze the actors. Each cast entry carries `act`: walk (from → to), climb (dy), turn / look-at, a gesture on a word, react; everyone is ALIVE on top (breathing, blinks, eye darts, head turns; crowds idle with variety). The MATCH GATE checks the FIRST frame against the start marks and the LAST frame against the end marks; motion in between is free. Interacting characters face EACH OTHER (eyelines), not the lens; nobody holds a stiff arms-out pose for a whole cut. Light every subject (no faces lost in shadow).
 - Captions (owner 2026-12-18): word-by-word captions are allowed (they are not labels on people/objects): big, in the middle band (about 58-70 % of frame height), clear of faces and of the Shorts UI.
 - The first 3 seconds are the hook: open on the most striking, curious image of the episode's world, never on texture, fog or a close bark/leaf frame.
