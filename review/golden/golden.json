@@ -4,7 +4,7 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 5.62,
+   "sPerFrame": 7.147,
    "pos": [
     -2.69,
     30,
@@ -47,7 +47,7 @@
   },
   {
    "shot": "G2_volzeCU",
-   "sPerFrame": 7.992,
+   "sPerFrame": 10.091,
    "pos": [
     -2,
     4.23,
@@ -98,7 +98,7 @@
   },
   {
    "shot": "G3_highDrone",
-   "sPerFrame": 5.395,
+   "sPerFrame": 6.858,
    "pos": [
     -2.32,
     34,
@@ -140,7 +140,7 @@
    }
   }
  ],
- "loadSeconds": 43.656,
+ "loadSeconds": 55.422,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -157,14 +157,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 40664,
-   "ms": 177
+   "ms": 196
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 708,
+  "ms": 815,
   "horizon": [
    0.378,
    0.449,
@@ -207,8 +207,8 @@
    "loaded": 20,
    "missing": [],
    "names": [
-    "lidded",
     "calm_smile",
+    "lidded",
     "neutral",
     "happy",
     "worried",
@@ -218,8 +218,8 @@
     "determined",
     "sad",
     "angry",
-    "talk_a",
     "talk_o",
+    "talk_a",
     "smile",
     "sad_soft",
     "shock",
