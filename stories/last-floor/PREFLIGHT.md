@@ -282,3 +282,9 @@ Mark decided:
 - SOUND: voice only (no music, no SFX).
 - CAPTIONS: word-by-word, burned in (allowed: captions are not labels).
 Plan: MOTION KIT session (engine opt-ins + a motion test) → chat boards v3 (actions per cut, eyelines, restaging, new hook) → clay v3 (first/mid/last frames) → reel v3 → ONE fix list → ONE fix round → final 1080x1920.
+
+## LOOK / ENERGY DECISIONS (owner, 2026-12-18 09:41)
+- Look: NOT changed in this episode; the "heavy look" findings go into the repo for future episodes (LESSONS 22).
+- Manga effects: ban stays.
+- "Shonen" = adapt the PLOT shape (LESSONS 23, docs/STORY_CRAFT.md shonen spine). The script + voice are locked here, so in THE LAST FLOOR the shonen energy comes from staging the existing lines on the spine (rival power shots, the public humiliation with laughing kids, the climb as the trial, the yell as the turn, the crowd rally, the handshake).
+- Sound: voice only. Faces: as boarded.
