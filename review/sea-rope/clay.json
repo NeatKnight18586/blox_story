@@ -47,12 +47,9 @@
   45
  ],
  "matching": [
-  1,
   7,
   9,
   17,
-  23,
-  24,
   26,
   27,
   32,
@@ -63,9 +60,11 @@
  "lowLuma": [
   2,
   10,
+  12,
   26,
   27,
-  33
+  33,
+  38
  ],
  "yChanged": [
   [
@@ -96,7 +95,9 @@
    "size": "ESTABLISH",
    "vo": "Every night, the sea takes one ROPE.",
    "light": "dusk",
-   "flags": [],
+   "flags": [
+    "kraken visible (diff 1.72% of pixels)"
+   ],
    "props": {
     "drawn": [
      "hookArm (the real kraken arm from (76,-17,54) to its tip (70,34,50) holding one rope)"
@@ -159,6 +160,306 @@
        "wl": -0.07190031687279348
       }
      ]
+    },
+    "marks": [
+     {
+      "n": "arm0 base",
+      "p": [
+       -298.0087069762179,
+       -0.07190031687279348,
+       -118.66391631586777
+      ]
+     },
+     {
+      "n": "arm0 tip",
+      "p": [
+       -292.36895750903375,
+       51.45665127599967,
+       -113.86138228846025
+      ]
+     }
+    ]
+   },
+   "t": 0,
+   "sync": false,
+   "kdiag": {
+    "marks": [
+     {
+      "n": "arm0 base",
+      "p": [
+       -298.0087069762179,
+       -0.07190031687279348,
+       -118.66391631586777
+      ]
+     },
+     {
+      "n": "arm0 tip",
+      "p": [
+       -292.36895750903375,
+       51.45665127599967,
+       -113.86138228846025
+      ]
+     }
+    ],
+    "wl": -0.07190031687279348,
+    "probe": {
+     "cam": {
+      "pos": [
+       -269.8,
+       22.6,
+       -49.4
+      ],
+      "dir": [
+       -0.42,
+       0.41,
+       -0.81
+      ],
+      "fov": 80,
+      "aspect": 0.563
+     },
+     "objs": [
+      {
+       "name": "Mesh",
+       "visible": true,
+       "box": [
+        [
+         -312.2,
+         0.1,
+         -132.9
+        ],
+        [
+         -283.8,
+         1.9,
+         -104.5
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         -0.23,
+         1.09
+        ],
+        "y": [
+         -1.18,
+         -0.87
+        ]
+       },
+       "dist": 77.9
+      },
+      {
+       "name": "arm",
+       "visible": true,
+       "box": [
+        [
+         -314.1,
+         -244.4,
+         -136.7
+        ],
+        [
+         -280.6,
+         54,
+         -102.2
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 4,
+       "ndc": {
+        "x": [
+         -0.43,
+         0.74
+        ],
+        "y": [
+         -0.13,
+         0.19
+        ]
+       },
+       "dist": 139.8
+      },
+      {
+       "name": "arm-wet",
+       "visible": true,
+       "box": [
+        [
+         -314.1,
+         -244.4,
+         -136.7
+        ],
+        [
+         -280.6,
+         54,
+         -102.2
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 4,
+       "ndc": {
+        "x": [
+         -0.43,
+         0.74
+        ],
+        "y": [
+         -0.13,
+         0.19
+        ]
+       },
+       "dist": 139.8
+      },
+      {
+       "name": "arm-suckers",
+       "visible": true,
+       "box": [
+        [
+         -316,
+         -234,
+         -124.3
+        ],
+        [
+         -296,
+         49.5,
+         -102.2
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 4,
+       "ndc": {
+        "x": [
+         -0.47,
+         0.31
+        ],
+        "y": [
+         -0.16,
+         0.01
+        ]
+       },
+       "dist": 136.3
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -7.5,
+         -7.5,
+         -7.5
+        ],
+        [
+         7.5,
+         7.5,
+         7.5
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 275.2
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -7.9,
+         0,
+         -7.9
+        ],
+        [
+         7.9,
+         7.9,
+         7.9
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 274.9
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -7.9,
+         -7.9,
+         -7.9
+        ],
+        [
+         7.9,
+         0,
+         7.9
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 275.5
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -22.8,
+         -23.3,
+         -18
+        ],
+        [
+         23.2,
+         23.3,
+         3.3
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 274.2
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -19.5,
+         -12.8,
+         -28.5
+        ],
+        [
+         19.5,
+         4.5,
+         6
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 273.8
+      }
+     ],
+     "inScene": true
+    },
+    "tent": null,
+    "markers": {
+     "depthTested": 0,
+     "always": 0
+    },
+    "diff": {
+     "px": 2229,
+     "frac": 0.0172
+    },
+    "visible": true,
+    "tries": [
+     {
+      "try": "as staged",
+      "diff": 0.0172
+     }
+    ]
+   },
+   "faces": {
+    "hero": {
+     "px": 45803,
+     "luma": 0.503,
+     "burn": 0,
+     "bright": 0.0002
     }
    },
    "luma": 0.5023,
@@ -217,8 +518,8 @@
    "light": "dusk",
    "flags": [
     "mom visible 28% < 60% (ID buffer)",
-    "mom centre off by 0.21 (dx 0.02, dy -0.21)",
-    "luma 0.2365 < 0.38"
+    "mom centre off by 0.22 (dx 0.02, dy -0.22)",
+    "luma 0.2374 < 0.38"
    ],
    "props": {
     "drawn": [],
@@ -264,8 +565,18 @@
     "parts": 1,
     "dressing": 0
    },
-   "luma": 0.2365,
-   "std": 0.2124,
+   "t": 2.5,
+   "sync": false,
+   "faces": {
+    "mom": {
+     "px": 84825,
+     "luma": 0.296,
+     "burn": 0,
+     "bright": 0.0158
+    }
+   },
+   "luma": 0.2374,
+   "std": 0.2132,
    "trim": 1.414,
    "rigK": 2.2,
    "lampK": 0,
@@ -297,15 +608,15 @@
      ],
      "box": [
       0.0362,
-      0.0266,
+      0.0076,
       0.9638,
-      0.6547
+      0.6737
      ],
-     "visible": 0.2761,
+     "visible": 0.2814,
      "minVisible": 0.6,
      "dx": 0.023,
-     "dy": -0.207,
-     "heightK": 0.9,
+     "dy": -0.217,
+     "heightK": 0.93,
      "face": 1,
      "behind": 0
     }
@@ -388,6 +699,22 @@
    "fade": {
     "parts": 2,
     "dressing": 0
+   },
+   "t": 4.55,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 38100,
+     "luma": 0.549,
+     "burn": 0,
+     "bright": 0.2909
+    },
+    "minnow": {
+     "px": 9270,
+     "luma": 0.401,
+     "burn": 0,
+     "bright": 0.0465
+    }
    },
    "luma": 0.3823,
    "std": 0.2306,
@@ -537,6 +864,16 @@
     "parts": 4,
     "dressing": 0
    },
+   "t": 6.633,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 39498,
+     "luma": 0.513,
+     "burn": 0,
+     "bright": 0.0001
+    }
+   },
    "luma": 0.3839,
    "std": 0.2395,
    "trim": 1.085,
@@ -638,9 +975,19 @@
     "parts": 0,
     "dressing": 1
    },
-   "luma": 0.3853,
-   "std": 0.2709,
-   "trim": 1.078,
+   "t": 9.567,
+   "sync": false,
+   "faces": {
+    "kid": {
+     "px": 43788,
+     "luma": 0.516,
+     "burn": 0,
+     "bright": 0
+    }
+   },
+   "luma": 0.3819,
+   "std": 0.2619,
+   "trim": 1.091,
    "rigK": 1,
    "lampK": 0,
    "clear": 0.28,
@@ -692,8 +1039,8 @@
    "vo": "A wedding is two families tying their ships TOGETHER.",
    "light": "dusk",
    "flags": [
-    "crew centre off by 0.07 (dx 0.07, dy 0.00)",
-    "kid2 visible 47% < 60% (ID buffer)",
+    "crew centre off by 0.07 (dx 0.07, dy -0.00)",
+    "kid2 visible 46% < 60% (ID buffer)",
     "kid2 centre off by 0.07 (dx -0.00, dy -0.07)"
    ],
    "props": {
@@ -791,11 +1138,33 @@
     "mom: no engine ground under the mark (floating on the board y)"
    ],
    "fade": {
-    "parts": 3,
+    "parts": 4,
     "dressing": 0
    },
-   "luma": 0.3847,
-   "std": 0.224,
+   "t": 12.6,
+   "sync": false,
+   "faces": {
+    "crew": {
+     "px": 19788,
+     "luma": 0.468,
+     "burn": 0,
+     "bright": 0.0441
+    },
+    "mom": {
+     "px": 12972,
+     "luma": 0.349,
+     "burn": 0,
+     "bright": 0.0393
+    },
+    "kid2": {
+     "px": 4266,
+     "luma": 0.426,
+     "burn": 0,
+     "bright": 0.1036
+    }
+   },
+   "luma": 0.3877,
+   "std": 0.2269,
    "trim": 1.414,
    "rigK": 1,
    "lampK": 0,
@@ -827,15 +1196,15 @@
      ],
      "box": [
       0,
-      0.2588,
+      0.2479,
       0.3749,
-      0.3897
+      0.4006
      ],
      "visible": 1,
      "minVisible": 0.6,
      "dx": 0.065,
-     "dy": 0.001,
-     "heightK": 0.93,
+     "dy": -0.004,
+     "heightK": 0.95,
      "face": 0,
      "behind": 0
     },
@@ -873,15 +1242,15 @@
      ],
      "box": [
       0.4929,
-      0.4668,
+      0.479,
       0.1969,
-      0.1741
+      0.1619
      ],
-     "visible": 0.4654,
+     "visible": 0.46,
      "minVisible": 0.6,
      "dx": -0.001,
-     "dy": -0.071,
-     "heightK": 1.18,
+     "dy": -0.065,
+     "heightK": 1.09,
      "face": 0.6667,
      "behind": 0
     }
@@ -941,6 +1310,16 @@
     "parts": 0,
     "dressing": 0
    },
+   "t": 14.967,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 91800,
+     "luma": 0.517,
+     "burn": 0,
+     "bright": 0.003
+    }
+   },
    "luma": 0.5071,
    "std": 0.2106,
    "trim": 1,
@@ -998,9 +1377,10 @@
     "y changed -0.611 studs (mesh floor): kid (KID03) on mesh",
     "y changed -0.779 studs (mesh floor): kid2 (KID02) on mesh",
     "y changed -0.994 studs (mesh floor): kid (KID01) on mesh",
-    "kid centre off by 0.07 (dx 0.07, dy 0.06)",
-    "kid2 centre off by 0.10 (dx 0.01, dy 0.10)",
-    "kid centre off by 0.12 (dx -0.09, dy 0.12)"
+    "kid visible 59% < 60% (ID buffer)",
+    "kid centre off by 0.07 (dx 0.07, dy 0.07)",
+    "kid2 centre off by 0.08 (dx 0.05, dy 0.08)",
+    "kid centre off by 0.13 (dx -0.09, dy 0.13)"
    ],
    "props": {
     "drawn": [
@@ -1120,9 +1500,31 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.4041,
-   "std": 0.2668,
-   "trim": 1,
+   "t": 17.083,
+   "sync": false,
+   "faces": {
+    "kid": {
+     "px": 20234,
+     "luma": 0.376,
+     "burn": 0,
+     "bright": 0.0091
+    },
+    "kid2": {
+     "px": 38540,
+     "luma": 0.34,
+     "burn": 0,
+     "bright": 0.0048
+    },
+    "knot": {
+     "px": 38700,
+     "luma": 0.324,
+     "burn": 0,
+     "bright": 0.0048
+    }
+   },
+   "luma": 0.3881,
+   "std": 0.2714,
+   "trim": 1.067,
    "rigK": 1,
    "lampK": 0,
    "clear": 3.81,
@@ -1153,15 +1555,15 @@
      ],
      "box": [
       0,
-      0.4599,
+      0.4963,
       0.4961,
-      0.3487
+      0.3122
      ],
-     "visible": 0.6505,
+     "visible": 0.5872,
      "minVisible": 0.6,
      "dx": 0.068,
-     "dy": 0.056,
-     "heightK": 0.95,
+     "dy": 0.074,
+     "heightK": 0.85,
      "face": 0,
      "behind": 0
     },
@@ -1176,15 +1578,15 @@
      ],
      "box": [
       0.1834,
-      0.516,
-      0.687,
-      0.3505
+      0.4767,
+      0.7566,
+      0.3898
      ],
-     "visible": 0.7472,
+     "visible": 0.8144,
      "minVisible": 0.6,
-     "dx": 0.015,
-     "dy": 0.098,
-     "heightK": 0.85,
+     "dx": 0.05,
+     "dy": 0.078,
+     "heightK": 0.95,
      "face": 0,
      "behind": 0
     },
@@ -1199,15 +1601,15 @@
      ],
      "box": [
       0.5559,
-      0.5163,
+      0.5264,
       0.4441,
-      0.4321
+      0.422
      ],
-     "visible": 0.9946,
+     "visible": 0.9497,
      "minVisible": 0.6,
      "dx": -0.093,
-     "dy": 0.121,
-     "heightK": 0.93,
+     "dy": 0.126,
+     "heightK": 0.9,
      "face": 0,
      "behind": 0
     },
@@ -1226,7 +1628,7 @@
       0.5517,
       0.5352
      ],
-     "visible": 0.8177,
+     "visible": 0.8066,
      "minVisible": 0.6,
      "dx": -0.003,
      "dy": -0.038,
@@ -1287,6 +1689,16 @@
    "fade": {
     "parts": 0,
     "dressing": 0
+   },
+   "t": 21.033,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 129600,
+     "luma": 0.584,
+     "burn": 0,
+     "bright": 0.0056
+    }
    },
    "luma": 0.5845,
    "std": 0.2263,
@@ -1391,6 +1803,16 @@
     "parts": 1,
     "dressing": 0
    },
+   "t": 24.35,
+   "sync": false,
+   "faces": {
+    "minnow": {
+     "px": 98550,
+     "luma": 0.338,
+     "burn": 0.0006,
+     "bright": 0.0671
+    }
+   },
    "luma": 0.3331,
    "std": 0.2706,
    "trim": 1.414,
@@ -1445,7 +1867,7 @@
    "vo": "Every night, she tugs our rope TWICE.",
    "light": "night",
    "flags": [
-    "minnow visible 53% < 60% (ID buffer)"
+    "minnow visible 55% < 60% (ID buffer)"
    ],
    "props": {
     "drawn": [
@@ -1518,11 +1940,27 @@
     "parts": 4,
     "dressing": 0
    },
-   "luma": 0.5239,
-   "std": 0.2535,
+   "t": 26.933,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 3822,
+     "luma": 0.851,
+     "burn": 0.3124,
+     "bright": 0.5986
+    },
+    "minnow": {
+     "px": 4472,
+     "luma": 0.85,
+     "burn": 0.0669,
+     "bright": 0.578
+    }
+   },
+   "luma": 0.4552,
+   "std": 0.226,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
+   "rigK": 1.5,
+   "lampK": 1.5,
    "clear": 99,
    "camera": {
     "pos": [
@@ -1578,7 +2016,7 @@
       0.19,
       0.177
      ],
-     "visible": 0.5333,
+     "visible": 0.5467,
      "minVisible": 0.6,
      "dx": 0.007,
      "dy": -0.008,
@@ -1595,8 +2033,9 @@
    "vo": "\"Still HERE?\" I tug back twice. \"Still TIED.\"",
    "light": "night",
    "flags": [
-    "hero visible 49% < 60% (ID buffer)",
-    "minnow visible 0% < 60% (ID buffer)"
+    "hero visible 52% < 60% (ID buffer)",
+    "minnow visible 0% < 60% (ID buffer)",
+    "luma 0.3502 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -1669,12 +2108,28 @@
     "parts": 15,
     "dressing": 1
    },
-   "luma": 0.4253,
-   "std": 0.2496,
+   "t": 28.933,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 9890,
+     "luma": 0.63,
+     "burn": 0.0756,
+     "bright": 0.2821
+    },
+    "minnow": {
+     "px": 16376,
+     "luma": 0.266,
+     "burn": 0,
+     "bright": 0.0081
+    }
+   },
+   "luma": 0.3502,
+   "std": 0.2245,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
-   "clear": 2.7,
+   "rigK": 1.5,
+   "lampK": 1.5,
+   "clear": 2.45,
    "camera": {
     "pos": [
      19.15,
@@ -1706,7 +2161,7 @@
       0.3137,
       0.2369
      ],
-     "visible": 0.49,
+     "visible": 0.52,
      "minVisible": 0.6,
      "dx": -0.007,
      "dy": 0.002,
@@ -1789,6 +2244,16 @@
    "fade": {
     "parts": 0,
     "dressing": 1
+   },
+   "t": 31.6,
+   "sync": false,
+   "faces": {
+    "minnow": {
+     "px": 129600,
+     "luma": 0.428,
+     "burn": 0,
+     "bright": 0.0052
+    }
    },
    "luma": 0.4276,
    "std": 0.2634,
@@ -1889,6 +2354,16 @@
    "fade": {
     "parts": 0,
     "dressing": 0
+   },
+   "t": 32.933,
+   "sync": false,
+   "faces": {
+    "minnow": {
+     "px": 70096,
+     "luma": 0.503,
+     "burn": 0.0009,
+     "bright": 0.1104
+    }
    },
    "luma": 0.3844,
    "std": 0.2875,
@@ -2018,6 +2493,22 @@
     "parts": 0,
     "dressing": 0
    },
+   "t": 34.533,
+   "sync": false,
+   "faces": {
+    "knot": {
+     "px": 44336,
+     "luma": 0.464,
+     "burn": 0,
+     "bright": 0
+    },
+    "hero": {
+     "px": 66967,
+     "luma": 0.398,
+     "burn": 0,
+     "bright": 0
+    }
+   },
    "luma": 0.3961,
    "std": 0.2231,
    "trim": 1,
@@ -2095,9 +2586,8 @@
    "vo": "Nobody looks over the SIDE at night.",
    "light": "night",
    "flags": [
-    "camera inside geometry (clearance 0.02 studs)",
-    "crew visible 9% < 60% (ID buffer)",
-    "kid visible 5% < 60% (ID buffer)",
+    "crew visible 15% < 60% (ID buffer)",
+    "kid visible 2% < 60% (ID buffer)",
     "hero centre off by 0.12 (dx -0.12, dy -0.00)"
    ],
    "props": {
@@ -2195,15 +2685,37 @@
     "hero: no mesh floor within 1 stud under the mark: left on the engine / board y"
    ],
    "fade": {
-    "parts": 18,
+    "parts": 16,
     "dressing": 0
    },
-   "luma": 0.6884,
-   "std": 0.2679,
+   "t": 38.833,
+   "sync": false,
+   "faces": {
+    "crew": {
+     "px": 31490,
+     "luma": 0.838,
+     "burn": 0.184,
+     "bright": 0.4699
+    },
+    "kid": {
+     "px": 34945,
+     "luma": 0.834,
+     "burn": 0.1526,
+     "bright": 0.4383
+    },
+    "hero": {
+     "px": 117600,
+     "luma": 0.648,
+     "burn": 0.0583,
+     "bright": 0.2391
+    }
+   },
+   "luma": 0.6398,
+   "std": 0.2634,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
-   "clear": 0.02,
+   "rigK": 1.5,
+   "lampK": 1.5,
+   "clear": 3.91,
    "camera": {
     "pos": [
      36.81,
@@ -2231,16 +2743,16 @@
      ],
      "box": [
       0.1191,
-      0.2707,
+      0.2585,
       0.4925,
-      0.4757
+      0.488
      ],
-     "visible": 0.0929,
+     "visible": 0.1491,
      "minVisible": 0.6,
      "dx": 0.024,
-     "dy": 0.015,
-     "heightK": 0.93,
-     "face": 0.1111,
+     "dy": 0.009,
+     "heightK": 0.95,
+     "face": 0.8889,
      "behind": 0
     },
     {
@@ -2254,15 +2766,15 @@
      ],
      "box": [
       0.1464,
-      0.3215,
-      0.5609,
-      0.5416
+      0.3628,
+      0.5324,
+      0.5003
      ],
-     "visible": 0.0494,
+     "visible": 0.0174,
      "minVisible": 0.6,
-     "dx": -0.024,
-     "dy": -0.038,
-     "heightK": 1.2,
+     "dx": -0.038,
+     "dy": -0.018,
+     "heightK": 1.11,
      "face": 0,
      "behind": 0
     },
@@ -2281,7 +2793,7 @@
       0.907,
       1
      ],
-     "visible": 0.9455,
+     "visible": 0.9212,
      "minVisible": 0.6,
      "dx": -0.121,
      "dy": -0.004,
@@ -2313,6 +2825,9 @@
     "parts": 7,
     "dressing": 0
    },
+   "t": 40.417,
+   "sync": false,
+   "faces": {},
    "luma": 0.4393,
    "std": 0.1474,
    "trim": 1,
@@ -2343,7 +2858,7 @@
    "vo": "A ship is GONE. We say it sailed ON.",
    "light": "morning",
    "flags": [
-    "mom visible 11% < 60% (ID buffer)",
+    "mom visible 13% < 60% (ID buffer)",
     "knot centre off by 0.08 (dx 0.08, dy -0.05)"
    ],
    "props": {
@@ -2419,9 +2934,25 @@
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.3891,
-   "std": 0.2672,
-   "trim": 1.171,
+   "t": 41.95,
+   "sync": false,
+   "faces": {
+    "mom": {
+     "px": 32706,
+     "luma": 0.311,
+     "burn": 0,
+     "bright": 0.0059
+    },
+    "knot": {
+     "px": 121920,
+     "luma": 0.372,
+     "burn": 0,
+     "bright": 0.0021
+    }
+   },
+   "luma": 0.3815,
+   "std": 0.2665,
+   "trim": 1.091,
    "rigK": 1,
    "lampK": 0,
    "clear": 0.95,
@@ -2452,15 +2983,15 @@
      ],
      "box": [
       0.4142,
-      0.3026,
+      0.2901,
       0.5076,
-      0.4796
+      0.4921
      ],
-     "visible": 0.113,
+     "visible": 0.1271,
      "minVisible": 0.6,
      "dx": 0.031,
-     "dy": 0.017,
-     "heightK": 0.93,
+     "dy": 0.011,
+     "heightK": 0.95,
      "face": 0.3333,
      "behind": 0
     },
@@ -2546,12 +3077,22 @@
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.538,
-   "std": 0.2719,
+   "t": 44.617,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 64449,
+     "luma": 0.648,
+     "burn": 0.2114,
+     "bright": 0.3548
+    }
+   },
+   "luma": 0.4767,
+   "std": 0.2685,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
-   "clear": 2.57,
+   "rigK": 1.5,
+   "lampK": 1.5,
+   "clear": 1.79,
    "camera": {
     "pos": [
      42.5,
@@ -2647,12 +3188,22 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.8766,
-   "std": 0.1948,
+   "t": 48.117,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 129600,
+     "luma": 0.832,
+     "burn": 0.4967,
+     "bright": 0.6313
+    }
+   },
+   "luma": 0.832,
+   "std": 0.2236,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
-   "clear": 99,
+   "rigK": 1.5,
+   "lampK": 1.5,
+   "clear": 2.35,
    "camera": {
     "pos": [
      33.63,
@@ -2773,6 +3324,22 @@
    "fade": {
     "parts": 7,
     "dressing": 0
+   },
+   "t": 50.317,
+   "sync": false,
+   "faces": {
+    "knot": {
+     "px": 54008,
+     "luma": 0.434,
+     "burn": 0,
+     "bright": 0.0017
+    },
+    "minnow": {
+     "px": 4368,
+     "luma": 0.312,
+     "burn": 0,
+     "bright": 0.0009
+    }
    },
    "luma": 0.3895,
    "std": 0.2529,
@@ -2899,11 +3466,21 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.6397,
-   "std": 0.2504,
+   "t": 53.783,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 37098,
+     "luma": 0.641,
+     "burn": 0.0347,
+     "bright": 0.2091
+    }
+   },
+   "luma": 0.5467,
+   "std": 0.2396,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
+   "rigK": 1.5,
+   "lampK": 1.5,
    "clear": 99,
    "camera": {
     "pos": [
@@ -2952,7 +3529,9 @@
    "size": "CLOSE",
    "vo": "An EYE looks back.",
    "light": "night",
-   "flags": [],
+   "flags": [
+    "kraken visible (diff 44.74% of pixels)"
+   ],
    "props": {
     "drawn": [
      "eyeGap (the real kraken eye FULL SIZE x1.25 centred under the gap at (29.5,-20,2.7), looking up: the gap shows a slice, both hulls cut it off)",
@@ -2985,13 +3564,313 @@
        -58.93351170629427
       ]
      }
-    }
+    },
+    "marks": [
+     {
+      "n": "eye",
+      "p": [
+       -260.3814399987986,
+       -2.655633801576884,
+       -60.549101084074636
+      ],
+      "r": 9.375
+     }
+    ]
    },
-   "luma": 0.6843,
-   "std": 0.1973,
+   "t": 56.85,
+   "sync": false,
+   "kdiag": {
+    "marks": [
+     {
+      "n": "eye",
+      "p": [
+       -260.3814399987986,
+       -2.655633801576884,
+       -60.549101084074636
+      ],
+      "r": 9.375
+     }
+    ],
+    "wl": -0.07190031687279348,
+    "probe": {
+     "cam": {
+      "pos": [
+       -260.6,
+       25.8,
+       -59.3
+      ],
+      "dir": [
+       0.01,
+       -1,
+       -0.04
+      ],
+      "fov": 46,
+      "aspect": 0.563
+     },
+     "objs": [
+      {
+       "name": "Mesh",
+       "visible": false,
+       "empty": true
+      },
+      {
+       "name": "arm",
+       "visible": false,
+       "box": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         44.57,
+         44.57
+        ],
+        "y": [
+         -1.79,
+         -1.79
+        ]
+       },
+       "dist": 268.5
+      },
+      {
+       "name": "arm-wet",
+       "visible": false,
+       "box": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         44.57,
+         44.57
+        ],
+        "y": [
+         -1.79,
+         -1.79
+        ]
+       },
+       "dist": 268.5
+      },
+      {
+       "name": "arm-suckers",
+       "visible": false,
+       "box": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         44.57,
+         44.57
+        ],
+        "y": [
+         -1.79,
+         -1.79
+        ]
+       },
+       "dist": 268.5
+      },
+      {
+       "name": "Mesh",
+       "visible": true,
+       "box": [
+        [
+         -269.8,
+         -12,
+         -69.9
+        ],
+        [
+         -251,
+         6.7,
+         -51.2
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         -2.31,
+         2.38
+        ],
+        "y": [
+         -1.29,
+         1.34
+        ]
+       },
+       "dist": 28.5
+      },
+      {
+       "name": "Mesh",
+       "visible": true,
+       "box": [
+        [
+         -270.2,
+         -12.5,
+         -70.4
+        ],
+        [
+         -250.5,
+         -0.4,
+         -51
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         -1.78,
+         1.81
+        ],
+        "y": [
+         -0.99,
+         1.01
+        ]
+       },
+       "dist": 32.3
+      },
+      {
+       "name": "Mesh",
+       "visible": true,
+       "box": [
+        [
+         -270.2,
+         -12.5,
+         -70.1
+        ],
+        [
+         -250.5,
+         -0.5,
+         -50.7
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         -1.77,
+         1.81
+        ],
+        "y": [
+         -1.01,
+         0.98
+        ]
+       },
+       "dist": 32.3
+      },
+      {
+       "name": "Mesh",
+       "visible": true,
+       "box": [
+        [
+         -288.9,
+         -26.7,
+         -90.7
+        ],
+        [
+         -231.2,
+         2,
+         -32.6
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         -5.54,
+         6.08
+        ],
+        "y": [
+         -3.33,
+         3.23
+        ]
+       },
+       "dist": 38.2
+      },
+      {
+       "name": "Mesh",
+       "visible": true,
+       "box": [
+        [
+         -284.9,
+         -38.5,
+         -67.1
+        ],
+        [
+         -236.2,
+         4.5,
+         -45.3
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         -4.94,
+         5.27
+        ],
+        "y": [
+         -2.12,
+         1.15
+        ]
+       },
+       "dist": 42.9
+      }
+     ],
+     "inScene": true
+    },
+    "tent": null,
+    "markers": {
+     "depthTested": 0,
+     "always": 0
+    },
+    "diff": {
+     "px": 57985,
+     "frac": 0.44742
+    },
+    "visible": true,
+    "tries": [
+     {
+      "try": "as staged",
+      "diff": 0.44742
+     }
+    ]
+   },
+   "faces": {},
+   "luma": 0.5629,
+   "std": 0.2167,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
+   "rigK": 1.5,
+   "lampK": 1.5,
    "clear": 99,
    "camera": {
     "pos": [
@@ -3017,7 +3896,9 @@
    "size": "ESTABLISH",
    "vo": "It's bigger than our whole TOWN.",
    "light": "dusk",
-   "flags": [],
+   "flags": [
+    "kraken visible (diff 28.01% of pixels)"
+   ],
    "props": {
     "drawn": [
      "kraken (UW): the real eye + 2 arms below the hero hull and Minnow's"
@@ -3075,10 +3956,461 @@
        -133.22713769925386
       ]
      }
-    }
+    },
+    "marks": [
+     {
+      "n": "eye",
+      "p": [
+       -260.5576066970276,
+       -27.654955349837795,
+       -60.495366355150935
+      ],
+      "r": 18
+     },
+     {
+      "n": "arm0 base",
+      "p": [
+       -235.03820018014207,
+       -62.8401968602463,
+       17.228291980932575
+      ]
+     },
+     {
+      "n": "arm0 tip",
+      "p": [
+       -239.34215354662837,
+       -18.769190755698077,
+       -44.20157197812661
+      ]
+     },
+     {
+      "n": "arm1 base",
+      "p": [
+       -214.87142105282805,
+       -62.8401968602463,
+       -131.46295805590162
+      ]
+     },
+     {
+      "n": "arm1 tip",
+      "p": [
+       -242.7364935814089,
+       -18.807437450596442,
+       -73.12348396400014
+      ]
+     }
+    ]
    },
-   "luma": 0.522,
-   "std": 0.0549,
+   "t": 58.383,
+   "sync": false,
+   "kdiag": {
+    "marks": [
+     {
+      "n": "eye",
+      "p": [
+       -260.5576066970276,
+       -27.654955349837795,
+       -60.495366355150935
+      ],
+      "r": 18
+     },
+     {
+      "n": "arm0 base",
+      "p": [
+       -235.03820018014207,
+       -62.8401968602463,
+       17.228291980932575
+      ]
+     },
+     {
+      "n": "arm0 tip",
+      "p": [
+       -239.34215354662837,
+       -18.769190755698077,
+       -44.20157197812661
+      ]
+     },
+     {
+      "n": "arm1 base",
+      "p": [
+       -214.87142105282805,
+       -62.8401968602463,
+       -131.46295805590162
+      ]
+     },
+     {
+      "n": "arm1 tip",
+      "p": [
+       -242.7364935814089,
+       -18.807437450596442,
+       -73.12348396400014
+      ]
+     }
+    ],
+    "wl": -0.07190031687279348,
+    "probe": {
+     "cam": {
+      "pos": [
+       -291.4,
+       -123.8,
+       -131.1
+      ],
+      "dir": [
+       0.38,
+       0.78,
+       0.5
+      ],
+      "fov": 70,
+      "aspect": 0.563
+     },
+     "objs": [
+      {
+       "name": "Mesh",
+       "visible": true,
+       "empty": true
+      },
+      {
+       "name": "arm",
+       "visible": true,
+       "box": [
+        [
+         -252.1,
+         -280,
+         -44.2
+        ],
+        [
+         -217.1,
+         -14.9,
+         34.2
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 4,
+       "ndc": {
+        "x": [
+         -0.1,
+         0.96
+        ],
+        "y": [
+         -0.5,
+         -0.03
+        ]
+       },
+       "dist": 140.3
+      },
+      {
+       "name": "arm-wet",
+       "visible": true,
+       "box": [
+        [
+         -252.1,
+         -280,
+         -44.2
+        ],
+        [
+         -217.1,
+         -14.9,
+         34.2
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 4,
+       "ndc": {
+        "x": [
+         -0.1,
+         0.96
+        ],
+        "y": [
+         -0.5,
+         -0.03
+        ]
+       },
+       "dist": 140.3
+      },
+      {
+       "name": "arm-suckers",
+       "visible": true,
+       "box": [
+        [
+         -248,
+         -269.6,
+         -33.9
+        ],
+        [
+         -223.5,
+         -17.5,
+         12.6
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 4,
+       "ndc": {
+        "x": [
+         0.08,
+         0.78
+        ],
+        "y": [
+         -0.42,
+         -0.13
+        ]
+       },
+       "dist": 134.1
+      },
+      {
+       "name": "Mesh",
+       "visible": true,
+       "box": [
+        [
+         -278.6,
+         -45.7,
+         -78.5
+        ],
+        [
+         -242.6,
+         -9.7,
+         -42.5
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         -0.16,
+         1.01
+        ],
+        "y": [
+         -0.33,
+         0.4
+        ]
+       },
+       "dist": 123.2
+      },
+      {
+       "name": "Mesh",
+       "visible": true,
+       "box": [
+        [
+         -279.1,
+         -37,
+         -77.3
+        ],
+        [
+         -241.7,
+         -8.8,
+         -41.6
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         -0.15,
+         0.97
+        ],
+        "y": [
+         -0.26,
+         0.4
+        ]
+       },
+       "dist": 127.6
+      },
+      {
+       "name": "Mesh",
+       "visible": true,
+       "box": [
+        [
+         -278.5,
+         -43.3,
+         -72.7
+        ],
+        [
+         -241.7,
+         -8.8,
+         -41.6
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         -0.09,
+         1
+        ],
+        "y": [
+         -0.31,
+         0.35
+        ]
+       },
+       "dist": 126.5
+      },
+      {
+       "name": "Mesh",
+       "visible": true,
+       "box": [
+        [
+         -305,
+         -46.7,
+         -87
+        ],
+        [
+         -195.8,
+         41.3,
+         10.5
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         -1.05,
+         1.96
+        ],
+        "y": [
+         -0.71,
+         0.82
+        ]
+       },
+       "dist": 158
+      },
+      {
+       "name": "Mesh",
+       "visible": true,
+       "box": [
+        [
+         -296,
+         -47.7,
+         -71.1
+        ],
+        [
+         -206.3,
+         21.3,
+         -3.9
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 0,
+       "ndc": {
+        "x": [
+         -0.65,
+         1.7
+        ],
+        "y": [
+         -0.65,
+         0.58
+        ]
+       },
+       "dist": 150.4
+      },
+      {
+       "name": "arm1",
+       "visible": true,
+       "box": [
+        [
+         -243,
+         -277.1,
+         -149.1
+        ],
+        [
+         -197.2,
+         -14.4,
+         -73
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 4,
+       "ndc": {
+        "x": [
+         -1.94,
+         -0.06
+        ],
+        "y": [
+         -0.11,
+         0.87
+        ]
+       },
+       "dist": 77.2
+      },
+      {
+       "name": "arm1-wet",
+       "visible": false,
+       "box": [
+        [
+         -243,
+         -277.1,
+         -149.1
+        ],
+        [
+         -197.2,
+         -14.4,
+         -73
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 4,
+       "ndc": {
+        "x": [
+         -1.94,
+         -0.06
+        ],
+        "y": [
+         -0.11,
+         0.87
+        ]
+       },
+       "dist": 77.2
+      },
+      {
+       "name": "arm1-suckers",
+       "visible": true,
+       "box": [
+        [
+         -239.1,
+         -266.7,
+         -129
+        ],
+        [
+         -209.1,
+         -17.1,
+         -82.5
+        ]
+       ],
+       "inFrustum": true,
+       "behind": 4,
+       "ndc": {
+        "x": [
+         -1.41,
+         -0.24
+        ],
+        "y": [
+         -0.01,
+         0.57
+        ]
+       },
+       "dist": 74.2
+      }
+     ],
+     "inScene": true
+    },
+    "tent": null,
+    "markers": {
+     "depthTested": 0,
+     "always": 0
+    },
+    "diff": {
+     "px": 36302,
+     "frac": 0.28011
+    },
+    "visible": true,
+    "tries": [
+     {
+      "try": "as staged",
+      "diff": 0.28011
+     }
+    ]
+   },
+   "faces": {},
+   "luma": 0.4923,
+   "std": 0.0815,
    "trim": 1,
    "rigK": 1,
    "lampK": 0,
@@ -3108,6 +4440,7 @@
    "vo": "A tentacle curls around Minnow's ROPE. It isn't PULLING. It's UNTYING.",
    "light": "night",
    "flags": [
+    "kraken visible (diff 7.01% of pixels)",
     "minnow visible 45% < 60% (ID buffer)"
    ],
    "props": {
@@ -3182,11 +4515,240 @@
     "parts": 1,
     "dressing": 0
    },
-   "luma": 0.5522,
-   "std": 0.2264,
+   "t": 59.95,
+   "sync": false,
+   "kdiag": {
+    "marks": null,
+    "wl": null,
+    "probe": {
+     "cam": {
+      "pos": [
+       -239.4,
+       22.4,
+       -57.7
+      ],
+      "dir": [
+       -0.99,
+       -0.04,
+       -0.16
+      ],
+      "fov": 74,
+      "aspect": 0.563
+     },
+     "objs": [
+      {
+       "name": "Mesh",
+       "visible": false,
+       "empty": true
+      },
+      {
+       "name": "arm",
+       "visible": false,
+       "box": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 247.2
+      },
+      {
+       "name": "arm-wet",
+       "visible": false,
+       "box": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 247.2
+      },
+      {
+       "name": "arm-suckers",
+       "visible": false,
+       "box": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 247.2
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -7.5,
+         -7.5,
+         -7.5
+        ],
+        [
+         7.5,
+         7.5,
+         7.5
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 247.2
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -7.9,
+         0,
+         -7.9
+        ],
+        [
+         7.9,
+         7.9,
+         7.9
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 246.9
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -7.9,
+         -7.9,
+         -7.9
+        ],
+        [
+         7.9,
+         0,
+         7.9
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 247.6
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -22.8,
+         -23.3,
+         -18
+        ],
+        [
+         23.2,
+         23.3,
+         3.3
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 245.8
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -19.5,
+         -12.8,
+         -28.5
+        ],
+        [
+         19.5,
+         4.5,
+         6
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 245.2
+      }
+     ],
+     "inScene": true
+    },
+    "tent": {
+     "found": true,
+     "visible": true,
+     "verts": 451
+    },
+    "tentBase": [
+     -261.2,
+     -0.7,
+     -61.7
+    ],
+    "markers": {
+     "depthTested": 0,
+     "always": 0
+    },
+    "diff": {
+     "px": 9081,
+     "frac": 0.07007
+    },
+    "visible": true,
+    "tries": [
+     {
+      "try": "as staged",
+      "diff": 0.07007
+     }
+    ]
+   },
+   "faces": {
+    "minnow": {
+     "px": 3680,
+     "luma": 0.836,
+     "burn": 0.056,
+     "bright": 0.5337
+    },
+    "hero": {
+     "px": 2697,
+     "luma": 0.84,
+     "burn": 0.2277,
+     "bright": 0.5803
+    }
+   },
+   "luma": 0.4713,
+   "std": 0.2023,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
+   "rigK": 1.5,
+   "lampK": 1.5,
    "clear": 99,
    "camera": {
     "pos": [
@@ -3259,7 +4821,7 @@
    "vo": "Under us, the water is TURNING. At midnight, the middle of our spiral starts to SINK.",
    "light": "night",
    "flags": [
-    "luma 0.2592 < 0.38"
+    "luma 0.2058 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -3276,10 +4838,13 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.2592,
-   "std": 0.1541,
-   "trim": 1.414,
-   "rigK": 2.2,
+   "t": 63.767,
+   "sync": false,
+   "faces": {},
+   "luma": 0.2058,
+   "std": 0.1419,
+   "trim": 1,
+   "rigK": 1.5,
    "lampK": 0,
    "clear": 99,
    "camera": {
@@ -3306,7 +4871,7 @@
    "vo": "A whirlpool OPENS under the oldest ships. We circle down, ROPE by ROPE.",
    "light": "night",
    "flags": [
-    "luma 0.1356 < 0.38"
+    "luma 0.0975 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -3323,10 +4888,13 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.1356,
-   "std": 0.0923,
-   "trim": 1.414,
-   "rigK": 2.2,
+   "t": 67.85,
+   "sync": false,
+   "faces": {},
+   "luma": 0.0975,
+   "std": 0.0787,
+   "trim": 1,
+   "rigK": 1.5,
    "lampK": 0,
    "clear": 99,
    "camera": {
@@ -3400,12 +4968,22 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.6456,
-   "std": 0.1921,
+   "t": 71.75,
+   "sync": false,
+   "faces": {
+    "knot": {
+     "px": 107190,
+     "luma": 0.574,
+     "burn": 0.05,
+     "bright": 0.1791
+    }
+   },
+   "luma": 0.5476,
+   "std": 0.2142,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
-   "clear": 1.46,
+   "rigK": 1.5,
+   "lampK": 1.5,
+   "clear": 99,
    "camera": {
     "pos": [
      28.24,
@@ -3454,7 +5032,7 @@
    "vo": "The tentacle TUGS at Minnow's knot. It won't OPEN.",
    "light": "night",
    "flags": [
-    "minnow visible 59% < 60% (ID buffer)"
+    "kraken visible (diff 24.83% of pixels)"
    ],
    "props": {
     "drawn": [
@@ -3502,11 +5080,234 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.8072,
-   "std": 0.1842,
+   "t": 73.367,
+   "sync": false,
+   "kdiag": {
+    "marks": null,
+    "wl": null,
+    "probe": {
+     "cam": {
+      "pos": [
+       -254.5,
+       17.7,
+       -63.3
+      ],
+      "dir": [
+       -0.68,
+       -0.28,
+       -0.67
+      ],
+      "fov": 72,
+      "aspect": 0.563
+     },
+     "objs": [
+      {
+       "name": "Mesh",
+       "visible": false,
+       "empty": true
+      },
+      {
+       "name": "arm",
+       "visible": false,
+       "box": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 262.9
+      },
+      {
+       "name": "arm-wet",
+       "visible": false,
+       "box": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 262.9
+      },
+      {
+       "name": "arm-suckers",
+       "visible": false,
+       "box": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 262.9
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -7.5,
+         -7.5,
+         -7.5
+        ],
+        [
+         7.5,
+         7.5,
+         7.5
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 262.9
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -7.9,
+         0,
+         -7.9
+        ],
+        [
+         7.9,
+         7.9,
+         7.9
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 262.6
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -7.9,
+         -7.9,
+         -7.9
+        ],
+        [
+         7.9,
+         0,
+         7.9
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 263.2
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -22.8,
+         -23.3,
+         -18
+        ],
+        [
+         23.2,
+         23.3,
+         3.3
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 261.4
+      },
+      {
+       "name": "Mesh",
+       "visible": false,
+       "box": [
+        [
+         -19.5,
+         -12.8,
+         -28.5
+        ],
+        [
+         19.5,
+         4.5,
+         6
+        ]
+       ],
+       "inFrustum": false,
+       "behind": 8,
+       "ndc": null,
+       "dist": 260.7
+      }
+     ],
+     "inScene": true
+    },
+    "tent": {
+     "found": true,
+     "visible": true,
+     "verts": 451
+    },
+    "tentBase": [
+     -260.9,
+     -0.1,
+     -63.7
+    ],
+    "markers": {
+     "depthTested": 0,
+     "always": 0
+    },
+    "diff": {
+     "px": 32180,
+     "frac": 0.2483
+    },
+    "visible": true,
+    "tries": [
+     {
+      "try": "as staged",
+      "diff": 0.2483
+     }
+    ]
+   },
+   "faces": {
+    "minnow": {
+     "px": 59904,
+     "luma": 0.795,
+     "burn": 0.178,
+     "bright": 0.4392
+    }
+   },
+   "luma": 0.7105,
+   "std": 0.1895,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
+   "rigK": 1.5,
+   "lampK": 1.5,
    "clear": 1.98,
    "camera": {
     "pos": [
@@ -3539,7 +5340,7 @@
       0.7673,
       0.5985
      ],
-     "visible": 0.5917,
+     "visible": 0.6982,
      "minVisible": 0.6,
      "dx": -0.04,
      "dy": -0.047,
@@ -3604,12 +5405,22 @@
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.8196,
-   "std": 0.203,
+   "t": 75.767,
+   "sync": false,
+   "faces": {
+    "minnow": {
+     "px": 99360,
+     "luma": 0.795,
+     "burn": 0.1705,
+     "bright": 0.4456
+    }
+   },
+   "luma": 0.7319,
+   "std": 0.2188,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
-   "clear": 1.75,
+   "rigK": 1.5,
+   "lampK": 1.5,
+   "clear": 1.96,
    "camera": {
     "pos": [
      26.13,
@@ -3641,7 +5452,7 @@
       1,
       0.7639
      ],
-     "visible": 0.5689,
+     "visible": 0.5749,
      "minVisible": 0.6,
      "dx": -0.009,
      "dy": -0.071,
@@ -3731,11 +5542,27 @@
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.5011,
-   "std": 0.2294,
+   "t": 77.2,
+   "sync": false,
+   "faces": {
+    "minnow": {
+     "px": 2304,
+     "luma": 0.813,
+     "burn": 0.0569,
+     "bright": 0.4948
+    },
+    "hero": {
+     "px": 3002,
+     "luma": 0.87,
+     "burn": 0.1942,
+     "bright": 0.6429
+    }
+   },
+   "luma": 0.4254,
+   "std": 0.2031,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
+   "rigK": 1.5,
+   "lampK": 1.5,
    "clear": 99,
    "camera": {
     "pos": [
@@ -3853,11 +5680,21 @@
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.6863,
-   "std": 0.3029,
+   "t": 78.917,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 98550,
+     "luma": 0.75,
+     "burn": 0.3307,
+     "bright": 0.4463
+    }
+   },
+   "luma": 0.6246,
+   "std": 0.3094,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
+   "rigK": 1.5,
+   "lampK": 1.5,
    "clear": 99,
    "camera": {
     "pos": [
@@ -3890,7 +5727,7 @@
       1,
       0.7586
      ],
-     "visible": 0.9337,
+     "visible": 0.9398,
      "minVisible": 0.3,
      "dx": 0.045,
      "dy": -0.015,
@@ -3908,7 +5745,7 @@
    "light": "night",
    "flags": [
     "hero centre off by 0.20 (dx 0.20, dy -0.02)",
-    "luma 0.3659 < 0.38"
+    "luma 0.2995 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -3955,12 +5792,22 @@
     "parts": 3,
     "dressing": 0
    },
-   "luma": 0.3659,
-   "std": 0.2158,
-   "trim": 1.414,
-   "rigK": 2.2,
+   "t": 80.55,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 41202,
+     "luma": 0.389,
+     "burn": 0,
+     "bright": 0
+    }
+   },
+   "luma": 0.2995,
+   "std": 0.1912,
+   "trim": 1,
+   "rigK": 1.5,
    "lampK": 0,
-   "clear": 2.51,
+   "clear": 1.34,
    "camera": {
     "pos": [
      34.85,
@@ -4056,11 +5903,21 @@
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.8528,
-   "std": 0.2003,
+   "t": 83.133,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 125820,
+     "luma": 0.813,
+     "burn": 0.4806,
+     "bright": 0.631
+    }
+   },
+   "luma": 0.8011,
+   "std": 0.2464,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
+   "rigK": 1.5,
+   "lampK": 1.5,
    "clear": 99,
    "camera": {
     "pos": [
@@ -4160,12 +6017,22 @@
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.8646,
-   "std": 0.1556,
+   "t": 85.85,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 115560,
+     "luma": 0.8,
+     "burn": 0.2906,
+     "bright": 0.5177
+    }
+   },
+   "luma": 0.7985,
+   "std": 0.1921,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
-   "clear": 3.63,
+   "rigK": 1.5,
+   "lampK": 1.5,
+   "clear": 99,
    "camera": {
     "pos": [
      27.5,
@@ -4288,12 +6155,28 @@
     "parts": 1,
     "dressing": 1
    },
-   "luma": 0.4932,
-   "std": 0.2475,
+   "t": 89.917,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 15318,
+     "luma": 0.778,
+     "burn": 0.2555,
+     "bright": 0.4946
+    },
+    "minnow": {
+     "px": 20020,
+     "luma": 0.324,
+     "burn": 0.001,
+     "bright": 0.0148
+    }
+   },
+   "luma": 0.4123,
+   "std": 0.2371,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
-   "clear": 2.61,
+   "rigK": 1.5,
+   "lampK": 1.5,
+   "clear": 2.53,
    "camera": {
     "pos": [
      18.35,
@@ -4325,7 +6208,7 @@
       0.4087,
       0.2842
      ],
-     "visible": 0.9021,
+     "visible": 0.9319,
      "minVisible": 0.6,
      "dx": 0.011,
      "dy": -0.012,
@@ -4365,7 +6248,6 @@
    "vo": "She PULLS. It SLIPS.",
    "light": "night",
    "flags": [
-    "minnow visible 58% < 60% (ID buffer)",
     "hero centre off by 0.10 (dx 0.10, dy -0.02)"
    ],
    "props": {
@@ -4439,12 +6321,28 @@
     "parts": 2,
     "dressing": 0
    },
-   "luma": 0.6388,
-   "std": 0.2961,
+   "t": 90.6,
+   "sync": false,
+   "faces": {
+    "minnow": {
+     "px": 13132,
+     "luma": 0.865,
+     "burn": 0.1901,
+     "bright": 0.6572
+    },
+    "hero": {
+     "px": 54612,
+     "luma": 0.611,
+     "burn": 0.041,
+     "bright": 0.2023
+    }
+   },
+   "luma": 0.5742,
+   "std": 0.2895,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
-   "clear": 0.87,
+   "rigK": 1.5,
+   "lampK": 1.5,
+   "clear": 99,
    "camera": {
     "pos": [
      26.61,
@@ -4476,7 +6374,7 @@
       0.3563,
       0.2754
      ],
-     "visible": 0.5756,
+     "visible": 0.6134,
      "minVisible": 0.6,
      "dx": 0.006,
      "dy": -0.016,
@@ -4516,7 +6414,8 @@
    "vo": "Her ship spins FREE, past the whirlpool, into the FOG.",
    "light": "night",
    "flags": [
-    "hero centre off by 0.08 (dx 0.08, dy -0.01)"
+    "hero centre off by 0.08 (dx 0.08, dy -0.01)",
+    "luma 0.3326 < 0.38"
    ],
    "props": {
     "drawn": [
@@ -4572,12 +6471,22 @@
     ],
     "yaw": -74.25254540771202
    },
-   "luma": 0.3822,
-   "std": 0.1936,
-   "trim": 1.268,
-   "rigK": 1,
-   "lampK": 3,
-   "clear": 99,
+   "t": 91.65,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 17376,
+     "luma": 0.501,
+     "burn": 0.0065,
+     "bright": 0.065
+    }
+   },
+   "luma": 0.3326,
+   "std": 0.1834,
+   "trim": 1,
+   "rigK": 1.5,
+   "lampK": 1.5,
+   "clear": 0.37,
    "camera": {
     "pos": [
      24.5,
@@ -4674,11 +6583,21 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.8961,
-   "std": 0.1611,
+   "t": 95.033,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 129600,
+     "luma": 0.849,
+     "burn": 0.4029,
+     "bright": 0.6734
+    }
+   },
+   "luma": 0.8493,
+   "std": 0.1966,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
+   "rigK": 1.5,
+   "lampK": 1.5,
    "clear": 99,
    "camera": {
     "pos": [
@@ -4711,7 +6630,7 @@
       1,
       1
      ],
-     "visible": 0.7988,
+     "visible": 0.7927,
      "minVisible": 0.3,
      "dx": 0.09,
      "dy": -0.014,
@@ -4774,12 +6693,22 @@
     "parts": 4,
     "dressing": 0
    },
-   "luma": 0.5377,
-   "std": 0.2058,
+   "t": 97.017,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 98992,
+     "luma": 0.484,
+     "burn": 0,
+     "bright": 0.0151
+    }
+   },
+   "luma": 0.4797,
+   "std": 0.1972,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
-   "clear": 1.47,
+   "rigK": 1.5,
+   "lampK": 1.5,
+   "clear": 0.39,
    "camera": {
     "pos": [
      34.36,
@@ -4828,7 +6757,7 @@
    "vo": "\"PULL!\" The whole town lets GO.",
    "light": "night",
    "flags": [
-    "kid visible 52% < 60% (ID buffer)"
+    "kid visible 51% < 60% (ID buffer)"
    ],
    "props": {
     "drawn": [
@@ -4954,11 +6883,39 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.6354,
-   "std": 0.1966,
+   "t": 99.517,
+   "sync": false,
+   "faces": {
+    "crew": {
+     "px": 18212,
+     "luma": 0.731,
+     "burn": 0.122,
+     "bright": 0.3751
+    },
+    "crew2": {
+     "px": 14948,
+     "luma": 0.596,
+     "burn": 0.0124,
+     "bright": 0.1066
+    },
+    "kid": {
+     "px": 3869,
+     "luma": 0.624,
+     "burn": 0.0134,
+     "bright": 0.1401
+    },
+    "mom": {
+     "px": 2880,
+     "luma": 0.625,
+     "burn": 0.0017,
+     "bright": 0.1611
+    }
+   },
+   "luma": 0.5344,
+   "std": 0.1994,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
+   "rigK": 1.5,
+   "lampK": 1.5,
    "clear": 99,
    "camera": {
     "pos": [
@@ -4987,15 +6944,15 @@
      ],
      "box": [
       0.5413,
-      0.2996,
+      0.2918,
       0.4284,
-      0.318
+      0.3258
      ],
      "visible": 1,
      "minVisible": 0.6,
      "dx": 0.024,
-     "dy": 0.01,
-     "heightK": 0.91,
+     "dy": 0.006,
+     "heightK": 0.94,
      "face": 1,
      "behind": 0
     },
@@ -5033,15 +6990,15 @@
      ],
      "box": [
       0.3259,
-      0.3263,
-      0.2023,
-      0.1619
+      0.3393,
+      0.1895,
+      0.1489
      ],
-     "visible": 0.5242,
+     "visible": 0.5085,
      "minVisible": 0.6,
-     "dx": 0.02,
-     "dy": -0.016,
-     "heightK": 1.2,
+     "dx": 0.014,
+     "dy": -0.01,
+     "heightK": 1.1,
      "face": 0,
      "behind": 0
     },
@@ -5151,11 +7108,27 @@
     "parts": 0,
     "dressing": 0
    },
-   "luma": 0.7241,
-   "std": 0.2171,
+   "t": 101.633,
+   "sync": false,
+   "faces": {
+    "knot": {
+     "px": 104640,
+     "luma": 0.619,
+     "burn": 0.0475,
+     "bright": 0.1961
+    },
+    "hero": {
+     "px": 47600,
+     "luma": 0.702,
+     "burn": 0.1627,
+     "bright": 0.3438
+    }
+   },
+   "luma": 0.6274,
+   "std": 0.2338,
    "trim": 1,
-   "rigK": 1,
-   "lampK": 3,
+   "rigK": 1.5,
+   "lampK": 1.5,
    "clear": 99,
    "camera": {
     "pos": [
@@ -5243,6 +7216,9 @@
     "parts": 0,
     "dressing": 0
    },
+   "t": 105.8,
+   "sync": false,
+   "faces": {},
    "luma": 0.4451,
    "std": 0.121,
    "trim": 1,
@@ -5346,6 +7322,22 @@
    "fade": {
     "parts": 0,
     "dressing": 0
+   },
+   "t": 107.733,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 41180,
+     "luma": 0.53,
+     "burn": 0,
+     "bright": 0.004
+    },
+    "knot": {
+     "px": 37504,
+     "luma": 0.366,
+     "burn": 0,
+     "bright": 0.0037
+    }
    },
    "luma": 0.4312,
    "std": 0.2863,
@@ -5468,6 +7460,16 @@
    "fade": {
     "parts": 2,
     "dressing": 0
+   },
+   "t": 109.517,
+   "sync": false,
+   "faces": {
+    "hero": {
+     "px": 129600,
+     "luma": 0.502,
+     "burn": 0,
+     "bright": 0
+    }
    },
    "luma": 0.5015,
    "std": 0.2288,
