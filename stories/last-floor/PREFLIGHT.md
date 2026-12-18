@@ -273,3 +273,12 @@ Mark agreed: keep the v2 giant smile subtle (a stronger pose tears the beard). S
 
 ## STORYBOARD v2 APPROVED (owner, 2026-12-17 13:18)
 Mark approved board v2 (board/layout2.json, commit 2efe906: 45 setups, 83 cuts, real-engine clay v2 + v2b) on ONE condition: "the storyboard will be fulfilled by the final mp4". So: the 9 setups fixed after clay v2b (4c, 5, 6, 7, 10, 29, 32, 39, 41c) are clay-checked first (STOP if any is OFF); every reel cut passes the MATCH GATE against its board frame (target 83/83); a cut that misses is reported and fixed in the board, never silently changed; the final 1080x1920 is the approved reel re-rendered, nothing re-staged.
+
+## REEL v2 VERDICT + DECISIONS (owner, 2026-12-18 09:33)
+Reel v2: 83 cuts, matches 59/83; story reads but plays like a slideshow (62/83 cuts frozen poses). 4-council verdict (chat): story 6, camera/staging 5, animation 2, audience/Shorts 3.
+Mark decided:
+- MOTION: real actions — walk / climb / turn / react inside cuts on key beats, plus everyone alive (breathing, blinks, eye darts, head turns, crowd idle variety). Owner approves these as NEW OPT-IN engine options (style-lock exception for movement; look, hero, faces, camera kit unchanged; golden:check stays green).
+- HOOK: open on the BEANSTALK SHOWCASE; the chat decides the most striking, curious camera (replaces R1a/R2b/R3b as the opening).
+- SOUND: voice only (no music, no SFX).
+- CAPTIONS: word-by-word, burned in (allowed: captions are not labels).
+Plan: MOTION KIT session (engine opt-ins + a motion test) → chat boards v3 (actions per cut, eyelines, restaging, new hook) → clay v3 (first/mid/last frames) → reel v3 → ONE fix list → ONE fix round → final 1080x1920.
