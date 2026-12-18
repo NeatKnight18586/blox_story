@@ -1,0 +1,1216 @@
+{
+ "spec": "stories/last-floor/board/motion-test.episode.json",
+ "cues": "stories/last-floor/board/motion-test-cues.json",
+ "preset": "lastfloor",
+ "synthetic": false,
+ "profile": "episode (hard: page / asset / camera-in-geometry / black frame / detached limb; soft: the rest)",
+ "pages": {
+  "lfbBase": {
+   "loadS": 12.1,
+   "pageErrors": [],
+   "have": {
+    "stalk": true,
+    "hero": true,
+    "meadow": true,
+    "mud": true,
+    "aerial": true,
+    "land": true,
+    "town0": true,
+    "dress": true
+   }
+  },
+  "lfbTiers": {
+   "loadS": 16.8,
+   "pageErrors": [],
+   "have": {
+    "stalk": true,
+    "hero": true,
+    "meadow": true,
+    "mud": true,
+    "aerial": true,
+    "land": true,
+    "town0": true,
+    "set2_mist0": true,
+    "set2_mistg": true,
+    "set2_rain0": true,
+    "set2_raing": true,
+    "set2_white0": true,
+    "set2_whiteg": true,
+    "set2_gold0": true,
+    "set2_goldg": true,
+    "dress": true
+   }
+  }
+ },
+ "hard": [
+  "S101: MATCH at 65: hero: centre off by 0.099 of frame (> 0.05; board 0.48,0.57, render 0.57,0.53)",
+  "S105: MATCH at 297: hero: centre off by 0.082 of frame (> 0.05; board 0.50,0.76, render 0.50,0.68)",
+  "S105: camera inside geometry at 325 (nearest surface 0.29 stud)",
+  "S105: camera inside geometry at 353 (nearest surface 0.01 stud)",
+  "S105: MATCH at 353: hero: centre off by 0.094 of frame (> 0.05; board 0.50,0.79, render 0.50,0.70)",
+  "S105: MATCH at 353: hero: height -22 % vs the board (> ±20 %)",
+  "S105: MATCH at 353: hero: visible 0.45 < 0.6",
+  "S106: MATCH at 437: hero: centre off by 0.104 of frame (> 0.05; board 0.48,0.57, render 0.57,0.53)",
+  "S103: MATCH at 144: hero: centre off by 0.072 of frame (> 0.05; board 0.29,0.46, render 0.35,0.42)",
+  "S104: MATCH at 240: goldkid: visible 0.49 < 0.6",
+  "S104: MATCH at 296: goldkid: centre off by 0.137 of frame (> 0.05; board 0.66,0.55, render 0.52,0.54)",
+  "S104: MATCH at 296: goldkid: visible 0.51 < 0.6"
+ ],
+ "soft": [
+  "S101: luma 0.252 < .38 at 0",
+  "S101: luma 0.314 < .38 at 33",
+  "S101: luma 0.32 < .38 at 65",
+  "S102: luma 0.268 < .38 at 66",
+  "S102: luma 0.27 < .38 at 105",
+  "S102: luma 0.242 < .38 at 143",
+  "S105: camera clearance 0.61 < 2 studs at 297",
+  "S105: luma 0.366 < .38 at 297",
+  "S105: luma 0.374 < .38 at 325",
+  "S106: luma 0.253 < .38 at 354",
+  "S106: luma 0.313 < .38 at 396",
+  "S106: luma 0.319 < .38 at 437"
+ ],
+ "kidsRules": {
+  "note": "kids-format checkPlan rules, reported only (episode profile)",
+  "errors": [
+   "last frame ends at 14.60 s, want voice + 0.85 = 14.85 s (format 6)",
+   "format 6: no hero named (spec.hero or a cast entry with troupe HERO)",
+   "S101: unknown size \"MS\"",
+   "S102: unknown size \"MS\"",
+   "S103: unknown size \"MS\"",
+   "S104: unknown size \"MWS\"",
+   "S105: unknown size \"MCU\"",
+   "S106: unknown size \"MS\"",
+   "no wide shot in the first 6 s"
+  ],
+  "warnings": []
+ },
+ "shots": [
+  {
+   "id": "S101",
+   "t": 0,
+   "dur": 2.2,
+   "loc": "lfbBase",
+   "then": null,
+   "move": "push in",
+   "size": "MS",
+   "standin": null,
+   "hard": [
+    "MATCH at 65: hero: centre off by 0.099 of frame (> 0.05; board 0.48,0.57, render 0.57,0.53)"
+   ],
+   "soft": [
+    "luma 0.252 < .38 at 0",
+    "luma 0.314 < .38 at 33",
+    "luma 0.32 < .38 at 65"
+   ],
+   "frames": [
+    {
+     "f": 0,
+     "luma": {
+      "mean": 0.252,
+      "std": 0.164,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.7,
+      5.6,
+      -130.9
+     ],
+     "fov": 58,
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0266,
+        "dh": 0.1435,
+        "visible": 1,
+        "box": [
+         0.3037,
+         0.2917,
+         0.4519,
+         0.3625
+        ],
+        "expect": [
+         0.417,
+         0.341,
+         0.224,
+         0.317
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.164,
+       "mean": 0.252
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         0,
+         0,
+         -146
+        ],
+        "yaw": 180
+       }
+      }
+     }
+    },
+    {
+     "f": 33,
+     "luma": {
+      "mean": 0.314,
+      "std": 0.199,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.5,
+      5.5,
+      -130.5
+     ],
+     "fov": 58
+    },
+    {
+     "f": 65,
+     "luma": {
+      "mean": 0.32,
+      "std": 0.205,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.3,
+      5.4,
+      -130.1
+     ],
+     "fov": 58,
+     "match": {
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.099 of frame (> 0.05; board 0.48,0.57, render 0.57,0.53)"
+      ],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": false,
+        "fails": [
+         "hero: centre off by 0.099 of frame (> 0.05; board 0.48,0.57, render 0.57,0.53)"
+        ],
+        "dc": 0.0986,
+        "dh": 0.1445,
+        "visible": 1,
+        "box": [
+         0.1407,
+         0.2583,
+         0.8519,
+         0.5333
+        ],
+        "expect": [
+         0.308,
+         0.334,
+         0.339,
+         0.466
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.205,
+       "mean": 0.32
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         0,
+         0,
+         -150
+        ],
+        "yaw": -180
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "5 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; ROOTS scarves)",
+    "acts (v3): 3 step(s) on hero; alive layer on 1 cast",
+    "alive crowds: 37 extras in 3 group(s), variants look/breathe/shift",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)"
+   ]
+  },
+  {
+   "id": "S102",
+   "t": 2.2,
+   "dur": 2.6,
+   "loc": "lfbBase",
+   "then": null,
+   "move": "rise",
+   "size": "MS",
+   "standin": null,
+   "hard": [],
+   "soft": [
+    "luma 0.268 < .38 at 66",
+    "luma 0.27 < .38 at 105",
+    "luma 0.242 < .38 at 143"
+   ],
+   "frames": [
+    {
+     "f": 66,
+     "luma": {
+      "mean": 0.268,
+      "std": 0.162,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.9,
+      6.2,
+      -117.8
+     ],
+     "fov": 54,
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "new13",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0252,
+        "dh": 0.0945,
+        "visible": 1,
+        "box": [
+         0.2074,
+         0.3833,
+         0.5852,
+         0.475
+        ],
+        "expect": [
+         0.335,
+         0.426,
+         0.306,
+         0.434
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.162,
+       "mean": 0.268
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "new13": {
+        "pos": [
+         9.65,
+         3,
+         -138.06
+        ],
+        "yaw": 0
+       }
+      }
+     }
+    },
+    {
+     "f": 105,
+     "luma": {
+      "mean": 0.27,
+      "std": 0.163,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.9,
+      6.6,
+      -117.8
+     ],
+     "fov": 54
+    },
+    {
+     "f": 143,
+     "luma": {
+      "mean": 0.242,
+      "std": 0.146,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.9,
+      7,
+      -117.8
+     ],
+     "fov": 54,
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "new13",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0179,
+        "dh": 0.0492,
+        "visible": 1,
+        "box": [
+         0.2222,
+         0.1583,
+         0.563,
+         0.4333
+        ],
+        "expect": [
+         0.339,
+         0.177,
+         0.298,
+         0.413
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.146,
+       "mean": 0.242
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "new13": {
+        "pos": [
+         9.65,
+         7,
+         -138.06
+        ],
+        "yaw": 0
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "v3: the acting town kid = the NEW13 cast actor (the instanced crowd cannot walk / climb)",
+    "1 townsfolk = the dressed crowd figures (look5 poses cheer; Face Pack mix, faces not set per person; ROOTS scarves)",
+    "acts (v3): 2 step(s) on new13; alive layer on 1 cast",
+    "alive crowds: 32 extras in 2 group(s), variants look/breathe/shift",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)"
+   ]
+  },
+  {
+   "id": "S103",
+   "t": 4.8,
+   "dur": 3.2,
+   "loc": "lfbTiers",
+   "then": null,
+   "move": "push in",
+   "size": "MS",
+   "standin": null,
+   "hard": [
+    "MATCH at 144: hero: centre off by 0.072 of frame (> 0.05; board 0.29,0.46, render 0.35,0.42)"
+   ],
+   "soft": [],
+   "frames": [
+    {
+     "f": 144,
+     "luma": {
+      "mean": 0.575,
+      "std": 0.227,
+      "white": 0
+     },
+     "clear": 2.77,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      68.9,
+      895.1,
+      155.6
+     ],
+     "fov": 52,
+     "match": {
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.072 of frame (> 0.05; board 0.29,0.46, render 0.35,0.42)"
+      ],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": false,
+        "fails": [
+         "hero: centre off by 0.072 of frame (> 0.05; board 0.29,0.46, render 0.35,0.42)"
+        ],
+        "dc": 0.0718,
+        "dh": 0.1072,
+        "visible": 1,
+        "box": [
+         0,
+         0.0708,
+         0.6963,
+         0.7042
+        ],
+        "expect": [
+         0.064,
+         0.139,
+         0.442,
+         0.636
+        ]
+       },
+       {
+        "id": "crest",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0176,
+        "dh": 0.0137,
+        "visible": 0.633,
+        "box": [
+         0.3259,
+         0.1792,
+         0.6741,
+         0.5292
+        ],
+        "expect": [
+         0.496,
+         0.191,
+         0.365,
+         0.522
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.227,
+       "mean": 0.575
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         1.1,
+         1.3,
+         -160.9
+        ],
+        "yaw": 200
+       },
+       "crest": {
+        "pos": [
+         -1.1,
+         1.3,
+         -159.1
+        ],
+        "yaw": 160
+       }
+      }
+     }
+    },
+    {
+     "f": 192,
+     "luma": {
+      "mean": 0.571,
+      "std": 0.218,
+      "white": 0
+     },
+     "clear": 2.75,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      68.8,
+      895.1,
+      155.2
+     ],
+     "fov": 52
+    },
+    {
+     "f": 239,
+     "luma": {
+      "mean": 0.566,
+      "std": 0.227,
+      "white": 0
+     },
+     "clear": 2.74,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      68.6,
+      895,
+      154.9
+     ],
+     "fov": 52,
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0498,
+        "dh": 0.1187,
+        "visible": 1,
+        "box": [
+         0.0444,
+         0,
+         0.4222,
+         0.8167
+        ],
+        "expect": [
+         0.141,
+         0.088,
+         0.273,
+         0.73
+        ]
+       },
+       {
+        "id": "crest",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0236,
+        "dh": 0.0043,
+        "visible": 0.968,
+        "box": [
+         0.5185,
+         0.15,
+         0.4222,
+         0.5875
+        ],
+        "expect": [
+         0.559,
+         0.156,
+         0.295,
+         0.585
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.227,
+       "mean": 0.566
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         1.1,
+         1.3,
+         -160.9
+        ],
+        "yaw": -78
+       },
+       "crest": {
+        "pos": [
+         -1.1,
+         1.3,
+         -159.1
+        ],
+        "yaw": 102
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "acts (v3): 6 step(s) on hero, crest; alive layer on 2 cast",
+    "alive crowds: 112 extras in 6 group(s), variants look/breathe/talk/shift",
+    "hide-near (6 studs): 1 dressed extra(s) hidden: gold at board -5.3,5.8,-171.2 (5.6 studs from the lens)",
+    "cloud clear r 40: instances hidden deckpad-fuzz-tufts 9",
+    "haze x0.5 for the cut (cloud clear)"
+   ]
+  },
+  {
+   "id": "S104",
+   "t": 8,
+   "dur": 1.9,
+   "loc": "lfbTiers",
+   "then": null,
+   "move": "push in",
+   "size": "MWS",
+   "standin": null,
+   "hard": [
+    "MATCH at 240: goldkid: visible 0.49 < 0.6",
+    "MATCH at 296: goldkid: centre off by 0.137 of frame (> 0.05; board 0.66,0.55, render 0.52,0.54)",
+    "MATCH at 296: goldkid: visible 0.51 < 0.6"
+   ],
+   "soft": [],
+   "frames": [
+    {
+     "f": 240,
+     "luma": {
+      "mean": 0.576,
+      "std": 0.298,
+      "white": 0
+     },
+     "clear": 3.45,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      71.2,
+      895,
+      146.7
+     ],
+     "fov": 62,
+     "match": {
+      "pass": false,
+      "fails": [
+       "goldkid: visible 0.49 < 0.6"
+      ],
+      "rows": [
+       {
+        "id": "goldkid",
+        "pass": false,
+        "fails": [
+         "goldkid: visible 0.49 < 0.6"
+        ],
+        "dc": 0.0175,
+        "dh": -0.085,
+        "visible": 0.492,
+        "box": [
+         0.2889,
+         0.325,
+         0.7037,
+         0.4667
+        ],
+        "expect": [
+         0.465,
+         0.286,
+         0.347,
+         0.51
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.298,
+       "mean": 0.576
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "goldkid": {
+        "pos": [
+         -4,
+         1.3,
+         -172
+        ],
+        "yaw": 355
+       }
+      }
+     }
+    },
+    {
+     "f": 268,
+     "luma": {
+      "mean": 0.549,
+      "std": 0.302,
+      "white": 0
+     },
+     "clear": 3.37,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      71.4,
+      895,
+      147.2
+     ],
+     "fov": 62
+    },
+    {
+     "f": 296,
+     "luma": {
+      "mean": 0.523,
+      "std": 0.305,
+      "white": 0
+     },
+     "clear": 3.28,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      71.6,
+      895,
+      147.7
+     ],
+     "fov": 62,
+     "match": {
+      "pass": false,
+      "fails": [
+       "goldkid: centre off by 0.137 of frame (> 0.05; board 0.66,0.55, render 0.52,0.54)",
+       "goldkid: visible 0.51 < 0.6"
+      ],
+      "rows": [
+       {
+        "id": "goldkid",
+        "pass": false,
+        "fails": [
+         "goldkid: centre off by 0.137 of frame (> 0.05; board 0.66,0.55, render 0.52,0.54)",
+         "goldkid: visible 0.51 < 0.6"
+        ],
+        "dc": 0.1366,
+        "dh": -0.0103,
+        "visible": 0.511,
+        "box": [
+         0.0444,
+         0.25,
+         0.9556,
+         0.575
+        ],
+        "expect": [
+         0.461,
+         0.256,
+         0.395,
+         0.581
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.305,
+       "mean": 0.523
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "goldkid": {
+        "pos": [
+         -4,
+         1.3,
+         -172
+        ],
+        "yaw": -5
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "6 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; GOLD scarves)",
+    "acts (v3): 2 step(s) on goldkid; alive layer on 1 cast",
+    "alive crowds: 118 extras in 7 group(s), variants look/breathe/talk/shift",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: instances hidden deckpad-fuzz-tufts 9; meshes hidden (lens inside) cloudvol-gold",
+    "haze x0.5 for the cut (cloud clear)"
+   ]
+  },
+  {
+   "id": "S105",
+   "t": 9.9,
+   "dur": 1.9,
+   "loc": "lfbBase",
+   "then": null,
+   "move": "push in",
+   "size": "MCU",
+   "standin": null,
+   "hard": [
+    "MATCH at 297: hero: centre off by 0.082 of frame (> 0.05; board 0.50,0.76, render 0.50,0.68)",
+    "camera inside geometry at 325 (nearest surface 0.29 stud)",
+    "camera inside geometry at 353 (nearest surface 0.01 stud)",
+    "MATCH at 353: hero: centre off by 0.094 of frame (> 0.05; board 0.50,0.79, render 0.50,0.70)",
+    "MATCH at 353: hero: height -22 % vs the board (> ±20 %)",
+    "MATCH at 353: hero: visible 0.45 < 0.6"
+   ],
+   "soft": [
+    "camera clearance 0.61 < 2 studs at 297",
+    "luma 0.366 < .38 at 297",
+    "luma 0.374 < .38 at 325"
+   ],
+   "frames": [
+    {
+     "f": 297,
+     "luma": {
+      "mean": 0.366,
+      "std": 0.186,
+      "white": 0
+     },
+     "clear": 0.61,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      104.6,
+      2.4,
+      -111.2
+     ],
+     "fov": 50,
+     "match": {
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.082 of frame (> 0.05; board 0.50,0.76, render 0.50,0.68)"
+      ],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": false,
+        "fails": [
+         "hero: centre off by 0.082 of frame (> 0.05; board 0.50,0.76, render 0.50,0.68)"
+        ],
+        "dc": 0.0818,
+        "dh": -0.0885,
+        "visible": 0.859,
+        "box": [
+         0.0593,
+         0.3583,
+         0.8815,
+         0.6417
+        ],
+        "expect": [
+         0.251,
+         0.409,
+         0.498,
+         0.704
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.186,
+       "mean": 0.366
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         19.9,
+         0,
+         -141.6
+        ],
+        "yaw": -175.5
+       }
+      }
+     }
+    },
+    {
+     "f": 325,
+     "luma": {
+      "mean": 0.374,
+      "std": 0.186,
+      "white": 0
+     },
+     "clear": 0.29,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      104.4,
+      2.5,
+      -110.9
+     ],
+     "fov": 50
+    },
+    {
+     "f": 353,
+     "luma": {
+      "mean": 0.412,
+      "std": 0.18,
+      "white": 0
+     },
+     "clear": 0.01,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      104.2,
+      2.5,
+      -110.6
+     ],
+     "fov": 50,
+     "match": {
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.094 of frame (> 0.05; board 0.50,0.79, render 0.50,0.70)",
+       "hero: height -22 % vs the board (> ±20 %)",
+       "hero: visible 0.45 < 0.6"
+      ],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": false,
+        "fails": [
+         "hero: centre off by 0.094 of frame (> 0.05; board 0.50,0.79, render 0.50,0.70)",
+         "hero: height -22 % vs the board (> ±20 %)",
+         "hero: visible 0.45 < 0.6"
+        ],
+        "dc": 0.0937,
+        "dh": -0.2171,
+        "visible": 0.445,
+        "box": [
+         0.0148,
+         0.3917,
+         0.9704,
+         0.6083
+        ],
+        "expect": [
+         0.225,
+         0.401,
+         0.551,
+         0.777
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.18,
+       "mean": 0.412
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         19.9,
+         0,
+         -141.6
+        ],
+        "yaw": -175.5
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "acts (v3): 2 step(s) on hero; alive layer on 1 cast",
+    "alive crowds: 32 extras in 2 group(s), variants look/breathe/shift",
+    "light fill 0.6 (front) toward the subject's face",
+    "camera inside geometry (0.06 stud): moved 1.00 studs (back along the view ray)",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)"
+   ]
+  },
+  {
+   "id": "S106",
+   "t": 11.8,
+   "dur": 2.8,
+   "loc": "lfbBase",
+   "then": null,
+   "move": "push in",
+   "size": "MS",
+   "standin": null,
+   "hard": [
+    "MATCH at 437: hero: centre off by 0.104 of frame (> 0.05; board 0.48,0.57, render 0.57,0.53)"
+   ],
+   "soft": [
+    "luma 0.253 < .38 at 354",
+    "luma 0.313 < .38 at 396",
+    "luma 0.319 < .38 at 437"
+   ],
+   "frames": [
+    {
+     "f": 354,
+     "luma": {
+      "mean": 0.253,
+      "std": 0.164,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.7,
+      5.6,
+      -130.9
+     ],
+     "fov": 58,
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0266,
+        "dh": 0.1435,
+        "visible": 1,
+        "box": [
+         0.3037,
+         0.2917,
+         0.4519,
+         0.3625
+        ],
+        "expect": [
+         0.417,
+         0.341,
+         0.224,
+         0.317
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.164,
+       "mean": 0.253
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         0,
+         0,
+         -146
+        ],
+        "yaw": 180
+       }
+      }
+     }
+    },
+    {
+     "f": 396,
+     "luma": {
+      "mean": 0.313,
+      "std": 0.199,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.5,
+      5.5,
+      -130.5
+     ],
+     "fov": 58
+    },
+    {
+     "f": 437,
+     "luma": {
+      "mean": 0.319,
+      "std": 0.205,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.3,
+      5.4,
+      -130.1
+     ],
+     "fov": 58,
+     "match": {
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.104 of frame (> 0.05; board 0.48,0.57, render 0.57,0.53)"
+      ],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": false,
+        "fails": [
+         "hero: centre off by 0.104 of frame (> 0.05; board 0.48,0.57, render 0.57,0.53)"
+        ],
+        "dc": 0.1045,
+        "dh": 0.1534,
+        "visible": 1,
+        "box": [
+         0.1481,
+         0.2583,
+         0.8519,
+         0.5375
+        ],
+        "expect": [
+         0.308,
+         0.334,
+         0.339,
+         0.466
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.205,
+       "mean": 0.319
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         0,
+         0,
+         -150
+        ],
+        "yaw": -180
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "5 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; ROOTS scarves)",
+    "acts (v3): 3 step(s) on hero; alive layer on 1 cast",
+    "alive crowds: 37 extras in 3 group(s), variants look/breathe/shift",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)"
+   ]
+  }
+ ]
+}

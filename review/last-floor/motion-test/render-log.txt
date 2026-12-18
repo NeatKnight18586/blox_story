@@ -1,0 +1,8 @@
+stories/last-floor/board/motion-test.episode.json: 438 frames; 0 cached, 95 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":95,"cached":0,"linked":95,"wallSeconds":458.1,"msPerFrame":315}
+stories/last-floor/board/motion-test.episode.json: 438 frames; 153 cached, 95 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":95,"cached":153,"linked":95,"wallSeconds":653.5,"msPerFrame":377}
+stories/last-floor/board/motion-test.episode.json: 438 frames; 0 cached, 95 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":95,"cached":0,"linked":95,"wallSeconds":317.9,"msPerFrame":259}
+stories/last-floor/board/motion-test.episode.json: 438 frames; 0 cached, 153 to render at 270×480, 1 worker(s)
+{"status":"done","rendered":153,"cached":0,"linked":153,"wallSeconds":1182.2,"msPerFrame":359}

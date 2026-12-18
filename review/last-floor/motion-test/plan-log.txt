@@ -1,0 +1,44 @@
+┌─────────┬────────┬──────┬─────┬────────────┬─────────────┬───────────┬──────┬──────┐
+│ (index) │ id     │ t    │ dur │ loc        │ setup       │ move      │ hard │ soft │
+├─────────┼────────┼──────┼─────┼────────────┼─────────────┼───────────┼──────┼──────┤
+│ 0       │ 'S101' │ 0    │ 2.2 │ 'lfbBase'  │ 'undefined' │ 'push in' │ 1    │ 3    │
+│ 1       │ 'S102' │ 2.2  │ 2.6 │ 'lfbBase'  │ 'undefined' │ 'rise'    │ 0    │ 3    │
+│ 2       │ 'S103' │ 4.8  │ 3.2 │ 'lfbTiers' │ 'undefined' │ 'push in' │ 1    │ 0    │
+│ 3       │ 'S104' │ 8    │ 1.9 │ 'lfbTiers' │ 'undefined' │ 'push in' │ 3    │ 0    │
+│ 4       │ 'S105' │ 9.9  │ 1.9 │ 'lfbBase'  │ 'undefined' │ 'push in' │ 6    │ 3    │
+│ 5       │ 'S106' │ 11.8 │ 2.8 │ 'lfbBase'  │ 'undefined' │ 'push in' │ 1    │ 3    │
+└─────────┴────────┴──────┴─────┴────────────┴─────────────┴───────────┴──────┴──────┘
+SOFT  S101: luma 0.252 < .38 at 0
+SOFT  S101: luma 0.314 < .38 at 33
+SOFT  S101: luma 0.32 < .38 at 65
+SOFT  S102: luma 0.268 < .38 at 66
+SOFT  S102: luma 0.27 < .38 at 105
+SOFT  S102: luma 0.242 < .38 at 143
+SOFT  S105: camera clearance 0.61 < 2 studs at 297
+SOFT  S105: luma 0.366 < .38 at 297
+SOFT  S105: luma 0.374 < .38 at 325
+SOFT  S106: luma 0.253 < .38 at 354
+SOFT  S106: luma 0.313 < .38 at 396
+SOFT  S106: luma 0.319 < .38 at 437
+KIDS  last frame ends at 14.60 s, want voice + 0.85 = 14.85 s (format 6)
+KIDS  format 6: no hero named (spec.hero or a cast entry with troupe HERO)
+KIDS  S101: unknown size "MS"
+KIDS  S102: unknown size "MS"
+KIDS  S103: unknown size "MS"
+KIDS  S104: unknown size "MWS"
+KIDS  S105: unknown size "MCU"
+KIDS  S106: unknown size "MS"
+KIDS  no wide shot in the first 6 s
+HARD  S101: MATCH at 65: hero: centre off by 0.099 of frame (> 0.05; board 0.48,0.57, render 0.57,0.53)
+HARD  S105: MATCH at 297: hero: centre off by 0.082 of frame (> 0.05; board 0.50,0.76, render 0.50,0.68)
+HARD  S105: camera inside geometry at 325 (nearest surface 0.29 stud)
+HARD  S105: camera inside geometry at 353 (nearest surface 0.01 stud)
+HARD  S105: MATCH at 353: hero: centre off by 0.094 of frame (> 0.05; board 0.50,0.79, render 0.50,0.70)
+HARD  S105: MATCH at 353: hero: height -22 % vs the board (> ±20 %)
+HARD  S105: MATCH at 353: hero: visible 0.45 < 0.6
+HARD  S106: MATCH at 437: hero: centre off by 0.104 of frame (> 0.05; board 0.48,0.57, render 0.57,0.53)
+HARD  S103: MATCH at 144: hero: centre off by 0.072 of frame (> 0.05; board 0.29,0.46, render 0.35,0.42)
+HARD  S104: MATCH at 240: goldkid: visible 0.49 < 0.6
+HARD  S104: MATCH at 296: goldkid: centre off by 0.137 of frame (> 0.05; board 0.66,0.55, render 0.52,0.54)
+HARD  S104: MATCH at 296: goldkid: visible 0.51 < 0.6
+{"preset":"lastfloor","shots":6,"hard":12,"soft":12,"kidsRules":9,"result":"FAIL"}
