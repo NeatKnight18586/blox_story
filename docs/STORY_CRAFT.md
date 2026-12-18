@@ -135,3 +135,16 @@ Production" (leaked 2024). Peak-end: Fredrickson & Kahneman (1993); Kahneman et 
 Sound: horror sound-design interviews (LBB 2024, HorrorFuel). Volze scripts: owner's transcripts of 10 Shorts (not stored).
 
 - **D21 ASSETS:** Assets: pick the best existing assets per episode (Creator Store via the farm fetcher, CC0), shapes untouched; they get the rbxlook lighting preset. Effort goes to story, camera and acting, not remodelling. Previs/animatic before any polish.
+
+## The shonen spine for a 60-120 s Roblox Short (owner 2026-12-18)
+"Bright and lively, like shonen" is a PLOT shape first (manga effects stay banned). Every script hits these beats, in about this order:
+1. HOOK (0-3 s): the world's most curious image + a rule that sounds unfair ("how high you climb is who you are").
+2. UNDERDOG + DREAM: the hero is at the bottom AND says out loud what he wants ("I'll stand on the Last Floor"). A dream line is mandatory; a sad status alone reads as a sad story.
+3. RIVAL: someone on top who embodies the rule (smug, not evil), introduced with a power moment.
+4. HUMILIATION: the hero fails in public; people laugh. Keep it short and a little funny.
+5. THE TRIAL: the stakes jump for EVERYONE (not just the hero) and the system fails.
+6. THE TURN: the hero acts BECAUSE of what makes him the underdog (root kid = he listens). A declaration line on the turn ("Then I'll climb it myself.").
+7. RALLY: the crowd / friends follow him — the "power of friendship" beat.
+8. RIVAL BECOMES ALLY: the hand-out, the rival takes it.
+9. HYPE PAYOFF: the world changes visibly + one last proud, funny or warm button line; the ending can loop to the hook.
+Tone rules: the hero is hopeful even when he is down (determined, never mopey); at least as many smile/determined beats as sad ones; one joke in the first third.
