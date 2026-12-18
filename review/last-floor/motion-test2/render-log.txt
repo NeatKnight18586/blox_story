@@ -1,8 +1,8 @@
 stories/last-floor/board/motion-test.episode.json: 534 frames; 0 cached, 120 to render at 270×480, 1 worker(s)
-{"status":"failed","rendered":0,"cached":0,"msPerFrame":null,"error":"page lfbBase failed: dress: Unexpected end of input undefined; ep: Unexpected end of input "}
+{"status":"done","rendered":120,"cached":0,"linked":120,"wallSeconds":448.1,"msPerFrame":263}
 stories/last-floor/board/motion-test.episode.json: 534 frames; 174 cached, 120 to render at 270×480, 1 worker(s)
-{"status":"failed","rendered":0,"cached":174,"msPerFrame":null,"error":"page lfbBase failed: dress: Unexpected end of input undefined; ep: Unexpected end of input "}
+{"status":"done","rendered":120,"cached":174,"linked":120,"wallSeconds":657.5,"msPerFrame":385}
 stories/last-floor/board/motion-test.episode.json: 534 frames; 0 cached, 120 to render at 270×480, 1 worker(s)
-{"status":"failed","rendered":0,"cached":0,"msPerFrame":null,"error":"page lfbBase failed: dress: Unexpected end of input undefined; ep: Unexpected end of input "}
+{"status":"done","rendered":120,"cached":0,"linked":120,"wallSeconds":618.9,"msPerFrame":295}
 stories/last-floor/board/motion-test.episode.json: 534 frames; 0 cached, 174 to render at 270×480, 1 worker(s)
-{"status":"failed","rendered":0,"cached":0,"msPerFrame":null,"error":"page lfbTiers failed: dress: Unexpected end of input undefined; ep: Unexpected end of input "}
+{"status":"done","rendered":174,"cached":0,"linked":174,"wallSeconds":2144.5,"msPerFrame":599}

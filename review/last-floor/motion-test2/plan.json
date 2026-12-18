@@ -6,11 +6,8 @@
  "profile": "episode (hard: page / asset / camera-in-geometry / black frame / detached limb; soft: the rest)",
  "pages": {
   "lfbBase": {
-   "loadS": 10.5,
-   "pageErrors": [
-    "dress: Unexpected end of input undefined",
-    "ep: Unexpected end of input"
-   ],
+   "loadS": 17.6,
+   "pageErrors": [],
    "have": {
     "stalk": true,
     "hero": true,
@@ -18,15 +15,13 @@
     "mud": true,
     "aerial": true,
     "land": true,
-    "town0": true
+    "town0": true,
+    "dress": true
    }
   },
   "lfbTiers": {
-   "loadS": 14.1,
-   "pageErrors": [
-    "dress: Unexpected end of input undefined",
-    "ep: Unexpected end of input"
-   ],
+   "loadS": 22.8,
+   "pageErrors": [],
    "have": {
     "stalk": true,
     "hero": true,
@@ -42,15 +37,47 @@
     "set2_white0": true,
     "set2_whiteg": true,
     "set2_gold0": true,
-    "set2_goldg": true
+    "set2_goldg": true,
+    "dress": true
    }
   }
  },
  "hard": [
-  "lfbBase: page failed to load: dress: Unexpected end of input undefined; ep: Unexpected end of input",
-  "lfbTiers: page failed to load: dress: Unexpected end of input undefined; ep: Unexpected end of input"
+  "S102: MATCH at 155: new13: centre off by 0.085 of frame (> 0.05; board 0.52,0.35, render 0.60,0.38)",
+  "S105: MATCH at 330: hero: centre off by 0.102 of frame (> 0.05; board 0.50,0.62, render 0.50,0.52)",
+  "S105: MATCH at 330: hero: height 27 % vs the board (> ±20 %)",
+  "S105: MATCH at 330: hero: visible 0.30 < 0.6",
+  "S105: MATCH at 386: hero: centre off by 0.108 of frame (> 0.05; board 0.50,0.61, render 0.50,0.50)",
+  "S105: MATCH at 386: hero: height 28 % vs the board (> ±20 %)",
+  "S105: MATCH at 386: hero: visible 0.33 < 0.6",
+  "S106: MATCH at 387: hero: centre off by 0.094 of frame (> 0.05; board 0.50,0.62, render 0.50,0.53)",
+  "S106: MATCH at 387: hero: height 25 % vs the board (> ±20 %)",
+  "S106: MATCH at 387: hero: visible 0.30 < 0.6",
+  "S106: MATCH at 443: hero: centre off by 0.104 of frame (> 0.05; board 0.50,0.61, render 0.50,0.50)",
+  "S106: MATCH at 443: hero: height 26 % vs the board (> ±20 %)",
+  "S106: MATCH at 443: hero: visible 0.34 < 0.6",
+  "S107: MATCH at 533: hero: centre off by 0.055 of frame (> 0.05; board 0.47,0.60, render 0.45,0.55)",
+  "S104: MATCH at 258: goldkid: visible 0.51 < 0.6",
+  "S104: MATCH at 329: goldkid: visible 0.52 < 0.6"
  ],
- "soft": [],
+ "soft": [
+  "S101: luma 0.286 < .38 at 0",
+  "S101: luma 0.277 < .38 at 36",
+  "S101: luma 0.287 < .38 at 71",
+  "S102: luma 0.309 < .38 at 72",
+  "S102: luma 0.343 < .38 at 114",
+  "S102: luma 0.339 < .38 at 155",
+  "S105: camera clearance 1.17 < 2 studs at 330",
+  "S105: camera clearance 1.12 < 2 studs at 358",
+  "S105: camera clearance 1.06 < 2 studs at 386",
+  "S106: camera clearance 1.17 < 2 studs at 387",
+  "S106: camera clearance 1.12 < 2 studs at 415",
+  "S106: camera clearance 1.06 < 2 studs at 443",
+  "S107: luma 0.289 < .38 at 444",
+  "S107: luma 0.289 < .38 at 489",
+  "S107: luma 0.284 < .38 at 533",
+  "S104: camera clearance 1.74 < 2 studs at 329"
+ ],
  "kidsRules": {
   "note": "kids-format checkPlan rules, reported only (episode profile)",
   "errors": [
@@ -77,11 +104,171 @@
    "move": "push in",
    "size": "MS",
    "standin": null,
-   "hard": [
-    "not measured"
+   "hard": [],
+   "soft": [
+    "luma 0.286 < .38 at 0",
+    "luma 0.277 < .38 at 36",
+    "luma 0.287 < .38 at 71"
    ],
-   "soft": [],
-   "frames": []
+   "frames": [
+    {
+     "f": 0,
+     "luma": {
+      "mean": 0.286,
+      "std": 0.193,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.6,
+      4.9,
+      -131
+     ],
+     "fov": 50,
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0325,
+        "dh": 0.1285,
+        "visible": 1,
+        "box": [
+         0.2963,
+         0.2917,
+         0.5111,
+         0.3792
+        ],
+        "expect": [
+         0.445,
+         0.344,
+         0.235,
+         0.336
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.193,
+       "mean": 0.286
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         0,
+         0,
+         -144
+        ],
+        "yaw": 180
+       }
+      }
+     }
+    },
+    {
+     "f": 36,
+     "luma": {
+      "mean": 0.277,
+      "std": 0.208,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.3,
+      4.8,
+      -130.6
+     ],
+     "fov": 50
+    },
+    {
+     "f": 71,
+     "luma": {
+      "mean": 0.287,
+      "std": 0.22,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.1,
+      4.8,
+      -130.2
+     ],
+     "fov": 50,
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0489,
+        "dh": 0.1424,
+        "visible": 1,
+        "box": [
+         0,
+         0.225,
+         0.963,
+         0.65
+        ],
+        "expect": [
+         0.268,
+         0.313,
+         0.404,
+         0.569
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.22,
+       "mean": 0.287
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         0,
+         0,
+         -150
+        ],
+        "yaw": -180
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "5 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; ROOTS scarves)",
+    "acts: hero: the gait lands on the mark; its start sits 0.085 studs off the board's",
+    "acts: hero: wave on \"roots\" waits 0.31 s for the previous move",
+    "acts (v3): 3 step(s) on hero; idle = rbx_idle + IDLE_VARIANT on 1 cast",
+    "motion hero (adult_m, idle variant 5): walk gait rbx_walk 6.00 studs, 5.72 studs/s (rate 1.00), 0.00-1.52 s, start 0.085 off; wave → rbx_wave @ 1.52 s",
+    "crowds (spring6 crowdTracks): 37 extras in 3 group(s), clips idle/lookAround/rbx_laugh/shrug/rbx_point/rbx_wave, at most 2 moving at once in the cut",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)",
+    "MOTION AUDIT {\"frames\":72,\"jointGap\":0,\"climb\":{},\"hands\":{}}"
+   ]
   },
   {
    "id": "S102",
@@ -93,10 +280,176 @@
    "size": "MS",
    "standin": null,
    "hard": [
-    "not measured"
+    "MATCH at 155: new13: centre off by 0.085 of frame (> 0.05; board 0.52,0.35, render 0.60,0.38)"
    ],
-   "soft": [],
-   "frames": []
+   "soft": [
+    "luma 0.309 < .38 at 72",
+    "luma 0.343 < .38 at 114",
+    "luma 0.339 < .38 at 155"
+   ],
+   "frames": [
+    {
+     "f": 72,
+     "luma": {
+      "mean": 0.309,
+      "std": 0.198,
+      "white": 0.012
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      83.8,
+      8.2,
+      -113.7
+     ],
+     "fov": 62,
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "new13",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0174,
+        "dh": -0.0696,
+        "visible": 1,
+        "box": [
+         0.3704,
+         0.4708,
+         0.3185,
+         0.4792
+        ],
+        "expect": [
+         0.387,
+         0.441,
+         0.26,
+         0.515
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.198,
+       "mean": 0.309
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "new13": {
+        "pos": [
+         9.65,
+         3,
+         -138.06
+        ],
+        "yaw": 0
+       }
+      }
+     }
+    },
+    {
+     "f": 114,
+     "luma": {
+      "mean": 0.343,
+      "std": 0.208,
+      "white": 0.012
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      83.8,
+      8.5,
+      -113.7
+     ],
+     "fov": 62
+    },
+    {
+     "f": 155,
+     "luma": {
+      "mean": 0.339,
+      "std": 0.208,
+      "white": 0.011
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      83.8,
+      8.8,
+      -113.7
+     ],
+     "fov": 62,
+     "match": {
+      "pass": false,
+      "fails": [
+       "new13: centre off by 0.085 of frame (> 0.05; board 0.52,0.35, render 0.60,0.38)"
+      ],
+      "rows": [
+       {
+        "id": "new13",
+        "pass": false,
+        "fails": [
+         "new13: centre off by 0.085 of frame (> 0.05; board 0.52,0.35, render 0.60,0.38)"
+        ],
+        "dc": 0.0845,
+        "dh": -0.1498,
+        "visible": 1,
+        "box": [
+         0.363,
+         0.15,
+         0.4667,
+         0.4625
+        ],
+        "expect": [
+         0.384,
+         0.08,
+         0.266,
+         0.544
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.208,
+       "mean": 0.339
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "new13": {
+        "pos": [
+         9.65,
+         7,
+         -138.06
+        ],
+        "yaw": 0
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "v3: the acting town kid = the NEW13 cast actor (the instanced crowd cannot walk / climb)",
+    "1 townsfolk = the dressed crowd figures (look5 poses cheer; Face Pack mix, faces not set per person; ROOTS scarves)",
+    "acts (v3): 2 step(s) on new13; idle = rbx_idle + IDLE_VARIANT on 1 cast",
+    "motion new13 (adult_m, idle variant 4): climb rbx_climb dy 4, 3.00 studs/s (clip rate 0.60), 0.00-1.56 s",
+    "crowds (spring6 crowdTracks): 32 extras in 2 group(s), clips idle/lookAround/rbx_laugh/shrug/rbx_point/rbx_wave, at most 2 moving at once in the cut",
+    "climb stance town: 0.85 studs off the bark, lean -18° + the bark's own tilt (clip: nearest hand 0.63..1.05, foot 0.67..1.06 forward; flat-wall worst 0.218)",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)",
+    "MOTION AUDIT {\"frames\":84,\"jointGap\":0,\"climb\":{},\"hands\":{}}"
+   ]
   },
   {
    "id": "S103",
@@ -107,11 +460,221 @@
    "move": "push in",
    "size": "MS",
    "standin": null,
-   "hard": [
-    "not measured"
-   ],
+   "hard": [],
    "soft": [],
-   "frames": []
+   "frames": [
+    {
+     "f": 156,
+     "luma": {
+      "mean": 0.584,
+      "std": 0.205,
+      "white": 0
+     },
+     "clear": 3.6,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      70.5,
+      896,
+      159.6
+     ],
+     "fov": 44,
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0331,
+        "dh": 0.1169,
+        "visible": 0.845,
+        "box": [
+         0.0222,
+         0.2208,
+         0.5704,
+         0.4792
+        ],
+        "expect": [
+         0.151,
+         0.279,
+         0.31,
+         0.429
+        ]
+       },
+       {
+        "id": "crest",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0234,
+        "dh": 0.0185,
+        "visible": 0.95,
+        "box": [
+         0.4074,
+         0.2458,
+         0.5926,
+         0.5042
+        ],
+        "expect": [
+         0.544,
+         0.262,
+         0.36,
+         0.495
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.205,
+       "mean": 0.584
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         0.9239393495251875,
+         1.3,
+         -158.38670025153445
+        ],
+        "yaw": 215
+       },
+       "crest": {
+        "pos": [
+         -1.7447876935067923,
+         1.3,
+         -160.64196254142064
+        ],
+        "yaw": 145
+       }
+      }
+     }
+    },
+    {
+     "f": 207,
+     "luma": {
+      "mean": 0.586,
+      "std": 0.205,
+      "white": 0
+     },
+     "clear": 3.55,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      70.3,
+      895.9,
+      159.1
+     ],
+     "fov": 44
+    },
+    {
+     "f": 257,
+     "luma": {
+      "mean": 0.577,
+      "std": 0.211,
+      "white": 0
+     },
+     "clear": 3.51,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      70.1,
+      895.9,
+      158.5
+     ],
+     "fov": 44,
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0373,
+        "dh": 0.1283,
+        "visible": 1,
+        "box": [
+         0.0741,
+         0.1917,
+         0.4222,
+         0.5292
+        ],
+        "expect": [
+         0.158,
+         0.259,
+         0.257,
+         0.469
+        ]
+       },
+       {
+        "id": "crest",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0136,
+        "dh": 0.0096,
+        "visible": 0.954,
+        "box": [
+         0.5185,
+         0.2208,
+         0.4815,
+         0.5583
+        ],
+        "expect": [
+         0.587,
+         0.235,
+         0.33,
+         0.553
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.211,
+       "mean": 0.577
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         0.9239393495251875,
+         1.3,
+         -158.38670025153445
+        ],
+        "yaw": -110
+       },
+       "crest": {
+        "pos": [
+         -1.7447876935067923,
+         1.3,
+         -160.64196254142064
+        ],
+        "yaw": 110
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "acts (v3): 6 step(s) on hero, crest; idle = rbx_idle + IDLE_VARIANT on 2 cast",
+    "motion hero (adult_m, idle variant 3): reach → spring6 reach @ 0.27 s; handshake with crest (aimArm, clasp gap 0, aim err 0.225/0.126)",
+    "motion crest (adult_m, idle variant 0): handshake with hero (aimArm, clasp gap 0, aim err 0.224/0.112)",
+    "crowds (spring6 crowdTracks): 112 extras in 6 group(s), clips idle/rbx_point/lookAround/rbx_laugh/rbx_wave/shrug, at most 10 moving at once in the cut",
+    "hide-near (8 studs): 1 dressed extra(s) hidden: gold at board -5.4,5.8,-171.2 (6.7 studs from the lens)",
+    "cloud clear r 40: instances hidden deckpad-fuzz-tufts 9",
+    "haze x0.5 for the cut (cloud clear)",
+    "MOTION AUDIT {\"frames\":102,\"jointGap\":0,\"climb\":{},\"hands\":{\"hero+crest\":[0.2,0.289]}}"
+   ]
   },
   {
    "id": "S104",
@@ -123,10 +686,177 @@
    "size": "MWS",
    "standin": null,
    "hard": [
-    "not measured"
+    "MATCH at 258: goldkid: visible 0.51 < 0.6",
+    "MATCH at 329: goldkid: visible 0.52 < 0.6"
    ],
-   "soft": [],
-   "frames": []
+   "soft": [
+    "camera clearance 1.74 < 2 studs at 329"
+   ],
+   "frames": [
+    {
+     "f": 258,
+     "luma": {
+      "mean": 0.644,
+      "std": 0.282,
+      "white": 0
+     },
+     "clear": 2.71,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      68,
+      898.4,
+      143.2
+     ],
+     "fov": 50,
+     "match": {
+      "pass": false,
+      "fails": [
+       "goldkid: visible 0.51 < 0.6"
+      ],
+      "rows": [
+       {
+        "id": "goldkid",
+        "pass": false,
+        "fails": [
+         "goldkid: visible 0.51 < 0.6"
+        ],
+        "dc": 0.0138,
+        "dh": -0.1057,
+        "visible": 0.51,
+        "box": [
+         0.2,
+         0.3875,
+         0.6,
+         0.3667
+        ],
+        "expect": [
+         0.353,
+         0.352,
+         0.295,
+         0.41
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.282,
+       "mean": 0.644
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "goldkid": {
+        "pos": [
+         -4,
+         1.3,
+         -172
+        ],
+        "yaw": 0
+       }
+      }
+     }
+    },
+    {
+     "f": 294,
+     "luma": {
+      "mean": 0.634,
+      "std": 0.288,
+      "white": 0
+     },
+     "clear": 2.41,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      68.4,
+      898.2,
+      143.9
+     ],
+     "fov": 50
+    },
+    {
+     "f": 329,
+     "luma": {
+      "mean": 0.623,
+      "std": 0.289,
+      "white": 0
+     },
+     "clear": 1.74,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      68.7,
+      898.1,
+      144.6
+     ],
+     "fov": 50,
+     "match": {
+      "pass": false,
+      "fails": [
+       "goldkid: visible 0.52 < 0.6"
+      ],
+      "rows": [
+       {
+        "id": "goldkid",
+        "pass": false,
+        "fails": [
+         "goldkid: visible 0.52 < 0.6"
+        ],
+        "dc": 0.0169,
+        "dh": -0.0801,
+        "visible": 0.516,
+        "box": [
+         0.1852,
+         0.3667,
+         0.6444,
+         0.425
+        ],
+        "expect": [
+         0.332,
+         0.333,
+         0.336,
+         0.462
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.289,
+       "mean": 0.623
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "goldkid": {
+        "pos": [
+         -4,
+         1.3,
+         -172
+        ],
+        "yaw": 0
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "6 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; GOLD scarves)",
+    "acts (v3): 2 step(s) on goldkid; idle = rbx_idle + IDLE_VARIANT on 1 cast",
+    "motion goldkid (adult_m, idle variant 2): cheer → rbx_cheer @ 0.75 s",
+    "crowds (spring6 crowdTracks): 118 extras in 7 group(s), clips idle/rbx_point/lookAround/rbx_laugh/rbx_wave/shrug, at most 10 moving at once in the cut",
+    "hide-near (10 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: instances hidden deckpad-fuzz-tufts 9; meshes hidden (lens inside) cloudvol-gold",
+    "haze x0.5 for the cut (cloud clear)",
+    "MOTION AUDIT {\"frames\":72,\"jointGap\":0,\"climb\":{},\"hands\":{}}"
+   ]
   },
   {
    "id": "S105",
@@ -138,10 +868,190 @@
    "size": "MCU",
    "standin": null,
    "hard": [
-    "not measured"
+    "MATCH at 330: hero: centre off by 0.102 of frame (> 0.05; board 0.50,0.62, render 0.50,0.52)",
+    "MATCH at 330: hero: height 27 % vs the board (> ±20 %)",
+    "MATCH at 330: hero: visible 0.30 < 0.6",
+    "MATCH at 386: hero: centre off by 0.108 of frame (> 0.05; board 0.50,0.61, render 0.50,0.50)",
+    "MATCH at 386: hero: height 28 % vs the board (> ±20 %)",
+    "MATCH at 386: hero: visible 0.33 < 0.6"
    ],
-   "soft": [],
-   "frames": []
+   "soft": [
+    "camera clearance 1.17 < 2 studs at 330",
+    "camera clearance 1.12 < 2 studs at 358",
+    "camera clearance 1.06 < 2 studs at 386"
+   ],
+   "frames": [
+    {
+     "f": 330,
+     "luma": {
+      "mean": 0.411,
+      "std": 0.124,
+      "white": 0
+     },
+     "clear": 1.17,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      102.3,
+      4.4,
+      -107.5
+     ],
+     "fov": 40,
+     "match": {
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.102 of frame (> 0.05; board 0.50,0.62, render 0.50,0.52)",
+       "hero: height 27 % vs the board (> ±20 %)",
+       "hero: visible 0.30 < 0.6"
+      ],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": false,
+        "fails": [
+         "hero: centre off by 0.102 of frame (> 0.05; board 0.50,0.62, render 0.50,0.52)",
+         "hero: height 27 % vs the board (> ±20 %)",
+         "hero: visible 0.30 < 0.6"
+        ],
+        "dc": 0.1023,
+        "dh": 0.2698,
+        "visible": 0.296,
+        "box": [
+         0,
+         0.0375,
+         1,
+         0.9625
+        ],
+        "expect": [
+         0.012,
+         0.242,
+         0.977,
+         0.758
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.124,
+       "mean": 0.411
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         19.9,
+         0,
+         -141.6
+        ],
+        "yaw": -175.5
+       }
+      }
+     }
+    },
+    {
+     "f": 358,
+     "luma": {
+      "mean": 0.414,
+      "std": 0.123,
+      "white": 0
+     },
+     "clear": 1.12,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      102.2,
+      4.4,
+      -107.3
+     ],
+     "fov": 40
+    },
+    {
+     "f": 386,
+     "luma": {
+      "mean": 0.415,
+      "std": 0.124,
+      "white": 0
+     },
+     "clear": 1.06,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      102,
+      4.4,
+      -107.1
+     ],
+     "fov": 40,
+     "match": {
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.108 of frame (> 0.05; board 0.50,0.61, render 0.50,0.50)",
+       "hero: height 28 % vs the board (> ±20 %)",
+       "hero: visible 0.33 < 0.6"
+      ],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": false,
+        "fails": [
+         "hero: centre off by 0.108 of frame (> 0.05; board 0.50,0.61, render 0.50,0.50)",
+         "hero: height 28 % vs the board (> ±20 %)",
+         "hero: visible 0.33 < 0.6"
+        ],
+        "dc": 0.108,
+        "dh": 0.2755,
+        "visible": 0.334,
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "expect": [
+         0,
+         0.216,
+         1,
+         0.784
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.124,
+       "mean": 0.415
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         19.9,
+         0,
+         -141.6
+        ],
+        "yaw": -175.5
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "acts (v3): 2 step(s) on hero; idle = rbx_idle + IDLE_VARIANT on 1 cast",
+    "motion hero (adult_m, idle variant 1): nod → spring6 nod+nod @ 0.02 s",
+    "crowds (spring6 crowdTracks): 32 extras in 2 group(s), clips idle/lookAround/rbx_laugh/shrug/rbx_point/rbx_wave, at most 2 moving at once in the cut",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)",
+    "MOTION AUDIT {\"frames\":57,\"jointGap\":0,\"climb\":{},\"hands\":{}}"
+   ]
   },
   {
    "id": "S106",
@@ -153,10 +1063,191 @@
    "size": "MCU",
    "standin": null,
    "hard": [
-    "not measured"
+    "MATCH at 387: hero: centre off by 0.094 of frame (> 0.05; board 0.50,0.62, render 0.50,0.53)",
+    "MATCH at 387: hero: height 25 % vs the board (> ±20 %)",
+    "MATCH at 387: hero: visible 0.30 < 0.6",
+    "MATCH at 443: hero: centre off by 0.104 of frame (> 0.05; board 0.50,0.61, render 0.50,0.50)",
+    "MATCH at 443: hero: height 26 % vs the board (> ±20 %)",
+    "MATCH at 443: hero: visible 0.34 < 0.6"
    ],
-   "soft": [],
-   "frames": []
+   "soft": [
+    "camera clearance 1.17 < 2 studs at 387",
+    "camera clearance 1.12 < 2 studs at 415",
+    "camera clearance 1.06 < 2 studs at 443"
+   ],
+   "frames": [
+    {
+     "f": 387,
+     "luma": {
+      "mean": 0.446,
+      "std": 0.123,
+      "white": 0
+     },
+     "clear": 1.17,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      102.3,
+      4.4,
+      -107.5
+     ],
+     "fov": 40,
+     "match": {
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.094 of frame (> 0.05; board 0.50,0.62, render 0.50,0.53)",
+       "hero: height 25 % vs the board (> ±20 %)",
+       "hero: visible 0.30 < 0.6"
+      ],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": false,
+        "fails": [
+         "hero: centre off by 0.094 of frame (> 0.05; board 0.50,0.62, render 0.50,0.53)",
+         "hero: height 25 % vs the board (> ±20 %)",
+         "hero: visible 0.30 < 0.6"
+        ],
+        "dc": 0.0939,
+        "dh": 0.2478,
+        "visible": 0.298,
+        "box": [
+         0,
+         0.0542,
+         1,
+         0.9458
+        ],
+        "expect": [
+         0.012,
+         0.242,
+         0.977,
+         0.758
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.123,
+       "mean": 0.446
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         19.9,
+         0,
+         -141.6
+        ],
+        "yaw": -175.5
+       }
+      }
+     }
+    },
+    {
+     "f": 415,
+     "luma": {
+      "mean": 0.45,
+      "std": 0.122,
+      "white": 0
+     },
+     "clear": 1.12,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      102.2,
+      4.4,
+      -107.3
+     ],
+     "fov": 40
+    },
+    {
+     "f": 443,
+     "luma": {
+      "mean": 0.454,
+      "std": 0.121,
+      "white": 0
+     },
+     "clear": 1.06,
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      102,
+      4.4,
+      -107.1
+     ],
+     "fov": 40,
+     "match": {
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.104 of frame (> 0.05; board 0.50,0.61, render 0.50,0.50)",
+       "hero: height 26 % vs the board (> ±20 %)",
+       "hero: visible 0.34 < 0.6"
+      ],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": false,
+        "fails": [
+         "hero: centre off by 0.104 of frame (> 0.05; board 0.50,0.61, render 0.50,0.50)",
+         "hero: height 26 % vs the board (> ±20 %)",
+         "hero: visible 0.34 < 0.6"
+        ],
+        "dc": 0.1038,
+        "dh": 0.2649,
+        "visible": 0.336,
+        "box": [
+         0,
+         0.0083,
+         1,
+         0.9917
+        ],
+        "expect": [
+         0,
+         0.216,
+         1,
+         0.784
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.121,
+       "mean": 0.454
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         19.9,
+         0,
+         -141.6
+        ],
+        "yaw": -175.5
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "acts (v3): 2 step(s) on hero; idle = rbx_idle + IDLE_VARIANT on 1 cast",
+    "motion hero (adult_m, idle variant 0): nod → spring6 nod+nod @ 0.02 s",
+    "crowds (spring6 crowdTracks): 32 extras in 2 group(s), clips idle/lookAround/rbx_laugh/shrug/rbx_point/rbx_wave, at most 2 moving at once in the cut",
+    "light fill 0.6 (front) toward the subject's face",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)",
+    "MOTION AUDIT {\"frames\":57,\"jointGap\":0,\"climb\":{},\"hands\":{}}"
+   ]
   },
   {
    "id": "S107",
@@ -168,10 +1259,175 @@
    "size": "MS",
    "standin": null,
    "hard": [
-    "not measured"
+    "MATCH at 533: hero: centre off by 0.055 of frame (> 0.05; board 0.47,0.60, render 0.45,0.55)"
    ],
-   "soft": [],
-   "frames": []
+   "soft": [
+    "luma 0.289 < .38 at 444",
+    "luma 0.289 < .38 at 489",
+    "luma 0.284 < .38 at 533"
+   ],
+   "frames": [
+    {
+     "f": 444,
+     "luma": {
+      "mean": 0.289,
+      "std": 0.193,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.6,
+      4.9,
+      -131
+     ],
+     "fov": 50,
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0325,
+        "dh": 0.1285,
+        "visible": 1,
+        "box": [
+         0.2963,
+         0.2917,
+         0.5111,
+         0.3792
+        ],
+        "expect": [
+         0.445,
+         0.344,
+         0.235,
+         0.336
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.193,
+       "mean": 0.289
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         0,
+         0,
+         -144
+        ],
+        "yaw": 180
+       }
+      }
+     }
+    },
+    {
+     "f": 489,
+     "luma": {
+      "mean": 0.289,
+      "std": 0.217,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.3,
+      4.8,
+      -130.6
+     ],
+     "fov": 50
+    },
+    {
+     "f": 533,
+     "luma": {
+      "mean": 0.284,
+      "std": 0.215,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      93.1,
+      4.8,
+      -130.2
+     ],
+     "fov": 50,
+     "match": {
+      "pass": false,
+      "fails": [
+       "hero: centre off by 0.055 of frame (> 0.05; board 0.47,0.60, render 0.45,0.55)"
+      ],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": false,
+        "fails": [
+         "hero: centre off by 0.055 of frame (> 0.05; board 0.47,0.60, render 0.45,0.55)"
+        ],
+        "dc": 0.0548,
+        "dh": 0.1424,
+        "visible": 1,
+        "box": [
+         0,
+         0.2208,
+         0.9037,
+         0.65
+        ],
+        "expect": [
+         0.268,
+         0.313,
+         0.404,
+         0.569
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.215,
+       "mean": 0.284
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         0,
+         0,
+         -150
+        ],
+        "yaw": -180
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "5 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; ROOTS scarves)",
+    "acts: hero: the gait lands on the mark; its start sits 0.085 studs off the board's",
+    "acts (v3): 3 step(s) on hero; idle = rbx_idle + IDLE_VARIANT on 1 cast",
+    "motion hero (adult_m, idle variant 5): walk gait rbx_walk 6.00 studs, 5.72 studs/s (rate 1.00), 0.00-1.52 s, start 0.085 off; wave → rbx_wave @ 1.74 s",
+    "crowds (spring6 crowdTracks): 37 extras in 3 group(s), clips idle/lookAround/rbx_laugh/shrug/rbx_point/rbx_wave, at most 2 moving at once in the cut",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)",
+    "MOTION AUDIT {\"frames\":90,\"jointGap\":0,\"climb\":{},\"hands\":{}}"
+   ]
   }
  ]
 }
