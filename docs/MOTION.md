@@ -14,7 +14,7 @@ cast entry `act: [...]`, each step keyed to a spoken `word` (or `at` seconds fro
 - {t:'walk', to:[x,y,z], word, gait:'walk'|'run'} · {t:'climb', dy, word} · {t:'turn', yaw | lookAt:[x,y,z] | lookAt:'<who>', word}
 - {t:'gesture', clip, word}: wave, point, cheer, nod, shake, shrug, reach, handshake (two actors), hug, sit, stand-up, fall, look-down, look-up
 - {t:'face', face, word}
-Shot level: `light: {fill: 0..1, key?: 'sun'|'front'}`. Episode level: `captions: true` (word-by-word, docs/STORYBOARD.md).
+Shot level: `light: {fill: 0..1, key?: 'sun'|'front'}`. Episode level: `captions: true` = the LOCKED pop-shorts-v7 style via scripts/v2/captions.py + assemble.py (docs/STORYBOARD.md); never a new caption renderer.
 
 ## Where it lives
 - Kit: `engine/acts.js` (+ tests in tests/v2/acts.test.js), LIBRARY line "MOTION KIT". Episode adapters (e.g. engine/lflayout.js) only translate their scene coordinates; they never re-implement motion.
