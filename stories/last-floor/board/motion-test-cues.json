@@ -1,0 +1,212 @@
+{
+ "story": "last-floor",
+ "audio": "motion-test (spliced from voice.flac)",
+ "duration": 14,
+ "method": "retimed from stories/last-floor/cues.json",
+ "lines": [
+  {
+   "words": [
+    {
+     "w": "Now",
+     "start": 0,
+     "end": 0.131
+    },
+    {
+     "w": "every",
+     "start": 0.131,
+     "end": 0.451
+    },
+    {
+     "w": "kid",
+     "start": 0.451,
+     "end": 0.731
+    },
+    {
+     "w": "starts",
+     "start": 0.731,
+     "end": 1.011
+    },
+    {
+     "w": "at",
+     "start": 1.011,
+     "end": 1.131
+    },
+    {
+     "w": "the",
+     "start": 1.131,
+     "end": 1.211
+    },
+    {
+     "w": "roots",
+     "start": 1.211,
+     "end": 1.511
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "Everybody",
+     "start": 2.2,
+     "end": 2.594
+    },
+    {
+     "w": "panicked",
+     "start": 2.594,
+     "end": 2.914
+    },
+    {
+     "w": "and",
+     "start": 2.914,
+     "end": 3.034
+    },
+    {
+     "w": "climbed",
+     "start": 3.034,
+     "end": 3.394
+    },
+    {
+     "w": "higher",
+     "start": 3.394,
+     "end": 3.624
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "I",
+     "start": 4.8,
+     "end": 4.82
+    },
+    {
+     "w": "held",
+     "start": 4.82,
+     "end": 5.069
+    },
+    {
+     "w": "out",
+     "start": 5.069,
+     "end": 5.229
+    },
+    {
+     "w": "my",
+     "start": 5.229,
+     "end": 5.429
+    },
+    {
+     "w": "hand",
+     "start": 5.429,
+     "end": 5.651
+    },
+    {
+     "w": "He",
+     "start": 6.001,
+     "end": 6.027
+    },
+    {
+     "w": "took",
+     "start": 6.027,
+     "end": 6.267
+    },
+    {
+     "w": "it",
+     "start": 6.267,
+     "end": 6.345
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "Crest",
+     "start": 8,
+     "end": 8.354
+    },
+    {
+     "w": "reached",
+     "start": 8.354,
+     "end": 8.754
+    },
+    {
+     "w": "Gold",
+     "start": 8.754,
+     "end": 9.056
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "But",
+     "start": 9.9,
+     "end": 9.92
+    },
+    {
+     "w": "down",
+     "start": 9.92,
+     "end": 10.189
+    },
+    {
+     "w": "here",
+     "start": 10.189,
+     "end": 10.481
+    },
+    {
+     "w": "you",
+     "start": 10.691,
+     "end": 10.789
+    },
+    {
+     "w": "notice",
+     "start": 10.789,
+     "end": 11.229
+    },
+    {
+     "w": "things",
+     "start": 11.229,
+     "end": 11.497
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "Root",
+     "start": 11.8,
+     "end": 11.979
+    },
+    {
+     "w": "kids",
+     "start": 11.979,
+     "end": 12.379
+    },
+    {
+     "w": "get",
+     "start": 12.379,
+     "end": 12.579
+    },
+    {
+     "w": "the",
+     "start": 12.579,
+     "end": 12.739
+    },
+    {
+     "w": "mud",
+     "start": 12.739,
+     "end": 13.001
+    },
+    {
+     "w": "That's",
+     "start": 13.351,
+     "end": 13.536
+    },
+    {
+     "w": "me",
+     "start": 13.536,
+     "end": 13.734
+    }
+   ]
+  }
+ ]
+}

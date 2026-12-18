@@ -3,6 +3,7 @@ engine/acting6-reel.js — P3 review reel (pure): what the acting6 stage draws f
 engine/acting6-stage.js — P3 plain set for the acting v6 review (verbs.png, cycles.png, silhouettes, demo.mp4). Actors are
 engine/acting6.js — P3 acting library for Actor v6 (R15, avatar-style/body6.js). Pure: every sampler is a function of t only.
 engine/actors.js — builds v2 actors from data (docs/V2_BRIEF.md §6, §11.3) and drives them per frame.
+engine/acts.js — the MOTION KIT (docs/MOTION.md, owner 2026-12-18). Episode-agnostic, opt-in (`acts: true` on a spec / layout `v3: true` on a board).
 engine/aerial.js — AERIAL PERSPECTIVE (opt-in look preset; HOOK-WORLD-2, owner 2026-12-10 scale rule 2): ONE haze model for every shot of an episode, never per
 engine/anchorlock.js — ANCHOR LOCK (Phase 1F; RULEBOOK §4 "the rule object sits in a fixed screen zone"). Opt-in spec
 engine/bake.js — format v4 Phase 2: baked light for everything static. Once per episode, at world build, every static
@@ -480,6 +481,7 @@ scripts/v2/acting3-sheet.js — L3 acting proof frames (engine/fixtures/look3/ac
 scripts/v2/acting6-gates.js — P3 acting v6 gates → review/acting6/gates.json (run scripts/v2/acting6-sheet.js first: it writes
 scripts/v2/acting6-sheet.js — P3 acting v6 review material → review/acting6/ (raw frames in renders/acting6/, never committed):
 scripts/v2/acting6-solve.js — authoring-time pose search for acting v6 (P3b). Not part of the render path: it prints pose numbers that are
+scripts/v2/acts-captions.js — MOTION KIT captions plan (docs/MOTION.md, opt-in spec `captions: true` on a layout v3 spec; engine/acts.js captionChunks /
 scripts/v2/avatar-sheet.js — Session 2 review sheet (docs/V2_BRIEF.md §12 Session 2).
 scripts/v2/beanie-check.js — Toy House: curly_top hair must not poke through the beanie shell, and (Look 6) the brows must show
 scripts/v2/beast-fixtures.js — tuft 2A BEAST KIT fixtures → engine/fixtures/beasts/{kit,parade,demo,flee}.json (+ kit-picks.json).
@@ -570,6 +572,7 @@ scripts/v2/lf-cast5.js — THE LAST FLOOR CAST 5 candidate renders (farm word lf
 scripts/v2/lf-clay.js — BOARD v2 PREP (THE LAST FLOOR): the CLAY CHECK. Given a board layout.json, every shot's FIRST frame is rendered in the real engine at 270x48
 scripts/v2/lf-dress.js — WORLD DRESSING proof (THE LAST FLOOR): the 5 ESTABLISH frames Reel 3 opens each place with, rendered THROUGH the reel pages
 scripts/v2/lf-hook-previs.js — HOOK PREVIS (THE LAST FLOOR, PICTURE_LOCK rows 1–3; the plan stories/last-floor/hook-shots.json), modelled on the sea-rope
+scripts/v2/lf-motion-test.js — THE LAST FLOOR MOTION TEST (the MOTION KIT proof, docs/MOTION.md; NOT the episode). Writes:
 scripts/v2/lf-props-faces.js — BOARD v2 PREP (THE LAST FLOOR): the proof of the five new props + the face map v2, rendered in the REAL engine through the same clay path
 scripts/v2/lf-sets.js — W-SETS look-dev frames (THE LAST FLOOR; stories/last-floor/PROMPT-SETS.md), rendered THROUGH the hook-world page
 scripts/v2/lf-sets2.js — W-SETS 2 look-dev frames (THE LAST FLOOR; stories/last-floor/PROMPT-SETS2.md), rendered THROUGH the hook-world page

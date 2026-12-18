@@ -15,9 +15,11 @@ const CLIMBING = new Set(['climb', 'cling']);
 export async function installLayout(host, spec) {
   const {T, renderer, camera, scene, TILES, errors} = host, L = host.layout; if (!L) throw new Error('layout: this page has no layout host (hookworld / rig3c &board=1)');
   const fps = spec.fps ?? 30, all = layoutShots(spec), mine = s => s.loc === spec.location, shots = all, here = all.filter(mine), HW = L.page === 'hookworld';
-  const LOG = {}, log = (id, m) => (LOG[id] ??= []).push(m);
+  const LOG = {}, log = (id, m) => (LOG[id] ??= []).push(m), log0 = log;
   // BOARD v2 PREP (opt-in: spec.v2 = a board v2 layout or a clay spec): the face map v2, the new props, the cloud clear, the MATCH GATE, world.json export (lfworld.js)
   const V2 = !!(spec.v2 || spec.clay), W2 = V2 ? await import('./lfworld.js') : null, P2 = V2 ? await import('./lfprops.js') : null, wctx = {T, scene, renderer, camera, L, errors, TD: null};
+  // MOTION KIT (opt-in spec.acts + lay.v3, layout v3): acts / alive / crowd idles / eyelines / light fill from engine/acts.js; every other cut is unchanged
+  const V3 = !!spec.acts && !spec.clay, AK = V3 ? await import('../../acts.js') : null, F6 = V3 ? await import('../../../avatar-style/faces6.js') : null, acting = (z, c) => V3 && z.v3 && c.who === 'town' && Array.isArray(c.act) && c.act.length;
   L.setSun?.();
   // ---- anchors (board origin + the engine azimuth of the board's -z), one per scene ----
   const {DRESS} = HW ? await import('./dress.js') : {DRESS: null}, SETS2 = HW && L.SETSR ? (await import('./sets2.js')).SETS2 : null, TD = HW ? await import('../../../parts/tierdeck.js') : null; wctx.TD = TD;
@@ -35,7 +37,7 @@ export async function installLayout(host, spec) {
   function barkR(ax, az, y) { const d = [Math.sin(az), Math.cos(az)], far = 900; rc.set(new T.Vector3(ax[0] + d[0] * far, y, ax[2] + d[1] * far), new T.Vector3(-d[0], 0, -d[1])); rc.far = far; const h = rc.intersectObjects(bark, false)[0]; return h ? Math.hypot(h.point.x - ax[0], h.point.z - ax[2]) : null; }
   function groundY(x, z, y0) { const objs = L.groundObjs?.() ?? []; if (!objs.length) return null; rc.set(new T.Vector3(x, y0 + 30, z), new T.Vector3(0, -1, 0)); rc.far = 80; const h = rc.intersectObjects(objs, true)[0]; return h ? h.point.y : null; }
   // ---- placement of one board cast member (pure in the board data + the page's world): engine pos / yaw + deviations ----
-  function place(id, sc, c, onLeaf = false) { const A = anchorOf(sc); let pos = toEngine(A, c.pos), dev = null; const yaw = yawEngine(A, c.yaw);
+  function place(id, sc, c, onLeaf = false, quiet = false) { const log = quiet ? () => {} : log0; const A = anchorOf(sc); let pos = toEngine(A, c.pos), dev = null; const yaw = yawEngine(A, c.yaw);
     if (sc === 'LF' && Math.abs(c.pos[1]) < .5) pos[1] += .3;   // feet on the top cloud (the giant page's own hero mark: top + .3)
     if (sc.startsWith('TI-') && Math.abs(c.pos[1]) < .5 && A.pad) { const w = A.g.getWorldPosition(new T.Vector3()), lx = pos[0] - w.x, lz = pos[2] - w.z; if (TD.walkable(A.pad, lx, lz)) { const y = w.y + TD.standH(A.pad, lx, lz); if (Math.abs(y - pos[1]) > .05) { log(id, `${c.who} feet on the cloud top (${(y - pos[1]).toFixed(2)} stud)`); dev = [0, y - pos[1], 0]; } pos[1] = y; } else log(id, `${c.who} stands off the walkable deck (board mark kept)`); }
     if ((sc === 'RT' || sc === 'SK') && Math.abs(c.pos[1]) < .5) { const y = groundY(pos[0], pos[2], 0); if (y != null && Math.abs(y) < 3) pos[1] = y; }
@@ -47,10 +49,11 @@ export async function installLayout(host, spec) {
   // ---- the cast (built once per page): the hero, the roles (cast5 strict), townsfolk groups (dress crowd builder), the giant ----
   const roles = {}, need = new Set(), crowds = {}, cutsHere = here.map(s => s.lay);
   for (const z of cutsHere) for (const c of z.insCast ?? z.cast) if (!['hero', 'town', 'giant'].includes(c.who)) need.add(c.who); if (!HW && cutsHere.some(z => (z.insCast ?? z.cast).some(c => c.who === 'town'))) need.add('new13');
+  if (V3 && cutsHere.some(z => (z.insCast ?? z.cast).some(c => acting(z, c)))) need.add('new13');   // v3: a 'town' extra with acts = the NEW13 cast actor (the instanced crowd cannot walk / climb)
   for (const r of need) { try { roles[r] = await host.castActor(r); } catch (e) { errors.push(`layout: cast ${r}: ${e.message}`); } }
   const actorOf = who => who === 'hero' ? L.hero : roles[who] ?? null;
   // townsfolk: one dress crowd group per board shot (the board's spots; poses from look5 CROWD_POSES; the scene's scarf), hidden until its cut
-  for (const z of cutsHere) { const key = `${z.n}|${z.scene}`, town = (z.insCast ?? z.cast).filter(c => c.who === 'town'); if (!town.length || crowds[key] || !HW) continue;
+  for (const z of cutsHere) { const key = `${z.n}|${z.scene}`, town = (z.insCast ?? z.cast).filter(c => c.who === 'town' && !acting(z, c)); if (!town.length || crowds[key] || !HW) continue;
     if (!L.crowdAt) { errors.push('layout: no crowd builder on this page (dress.js crowdAt)'); break; }
     const spots = town.map(c => { const p = place(`S${String(z.n).padStart(2, '0')}`, z.scene, c); return {x: p.pos[0], y: p.pos[1], z: p.pos[2], yaw: p.yaw * D, pose: CROWD_POSE[c.pose] ?? 'idle', ...(z.townFaces && c.face ? {face: faceOf2('new13', c.face)} : {})}; });   // REEL v2B (opt-in lay.townFaces): each extra wears its board face (the cast's face table)
     try { const g = await L.crowdAt(scene, spots, SCARF(z.scene), 'board-' + z.n); g.visible = false; crowds[key] = g; } catch (e) { errors.push(`layout: town crowd shot ${z.n}: ${e.message}`); } }
@@ -145,11 +148,11 @@ export async function installLayout(host, spec) {
         log(id, rc0 ? `the place emptied (the dressed crowd ${nm} hidden), as the board` : `empty: no dressed crowd ${nm} on this page (nothing to hide)`); }
       let townAlt = 0;
       for (const c of cast) { if (c.who === 'giant') { const g = L.giant?.group; if (g) { const gp = g.getWorldPosition(new T.Vector3()).toArray(), bp = toEngine(A, c.pos); log(id, `giant: the locked hug stays where the page stands him (board mark ${Math.hypot(gp[0] - bp[0], gp[2] - bp[2]).toFixed(0)} studs away horizontally, ${(gp[1] - bp[1]).toFixed(0)} vertically); pose ${GIANT_POSE[c.pose] ?? c.pose}; face: ${V2 ? (c.face === 'smile' || c.face === 'happy' ? 'the v2 giant smile (mouth-corner bones, lfprops.js giantSmile)' : 'the giant\'s own') : 'the giant\'s own (no face set)'}`); if (V2 && L.giant) P2.giantSmile(T, L.giant, c.face === 'smile' || c.face === 'happy' ? 1 : 0); } continue; }
-        if (c.who === 'town' && HW) { const g = crowds[`${z.n}|${z.scene}`]; if (g) { g.visible = true; } continue; }
+        if (c.who === 'town' && HW && !acting(z, c)) { const g = crowds[`${z.n}|${z.scene}`]; if (g) { g.visible = true; } continue; }
         const who = c.who === 'town' ? 'new13' : c.who, a = actorOf(who); if (!a) { errors.push(`${id}: cast ${c.who} missing`); log(id, `MISSING cast ${c.who}`); continue; }
-        if (c.who === 'town') log(id, 'town kid = the NEW13 cast actor (stand-in: no crowd builder on the giant page)');
+        if (c.who === 'town') log(id, acting(z, c) ? 'v3: the acting town kid = the NEW13 cast actor (the instanced crowd cannot walk / climb)' : 'town kid = the NEW13 cast actor (stand-in: no crowd builder on the giant page)');
         const p = place(id, z.scene, c, (z.props ?? []).includes('firstleaf') && c.who === 'hero'); if (p.dev) devs.push({who: c.who, at: c.pos, dev: p.dev}); const verb = (z.insPose?.[c.who]) ?? POSE[c.pose] ?? 'idle';
-        a.root.visible = true; staged.push({a, pos: p.pos, yaw: p.yaw * D, verb, k: staged.length, who: c.who}); try { setFace6(a, V2 ? faceOf2(c.who === 'town' ? 'new13' : c.who, c.face) : FACE[c.face] ?? 'neutral'); } catch (e) { log(id, `face ${c.face}: ${e.message}`); }
+        a.root.visible = true; staged.push({a, pos: p.pos, yaw: p.yaw * D, verb, k: staged.length, who: c.who, c, onLeaf: (z.props ?? []).includes('firstleaf') && c.who === 'hero', face: c.face}); try { setFace6(a, V2 ? faceOf2(c.who === 'town' ? 'new13' : c.who, c.face) : FACE[c.face] ?? 'neutral'); } catch (e) { log(id, `face ${c.face}: ${e.message}`); }
         if (!POSE[c.pose]) log(id, `pose ${c.pose}: no clip (idle)`); }
       if (cast.some(c => c.who === 'town') && HW) log(id, `${cast.filter(c => c.who === 'town').length} townsfolk = the dressed crowd figures (look5 poses ${[...new Set(cast.filter(c => c.who === 'town').map(c => CROWD_POSE[c.pose] ?? 'idle'))].join('/')}; ${z.townFaces ? 'board faces ' + cast.filter(c => c.who === 'town').map(c => c.face ?? '-').join('/') : 'Face Pack mix, faces not set per person'}; ${SCARF(z.scene)} scarves)`);
       const undo2 = [...emptyUndo.splice(0)]; if (V2) props2(id, z, A, cast, undo2);
@@ -157,10 +160,13 @@ export async function installLayout(host, spec) {
       // the camera follows a pushed-out actor it is looking at (rigid: the board picture kept), else stays exactly at the board's
       const lk = z.cam.look, near = x => Math.hypot(lk[0] - x.at[0], lk[1] - x.at[1] - 3, lk[2] - x.at[2]), hit = devs.filter(x => near(x) < 12).sort((a, b) => near(a) - near(b))[0]; const shift = hit?.dev ?? [0, 0, 0];   // the subject = the moved actor nearest the board's look point
       if (hit) log(id, `camera moved ${Math.hypot(...shift).toFixed(2)} studs with ${hit.who} (rigid: the framing kept)${Math.hypot(...shift) > 1.5 ? ' (OVER the 1.5 limit)' : ''}`);
-      cur = {id, A, staged, shift, camFix: null, tiltTo: z.tilt?.to ?? null, uLand: z.tilt?.uLand ?? 1, heroOn: staged.some(b => b.a === L.hero), undo2, clear: V2 && z.clear != null ? +z.clear || CLEAR.r : null, tub: cur_tub}; cur_tub = null; }
+      cur = {id, A, staged, shift, camFix: null, tiltTo: z.tilt?.to ?? null, uLand: z.tilt?.uLand ?? 1, heroOn: staged.some(b => b.a === L.hero), undo2, clear: V2 && z.clear != null ? +z.clear || CLEAR.r : null, tub: cur_tub, scene: z.scene}; cur_tub = null;
+      if (V3 && z.v3) setupActs(id, z, cur); }
+    if (cur.acts) stepActs(z, cur, f / fps - z.shotT0);
     L.hero.root.visible = cur.heroOn;   // the page's prep shows the hero every frame: only where the board has him
     // acting: the clip sampled in time (never one held pose)
-    for (const b of cur.staged) { applyPoseSample(b.a, samplePose(b.verb, t + b.k * .37), {position: b.pos, yaw: b.yaw}); b.a.root.updateMatrixWorld(true); }
+    for (const b of cur.staged) { if (b.plan) continue; applyPoseSample(b.a, samplePose(b.verb, t + b.k * .37), {position: b.pos, yaw: b.yaw}); b.a.root.updateMatrixWorld(true); }
+    if (cur.acts?.crowds.length) { const subj = cur.acts.subject?.(), tt = f / fps - z.shotT0; for (const ca of cur.acts.crowds) ca.update(tt, subj); }
     // the camera: the board's, through the anchor (+ the rigid actor shift, + a logged ≤ 1.5 stud clearance fix)
     const P = camAt(z.cam, z.move, uShot, {tiltTo: cur.tiltTo, uLand: cur.uLand, fovK: z.fovK}), A = cur.A, sh = cur.shift, fix = cur.camFix ?? [0, 0, 0];
     const pos = toEngine(A, P.pos).map((v, i) => v + sh[i] + fix[i]), look = toEngine(A, P.look).map((v, i) => v + sh[i] + fix[i]);
@@ -176,11 +182,37 @@ export async function installLayout(host, spec) {
       const targets = cur.staged.flatMap(b => { const k = b.a.root.scale?.y || 1, who = cast0Who(b); return [2.6, 4.4].map(y => ({who, p: [b.pos[0], b.pos[1] + y * k, b.pos[2]]})); });
       const H = hideNearNow(id, z.hideNear, [camera.position.toArray(), end], targets); cur.undo2.push(...H.undo); cur.hidden = H.hidden;
       log(id, H.hidden.length ? `hide-near (${z.hideNear} studs): ${H.hidden.length} dressed extra(s) hidden: ` + H.hidden.map(q => `${q.crowd.replace('dress-crowd-', '')} at board ${q.board.join(',')} (${q.why})`).join('; ') : `hide-near (${z.hideNear} studs): no dressed extra near the lens or in front of the cast`); }
+    if (cur.acts?.fill) cur.acts.fill.rig.set(camera.position.toArray(), cur.acts.subject?.() ?? look, cur.acts.fill.spec);
     const focus = Math.hypot(...look.map((v, i) => v - pos[i]));
     if (V2 && cur.tub && z.state?.tubSlide) { const [k0, k1] = [].concat(z.state.tubSlide).length > 1 ? z.state.tubSlide : [0, +z.state.tubSlide]; P2.tubSlide(T, cur.tub.tub, k0 + (k1 - k0) * uShot, cur.tub.ctx); }
     if (cur.clear != null && !cur.cleared) { cur.cleared = true; const C = W2.cloudClear(wctx, {pos: camera.position.toArray(), look}, cur.clear); cur.undo2.push(C.undo); log(id, C.log);
       if (HW && L.aerial?.set) { L.aerial.set(CLEAR.haze); cur.undo2.push(() => L.aerial.set(1)); log(id, `haze x${CLEAR.haze} for the cut (cloud clear)`); } }
     return {r: {focus, fogGate: !HW && cur.clear == null, dressed: true}, post: {dofK: dofOfSize(SIZE[z.size] ?? 'ms'), focus, bloom: 1, ...(TIERLIGHT[z.light] ?? {})}}; }
+  // ---- MOTION KIT (v3): plans per board shot (shared by its cuts), the alive layer on every cast member + dressed / board extra, the light fill, the gate ----
+  const PLANS = new Map(), CROWD_ALIVE = new Map(); let FILL = null;
+  function planOf(id, z) { const key = `${z.n}|${z.scene}`; if (PLANS.has(key)) return PLANS.get(key); const cast = (z.insCast ?? z.cast).filter(c => c.who !== 'giant' && (c.who !== 'town' || acting(z, c)) && Array.isArray(c.pos));
+    const seen = new Set(), list = cast.map(c => ({...c, who: c.who === 'town' ? 'new13' : c.who})).filter(c => !seen.has(c.who) && seen.add(c.who));
+    const R = AK.planCast(list, {words: (z.words ?? []).map(w => ({n: w.n, t: w.t - z.shotT0})), dur: z.shotDur, seed: z.n}); for (const e of R.errors) log(id, 'ACTS HARD: ' + e); for (const e of R.soft) log(id, 'acts: ' + e);
+    const n = list.reduce((a, c) => a + (c.act?.length ?? 0), 0); log(id, `acts (v3): ${n} step(s) on ${list.filter(c => c.act?.length).map(c => c.who).join(', ') || 'nobody'}; alive layer on ${list.length} cast`); PLANS.set(key, R); return R; }
+  function setupActs(id, z, C) { const R = planOf(id, z), crowdsA = [], undo = C.undo2;
+    for (const b of C.staged) { const w = b.who === 'town' ? 'new13' : b.who; if (R.plans[w]) { b.plan = R.plans[w]; b.base = b.verb === 'idle' ? null : b.verb; } }
+    const groups = []; scene.traverse(o => { if (o.isGroup && /^dress-crowd-/.test(o.name ?? '') && shownUp(o)) groups.push(o); });
+    for (const g of groups) { let ca = CROWD_ALIVE.get(g); if (!ca) { try { ca = AK.crowdAlive(T, g, {seed: 7 + CROWD_ALIVE.size}); CROWD_ALIVE.set(g, ca); } catch (e) { log(id, 'acts: crowd alive ' + g.name + ': ' + e.message); continue; } } crowdsA.push(ca); undo.push(() => ca.reset()); }
+    if (groups.length) log(id, `alive crowds: ${crowdsA.map(ca => ca.members).reduce((a, b) => a + b, 0)} extras in ${crowdsA.length} group(s), variants ${[...new Set(crowdsA.flatMap(ca => ca.variants))].join('/')}`);
+    let fill = null; const LS = AK.lightOf(z.fill); if (LS) { FILL ??= AK.fillRig(T, scene, {sunI: 3.2}); fill = {rig: FILL, spec: LS}; undo.push(() => FILL.off()); log(id, `light fill ${LS.fill} (${LS.key}) toward the subject's face`); }
+    const lead = C.staged.find(b => b.plan?.moves.length || b.plan?.gestures.length || b.plan?.turns.length) ?? C.staged[0];
+    C.acts = {R, crowds: crowdsA, fill, subject: lead ? () => { const p = lead.a.root.position; return [p.x, p.y + AK.RIG.headC * (lead.a.root.scale.y || 1), p.z]; } : null}; }
+  const S0 = b => b.plan.moves.some(m => m.kind === 'climb') ? null : b.base;
+  function stepActs(z, C, tt) { for (const b of C.staged) { if (!b.plan) continue; const S = AK.sampleActor(b.plan, Math.max(0, tt), {plans: C.acts.R.plans, basePose: S0(b)});
+      const p = place(C.id, z.scene, {...b.c, pos: S.pos, yaw: S.yaw, pose: S.climbing ? 'climb' : b.c.pose}, b.onLeaf, true); b.now = {pos: p.pos, yaw: p.yaw};
+      applyPoseSample(b.a, S.sample, {position: p.pos, yaw: p.yaw * D}); b.a.root.updateMatrixWorld(true);
+      const base = faceOf2(b.who === 'town' ? 'new13' : b.who, S.face ?? b.face), vv = AK.faceVariant(base, {blink: S.blink, dart: S.dart}), use = vv !== base && F6.packImage6(vv) ? vv : base;
+      if (use !== b.faceNow) { try { setFace6(b.a, use); b.faceNow = use; } catch (e) { /* the base face stays */ } } } }
+  // GATE v3: the engine actor (as placed) on the FIRST frame vs its start mark, on the LAST frame vs its end mark (the same placement: deck / ground / bark)
+  function gateActs(C, frame) { const marks = AK.gateMarks(C.acts.R.plans)[frame], meas = {}, exp = {};
+    for (const b of C.staged) { if (!b.plan || !b.now) continue; const m = marks[b.plan.who]; if (!m) continue; const climber = b.plan.moves.some(q => q.kind === 'climb') && (frame === 'last' || b.c.pose === 'climb');
+      const e = place(C.id, C.scene, {...b.c, pos: m.pos, yaw: m.yaw, pose: climber ? 'climb' : b.c.pose}, b.onLeaf, true); meas[b.plan.who] = {pos: b.now.pos, yaw: b.now.yaw}; exp[b.plan.who] = {pos: e.pos, yaw: e.yaw}; }
+    const G = AK.gateCheck(exp, meas, {frame}); return {pass: G.pass, fails: G.fails, marks: Object.fromEntries(Object.entries(marks).map(([k, v]) => [k, {pos: v.pos, yaw: +(+v.yaw).toFixed(1)}]))}; }
   // the exposure floor (as REEL 2): a cut whose first frame's luma mean is under .41 is lifted once (≤ 1.7×)
   function luma(w, h) { const c = renderer.domElement, g = document.createElement('canvas'); g.width = w; g.height = h; const x = g.getContext('2d'); x.drawImage(c, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data;
     let s = 0, s2 = 0, n = w * h, white = 0; for (let i = 0; i < n; i++) { const v = (.2126 * d[i * 4] + .7152 * d[i * 4 + 1] + .0722 * d[i * 4 + 2]) / 255; s += v; s2 += v * v; if (v > .93) white++; } const m = s / n; return {mean: +m.toFixed(3), std: +Math.sqrt(Math.max(0, s2 / n - m * m)).toFixed(3), white: +(white / n).toFixed(3)}; }
@@ -199,10 +231,12 @@ export async function installLayout(host, spec) {
         if (typeof cl.min === 'number' && cl.min < .3) hard.push(`camera inside geometry at ${f} (nearest surface ${cl.min} stud)`); else if (typeof cl.min === 'number' && cl.min < 2) soft.push(`camera clearance ${cl.min} < 2 studs at ${f}`);
         if (lg && lg.gap > .3) hard.push(`detached limb at ${f} (${lg.at} ${lg.gap} stud off its socket)`);
         if (Lm.white > .3) soft.push(`white-out ${(Lm.white * 100).toFixed(0)} % at ${f}`); if (Lm.mean < .38) soft.push(`luma ${Lm.mean} < .38 at ${f}`);
-        if (V2 && s.lay.expect?.length && f !== s.start + Math.floor(s.frames / 2)) { const M = matchNow({...s.lay, idd: s.id}, Lm); g.match = M; for (const x of M.fails) hard.push(`MATCH at ${f}: ${x}`); } }
+        const fFirst = f === s.start, fLast = f === s.start + s.frames - 1, X = V3 && s.lay.v3 && fLast && s.lay.expectEnd ? s.lay.expectEnd : s.lay.expect;
+        if (V2 && X?.length && f !== s.start + Math.floor(s.frames / 2)) { const M = matchNow({...s.lay, expect: X, idd: s.id}, Lm); g.match = M; for (const x of M.fails) hard.push(`MATCH at ${f}: ${x}`); }
+        if (V3 && s.lay.v3 && cur?.acts && (fFirst || fLast)) { const G = gateActs(cur, fFirst ? 'first' : 'last'); g.gate3 = G; for (const x of G.fails) hard.push(`GATE v3 at ${f}: ${x}`); } }
       catch (e) { hard.push(String(e.message)); g = {f, error: e.message}; }
       frames.push(g); }
-    for (const m of LOG[s.id] ?? []) if (/RENDER ERROR|MISSING/.test(m)) hard.push(m);
+    for (const m of LOG[s.id] ?? []) if (/RENDER ERROR|MISSING|ACTS HARD/.test(m)) hard.push(m);
     close(); return {id: s.id, loc: spec.location, setup: `board ${s.lay.n} ${s.lay.name}`, move: s.move, size: s.size, hard: [...new Set(hard)], soft: [...new Set(soft)], frames, log: [...new Set(LOG[s.id] ?? [])], standin: s.lay.standin,
       ...(V2 && s.lay.expect?.length ? {match: {shot: s.lay.n, pass: !frames.some(q => q.match && !q.match.pass), first: frames[0]?.match ?? null, last: frames[2]?.match ?? null}} : {})}; }
   // ---- BOARD v2 PREP (opt-in): the clay frame of a cut (its FIRST frame) + its match; world.json of this page's scenes; the engine pixel boxes for the export self-check ----

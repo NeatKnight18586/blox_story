@@ -1,1 +1,1 @@
-lfreelv2  # REEL v2E (THE LAST FLOOR): the whole reel from layout2.json (41 Crest nearer, TOOK 12 %), voice, 270x480, match gate per cut, vs-board sheets, reel-v2-contact.png
+lfmotion  # MOTION KIT proof (THE LAST FLOOR motion test, NOT the episode): scripts/v2/lf-motion-test.js -> 6 shots A-F, 270x480 every frame, gate v3, captions on F, motion-test.mp4 + sheet

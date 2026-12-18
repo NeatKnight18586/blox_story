@@ -578,7 +578,7 @@ jobs:
           git add review/last-floor assets/LICENSES.md
           git diff --cached --quiet || { git commit -m "HOOK PREVIS: farm sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Realism spike (farm numbers + sheet)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfcast') && !contains(steps.req.outputs.line, 'lfsets') && !contains(steps.req.outputs.line, 'sunsetgiant') && !contains(steps.req.outputs.line, 'lfreel') && !contains(steps.req.outputs.line, 'lfgeo')) || inputs.measure
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfcast') && !contains(steps.req.outputs.line, 'lfsets') && !contains(steps.req.outputs.line, 'sunsetgiant') && !contains(steps.req.outputs.line, 'lfreel') && !contains(steps.req.outputs.line, 'lfgeo') && !contains(steps.req.outputs.line, 'lfmotion')) || inputs.measure
         run: |
           npm ci
           npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
@@ -589,7 +589,7 @@ jobs:
           python3 scripts/v2/realism-ab.py
           cat review/realism/realism.json | head -c 4000
       - name: Blender headless bake probe
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfcast') && !contains(steps.req.outputs.line, 'lfsets') && !contains(steps.req.outputs.line, 'sunsetgiant') && !contains(steps.req.outputs.line, 'lfreel')) || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfcast') && !contains(steps.req.outputs.line, 'lfsets') && !contains(steps.req.outputs.line, 'sunsetgiant') && !contains(steps.req.outputs.line, 'lfreel') && !contains(steps.req.outputs.line, 'lfmotion')) || inputs.blender
         run: |
           t0=$(date +%s); sudo apt-get update -qq && sudo apt-get install -y -qq blender >/dev/null; t1=$(date +%s)
           blender --version | head -1
@@ -606,7 +606,7 @@ jobs:
         if: always()
         with: {name: realism, path: 'review/realism/', retention-days: 14}
       - name: Commit review material (never the assets)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfcast') && !contains(steps.req.outputs.line, 'lfsets') && !contains(steps.req.outputs.line, 'sunsetgiant') && !contains(steps.req.outputs.line, 'lfreel')) || inputs.measure || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfcast') && !contains(steps.req.outputs.line, 'lfsets') && !contains(steps.req.outputs.line, 'sunsetgiant') && !contains(steps.req.outputs.line, 'lfreel') && !contains(steps.req.outputs.line, 'lfmotion')) || inputs.measure || inputs.blender
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/realism assets/LICENSES.md
@@ -1755,6 +1755,132 @@ jobs:
           git add review/last-floor
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "REEL v2 (THE LAST FLOOR, board v2): farm reel + match + vs-board sheets + reel.txt (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
+  # MOTION TEST (THE LAST FLOOR, the MOTION KIT proof, docs/MOTION.md; request keyword `lfmotion`): scripts/v2/lf-motion-test.js (board v3 + retimed cues + spec,
+  #   --check = every act plans) -> 4 shards on the reel pages (270x480, every frame: foot slide is judged frame by frame) + plan (MATCH GATE v3: first frame vs the
+  #   start marks, last frame vs the end marks) -> collect (scripts/v2/acts-captions.js + lf-motion-collect.py: captions burned into shot F, motion-test.mp4 with
+  #   the spliced voice, motion-test-sheet.png first / middle / last per shot); ALWAYS commits review/last-floor/motion-test* (never assets/roblox).
+  lfmprep:
+    needs: lfsetsreq
+    if: contains(needs.lfsetsreq.outputs.line, 'lfmotion')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs: {matrix: '${{ steps.m.outputs.matrix }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/cache/restore@v4
+        with: {path: assets/roblox, key: 'roblox-lfm-none', restore-keys: "roblox-lfr2-\nroblox-lfgeo-\nroblox-lfboard-\nroblox-lfdress-\nroblox-lfreel2-\nroblox-lfsets2-\nroblox-"}
+      - name: Fetch (Face Pack, hero, cast pins, Roots town, the tier sections where the picks live)
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          mkdir -p renders/lfmprep; npm ci
+          TSE="$RUNNER_TEMP/tse"; SHA=$(python3 -c "import json; print(json.load(open('data/roblox.json'))['tse']['commit'])")
+          git init -q "$TSE" && git -C "$TSE" fetch -q --depth 1 https://github.com/CocajolaOffical/town-story-engine "$SHA" && git -C "$TSE" checkout -q FETCH_HEAD
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --facepack --report renders/lfmprep/roblox.json | tail -3
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --cast --report renders/lfmprep/hero.json | tail -3
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --pinned lastfloorCast3 --store --report renders/lfmprep/pinned.json 2>&1 | tail -20 | tee renders/lfmprep/pinned.txt
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --towns --report renders/lfmprep/towns.json | tail -8
+          for S in setsMist2 setsRain2 setsWhite2 setsGold2; do node scripts/v2/roblox-fetch.js --tse "$TSE" --towns-discover --section $S --report renders/lfmprep/discover-$S.json 2>&1 | tail -10 | tee renders/lfmprep/discover-$S.txt; done
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --towns-discover --section dressMarket --report renders/lfmprep/discover-dressMarket.json 2>&1 | tail -8 | tee renders/lfmprep/market.txt
+          du -sh assets/roblox
+      - name: Save the cache under this run's own key
+        if: always()
+        uses: actions/cache/save@v4
+        with: {path: assets/roblox, key: 'roblox-lfm-${{ github.run_id }}-${{ github.run_attempt }}'}
+      - id: m
+        run: |
+          node scripts/v2/lf-motion-test.js --check | tee renders/lfmprep/motion-test-check.txt
+          echo "matrix=$(node scripts/v2/reel-shards.js --spec stories/last-floor/board/motion-test.episode.json --n 4 --every 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: lfmprep-out, path: renders/lfmprep, retention-days: 3}
+  lfmplan:
+    needs: [lfsetsreq, lfmprep]
+    if: always() && !cancelled() && contains(needs.lfsetsreq.outputs.line, 'lfmotion') && needs.lfmprep.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/cache/restore@v4
+        with: {path: renders/cache/assets, key: 'cc0-${{ hashFiles(''assets/realism.json'') }}'}
+      - uses: actions/cache/restore@v4
+        with: {path: assets/roblox, key: 'roblox-lfm-${{ github.run_id }}-${{ github.run_attempt }}', restore-keys: 'roblox-lfm-${{ github.run_id }}-', fail-on-cache-miss: true}
+      - name: v2:plan on the motion test (hard gates + MATCH GATE v3, first / last frame per cut)
+        run: |
+          for i in 1 2 3 4; do python3 scripts/v2/fetch-assets.py && break; echo "fetch-assets retry $i"; sleep $((i * 20)); done
+          npm ci; npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          mkdir -p renders/lfmplan; BLOX_HEAP=8192 node scripts/v2/plan.js --spec stories/last-floor/board/motion-test.episode.json --cues stories/last-floor/board/motion-test-cues.json 2>&1 | tail -60 | tee renders/lfmplan/plan-log.txt || true
+          cp review/last-floor/plan.json renders/lfmplan/motion-test-plan.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: lfmplan-out, path: renders/lfmplan, retention-days: 3}
+  lfm:
+    needs: [lfsetsreq, lfmprep]
+    if: always() && !cancelled() && contains(needs.lfsetsreq.outputs.line, 'lfmotion') && needs.lfmprep.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.lfmprep.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/cache/restore@v4
+        with: {path: renders/cache/assets, key: 'cc0-${{ hashFiles(''assets/realism.json'') }}'}
+      - uses: actions/cache/restore@v4
+        with: {path: assets/roblox, key: 'roblox-lfm-${{ github.run_id }}-${{ github.run_attempt }}', restore-keys: 'roblox-lfm-${{ github.run_id }}-', fail-on-cache-miss: true}
+      - name: Render the shard (one page, low res, every frame)
+        run: |
+          for i in 1 2 3 4; do python3 scripts/v2/fetch-assets.py && break; echo "fetch-assets retry $i"; sleep $((i * 20)); done
+          npm ci; npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          mkdir -p renders/lfm
+          BLOX_HEAP=8192 node scripts/v2/render.js --spec stories/last-floor/board/motion-test.episode.json --out renders/lfm --width 270 --height 480 --every 1 --loc ${{ matrix.loc }} --from ${{ matrix.from }} --to ${{ matrix.to }} 2>&1 | tail -20 | tee renders/lfm/log-${{ matrix.name }}.txt
+          cp renders/lfm/progress.json renders/lfm/progress-${{ matrix.name }}.json || true; rm -rf renders/lfm/frames renders/lfm/progress.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'lfm-${{ matrix.name }}', path: 'renders/lfm/', retention-days: 3}
+  lfmcollect:
+    needs: [lfsetsreq, lfmprep, lfmplan, lfm]
+    if: always() && !cancelled() && contains(needs.lfsetsreq.outputs.line, 'lfmotion')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/download-artifact@v4
+        with: {path: art-c, pattern: 'lfm-*', merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {name: lfmplan-out, path: art-plan}
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with: {name: lfmprep-out, path: art-p}
+        continue-on-error: true
+      - name: Link, captions, sheet, mp4 with the voice
+        run: |
+          pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
+          which ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          npm ci
+          mkdir -p renders/lfm review/last-floor; cp -r art-c/cache renders/lfm/ 2>/dev/null || true
+          node scripts/v2/render.js --spec stories/last-floor/board/motion-test.episode.json --out renders/lfm --width 270 --height 480 --every 1 --link-only | tail -3
+          node scripts/v2/acts-captions.js --spec stories/last-floor/board/motion-test.episode.json --out renders/lfm/captions.json
+          python3 scripts/v2/lf-motion-collect.py --frames renders/lfm/frames --spec stories/last-floor/board/motion-test.episode.json --captions renders/lfm/captions.json --out review/last-floor
+      - name: MOTION TEST commit (always) - mp4, sheet, plan + gate, logs
+        if: always()
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          mkdir -p review/last-floor/motion-test
+          cp art-plan/motion-test-plan.json review/last-floor/motion-test/plan.json 2>/dev/null || true; cp art-plan/plan-log.txt review/last-floor/motion-test/plan-log.txt 2>/dev/null || true
+          cat art-c/log-*.txt > review/last-floor/motion-test/render-log.txt 2>/dev/null || true; cp art-p/motion-test-check.txt review/last-floor/motion-test/ 2>/dev/null || true
+          cp renders/lfm/captions.json review/last-floor/motion-test/captions.json 2>/dev/null || true
+          find review/last-floor/motion-test -type f -size +20M -print -delete
+          git add review/last-floor/motion-test review/last-floor/motion-test.mp4 review/last-floor/motion-test-sheet.png 2>/dev/null || git add review/last-floor/motion-test
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "MOTION TEST (THE LAST FLOOR, MOTION KIT proof): motion-test.mp4 + sheet + gate v3 (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
   # BOARD v2 PREP (THE LAST FLOOR; request keyword `lfgeo`): ONE job on the board reel's pages (lfbBase / lfbTiers / lfbSky, &dress=1&board=1): restores the BOARD REEL
   #   cache + fetches what the pages need, then scripts/v2/lf-world-export.js (stories/last-floor/board/world.json + review/last-floor/world-check.json, the self-check),
   #   scripts/v2/lf-props-faces.js (review/last-floor/props-faces.png) and scripts/v2/lf-clay.js on board v1 shots 1-12 (review/last-floor/clay-v1-p1.png); NO reel.

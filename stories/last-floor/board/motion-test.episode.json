@@ -1,0 +1,1191 @@
+{
+ "slug": "last-floor",
+ "preset": "lastfloor",
+ "camera": "layout",
+ "post": "cine",
+ "v2": true,
+ "acts": true,
+ "captions": true,
+ "fps": 30,
+ "end": 14.6,
+ "format": 6,
+ "labels": false,
+ "hero": "hero",
+ "synthetic": false,
+ "note": "MOTION TEST spec, written by scripts/v2/lf-motion-test.js from stories/last-floor/board/motion-test.json + motion-test-cues.json (engine/lflayout.js, layout v3 = engine/acts.js). Not the episode.",
+ "brief": {
+  "title": "THE LAST FLOOR — MOTION TEST",
+  "board": "motion test (MOTION KIT proof, 2026-12-18; not the episode)"
+ },
+ "locations": [
+  "lfbBase",
+  "lfbTiers"
+ ],
+ "cast": {
+  "hero": {
+   "file": "cast/hero-beanie.json"
+  }
+ },
+ "emphasis": [
+  {
+   "word": "roots",
+   "t": 1.211,
+   "shot": 101
+  },
+  {
+   "word": "higher",
+   "t": 3.394,
+   "shot": 102
+  },
+  {
+   "word": "hand",
+   "t": 5.429,
+   "shot": 103
+  },
+  {
+   "word": "took",
+   "t": 6.027,
+   "shot": 103
+  },
+  {
+   "word": "gold",
+   "t": 8.754,
+   "shot": 104
+  },
+  {
+   "word": "notice",
+   "t": 10.789,
+   "shot": 105
+  },
+  {
+   "word": "mud",
+   "t": 12.739,
+   "shot": 106
+  },
+  {
+   "word": "me",
+   "t": 13.536,
+   "shot": 106
+  }
+ ],
+ "shots": [
+  {
+   "id": "S101",
+   "at": 0,
+   "loc": "lfbBase",
+   "size": "MS",
+   "move": "push in",
+   "vo": "Now every kid starts at the ROOTS.",
+   "why": "S101 board shot 101 RT MS push in · base",
+   "see": [
+    "MOTION TEST A: the hero walks 4 studs toward the camera across the Roots square (planted feet, stops on the mark), waves on ROOTS; the extras alive"
+   ],
+   "lay": {
+    "n": 101,
+    "scene": "RT",
+    "size": "MS",
+    "move": "push in",
+    "vo": "Now every kid starts at the ROOTS.",
+    "shotT0": 0,
+    "shotDur": 2.2,
+    "cam": {
+     "pos": [
+      -1.2,
+      5.6,
+      -161
+     ],
+     "look": [
+      0,
+      3.2,
+      -149
+     ],
+     "vfov": 58,
+     "roll": 0
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "pos": [
+       0,
+       0,
+       -146
+      ],
+      "yaw": 180,
+      "scale": 1,
+      "pose": "stand",
+      "face": "calm",
+      "act": [
+       {
+        "t": "walk",
+        "to": [
+         0,
+         0,
+         -150
+        ],
+        "word": "every"
+       },
+       {
+        "t": "gesture",
+        "clip": "wave",
+        "word": "roots"
+       },
+       {
+        "t": "face",
+        "face": "smile",
+        "word": "starts"
+       }
+      ]
+     },
+     {
+      "who": "town",
+      "pos": [
+       5,
+       0,
+       -139
+      ],
+      "yaw": 200,
+      "scale": 1,
+      "pose": "stand",
+      "face": "open"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -6,
+       0,
+       -140
+      ],
+      "yaw": 160,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       9,
+       0,
+       -136
+      ],
+      "yaw": 215,
+      "scale": 1,
+      "pose": "stand",
+      "face": "open"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -10.5,
+       0,
+       -135
+      ],
+      "yaw": 150,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       2,
+       0,
+       -133
+      ],
+      "yaw": 190,
+      "scale": 1,
+      "pose": "stand",
+      "face": "open"
+     }
+    ],
+    "props": [],
+    "note": "MOTION TEST A: the hero walks 4 studs toward the camera across the Roots square (planted feet, stops on the mark), waves on ROOTS; the extras alive",
+    "expect": [
+     {
+      "id": "hero",
+      "box": [
+       0.417,
+       0.341,
+       0.224,
+       0.317
+      ],
+      "minVisible": 0.6
+     }
+    ],
+    "v3": true,
+    "words": [
+     {
+      "w": "Now",
+      "n": "now",
+      "t": 0
+     },
+     {
+      "w": "every",
+      "n": "every",
+      "t": 0.131
+     },
+     {
+      "w": "kid",
+      "n": "kid",
+      "t": 0.451
+     },
+     {
+      "w": "starts",
+      "n": "starts",
+      "t": 0.731
+     },
+     {
+      "w": "at",
+      "n": "at",
+      "t": 1.011
+     },
+     {
+      "w": "the",
+      "n": "the",
+      "t": 1.131
+     },
+     {
+      "w": "roots",
+      "n": "roots",
+      "t": 1.211
+     }
+    ],
+    "expectEnd": [
+     {
+      "id": "hero",
+      "box": [
+       0.308,
+       0.334,
+       0.339,
+       0.466
+      ],
+      "minVisible": 0.6
+     }
+    ],
+    "captions": false,
+    "clear": 40,
+    "caps": [
+     {
+      "word": "ROOTS",
+      "t": 1.211
+     }
+    ],
+    "kind": "base",
+    "name": "base",
+    "word": null,
+    "fovK": 1,
+    "hook": null,
+    "hideNear": 6,
+    "insCast": null,
+    "insPose": null,
+    "standin": null,
+    "tilt": null,
+    "light": "roots"
+   }
+  },
+  {
+   "id": "S102",
+   "at": 2.2,
+   "loc": "lfbBase",
+   "size": "MS",
+   "move": "rise",
+   "vo": "Everybody panicked and climbed HIGHER.",
+   "why": "S102 board shot 102 RT MS rise · base",
+   "see": [
+    "MOTION TEST B: a town kid (the NEW13 actor: the instanced crowd cannot climb) climbs 4 studs up the bark at the Roots, hands alternating"
+   ],
+   "lay": {
+    "n": 102,
+    "scene": "RT",
+    "size": "MS",
+    "move": "rise",
+    "vo": "Everybody panicked and climbed HIGHER.",
+    "shotT0": 2.2,
+    "shotDur": 2.6,
+    "cam": {
+     "pos": [
+      6.6,
+      6.2,
+      -150.5
+     ],
+     "look": [
+      9.6,
+      7.4,
+      -138
+     ],
+     "vfov": 54,
+     "roll": 0
+    },
+    "cast": [
+     {
+      "who": "town",
+      "pos": [
+       9.65,
+       3,
+       -138.06
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "pose": "climb",
+      "face": "determined",
+      "act": [
+       {
+        "t": "climb",
+        "dy": 4,
+        "word": "everybody"
+       },
+       {
+        "t": "face",
+        "face": "scared",
+        "word": "higher"
+       }
+      ]
+     }
+    ],
+    "props": [],
+    "note": "MOTION TEST B: a town kid (the NEW13 actor: the instanced crowd cannot climb) climbs 4 studs up the bark at the Roots, hands alternating",
+    "expect": [
+     {
+      "id": "new13",
+      "box": [
+       0.335,
+       0.426,
+       0.306,
+       0.434
+      ],
+      "minVisible": 0.6
+     }
+    ],
+    "v3": true,
+    "words": [
+     {
+      "w": "Everybody",
+      "n": "everybody",
+      "t": 2.2
+     },
+     {
+      "w": "panicked",
+      "n": "panicked",
+      "t": 2.594
+     },
+     {
+      "w": "and",
+      "n": "and",
+      "t": 2.914
+     },
+     {
+      "w": "climbed",
+      "n": "climbed",
+      "t": 3.034
+     },
+     {
+      "w": "higher",
+      "n": "higher",
+      "t": 3.394
+     }
+    ],
+    "expectEnd": [
+     {
+      "id": "new13",
+      "box": [
+       0.339,
+       0.177,
+       0.298,
+       0.413
+      ],
+      "minVisible": 0.6
+     }
+    ],
+    "captions": false,
+    "clear": 40,
+    "caps": [
+     {
+      "word": "HIGHER",
+      "t": 3.394
+     }
+    ],
+    "kind": "base",
+    "name": "base",
+    "word": null,
+    "fovK": 1,
+    "hook": null,
+    "hideNear": 6,
+    "insCast": null,
+    "insPose": null,
+    "standin": null,
+    "tilt": null,
+    "light": "roots"
+   }
+  },
+  {
+   "id": "S103",
+   "at": 4.8,
+   "loc": "lfbTiers",
+   "size": "MS",
+   "move": "push in",
+   "vo": "I held out my HAND. He TOOK it.",
+   "why": "S103 board shot 103 TI-gold MS push in · base",
+   "see": [
+    "MOTION TEST C: the hero and Crest turn to face each other (head leads, eyelines), the hero reaches on HAND, they SHAKE HANDS on TOOK (the palms meet at the midpoint and pump)"
+   ],
+   "lay": {
+    "n": 103,
+    "scene": "TI-gold",
+    "size": "MS",
+    "move": "push in",
+    "vo": "I held out my HAND. He TOOK it.",
+    "shotT0": 4.8,
+    "shotDur": 3.2,
+    "cam": {
+     "pos": [
+      0.2,
+      4.3,
+      -170.2
+     ],
+     "look": [
+      0,
+      3.5,
+      -160
+     ],
+     "vfov": 52,
+     "roll": 0
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "pos": [
+       1.1,
+       1.3,
+       -160.9
+      ],
+      "yaw": 200,
+      "scale": 1,
+      "pose": "stand",
+      "face": "calm",
+      "act": [
+       {
+        "t": "turn",
+        "yaw": -78,
+        "lookAt": "crest",
+        "word": "held"
+       },
+       {
+        "t": "gesture",
+        "clip": "reach",
+        "word": "hand"
+       },
+       {
+        "t": "gesture",
+        "clip": "handshake",
+        "with": "crest",
+        "word": "took"
+       },
+       {
+        "t": "face",
+        "face": "smile",
+        "word": "took"
+       }
+      ]
+     },
+     {
+      "who": "crest",
+      "pos": [
+       -1.1,
+       1.3,
+       -159.1
+      ],
+      "yaw": 160,
+      "scale": 1,
+      "pose": "stand",
+      "face": "sad",
+      "act": [
+       {
+        "t": "turn",
+        "yaw": 102,
+        "lookAt": "hero",
+        "word": "held"
+       },
+       {
+        "t": "face",
+        "face": "smile",
+        "word": "it"
+       }
+      ]
+     }
+    ],
+    "props": [],
+    "note": "MOTION TEST C: the hero and Crest turn to face each other (head leads, eyelines), the hero reaches on HAND, they SHAKE HANDS on TOOK (the palms meet at the midpoint and pump)",
+    "expect": [
+     {
+      "id": "hero",
+      "box": [
+       0.064,
+       0.139,
+       0.442,
+       0.636
+      ],
+      "minVisible": 0.6
+     },
+     {
+      "id": "crest",
+      "box": [
+       0.496,
+       0.191,
+       0.365,
+       0.522
+      ],
+      "minVisible": 0.6
+     }
+    ],
+    "v3": true,
+    "words": [
+     {
+      "w": "I",
+      "n": "i",
+      "t": 4.8
+     },
+     {
+      "w": "held",
+      "n": "held",
+      "t": 4.82
+     },
+     {
+      "w": "out",
+      "n": "out",
+      "t": 5.069
+     },
+     {
+      "w": "my",
+      "n": "my",
+      "t": 5.229
+     },
+     {
+      "w": "hand",
+      "n": "hand",
+      "t": 5.429
+     },
+     {
+      "w": "He",
+      "n": "he",
+      "t": 6.001
+     },
+     {
+      "w": "took",
+      "n": "took",
+      "t": 6.027
+     },
+     {
+      "w": "it",
+      "n": "it",
+      "t": 6.267
+     }
+    ],
+    "expectEnd": [
+     {
+      "id": "hero",
+      "box": [
+       0.141,
+       0.088,
+       0.273,
+       0.73
+      ],
+      "minVisible": 0.6
+     },
+     {
+      "id": "crest",
+      "box": [
+       0.559,
+       0.156,
+       0.295,
+       0.585
+      ],
+      "minVisible": 0.6
+     }
+    ],
+    "captions": false,
+    "clear": 40,
+    "caps": [
+     {
+      "word": "HAND",
+      "t": 5.429
+     },
+     {
+      "word": "TOOK",
+      "t": 6.027
+     }
+    ],
+    "kind": "base",
+    "name": "base",
+    "word": null,
+    "fovK": 1,
+    "hook": null,
+    "hideNear": 6,
+    "insCast": null,
+    "insPose": null,
+    "standin": null,
+    "tilt": null,
+    "light": "gold"
+   }
+  },
+  {
+   "id": "S104",
+   "at": 8,
+   "loc": "lfbTiers",
+   "size": "MWS",
+   "move": "push in",
+   "vo": "Crest reached GOLD.",
+   "why": "S104 board shot 104 TI-gold MWS push in · base",
+   "see": [
+    "MOTION TEST D: the Gold crowd idles (alive layer: 4+ variants, talkers, lookers toward the gold kid) while the gold kid cheers on GOLD (a natural V)"
+   ],
+   "lay": {
+    "n": 104,
+    "scene": "TI-gold",
+    "size": "MWS",
+    "move": "push in",
+    "vo": "Crest reached GOLD.",
+    "shotT0": 8,
+    "shotDur": 1.9,
+    "cam": {
+     "pos": [
+      -5.5,
+      4.2,
+      -163
+     ],
+     "look": [
+      -4.5,
+      4.4,
+      -176
+     ],
+     "vfov": 62,
+     "roll": 0
+    },
+    "cast": [
+     {
+      "who": "goldkid",
+      "pos": [
+       -4,
+       1.3,
+       -172
+      ],
+      "yaw": 355,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile",
+      "act": [
+       {
+        "t": "gesture",
+        "clip": "cheer",
+        "word": "gold"
+       },
+       {
+        "t": "face",
+        "face": "happy",
+        "word": "reached"
+       }
+      ]
+     },
+     {
+      "who": "town",
+      "pos": [
+       2,
+       1.3,
+       -180
+      ],
+      "yaw": 330,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -10,
+       1.3,
+       -182
+      ],
+      "yaw": 20,
+      "scale": 1,
+      "pose": "stand",
+      "face": "open"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -2,
+       1.3,
+       -184
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       6,
+       1.3,
+       -186
+      ],
+      "yaw": 340,
+      "scale": 1,
+      "pose": "stand",
+      "face": "open"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -14,
+       1.3,
+       -178
+      ],
+      "yaw": 40,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -6.5,
+       1.3,
+       -188
+      ],
+      "yaw": 10,
+      "scale": 1,
+      "pose": "stand",
+      "face": "open"
+     }
+    ],
+    "props": [],
+    "note": "MOTION TEST D: the Gold crowd idles (alive layer: 4+ variants, talkers, lookers toward the gold kid) while the gold kid cheers on GOLD (a natural V)",
+    "expect": [
+     {
+      "id": "goldkid",
+      "box": [
+       0.465,
+       0.286,
+       0.347,
+       0.51
+      ],
+      "minVisible": 0.6
+     }
+    ],
+    "v3": true,
+    "words": [
+     {
+      "w": "Crest",
+      "n": "crest",
+      "t": 8
+     },
+     {
+      "w": "reached",
+      "n": "reached",
+      "t": 8.354
+     },
+     {
+      "w": "Gold",
+      "n": "gold",
+      "t": 8.754
+     }
+    ],
+    "expectEnd": [
+     {
+      "id": "goldkid",
+      "box": [
+       0.461,
+       0.256,
+       0.395,
+       0.581
+      ],
+      "minVisible": 0.6
+     }
+    ],
+    "captions": false,
+    "clear": 40,
+    "caps": [
+     {
+      "word": "GOLD",
+      "t": 8.754
+     }
+    ],
+    "kind": "base",
+    "name": "base",
+    "word": null,
+    "fovK": 1,
+    "hook": null,
+    "hideNear": 6,
+    "insCast": null,
+    "insPose": null,
+    "standin": null,
+    "tilt": null,
+    "light": "gold"
+   }
+  },
+  {
+   "id": "S105",
+   "at": 9.9,
+   "loc": "lfbBase",
+   "size": "MCU",
+   "move": "push in",
+   "vo": "But down here, you NOTICE things.",
+   "why": "S105 board shot 105 RT MCU push in · base",
+   "see": [
+    "MOTION TEST E: the hero under the first leaf, the face lit by the per-shot fill (light.fill .6, key front); looks up on NOTICE"
+   ],
+   "lay": {
+    "n": 105,
+    "scene": "RT",
+    "size": "MCU",
+    "move": "push in",
+    "vo": "But down here, you NOTICE things.",
+    "shotT0": 9.9,
+    "shotDur": 1.9,
+    "cam": {
+     "pos": [
+      19.2,
+      2.6,
+      -150.5
+     ],
+     "look": [
+      19.9,
+      4.6,
+      -141.6
+     ],
+     "vfov": 50,
+     "roll": 0
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "pos": [
+       19.9,
+       0,
+       -141.6
+      ],
+      "yaw": -175.5,
+      "scale": 1,
+      "pose": "stand",
+      "face": "determined",
+      "act": [
+       {
+        "t": "gesture",
+        "clip": "look-up",
+        "word": "notice"
+       },
+       {
+        "t": "face",
+        "face": "wide",
+        "word": "notice"
+       }
+      ]
+     }
+    ],
+    "props": [
+     "firstleaf"
+    ],
+    "note": "MOTION TEST E: the hero under the first leaf, the face lit by the per-shot fill (light.fill .6, key front); looks up on NOTICE",
+    "expect": [
+     {
+      "id": "hero",
+      "box": [
+       0.251,
+       0.409,
+       0.498,
+       0.704
+      ],
+      "minVisible": 0.6
+     }
+    ],
+    "v3": true,
+    "words": [
+     {
+      "w": "But",
+      "n": "but",
+      "t": 9.9
+     },
+     {
+      "w": "down",
+      "n": "down",
+      "t": 9.92
+     },
+     {
+      "w": "here",
+      "n": "here",
+      "t": 10.189
+     },
+     {
+      "w": "you",
+      "n": "you",
+      "t": 10.691
+     },
+     {
+      "w": "notice",
+      "n": "notice",
+      "t": 10.789
+     },
+     {
+      "w": "things",
+      "n": "things",
+      "t": 11.229
+     }
+    ],
+    "expectEnd": [
+     {
+      "id": "hero",
+      "box": [
+       0.225,
+       0.401,
+       0.551,
+       0.777
+      ],
+      "minVisible": 0.6
+     }
+    ],
+    "fill": {
+     "fill": 0.6,
+     "key": "front"
+    },
+    "captions": false,
+    "clear": 40,
+    "caps": [
+     {
+      "word": "NOTICE",
+      "t": 10.789
+     }
+    ],
+    "kind": "base",
+    "name": "base",
+    "word": null,
+    "fovK": 1,
+    "hook": null,
+    "hideNear": 6,
+    "insCast": null,
+    "insPose": null,
+    "standin": null,
+    "tilt": null,
+    "light": "roots"
+   }
+  },
+  {
+   "id": "S106",
+   "at": 11.8,
+   "loc": "lfbBase",
+   "size": "MS",
+   "move": "push in",
+   "vo": "Root kids get the MUD. That's ME.",
+   "why": "S106 board shot 106 RT MS push in · base",
+   "see": [
+    "MOTION TEST F: shot A again on another line with the CAPTIONS burned in (word by word, 1-3 words, the 58-70 % band, off the faces; MUD / ME pop)"
+   ],
+   "lay": {
+    "n": 106,
+    "scene": "RT",
+    "size": "MS",
+    "move": "push in",
+    "vo": "Root kids get the MUD. That's ME.",
+    "shotT0": 11.8,
+    "shotDur": 2.8,
+    "cam": {
+     "pos": [
+      -1.2,
+      5.6,
+      -161
+     ],
+     "look": [
+      0,
+      3.2,
+      -149
+     ],
+     "vfov": 58,
+     "roll": 0
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "pos": [
+       0,
+       0,
+       -146
+      ],
+      "yaw": 180,
+      "scale": 1,
+      "pose": "stand",
+      "face": "calm",
+      "act": [
+       {
+        "t": "walk",
+        "to": [
+         0,
+         0,
+         -150
+        ],
+        "word": "kids"
+       },
+       {
+        "t": "gesture",
+        "clip": "wave",
+        "word": "me"
+       },
+       {
+        "t": "face",
+        "face": "smile",
+        "word": "mud"
+       }
+      ]
+     },
+     {
+      "who": "town",
+      "pos": [
+       5,
+       0,
+       -139
+      ],
+      "yaw": 200,
+      "scale": 1,
+      "pose": "stand",
+      "face": "open"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -6,
+       0,
+       -140
+      ],
+      "yaw": 160,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       9,
+       0,
+       -136
+      ],
+      "yaw": 215,
+      "scale": 1,
+      "pose": "stand",
+      "face": "open"
+     },
+     {
+      "who": "town",
+      "pos": [
+       -10.5,
+       0,
+       -135
+      ],
+      "yaw": 150,
+      "scale": 1,
+      "pose": "stand",
+      "face": "smile"
+     },
+     {
+      "who": "town",
+      "pos": [
+       2,
+       0,
+       -133
+      ],
+      "yaw": 190,
+      "scale": 1,
+      "pose": "stand",
+      "face": "open"
+     }
+    ],
+    "props": [],
+    "note": "MOTION TEST F: shot A again on another line with the CAPTIONS burned in (word by word, 1-3 words, the 58-70 % band, off the faces; MUD / ME pop)",
+    "expect": [
+     {
+      "id": "hero",
+      "box": [
+       0.417,
+       0.341,
+       0.224,
+       0.317
+      ],
+      "minVisible": 0.6
+     }
+    ],
+    "v3": true,
+    "words": [
+     {
+      "w": "Root",
+      "n": "root",
+      "t": 11.8
+     },
+     {
+      "w": "kids",
+      "n": "kids",
+      "t": 11.979
+     },
+     {
+      "w": "get",
+      "n": "get",
+      "t": 12.379
+     },
+     {
+      "w": "the",
+      "n": "the",
+      "t": 12.579
+     },
+     {
+      "w": "mud",
+      "n": "mud",
+      "t": 12.739
+     },
+     {
+      "w": "That's",
+      "n": "thats",
+      "t": 13.351
+     },
+     {
+      "w": "me",
+      "n": "me",
+      "t": 13.536
+     }
+    ],
+    "expectEnd": [
+     {
+      "id": "hero",
+      "box": [
+       0.308,
+       0.334,
+       0.339,
+       0.466
+      ],
+      "minVisible": 0.6
+     }
+    ],
+    "clear": 40,
+    "caps": [
+     {
+      "word": "MUD",
+      "t": 12.739
+     },
+     {
+      "word": "ME",
+      "t": 13.536
+     }
+    ],
+    "kind": "base",
+    "name": "base",
+    "word": null,
+    "fovK": 1,
+    "hook": null,
+    "hideNear": 6,
+    "insCast": null,
+    "insPose": null,
+    "standin": null,
+    "tilt": null,
+    "light": "roots"
+   }
+  }
+ ],
+ "voice": {
+  "splice": "stories/last-floor/board/motion-test-voice.json",
+  "source": "stories/last-floor/voice.flac"
+ }
+}
