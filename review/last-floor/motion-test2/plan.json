@@ -1,0 +1,177 @@
+{
+ "spec": "stories/last-floor/board/motion-test.episode.json",
+ "cues": "stories/last-floor/board/motion-test-cues.json",
+ "preset": "lastfloor",
+ "synthetic": false,
+ "profile": "episode (hard: page / asset / camera-in-geometry / black frame / detached limb; soft: the rest)",
+ "pages": {
+  "lfbBase": {
+   "loadS": 10.5,
+   "pageErrors": [
+    "dress: Unexpected end of input undefined",
+    "ep: Unexpected end of input"
+   ],
+   "have": {
+    "stalk": true,
+    "hero": true,
+    "meadow": true,
+    "mud": true,
+    "aerial": true,
+    "land": true,
+    "town0": true
+   }
+  },
+  "lfbTiers": {
+   "loadS": 14.1,
+   "pageErrors": [
+    "dress: Unexpected end of input undefined",
+    "ep: Unexpected end of input"
+   ],
+   "have": {
+    "stalk": true,
+    "hero": true,
+    "meadow": true,
+    "mud": true,
+    "aerial": true,
+    "land": true,
+    "town0": true,
+    "set2_mist0": true,
+    "set2_mistg": true,
+    "set2_rain0": true,
+    "set2_raing": true,
+    "set2_white0": true,
+    "set2_whiteg": true,
+    "set2_gold0": true,
+    "set2_goldg": true
+   }
+  }
+ },
+ "hard": [
+  "lfbBase: page failed to load: dress: Unexpected end of input undefined; ep: Unexpected end of input",
+  "lfbTiers: page failed to load: dress: Unexpected end of input undefined; ep: Unexpected end of input"
+ ],
+ "soft": [],
+ "kidsRules": {
+  "note": "kids-format checkPlan rules, reported only (episode profile)",
+  "errors": [
+   "last frame ends at 17.80 s, want voice + 0.85 = 18.05 s (format 6)",
+   "format 6: no hero named (spec.hero or a cast entry with troupe HERO)",
+   "S101: unknown size \"MS\"",
+   "S102: unknown size \"MS\"",
+   "S103: unknown size \"MS\"",
+   "S104: unknown size \"MWS\"",
+   "S105: unknown size \"MCU\"",
+   "S106: unknown size \"MCU\"",
+   "S107: unknown size \"MS\"",
+   "no wide shot in the first 6 s"
+  ],
+  "warnings": []
+ },
+ "shots": [
+  {
+   "id": "S101",
+   "t": 0,
+   "dur": 2.4,
+   "loc": "lfbBase",
+   "then": null,
+   "move": "push in",
+   "size": "MS",
+   "standin": null,
+   "hard": [
+    "not measured"
+   ],
+   "soft": [],
+   "frames": []
+  },
+  {
+   "id": "S102",
+   "t": 2.4,
+   "dur": 2.8,
+   "loc": "lfbBase",
+   "then": null,
+   "move": "rise",
+   "size": "MS",
+   "standin": null,
+   "hard": [
+    "not measured"
+   ],
+   "soft": [],
+   "frames": []
+  },
+  {
+   "id": "S103",
+   "t": 5.2,
+   "dur": 3.4,
+   "loc": "lfbTiers",
+   "then": null,
+   "move": "push in",
+   "size": "MS",
+   "standin": null,
+   "hard": [
+    "not measured"
+   ],
+   "soft": [],
+   "frames": []
+  },
+  {
+   "id": "S104",
+   "t": 8.6,
+   "dur": 2.4,
+   "loc": "lfbTiers",
+   "then": null,
+   "move": "push in",
+   "size": "MWS",
+   "standin": null,
+   "hard": [
+    "not measured"
+   ],
+   "soft": [],
+   "frames": []
+  },
+  {
+   "id": "S105",
+   "t": 11,
+   "dur": 1.9,
+   "loc": "lfbBase",
+   "then": null,
+   "move": "push in",
+   "size": "MCU",
+   "standin": null,
+   "hard": [
+    "not measured"
+   ],
+   "soft": [],
+   "frames": []
+  },
+  {
+   "id": "S106",
+   "t": 12.9,
+   "dur": 1.9,
+   "loc": "lfbBase",
+   "then": null,
+   "move": "push in",
+   "size": "MCU",
+   "standin": null,
+   "hard": [
+    "not measured"
+   ],
+   "soft": [],
+   "frames": []
+  },
+  {
+   "id": "S107",
+   "t": 14.8,
+   "dur": 3,
+   "loc": "lfbBase",
+   "then": null,
+   "move": "push in",
+   "size": "MS",
+   "standin": null,
+   "hard": [
+    "not measured"
+   ],
+   "soft": [],
+   "frames": []
+  }
+ ]
+}

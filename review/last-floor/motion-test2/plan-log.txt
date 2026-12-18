@@ -1,0 +1,24 @@
+┌─────────┬────────┬──────┬─────┬────────────┬─────────────┬───────────┬──────┬──────┐
+│ (index) │ id     │ t    │ dur │ loc        │ setup       │ move      │ hard │ soft │
+├─────────┼────────┼──────┼─────┼────────────┼─────────────┼───────────┼──────┼──────┤
+│ 0       │ 'S101' │ 0    │ 2.4 │ 'lfbBase'  │ 'undefined' │ 'push in' │ 1    │ 0    │
+│ 1       │ 'S102' │ 2.4  │ 2.8 │ 'lfbBase'  │ 'undefined' │ 'rise'    │ 1    │ 0    │
+│ 2       │ 'S103' │ 5.2  │ 3.4 │ 'lfbTiers' │ 'undefined' │ 'push in' │ 1    │ 0    │
+│ 3       │ 'S104' │ 8.6  │ 2.4 │ 'lfbTiers' │ 'undefined' │ 'push in' │ 1    │ 0    │
+│ 4       │ 'S105' │ 11   │ 1.9 │ 'lfbBase'  │ 'undefined' │ 'push in' │ 1    │ 0    │
+│ 5       │ 'S106' │ 12.9 │ 1.9 │ 'lfbBase'  │ 'undefined' │ 'push in' │ 1    │ 0    │
+│ 6       │ 'S107' │ 14.8 │ 3   │ 'lfbBase'  │ 'undefined' │ 'push in' │ 1    │ 0    │
+└─────────┴────────┴──────┴─────┴────────────┴─────────────┴───────────┴──────┴──────┘
+KIDS  last frame ends at 17.80 s, want voice + 0.85 = 18.05 s (format 6)
+KIDS  format 6: no hero named (spec.hero or a cast entry with troupe HERO)
+KIDS  S101: unknown size "MS"
+KIDS  S102: unknown size "MS"
+KIDS  S103: unknown size "MS"
+KIDS  S104: unknown size "MWS"
+KIDS  S105: unknown size "MCU"
+KIDS  S106: unknown size "MCU"
+KIDS  S107: unknown size "MS"
+KIDS  no wide shot in the first 6 s
+HARD  lfbBase: page failed to load: dress: Unexpected end of input undefined; ep: Unexpected end of input
+HARD  lfbTiers: page failed to load: dress: Unexpected end of input undefined; ep: Unexpected end of input
+{"preset":"lastfloor","shots":7,"hard":2,"soft":0,"kidsRules":10,"result":"FAIL"}
