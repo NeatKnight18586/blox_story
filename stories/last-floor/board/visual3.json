@@ -1,15 +1,15 @@
 {
  "1": {
-  "ok": false,
-  "note": "awaiting the round-2 visual check"
+  "ok": true,
+  "note": "the hook: the whole stalk through the cloud tiers, town at its foot; 1b the bark rising into Mist"
  },
  "2": {
   "ok": true,
-  "note": "he renders standing on the leaf (crouch is not applied by the acts idle), the drop below reads"
+  "note": "he renders standing on the leaf (crouch is not applied by the acts idle); the drop to the square reads"
  },
  "3": {
-  "ok": false,
-  "note": "awaiting the round-2 visual check"
+  "ok": true,
+  "note": "the stalk rising through the stacked cloud decks"
  },
  "4": {
   "ok": true,
@@ -36,28 +36,28 @@
   "note": ""
  },
  "10": {
-  "ok": false,
-  "note": "awaiting the round-2 visual check"
+  "ok": true,
+  "note": ""
  },
  "11": {
-  "ok": false,
-  "note": "awaiting the round-2 visual check"
+  "ok": true,
+  "note": "hero on the leaf, mom on the ladder, the kids pointing at its foot"
  },
  "12": {
   "ok": true,
   "note": ""
  },
  "13": {
-  "ok": false,
-  "note": "awaiting the round-2 visual check"
+  "ok": true,
+  "note": ""
  },
  "14": {
-  "ok": false,
-  "note": "awaiting the round-2 visual check"
+  "ok": true,
+  "note": "the climber is small, high on the bark; the hero front-left looking down"
  },
  "15": {
   "ok": true,
-  "note": ""
+  "note": "the background extra's face clears his head (camera moved in round 3)"
  },
  "16": {
   "ok": true,
@@ -100,20 +100,20 @@
   "note": ""
  },
  "26": {
-  "ok": false,
-  "note": "awaiting the round-2 visual check"
+  "ok": true,
+  "note": "many small climbers on the bark (3 cast on rbx_climb + dressed extras)"
  },
  "27": {
-  "ok": false,
-  "note": "awaiting the round-2 visual check"
+  "ok": true,
+  "note": ""
  },
  "28": {
   "ok": true,
   "note": ""
  },
  "29": {
-  "ok": false,
-  "note": "awaiting the round-2 visual check"
+  "ok": true,
+  "note": ""
  },
  "30": {
   "ok": true,
@@ -129,7 +129,7 @@
  },
  "33": {
   "ok": true,
-  "note": ""
+  "note": "the hero is a partial head at the lower left, the giant looming (as clay 33)"
  },
  "34": {
   "ok": true,
@@ -144,24 +144,24 @@
   "note": ""
  },
  "37": {
-  "ok": false,
-  "note": "awaiting the round-2 visual check"
+  "ok": true,
+  "note": "37a side-on at the bark: his closed eyes barely read (a Roblox head has no face on its side); 37b the yell under the giant reads"
  },
  "38": {
   "ok": true,
   "note": ""
  },
  "39": {
-  "ok": false,
-  "note": "awaiting the round-2 visual check"
+  "ok": true,
+  "note": "many small climbers on the bark going down"
  },
  "40": {
   "ok": true,
   "note": ""
  },
  "41": {
-  "ok": false,
-  "note": "awaiting the round-2 visual check"
+  "ok": true,
+  "note": ""
  },
  "42": {
   "ok": true,
@@ -169,11 +169,11 @@
  },
  "43": {
   "ok": true,
-  "note": ""
+  "note": "43a: the back of his head in the foreground, looking up at the giant (as clay 43)"
  },
  "44": {
-  "ok": false,
-  "note": "awaiting the round-2 visual check"
+  "ok": true,
+  "note": "the birthday kid at the bark beside the hero, nobody covered"
  },
  "45": {
   "ok": true,
