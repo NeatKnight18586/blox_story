@@ -4,11 +4,11 @@
  "lightmapPx": 1024,
  "buildSeconds": 0.01,
  "bakeSeconds": {
-  "facadesL": 0.09,
-  "facadesR": 0.09,
-  "ground": 0.07
+  "facadesL": 0.13,
+  "facadesR": 0.12,
+  "ground": 0.1
  },
- "totalBakeSeconds": 0.25,
+ "totalBakeSeconds": 0.35,
  "check": {
   "facadesL": {
    "result": [
@@ -34,5 +34,5 @@
  },
  "valid": false,
  "note": "one-time per location (static light); episodes re-dress, so a bake is reused",
- "installSeconds": 37
+ "installSeconds": 28
 }
