@@ -5,10 +5,10 @@
  "buildSeconds": 0.01,
  "bakeSeconds": {
   "facadesL": 0.13,
-  "facadesR": 0.12,
-  "ground": 0.1
+  "facadesR": 0.13,
+  "ground": 0.11
  },
- "totalBakeSeconds": 0.35,
+ "totalBakeSeconds": 0.37,
  "check": {
   "facadesL": {
    "result": [
@@ -34,5 +34,5 @@
  },
  "valid": false,
  "note": "one-time per location (static light); episodes re-dress, so a bake is reused",
- "installSeconds": 28
+ "installSeconds": 29
 }
