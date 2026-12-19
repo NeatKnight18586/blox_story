@@ -633,13 +633,12 @@
      "build": "adult_m",
      "clips": [
       "rbx_idle",
-      "rbx_walk@hero@1.850"
+      "rbx_jump"
      ],
      "gap": 0,
-     "pen": 0.0053,
-     "slideCm": 2.46,
-     "slideFrames": 19,
-     "brushCm": 6.5
+     "pen": 0.0153,
+     "slideCm": 0,
+     "slideFrames": 0
     }
    },
    "fails": [],
@@ -1002,13 +1001,13 @@
      "build": "adult_m",
      "clips": [
       "rbx_idle",
-      "rbx_walk@new13@0.300"
+      "rbx_walk@new13@0.000"
      ],
      "gap": 0,
      "pen": 0,
-     "slideCm": 2.48,
-     "slideFrames": 56,
-     "brushCm": 4.7
+     "slideCm": 2.46,
+     "slideFrames": 38,
+     "brushCm": 6.5
     }
    },
    "fails": [],

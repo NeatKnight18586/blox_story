@@ -25,7 +25,7 @@ PASS shot 23: crest [rbx_idle,rbx_point] gap 0 pen 0.0204
 PASS shot 24: hero [rbx_idle] gap 0 pen 0
 PASS shot 25: dad [rbx_idle] gap 0 pen 0 · hero [rbx_idle] gap 0 pen 0
 PASS shot 26: new13 [rbx_climb@new13@0.000] gap 0 pen 0 climb hand 0.008,0.241 foot 0.001,0.211 · mom [rbx_climb@mom@0.480] gap 0 pen 0 climb hand 0.023,0.231 foot 0,0.211 · dad [rbx_climb@dad@1.150] gap 0 pen 0 climb hand 0.008,0.241 foot 0.001,0.211
-PASS shot 27: hero [rbx_idle,rbx_walk@hero@1.850] gap 0 pen 0.0053 slide 2.46 cm
+PASS shot 27: hero [rbx_idle,rbx_jump] gap 0 pen 0.0153
 PASS shot 28: crest [rbx_idle] gap 0 pen 0
 PASS shot 29: goldkid [rbx_climb@goldkid@0.000] gap 0 pen 0 climb hand 0.008,0.241 foot 0.001,0.211
 PASS shot 30: hero [rbx_idle] gap 0 pen 0
@@ -42,6 +42,6 @@ PASS shot 40: crest [rbx_idle] gap 0 pen 0
 PASS shot 41: hero [rbx_idle,rbx_walk@hero@0.320] gap 0 pen 0.0514 slide 1.83 cm · crest [rbx_idle] gap 0 pen 0.0667 | handshake hero-crest 0.198..0.264 stud
 PASS shot 42: no actor
 PASS shot 43: hero [rbx_idle,rbx_wave] gap 0 pen 0
-PASS shot 44: hero [rbx_idle] gap 0 pen 0 · new13 [rbx_idle,rbx_walk@new13@0.300] gap 0 pen 0 slide 2.48 cm
+PASS shot 44: hero [rbx_idle] gap 0 pen 0 · new13 [rbx_idle,rbx_walk@new13@0.000] gap 0 pen 0 slide 2.46 cm
 PASS shot 45: hero [rbx_idle] gap 0 pen 0
 clips: the TSE r6.json cache (locked R2c registry)
