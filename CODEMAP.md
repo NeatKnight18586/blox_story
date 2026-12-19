@@ -572,6 +572,7 @@ scripts/v2/lf-board3.js — BOARD v3 builder (THE LAST FLOOR): layout2.json + st
 scripts/v2/lf-cast.js — THE LAST FLOOR CAST look-dev frames (farm). Reads cast/lastfloor.json (scripts/v2/lf-cast-pick.py) + cast/hero-beanie.json, drives
 scripts/v2/lf-cast5.js — THE LAST FLOOR CAST 5 candidate renders (farm word lfcast5; owner 2026-12-15, LESSONS 19: see before you pin).
 scripts/v2/lf-clay.js — BOARD v2 PREP (THE LAST FLOOR): the CLAY CHECK. Given a board layout.json, every shot's FIRST frame is rendered in the real engine at 270x48
+scripts/v2/lf-clay3-review.js — CLAY v3 review (THE LAST FLOOR): one line per setup from the clay rounds (the latest round that rendered a setup wins), the movegate
 scripts/v2/lf-clay3.js — CLAY v3 (THE LAST FLOOR, board v3 = docs/STORYBOARD.md "Who sets the camera numbers"): every cut of the listed setups is played through the
 scripts/v2/lf-dress.js — WORLD DRESSING proof (THE LAST FLOOR): the 5 ESTABLISH frames Reel 3 opens each place with, rendered THROUGH the reel pages
 scripts/v2/lf-hook-previs.js — HOOK PREVIS (THE LAST FLOOR, PICTURE_LOCK rows 1–3; the plan stories/last-floor/hook-shots.json), modelled on the sea-rope

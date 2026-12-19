@@ -69,7 +69,7 @@ for (const S of out.shots) { const V = SHOTS3[S.shot] ?? {}; if (V.changed) CHAN
 const HK = {hero: 1.12, dad: 1.19, mom: 1.05, crest: 1, goldkid: .92, new13: .9, town: 1};
 // engineBox (on unless shots3 sets engineBox: false; the v2e expectFix precedent): a cut whose round-1 frame read right in the DP's visual check and whose camera is unchanged takes the engine's own
 // measured boxes from review/last-floor/clay-v3.json as its expect / expectEnd (logged in clay-v3-review.md). A camera change since round 1 falls back to the model (warned).
-const R1 = (() => { try { return Object.fromEntries(JSON.parse(readFileSync('review/last-floor/clay-v3.json', 'utf8')).shots.map(s => [s.id, s])); } catch { return {}; } })(), ENGINE = [];
+const R1 = (() => { try { return Object.fromEntries(JSON.parse(readFileSync('review/last-floor/clay-v3-r1.json', 'utf8')).shots.map(s => [s.id, s])); } catch { return {}; } })(), ENGINE = [];
 const L1 = (() => { try { return Object.fromEntries(JSON.parse(readFileSync(`${DIR}/layout3-r1.json`, 'utf8')).shots.map(s => [s.shot, s])); } catch { return {}; } })();
 const sig = S => S && JSON.stringify([S.scene, S.camera, S.move ?? null, S.tilt ?? null, S.light ?? null, S.hideNear ?? null, (S.beats ?? []).map(b => [b.word, b.punch ?? null, b.camera ?? null]), S.cast.map(c => [c.who, c.pos, c.yaw, c.pose, c.act ?? null])]);
 function engineBox(id, S) { const s = R1[id], f0 = s?.frames?.[0], f1 = s?.frames?.[2]; if (!f0?.match || !f1?.match) return null;

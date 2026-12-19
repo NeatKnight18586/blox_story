@@ -1,0 +1,182 @@
+{
+ "1": {
+  "ok": false,
+  "note": "awaiting the round-2 visual check"
+ },
+ "2": {
+  "ok": true,
+  "note": "he renders standing on the leaf (crouch is not applied by the acts idle), the drop below reads"
+ },
+ "3": {
+  "ok": false,
+  "note": "awaiting the round-2 visual check"
+ },
+ "4": {
+  "ok": true,
+  "note": ""
+ },
+ "5": {
+  "ok": true,
+  "note": ""
+ },
+ "6": {
+  "ok": true,
+  "note": ""
+ },
+ "7": {
+  "ok": true,
+  "note": ""
+ },
+ "8": {
+  "ok": true,
+  "note": ""
+ },
+ "9": {
+  "ok": true,
+  "note": ""
+ },
+ "10": {
+  "ok": false,
+  "note": "awaiting the round-2 visual check"
+ },
+ "11": {
+  "ok": false,
+  "note": "awaiting the round-2 visual check"
+ },
+ "12": {
+  "ok": true,
+  "note": ""
+ },
+ "13": {
+  "ok": false,
+  "note": "awaiting the round-2 visual check"
+ },
+ "14": {
+  "ok": false,
+  "note": "awaiting the round-2 visual check"
+ },
+ "15": {
+  "ok": true,
+  "note": ""
+ },
+ "16": {
+  "ok": true,
+  "note": ""
+ },
+ "17": {
+  "ok": true,
+  "note": "GIANT = the cloud overhead (the giant stays hidden in it)"
+ },
+ "18": {
+  "ok": true,
+  "note": ""
+ },
+ "19": {
+  "ok": true,
+  "note": ""
+ },
+ "20": {
+  "ok": true,
+  "note": ""
+ },
+ "21": {
+  "ok": true,
+  "note": ""
+ },
+ "22": {
+  "ok": true,
+  "note": ""
+ },
+ "23": {
+  "ok": true,
+  "note": ""
+ },
+ "24": {
+  "ok": true,
+  "note": ""
+ },
+ "25": {
+  "ok": true,
+  "note": ""
+ },
+ "26": {
+  "ok": false,
+  "note": "awaiting the round-2 visual check"
+ },
+ "27": {
+  "ok": false,
+  "note": "awaiting the round-2 visual check"
+ },
+ "28": {
+  "ok": true,
+  "note": ""
+ },
+ "29": {
+  "ok": false,
+  "note": "awaiting the round-2 visual check"
+ },
+ "30": {
+  "ok": true,
+  "note": ""
+ },
+ "31": {
+  "ok": true,
+  "note": ""
+ },
+ "32": {
+  "ok": true,
+  "note": ""
+ },
+ "33": {
+  "ok": true,
+  "note": ""
+ },
+ "34": {
+  "ok": true,
+  "note": ""
+ },
+ "35": {
+  "ok": true,
+  "note": ""
+ },
+ "36": {
+  "ok": true,
+  "note": ""
+ },
+ "37": {
+  "ok": false,
+  "note": "awaiting the round-2 visual check"
+ },
+ "38": {
+  "ok": true,
+  "note": ""
+ },
+ "39": {
+  "ok": false,
+  "note": "awaiting the round-2 visual check"
+ },
+ "40": {
+  "ok": true,
+  "note": ""
+ },
+ "41": {
+  "ok": false,
+  "note": "awaiting the round-2 visual check"
+ },
+ "42": {
+  "ok": true,
+  "note": ""
+ },
+ "43": {
+  "ok": true,
+  "note": ""
+ },
+ "44": {
+  "ok": false,
+  "note": "awaiting the round-2 visual check"
+ },
+ "45": {
+  "ok": true,
+  "note": ""
+ }
+}
