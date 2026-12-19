@@ -48,35 +48,111 @@
   {
    "shot": 4,
    "scene": "RT",
-   "worst": 0,
+   "worst": 0.0022,
    "worstPx": [
-    0,
-    0
+    1,
+    1
    ],
    "pass": true,
    "rows": [
+    {
+     "name": "roblox-prop:7180189.0.0/Wooden Pole Upper~2",
+     "kind": "centre",
+     "dx": 0.0022,
+     "dy": 0.0006,
+     "off": 0.0022,
+     "px": [
+      1,
+      0
+     ],
+     "world": [
+      0.451,
+      0.598,
+      0.099,
+      0.222
+     ],
+     "engine": [
+      0.448,
+      0.598,
+      0.1,
+      0.223
+     ]
+    },
+    {
+     "name": "roblox-prop:7180189.0.0/Wooden Pole Upper",
+     "kind": "centre",
+     "dx": 0.0011,
+     "dy": 0.001,
+     "off": 0.0011,
+     "px": [
+      0,
+      0
+     ],
+     "world": [
+      0.71,
+      0.61,
+      0.097,
+      0.193
+     ],
+     "engine": [
+      0.711,
+      0.61,
+      0.096,
+      0.194
+     ]
+    },
+    {
+     "name": "roblox-prop:7180189.0.0/Apple Market Back",
+     "kind": "centre",
+     "dx": 0.0016,
+     "dy": 0.0015,
+     "off": 0.0016,
+     "px": [
+      0,
+      1
+     ],
+     "world": [
+      0.72,
+      0.738,
+      0.16,
+      0.098
+     ],
+     "engine": [
+      0.719,
+      0.74,
+      0.159,
+      0.098
+     ]
+    },
+    {
+     "name": "roblox-prop:7180189.0.0/Apple Market Base",
+     "kind": "centre",
+     "dx": 0.0015,
+     "dy": 0.001,
+     "off": 0.0015,
+     "px": [
+      0,
+      0
+     ],
+     "world": [
+      0.722,
+      0.816,
+      0.246,
+      0.063
+     ],
+     "engine": [
+      0.722,
+      0.817,
+      0.248,
+      0.065
+     ]
+    },
     {
      "name": "dress-town--115.0.0@block69",
      "error": "no engine pixels"
     },
     {
      "name": "dress-town--115.0.0@block71",
-     "error": "no engine pixels"
-    },
-    {
-     "name": "dress-town--115.0.0@block83",
-     "error": "no engine pixels"
-    },
-    {
-     "name": "dress-town--115.0.0@block92",
-     "error": "no engine pixels"
-    },
-    {
-     "name": "dress-town--115.0.0@block68",
-     "error": "no engine pixels"
-    },
-    {
-     "name": "dress-town--115.0.0@block65",
      "error": "no engine pixels"
     },
     {
@@ -449,11 +525,11 @@
     -245.5
    ],
    "reel": [
-    158.8,
-    7,
-    -245.5
+    107.1,
+    3,
+    -142.2
    ],
-   "studs": 0.06,
+   "studs": 115.64,
    "note": null
   },
   {
@@ -465,11 +541,11 @@
     184
    ],
    "reel": [
-    108,
-    895.3,
-    184
+    75.9,
+    893.9,
+    173.8
    ],
-   "studs": 0.05,
+   "studs": 33.74,
    "note": null
   },
   {
@@ -481,11 +557,11 @@
     258.8
    ],
    "reel": [
-    206.8,
-    946.6,
-    258.8
+    50,
+    920.8,
+    210.8
    ],
-   "studs": 0.04,
+   "studs": 166.02,
    "note": null
   },
   {
@@ -497,11 +573,11 @@
     617.2
    ],
    "reel": [
-    274.3,
-    697.2,
-    617.2
+    68.5,
+    895,
+    156.7
    ],
-   "studs": 0.04,
+   "studs": 541.78,
    "note": null
   },
   {
@@ -513,11 +589,11 @@
     238.5
    ],
    "reel": [
-    111.2,
-    1187.2,
-    238.5
+    31,
+    1198.7,
+    145.9
    ],
-   "studs": 0.02,
+   "studs": 123.04,
    "note": null
   }
  ],

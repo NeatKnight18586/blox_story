@@ -1,0 +1,86 @@
+clay3 S01a (SK): ok
+clay3 S01b (SK): ok
+clay3 S02 (RT): HARD MATCH at 88: hero: centre off by 0.065 of frame (> 0.05; board 0.39,0.42, render 0.39,0.36); MATCH at 88: hero: height 57 % vs the board (> ±20 %); MATCH at 147: hero: centre off by 0.074 of frame (> 0.05; board 0.38,0.41, render 0.37,0.34); MATCH at 147: hero: height 59 % vs the board (> ±20 %)
+clay3 S04a (RT): ok | soft luma 0.265 < .38 at 217; luma 0.263 < .38 at 245; luma 0.263 < .38 at 273
+clay3 S04b (RT): HARD MATCH at 292: new13: height -20 % vs the board (> ±20 %) | soft luma 0.251 < .38 at 274; luma 0.251 < .38 at 283; luma 0.273 < .38 at 292
+clay3 S04c (RT): ok | soft luma 0.242 < .38 at 293; luma 0.243 < .38 at 298; luma 0.243 < .38 at 303
+clay3 S04d (RT): ok | soft luma 0.227 < .38 at 304; luma 0.228 < .38 at 316; luma 0.228 < .38 at 327
+clay3 S04e (RT): ok | soft luma 0.216 < .38 at 328; luma 0.216 < .38 at 370; luma 0.216 < .38 at 412
+clay3 S09a (RT): HARD MATCH at 622: hero: centre off by 0.056 of frame (> 0.05; board 0.50,0.40, render 0.50,0.34); MATCH at 622: hero: height 21 % vs the board (> ±20 %); MATCH at 678: hero: centre off by 0.066 of frame (> 0.05; board 0.50,0.39, render 0.50,0.32); MATCH at 678: hero: height 23 % vs the board (> ±20 %) | soft luma 0.362 < .38 at 622; luma 0.362 < .38 at 650; luma 0.366 < .38 at 678
+clay3 S09b (RT): HARD MATCH at 679: hero: centre off by 0.109 of frame (> 0.05; board 0.50,0.67, render 0.50,0.56); MATCH at 679: hero: height 33 % vs the board (> ±20 %); MATCH at 697: hero: centre off by 0.092 of frame (> 0.05; board 0.50,0.66, render 0.50,0.57); MATCH at 697: hero: height 27 % vs the board (> ±20 %)
+clay3 S10a (RT): ok
+clay3 S10b (RT): HARD MATCH at 773: hero: centre off by 0.134 of frame (> 0.05; board 0.63,0.24, render 0.50,0.23); MATCH at 789: hero: centre off by 0.131 of frame (> 0.05; board 0.63,0.24, render 0.50,0.23)
+clay3 S11a (RT): HARD MATCH at 790: hero: height 35 % vs the board (> ±20 %); MATCH at 832: hero: height 33 % vs the board (> ±20 %) | soft luma 0.361 < .38 at 790; luma 0.361 < .38 at 811; luma 0.362 < .38 at 832
+clay3 S11b (RT): HARD MATCH at 833: hero: height 37 % vs the board (> ±20 %); MATCH at 857: hero: height 43 % vs the board (> ±20 %) | soft luma 0.377 < .38 at 833; luma 0.377 < .38 at 845; luma 0.378 < .38 at 857
+clay3 S12a (RT): HARD MATCH at 858: hero: centre off by 0.121 of frame (> 0.05; board 0.50,0.50, render 0.46,0.39); MATCH at 858: hero: height 49 % vs the board (> ±20 %); MATCH at 883: hero: centre off by 0.147 of frame (> 0.05; board 0.50,0.50, render 0.46,0.36); MATCH at 883: hero: height 58 % vs the board (> ±20 %) | soft luma 0.368 < .38 at 858; luma 0.371 < .38 at 871; luma 0.373 < .38 at 883
+clay3 S12b (RT): HARD MATCH at 884: hero: centre off by 0.116 of frame (> 0.05; board 0.50,0.50, render 0.47,0.39); MATCH at 884: hero: height 37 % vs the board (> ±20 %); MATCH at 915: hero: centre off by 0.104 of frame (> 0.05; board 0.50,0.50, render 0.49,0.40); MATCH at 915: hero: height 33 % vs the board (> ±20 %) | soft luma 0.377 < .38 at 915
+clay3 S13a (RT): HARD MATCH at 916: hero: centre off by 0.122 of frame (> 0.05; board 0.72,0.65, render 0.61,0.61); MATCH at 927: hero: centre off by 0.211 of frame (> 0.05; board 0.72,0.65, render 0.51,0.60)
+clay3 S13b (RT): HARD MATCH at 928: hero: centre off by 0.223 of frame (> 0.05; board 0.71,0.64, render 0.50,0.57); MATCH at 963: hero: centre off by 0.222 of frame (> 0.05; board 0.71,0.63, render 0.50,0.56)
+clay3 S14 (RT): HARD MATCH at 964: new13: centre off by 0.089 of frame (> 0.05; board 0.26,0.44, render 0.17,0.46); MATCH at 1032: new13: not in frame (no measured pixels) | soft camera clearance 1.86 < 2 studs at 964; luma 0.164 < .38 at 964; luma 0.162 < .38 at 998; luma 0.161 < .38 at 1032; climb town: a contact 18.78 stud off the bark (> 0.3)
+clay3 S15a (RT): HARD MATCH at 1033: hero: centre off by 0.109 of frame (> 0.05; board 0.40,0.68, render 0.49,0.62); MATCH at 1110: hero: centre off by 0.063 of frame (> 0.05; board 0.52,0.67, render 0.56,0.62) | soft luma 0.347 < .38 at 1033; luma 0.313 < .38 at 1072; luma 0.308 < .38 at 1110
+clay3 S15b (RT): HARD MATCH at 1111: hero: centre off by 0.063 of frame (> 0.05; board 0.53,0.67, render 0.50,0.61); MATCH at 1161: hero: centre off by 0.066 of frame (> 0.05; board 0.53,0.67, render 0.50,0.61) | soft luma 0.33 < .38 at 1111; luma 0.345 < .38 at 1136; luma 0.33 < .38 at 1161
+clay3 S19a (RT): ok | soft luma 0.373 < .38 at 1416; luma 0.373 < .38 at 1433; luma 0.373 < .38 at 1450
+clay3 S19b (RT): HARD MATCH at 1543: new13: centre off by 0.068 of frame (> 0.05; board 0.10,0.35, render 0.16,0.35) | soft luma 0.371 < .38 at 1497; luma 0.373 < .38 at 1543
+clay3 S19c (RT): HARD MATCH at 1544: new13: centre off by 0.080 of frame (> 0.05; board 0.07,0.32, render 0.15,0.33); MATCH at 1544: hero: centre off by 0.052 of frame (> 0.05; board 0.71,0.54, render 0.69,0.50); MATCH at 1583: new13: centre off by 0.082 of frame (> 0.05; board 0.07,0.32, render 0.15,0.33); MATCH at 1583: hero: centre off by 0.063 of frame (> 0.05; board 0.72,0.54, render 0.68,0.49)
+clay3 S24a (RT): ok | soft camera clearance 1.29 < 2 studs at 1886; luma 0.32 < .38 at 1886; camera clearance 1.52 < 2 studs at 1923; luma 0.315 < .38 at 1923; camera clearance 1.88 < 2 studs at 1960; luma 0.313 < .38 at 1960
+clay3 S24b (RT): HARD MATCH at 1961: hero: centre off by 0.069 of frame (> 0.05; board 0.29,0.55, render 0.34,0.51); MATCH at 1974: hero: centre off by 0.087 of frame (> 0.05; board 0.29,0.55, render 0.36,0.51) | soft camera clearance 1.88 < 2 studs at 1961; luma 0.341 < .38 at 1961; camera clearance 1.86 < 2 studs at 1968; luma 0.32 < .38 at 1968; camera clearance 1.85 < 2 studs at 1974; luma 0.32 < .38 at 1974
+clay3 S25a (RT): ok | soft luma 0.323 < .38 at 1975; luma 0.319 < .38 at 1993; luma 0.322 < .38 at 2011
+clay3 S25b (RT): HARD MATCH at 2038: dad: centre off by 0.067 of frame (> 0.05; board 0.84,0.57, render 0.79,0.53); MATCH at 2038: dad: height 20 % vs the board (> ±20 %) | soft luma 0.325 < .38 at 2012; luma 0.324 < .38 at 2025; luma 0.323 < .38 at 2038
+clay3 S26a (RT): HARD MATCH at 2039: new13: centre off by 0.179 of frame (> 0.05; board 0.18,0.63, render 0.34,0.72); MATCH at 2039: new13: height -69 % vs the board (> ±20 %); MATCH at 2039: mom: centre off by 0.209 of frame (> 0.05; board 0.77,0.58, render 0.58,0.68); MATCH at 2039: mom: height -44 % vs the board (> ±20 %); MATCH at 2039: mom: visible 0.50 < 0.6; GATE v3 at 2039: first: new13 21.69 studs off its start mark; GATE v3 at 2039: first: mom 59.82 studs off its start mark; MATCH at 2072: new13: centre off by 0.093 of frame (> 0.05; board 0.21,0.60, render 0.29,0.65); MATCH at 2072: new13: height -37 % vs the board (> ±20 %); MATCH at 2072: new13: visible 0.56 < 0.6; MATCH at 2072: mom: centre off by 0.170 of frame (> 0.05; board 0.75,0.56, render 0.60,0.65); MATCH at 2072: mom: height -27 % vs the board (> ±20 %); MATCH at 2072: mom: visible 0.58 < 0.6; GATE v3 at 2072: last: mom 2.37 studs off its end mark | soft luma 0.24 < .38 at 2039; luma 0.24 < .38 at 2056; luma 0.24 < .38 at 2072; climb new13: a contact 44.68 stud off the bark (> 0.3); climb mom: a contact Infinity stud off the bark (> 0.3); climb dad: a contact 0.45 stud off the bark (> 0.3)
+clay3 S26b (RT): HARD MATCH at 2073: new13: centre off by 0.109 of frame (> 0.05; board 0.16,0.62, render 0.26,0.67); MATCH at 2073: new13: height -37 % vs the board (> ±20 %); MATCH at 2073: new13: visible 0.56 < 0.6; MATCH at 2073: mom: centre off by 0.194 of frame (> 0.05; board 0.79,0.58, render 0.63,0.68); MATCH at 2073: mom: height -25 % vs the board (> ±20 %); MATCH at 2073: mom: visible 0.58 < 0.6; GATE v3 at 2073: first: mom 2.67 studs off its start mark; MATCH at 2117: new13: centre off by 0.109 of frame (> 0.05; board 0.16,0.62, render 0.26,0.67); MATCH at 2117: new13: height -37 % vs the board (> ±20 %); MATCH at 2117: new13: visible 0.56 < 0.6; MATCH at 2117: mom: centre off by 0.157 of frame (> 0.05; board 0.78,0.57, render 0.66,0.67); MATCH at 2117: mom: height -62 % vs the board (> ±20 %); GATE v3 at 2117: last: mom 0.65 studs off its end mark | soft luma 0.228 < .38 at 2073; luma 0.228 < .38 at 2095; luma 0.228 < .38 at 2117; climb new13: a contact 2.93 stud off the bark (> 0.3); climb mom: a contact 16.47 stud off the bark (> 0.3); climb dad: a contact 1.22 stud off the bark (> 0.3)
+clay3 S27a (RT): HARD MATCH at 2169: hero: centre off by 0.051 of frame (> 0.05; board 0.46,0.62, render 0.42,0.58); ACTS HARD: hero: walk cannot reach its end mark 1.2,0,-201.6 inside the cut (needs until 2.71 s, the shot ends at 2.40 s)
+clay3 S27b (RT): ok | soft camera clearance 1.03 < 2 studs at 2170; camera clearance 1 < 2 studs at 2180; camera clearance 0.99 < 2 studs at 2189
+clay3 S30a (RT): HARD MATCH at 2350: hero: centre off by 0.078 of frame (> 0.05; board 0.50,0.67, render 0.50,0.59); MATCH at 2350: hero: height 24 % vs the board (> ±20 %); MATCH at 2395: hero: centre off by 0.083 of frame (> 0.05; board 0.50,0.66, render 0.50,0.58); MATCH at 2395: hero: height 25 % vs the board (> ±20 %) | soft camera clearance 1.19 < 2 studs at 2350; camera clearance 1.29 < 2 studs at 2373; camera clearance 1.55 < 2 studs at 2395
+clay3 S30b (RT): ok | soft camera clearance 1.32 < 2 studs at 2396; luma 0.306 < .38 at 2396; camera clearance 1.43 < 2 studs at 2406; luma 0.297 < .38 at 2406; camera clearance 1.48 < 2 studs at 2416; luma 0.297 < .38 at 2416
+clay3 S32 (RT): ok | soft climb hero: a contact 2.89 stud off the bark (> 0.3)
+clay3 S39 (RT): HARD MATCH at 3041: new13: centre off by 0.172 of frame (> 0.05; board 0.19,0.63, render 0.33,0.72); MATCH at 3041: new13: height -69 % vs the board (> ±20 %); MATCH at 3041: mom: centre off by 0.219 of frame (> 0.05; board 0.76,0.58, render 0.57,0.68); MATCH at 3041: mom: height -44 % vs the board (> ±20 %); MATCH at 3041: mom: visible 0.57 < 0.6; GATE v3 at 3041: first: new13 21.69 studs off its start mark; GATE v3 at 3041: first: mom 59.82 studs off its start mark | soft luma 0.242 < .38 at 3041; luma 0.242 < .38 at 3064; luma 0.241 < .38 at 3086; climb new13: a contact 58.02 stud off the bark (> 0.3); climb mom: a contact Infinity stud off the bark (> 0.3); climb dad: a contact 1.25 stud off the bark (> 0.3)
+clay3 S44a (RT): HARD MATCH at 3334: hero: visible 0.32 < 0.6; MATCH at 3334: new13: height -21 % vs the board (> ±20 %); MATCH at 3370: hero: visible 0.43 < 0.6; ACTS HARD: new13: walk cannot reach its end mark -29.22,0,-137.54 inside the cut (needs until 2.45 s, the shot ends at 1.78 s) | soft luma 0.255 < .38 at 3334; luma 0.255 < .38 at 3352; luma 0.262 < .38 at 3370
+clay3 S44b (RT): HARD MATCH at 3371: hero: visible 0.43 < 0.6; MATCH at 3371: new13: centre off by 0.061 of frame (> 0.05; board 0.36,0.51, render 0.31,0.54); MATCH at 3387: hero: centre off by 0.054 of frame (> 0.05; board 0.72,0.56, render 0.69,0.52); MATCH at 3387: hero: visible 0.44 < 0.6; MATCH at 3387: new13: centre off by 0.141 of frame (> 0.05; board 0.43,0.50, render 0.29,0.52) | soft luma 0.275 < .38 at 3371; luma 0.276 < .38 at 3379; luma 0.279 < .38 at 3387
+clay3 S45 (RT): HARD MATCH at 3388: hero: centre off by 0.052 of frame (> 0.05; board 0.49,0.66, render 0.52,0.61) | soft luma 0.329 < .38 at 3388; luma 0.339 < .38 at 3424; luma 0.331 < .38 at 3459
+clay3 S03a (SK): ok
+clay3 S03b (SK): ok
+clay3 S05a (TI-mist): ok | soft camera clearance 1.71 < 2 studs at 413; camera clearance 1.71 < 2 studs at 432; camera clearance 1.71 < 2 studs at 451
+clay3 S05b (TI-mist): ok | soft camera clearance 1.71 < 2 studs at 452; camera clearance 1.71 < 2 studs at 461; camera clearance 1.71 < 2 studs at 470
+clay3 S06a (TI-rain): ok
+clay3 S06b (TI-rain): HARD MATCH at 497: town: centre off by 0.119 of frame (> 0.05; board 0.30,0.40, render 0.41,0.44); MATCH at 527: town: centre off by 0.133 of frame (> 0.05; board 0.31,0.44, render 0.44,0.43); MATCH at 527: town: height 21 % vs the board (> ±20 %)
+clay3 S07 (TI-white): HARD MATCH at 575: town: centre off by 0.110 of frame (> 0.05; board 0.60,0.53, render 0.50,0.57)
+clay3 S08a (TI-gold): ok
+clay3 S08b (TI-gold): ok
+clay3 S16 (TI-gold): ok | soft camera clearance 1.38 < 2 studs at 1162; camera clearance 1.8 < 2 studs at 1184
+clay3 S17a (TI-gold): ok | soft camera clearance 1.24 < 2 studs at 1207; camera clearance 1.24 < 2 studs at 1248; camera clearance 1.24 < 2 studs at 1289
+clay3 S17b (TI-gold): ok
+clay3 S20a (TI-gold): ok | soft camera clearance 1.61 < 2 studs at 1584; camera clearance 1.62 < 2 studs at 1594; camera clearance 1.65 < 2 studs at 1603
+clay3 S20b (TI-gold): ok | soft camera clearance 1.65 < 2 studs at 1604; camera clearance 1.81 < 2 studs at 1615; camera clearance 1.96 < 2 studs at 1625
+clay3 S21a (TI-gold): ok
+clay3 S21b (TI-gold): ok
+clay3 S22a (TI-gold): ok
+clay3 S22b (TI-gold): ok
+clay3 S23a (TI-gold): ok | soft camera clearance 1.7 < 2 studs at 1780; camera clearance 1.84 < 2 studs at 1817
+clay3 S23b (TI-gold): ok
+clay3 S28a (TI-gold): ok
+clay3 S28b (TI-gold): ok
+clay3 S28c (TI-gold): ok
+clay3 S29 (TI-gold): HARD GATE v3 at 2298: first: goldkid faces 179° off its start mark; GATE v3 at 2349: last: goldkid faces 179° off its end mark | soft climb goldkid: a contact 1.04 stud off the bark (> 0.3)
+clay3 S31a (SK): HARD MATCH at 2417: hero: centre off by 0.189 of frame (> 0.05; board 0.34,0.58, render 0.53,0.56); MATCH at 2449: hero: centre off by 0.204 of frame (> 0.05; board 0.29,0.52, render 0.49,0.45); MATCH at 2449: hero: height 30 % vs the board (> ±20 %) | soft luma 0.321 < .38 at 2417; luma 0.319 < .38 at 2433; luma 0.311 < .38 at 2449; climb hero: a contact 0.61 stud off the bark (> 0.3)
+clay3 S31b (SK): HARD MATCH at 2450: hero: centre off by 0.271 of frame (> 0.05; board 0.24,0.52, render 0.50,0.44); MATCH at 2450: hero: height 29 % vs the board (> ±20 %); MATCH at 2506: hero: centre off by 0.149 of frame (> 0.05; board 0.28,0.62, render 0.41,0.55) | soft luma 0.322 < .38 at 2450; luma 0.307 < .38 at 2478; luma 0.304 < .38 at 2506; climb hero: a contact 1.01 stud off the bark (> 0.3)
+clay3 S38a (TI-gold): ok | soft camera clearance 1.33 < 2 studs at 2934; camera clearance 1.38 < 2 studs at 2975; camera clearance 1.46 < 2 studs at 3016
+clay3 S38b (TI-gold): ok | soft camera clearance 1.47 < 2 studs at 3017; camera clearance 1.48 < 2 studs at 3029; camera clearance 1.48 < 2 studs at 3040
+clay3 S40 (TI-gold): ok
+clay3 S41a (TI-gold): ok | soft camera clearance 0.76 < 2 studs at 3122; camera clearance 0.63 < 2 studs at 3143; camera clearance 0.33 < 2 studs at 3163
+clay3 S41b (TI-gold): ok | soft camera clearance 0.98 < 2 studs at 3164; camera clearance 0.99 < 2 studs at 3185; camera clearance 1.23 < 2 studs at 3205
+clay3 S41c (TI-gold): HARD camera inside geometry at 3215 (nearest surface 0.06 stud); camera inside geometry at 3224 (nearest surface 0.09 stud); MATCH at 3224: crest: centre off by 0.113 of frame (> 0.05; board 0.79,0.51, render 0.67,0.50) | soft camera clearance 1.23 < 2 studs at 3206
+clay3 S42 (SK): ok
+clay3 S18a (LF): ok
+clay3 S18b (LF): ok
+clay3 S33 (LF): ok | soft luma 0.376 < .38 at 2606
+clay3 S34a (LF): ok
+clay3 S34b (LF): ok
+clay3 S35 (LF): ok
+clay3 S36a (LF): ok | soft luma 0.347 < .38 at 2747; luma 0.344 < .38 at 2779; luma 0.34 < .38 at 2811
+clay3 S36b (LF): ok | soft luma 0.307 < .38 at 2812; luma 0.307 < .38 at 2821; luma 0.307 < .38 at 2830
+clay3 S37a (LF): HARD MATCH at 2831: hero: centre off by 0.105 of frame (> 0.05; board 0.54,0.67, render 0.57,0.57); MATCH at 2831: hero: height 30 % vs the board (> ±20 %); MATCH at 2916: hero: centre off by 0.124 of frame (> 0.05; board 0.45,0.66, render 0.50,0.55); MATCH at 2916: hero: height 34 % vs the board (> ±20 %)
+clay3 S37b (LF): HARD MATCH at 2917: hero: centre off by 0.059 of frame (> 0.05; board 0.53,0.74, render 0.59,0.72)
+clay3 S43a (LF): ok
+clay3 S43b (LF): ok
+sheets: 7 page(s) -> review/last-floor/clay-v3-p1..7.png (1592 px wide)
+clay v3: 84 cuts, hard gates FAIL (S02 S04b S06b S07 S09a S09b S10b S11a S11b S12a S12b S13a S13b S14 S15a S15b S19b S19c S24b S25b S26a S26b S27a S29 S30a S31a S31b S37a S37b S39 S41c S44a S44b S45)

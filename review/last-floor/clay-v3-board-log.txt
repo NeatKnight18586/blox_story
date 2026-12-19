@@ -1,0 +1,80 @@
+S08b SUN 0.58s | first goldkid [0.45,0.60,0.16,0.23] | last goldkid [0.45,0.60,0.16,0.23]
+S09a  1.90s | first hero [0.30,0.17,0.39,0.46] | last hero [0.28,0.14,0.43,0.50]
+S09b ME 0.64s | first hero [0.03,0.33,0.95,0.67] | last hero [0.02,0.33,0.96,0.67]
+S10a  2.48s | first hero [0.36,0.26,0.28,0.35] | last hero [0.35,0.24,0.30,0.39]
+S10b DOWN 0.58s | first hero [0.27,0.00,0.73,0.47] | last hero [0.26,0.00,0.74,0.47]
+S11a  1.42s | first hero [0.32,0.28,0.07,0.10] mom [0.53,0.41,0.12,0.16] | last hero [0.31,0.27,0.08,0.11] mom [0.53,0.41,0.12,0.17]
+S11b LADDER 0.83s | first hero [0.26,0.21,0.10,0.14] mom [0.54,0.38,0.15,0.21] | last hero [0.25,0.20,0.10,0.14] mom [0.54,0.38,0.16,0.21]
+S12a  0.89s | first hero [0.35,0.28,0.30,0.43] | last hero [0.34,0.28,0.31,0.45]
+S12b NOTICE 1.05s | first hero [0.30,0.22,0.39,0.57] | last hero [0.29,0.20,0.41,0.60]
+S13a  0.39s | first hero [0.44,0.31,0.56,0.69] | last hero [0.44,0.30,0.56,0.70]
+S13b HUMS 1.21s | first hero [0.43,0.27,0.57,0.73] | last hero [0.43,0.25,0.57,0.75]
+S14  2.31s | first new13 [0.20,0.38,0.10,0.12] | last new13 [0.23,0.35,0.10,0.12]
+S15a  2.60s | first hero [0.15,0.36,0.49,0.64] | last hero [0.33,0.39,0.37,0.55]
+S15b LEANS 1.68s | first hero [0.26,0.34,0.53,0.66] | last hero [0.25,0.34,0.55,0.66]
+   soft 15: hero: the gait lands on the mark; its start sits 0.072 studs off the board's
+S16  1.53s | first - | last -
+S17a  2.76s | first goldkid [0.13,0.41,0.75,0.59] | last goldkid [0.12,0.43,0.77,0.57]
+S17b GIANT 0.76s | first - | last -
+S18a  1.84s | first giant.head [0.52,0.14,0.27,0.23] | last giant.head [0.52,0.13,0.27,0.23]
+S18b BARN 1.58s | first giant.head [0.52,0.04,0.34,0.29] | last giant.head [0.52,0.03,0.35,0.30]
+S19a  1.18s | first new13 [0.06,0.26,0.20,0.26] hero [0.51,0.35,0.25,0.35] | last new13 [0.06,0.26,0.20,0.26] hero [0.51,0.35,0.25,0.36]
+S19b DOWN 3.12s | first new13 [0.00,0.20,0.21,0.32] hero [0.51,0.31,0.32,0.45] | last new13 [0.00,0.18,0.19,0.34] hero [0.51,0.29,0.34,0.48]
+S19c NOTHING 1.33s | first new13 [0.00,0.12,0.14,0.40] hero [0.51,0.26,0.40,0.57] | last new13 [0.00,0.12,0.13,0.40] hero [0.51,0.25,0.41,0.57]
+S20a  0.67s | first crest [0.28,0.31,0.44,0.64] | last crest [0.28,0.33,0.45,0.62]
+S20b CREST 0.73s | first crest [0.24,0.29,0.53,0.71] | last crest [0.22,0.28,0.56,0.72]
+S21a  2.19s | first crest [0.31,0.35,0.28,0.40] | last crest [0.32,0.30,0.37,0.55]
+S21b HUNDRED 0.91s | first crest [0.29,0.26,0.43,0.64] | last crest [0.29,0.26,0.44,0.65]
+   soft 21: crest: the gait lands on the mark; its start sits 0.228 studs off the board's
+S22a  1.38s | first - | last -
+S22b POOL 0.65s | first - | last -
+S23a  2.51s | first crest [0.26,0.38,0.49,0.62] | last crest [0.24,0.37,0.54,0.63]
+S23b SKY 1.02s | first crest [0.17,0.34,0.68,0.66] | last crest [0.16,0.34,0.69,0.66]
+S24a  2.50s | first hero [0.17,0.29,0.34,0.49] | last hero [0.14,0.27,0.37,0.54]
+S24b SON 0.49s | first hero [0.07,0.23,0.43,0.64] | last hero [0.07,0.23,0.44,0.64]
+S25a  1.23s | first dad [0.67,0.44,0.15,0.22] hero [0.25,0.42,0.19,0.27] | last dad [0.68,0.44,0.16,0.23] hero [0.26,0.41,0.16,0.29]
+S25b TURNIPS 0.88s | first dad [0.73,0.42,0.20,0.29] hero [0.19,0.39,0.20,0.37] | last dad [0.74,0.42,0.21,0.30] hero [0.18,0.39,0.21,0.39]
+S26a  1.15s | first new13 [0.15,0.59,0.07,0.08] mom [0.74,0.55,0.05,0.06] | last new13 [0.18,0.56,0.07,0.07] mom [0.72,0.54,0.05,0.06]
+S26b EVERYONE 1.50s | first new13 [0.12,0.58,0.08,0.09] mom [0.76,0.54,0.06,0.07] | last new13 [0.12,0.58,0.08,0.09] mom [0.75,0.53,0.06,0.07]
+S27a  1.71s | first hero [0.30,0.39,0.32,0.47] | last hero [0.32,0.39,0.27,0.45]
+S27b GROANING 0.69s | first hero [0.46,0.48,0.06,0.06] | last hero [0.48,0.49,0.06,0.06]
+   soft 27: hero: the gait lands on the mark; its start sits 0.272 studs off the board's
+S28a  1.39s | first crest [0.53,0.59,0.13,0.14] | last crest [0.53,0.59,0.14,0.16]
+S28b TILTED 1.72s | first crest [0.53,0.61,0.16,0.19] | last crest [0.54,0.64,0.20,0.23]
+S28c OFF 0.49s | first - | last -
+S29  1.74s | first goldkid [0.39,0.51,0.15,0.22] | last goldkid [0.39,0.40,0.14,0.20]
+S30a  1.53s | first hero [0.16,0.34,0.68,0.66] | last hero [0.13,0.33,0.73,0.67]
+S30b CLIMBED 0.69s | first hero [0.21,0.67,0.54,0.33] | last hero [0.20,0.67,0.57,0.33]
+S31a  1.11s | first hero [0.22,0.41,0.24,0.33] | last hero [0.18,0.37,0.23,0.29]
+S31b RAIN 1.88s | first hero [0.10,0.34,0.29,0.36] | last hero [0.13,0.44,0.30,0.35]
+S32  1.28s | first - | last -
+S33  2.08s | first giant.head [0.33,0.33,0.32,0.25] | last giant.head [0.31,0.32,0.34,0.27]
+   soft 33: hero: the gait lands on the mark; its start sits 0.228 studs off the board's
+S34a  2.49s | first giant.head [0.41,0.17,0.22,0.15] | last giant.head [0.41,0.14,0.24,0.16]
+S34b SHAKING 0.78s | first hero [0.41,0.76,0.03,0.05] giant.head [0.39,0.07,0.28,0.19] | last hero [0.40,0.77,0.03,0.05] giant.head [0.39,0.07,0.28,0.20]
+S35  1.38s | first giant.head [0.32,0.39,0.33,0.23] | last giant.head [0.30,0.38,0.36,0.25]
+S36a  2.15s | first giant.head [0.48,0.00,0.40,0.22] | last giant.head [0.47,0.00,0.41,0.21]
+S36b HEAVIER 0.65s | first - | last -
+S37a  2.87s | first hero [0.25,0.34,0.58,0.66] | last hero [0.17,0.32,0.56,0.68]
+S37b YELLED 0.56s | first hero [0.22,0.49,0.62,0.51] giant.head [0.19,0.19,0.34,0.27] | last hero [0.18,0.51,0.67,0.49] giant.head [0.19,0.19,0.34,0.27]
+S38a  2.77s | first goldkid [0.21,0.34,0.59,0.66] | last goldkid [0.18,0.33,0.65,0.67]
+S38b BELIEVED 0.81s | first goldkid [0.10,0.28,0.82,0.72] | last goldkid [0.09,0.28,0.83,0.72]
+S39  1.54s | first new13 [0.15,0.59,0.07,0.08] mom [0.73,0.55,0.05,0.06] | last new13 [0.13,0.63,0.08,0.09] mom [0.76,0.57,0.06,0.06]
+S40  1.14s | first crest [0.45,0.48,0.09,0.13] | last crest [0.46,0.48,0.09,0.12]
+S41a  1.43s | first hero [0.01,0.28,0.18,0.43] crest [0.54,0.26,0.36,0.49] | last hero [0.18,0.27,0.24,0.44] crest [0.58,0.25,0.31,0.52]
+S41b FIRST 1.40s | first hero [0.12,0.23,0.29,0.52] crest [0.60,0.21,0.36,0.61] | last hero [0.10,0.22,0.30,0.55] crest [0.60,0.19,0.38,0.64]
+S41c TOOK 0.63s | first hero [0.11,0.23,0.29,0.53] crest [0.60,0.20,0.37,0.62] | last hero [0.11,0.23,0.29,0.53] crest [0.60,0.20,0.38,0.63]
+   soft 41: hero: the gait lands on the mark; its start sits 0.028 studs off the board's
+S42  1.05s | first - | last -
+S43a  1.76s | first giant.head [0.62,0.37,0.30,0.22] | last giant.head [0.63,0.37,0.32,0.23]
+S43b WAVED 0.83s | first giant.head [0.32,0.37,0.34,0.23] | last giant.head [0.32,0.36,0.35,0.24]
+S44a  1.21s | first hero [0.55,0.37,0.25,0.36] new13 [0.21,0.38,0.19,0.29] | last hero [0.57,0.36,0.22,0.38] new13 [0.29,0.39,0.19,0.25]
+S44b ROOTS 0.57s | first hero [0.59,0.33,0.26,0.45] new13 [0.26,0.37,0.22,0.29] | last hero [0.59,0.33,0.26,0.46] new13 [0.33,0.37,0.19,0.26]
+   soft 44: new13: the gait lands on the mark; its start sits 0.026 studs off the board's
+S45  2.40s | first hero [0.28,0.37,0.43,0.58] | last hero [0.28,0.41,0.44,0.59]
+PASS move gate (library): clips 11; slide rbx_walk 2.55 cm, rbx_run 3.65 cm
+movegate: 45/45 shots PASS
+board v3: 45 setups, 84 cuts; soft: 45
+PROBLEMS:
+27: ACTS hero: walk cannot reach its end mark 1.2,0,-201.6 inside the cut (needs until 2.71 s, the shot ends at 2.40 s)
+44: ACTS new13: walk cannot reach its end mark -29.22,0,-137.54 inside the cut (needs until 2.45 s, the shot ends at 1.78 s)

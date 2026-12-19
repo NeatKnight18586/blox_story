@@ -1,47 +1,47 @@
-FAIL move gate (library): clips 0; slide  | no Roblox clips in the cache (farm only, D6)
+PASS move gate (library): clips 11; slide rbx_walk 2.55 cm, rbx_run 3.65 cm
 PASS shot 1: no actor
-PASS shot 2: hero [idle] gap 0 pen 0
+PASS shot 2: hero [rbx_idle] gap 0 pen 0
 PASS shot 3: no actor
-FAIL shot 4: new13 [idle,walk] gap 0 pen 0 slide 3.02 cm | new13 walk foot slide 3.02 cm/frame (R2c 3)
+PASS shot 4: new13 [rbx_idle,rbx_walk@new13@0.867] gap 0 pen 0.014 slide 2.02 cm
 PASS shot 5: no actor
 PASS shot 6: no actor
 PASS shot 7: no actor
-PASS shot 8: goldkid [idle,cheer] gap 0 pen 0
-PASS shot 9: hero [idle,wave] gap 0 pen 0
-PASS shot 10: hero [idle,jump] gap 0 pen 0
-PASS shot 11: hero [idle] gap 0 pen 0 · mom [idle] gap 0 pen 0
-PASS shot 12: hero [idle] gap 0 pen 0
-PASS shot 13: hero [idle] gap 0 pen 0
-FAIL shot 14: new13 [climb@new13@0.427] gap 0 pen 0 climb hand 0.318,1.066 foot 0.63,1.067 · hero [idle] gap 0 pen 0 | new13 climb contact gap hand 1.066 foot 1.067 (> .3 stud)
-FAIL shot 15: hero [idle,walk,point] gap 0 pen 0 slide 3.19 cm | hero walk foot slide 3.19 cm/frame (R2c 3)
-PASS shot 16: goldkid [idle] gap 0 pen 0
-FAIL shot 17: goldkid [idle,walk] gap 0 pen 0 slide 5.22 cm | goldkid walk foot slide 5.22 cm/frame (R2c 3)
+PASS shot 8: goldkid [rbx_idle,rbx_cheer] gap 0 pen 0
+PASS shot 9: hero [rbx_idle,rbx_wave] gap 0 pen 0
+PASS shot 10: hero [rbx_idle,rbx_jump] gap 0 pen 0.0143
+PASS shot 11: hero [rbx_idle] gap 0 pen 0 · mom [rbx_idle] gap 0 pen 0
+PASS shot 12: hero [rbx_idle] gap 0 pen 0
+PASS shot 13: hero [rbx_idle] gap 0 pen 0
+PASS shot 14: new13 [rbx_climb@new13@0.427] gap 0 pen 0 climb hand 0.022,0.211 foot 0.003,0.212 · hero [rbx_idle] gap 0 pen 0
+PASS shot 15: hero [rbx_idle,rbx_walk@hero@0.442,rbx_point] gap 0 pen 0.0204 slide 2.09 cm
+PASS shot 16: goldkid [rbx_idle] gap 0 pen 0
+PASS shot 17: goldkid [rbx_idle,rbx_walk@goldkid@2.495] gap 0 pen 0.0037 slide 2.95 cm
 PASS shot 18: no actor
-PASS shot 19: new13 [idle,fall] gap 0 pen 0 · hero [idle,wave] gap 0 pen 0
-PASS shot 20: crest [idle] gap 0 pen 0
-FAIL shot 21: crest [idle,walk,cheer] gap 0 pen 0 slide 3.19 cm | crest walk foot slide 3.19 cm/frame (R2c 3)
+PASS shot 19: new13 [rbx_idle,fall] gap 0 pen 0 · hero [rbx_idle,rbx_wave] gap 0 pen 0.0213
+PASS shot 20: crest [rbx_idle] gap 0 pen 0
+PASS shot 21: crest [rbx_idle,rbx_walk@crest@0.300,rbx_cheer] gap 0 pen 0 slide 2.46 cm
 PASS shot 22: no actor
-PASS shot 23: crest [idle,point] gap 0 pen 0
-PASS shot 24: hero [idle] gap 0 pen 0
-PASS shot 25: dad [idle] gap 0 pen 0 · hero [idle] gap 0 pen 0
-FAIL shot 26: new13 [climb@new13@0.000] gap 0 pen 0 climb hand 0.319,1.066 foot 0.63,1.067 · mom [climb@mom@0.480] gap 0 pen 0 climb hand 0.319,1.066 foot 0.63,1.067 · dad [climb@dad@1.150] gap 0 pen 0 climb hand 0.319,1.066 foot 0.63,1.067 | new13 climb contact gap hand 1.066 foot 1.067 (> .3 stud); mom climb contact gap hand 1.066 foot 1.067 (> .3 stud); dad climb contact gap hand 1.066 foot 1.067 (> .3 stud)
-PASS shot 27: hero [idle,walk] gap 0 pen 0 slide 2.3 cm
-PASS shot 28: crest [idle] gap 0 pen 0
-FAIL shot 29: goldkid [climb@goldkid@0.000] gap 0 pen 0 climb hand 0.319,1.066 foot 0.63,1.067 | goldkid climb contact gap hand 1.066 foot 1.067 (> .3 stud)
-PASS shot 30: hero [idle] gap 0 pen 0
-FAIL shot 31: hero [climb@hero@0.000] gap 0 pen 0 climb hand 0.319,1.066 foot 0.63,1.067 | hero climb contact gap hand 1.066 foot 1.067 (> .3 stud)
-FAIL shot 32: hero [climb@hero@0.472] gap 0 pen 0 climb hand 0.318,1.066 foot 0.63,1.067 | hero climb contact gap hand 1.066 foot 1.067 (> .3 stud)
-PASS shot 33: hero [idle,walk] gap 0 pen 0 slide 2.57 cm
-PASS shot 34: hero [idle] gap 0 pen 0
+PASS shot 23: crest [rbx_idle,rbx_point] gap 0 pen 0.0204
+PASS shot 24: hero [rbx_idle] gap 0 pen 0
+PASS shot 25: dad [rbx_idle] gap 0 pen 0 · hero [rbx_idle] gap 0 pen 0
+PASS shot 26: new13 [rbx_climb@new13@0.000] gap 0 pen 0 climb hand 0.008,0.241 foot 0.001,0.211 · mom [rbx_climb@mom@0.480] gap 0 pen 0 climb hand 0.023,0.231 foot 0,0.211 · dad [rbx_climb@dad@1.150] gap 0 pen 0 climb hand 0.008,0.241 foot 0.001,0.211
+PASS shot 27: hero [rbx_idle,rbx_walk@hero@1.850] gap 0 pen 0.0053 slide 2.46 cm
+PASS shot 28: crest [rbx_idle] gap 0 pen 0
+PASS shot 29: goldkid [rbx_climb@goldkid@0.000] gap 0 pen 0 climb hand 0.008,0.241 foot 0.001,0.211
+PASS shot 30: hero [rbx_idle] gap 0 pen 0
+PASS shot 31: hero [rbx_climb@hero@0.000] gap 0 pen 0 climb hand 0.014,0.217 foot 0.001,0.211
+PASS shot 32: hero [rbx_climb@hero@0.472] gap 0 pen 0 climb hand 0.003,0.249 foot 0,0.212
+PASS shot 33: hero [rbx_idle,rbx_walk@hero@0.125] gap 0 pen 0 slide 2.59 cm
+PASS shot 34: hero [rbx_idle] gap 0 pen 0
 PASS shot 35: no actor
 PASS shot 36: no actor
-PASS shot 37: hero [idle,cheer] gap 0 pen 0
-PASS shot 38: goldkid [idle] gap 0 pen 0
-FAIL shot 39: new13 [climb@new13@0.000] gap 0 pen 0 climb hand 0.319,1.066 foot 0.63,1.067 · mom [climb@mom@0.068] gap 0 pen 0 climb hand 0.319,1.065 foot 0.63,1.067 · dad [climb@dad@0.268] gap 0 pen 0 climb hand 0.319,1.065 foot 0.63,1.067 | new13 climb contact gap hand 1.066 foot 1.067 (> .3 stud); mom climb contact gap hand 1.065 foot 1.067 (> .3 stud); dad climb contact gap hand 1.065 foot 1.067 (> .3 stud)
-PASS shot 40: crest [idle] gap 0 pen 0
-FAIL shot 41: hero [idle,walk] gap 0 pen 0.0787 slide 4.12 cm · crest [idle] gap 0 pen 0.0581 | handshake hero-crest 0.145..0.258 stud | hero walk foot slide 4.12 cm/frame (R2c 3)
+PASS shot 37: hero [rbx_idle,rbx_cheer] gap 0 pen 0
+PASS shot 38: goldkid [rbx_idle] gap 0 pen 0
+PASS shot 39: new13 [rbx_climb@new13@0.000] gap 0 pen 0 climb hand 0.005,0.234 foot 0.001,0.211 · mom [rbx_climb@mom@0.068] gap 0 pen 0 climb hand 0.01,0.226 foot 0.004,0.211 · dad [rbx_climb@dad@0.268] gap 0 pen 0 climb hand 0.01,0.226 foot 0.004,0.211
+PASS shot 40: crest [rbx_idle] gap 0 pen 0
+PASS shot 41: hero [rbx_idle,rbx_walk@hero@0.320] gap 0 pen 0.0514 slide 1.83 cm · crest [rbx_idle] gap 0 pen 0.0667 | handshake hero-crest 0.198..0.264 stud
 PASS shot 42: no actor
-PASS shot 43: hero [idle,wave] gap 0 pen 0
-PASS shot 44: hero [idle] gap 0 pen 0 · new13 [idle,walk] gap 0 pen 0 slide 2.56 cm
-PASS shot 45: hero [idle] gap 0 pen 0
-NO CLIP CACHE: stand-ins planned (local; the farm run uses the real clips)
+PASS shot 43: hero [rbx_idle,rbx_wave] gap 0 pen 0
+PASS shot 44: hero [rbx_idle] gap 0 pen 0 · new13 [rbx_idle,rbx_walk@new13@0.300] gap 0 pen 0 slide 2.48 cm
+PASS shot 45: hero [rbx_idle] gap 0 pen 0
+clips: the TSE r6.json cache (locked R2c registry)

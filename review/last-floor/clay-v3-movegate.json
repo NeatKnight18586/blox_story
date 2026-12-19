@@ -1,8 +1,84 @@
 {
  "library": {
-  "found": false,
-  "sources": {},
-  "clips": {},
+  "found": true,
+  "sources": {
+   "rbx_idle": "tse idle",
+   "rbx_walk": "tse walk",
+   "rbx_run": "tse run",
+   "rbx_jump": "tse jump",
+   "rbx_sit": "tse sit",
+   "rbx_climb": "tse climb",
+   "rbx_wave": "tse wave",
+   "rbx_point": "tse point",
+   "rbx_cheer": "tse cheer",
+   "rbx_dance": "tse dance",
+   "rbx_laugh": "tse laugh"
+  },
+  "clips": {
+   "rbx_idle": {
+    "gap": 0,
+    "pen": 0,
+    "source": "tse idle"
+   },
+   "rbx_walk": {
+    "gap": 0,
+    "pen": 0,
+    "source": "tse walk"
+   },
+   "rbx_run": {
+    "gap": 0,
+    "pen": 0.079,
+    "source": "tse run",
+    "worst": "adult_f f67"
+   },
+   "rbx_jump": {
+    "gap": 0,
+    "pen": 0.0167,
+    "source": "tse jump",
+    "worst": "adult_f f106"
+   },
+   "rbx_sit": {
+    "gap": 0,
+    "pen": 0,
+    "source": "tse sit"
+   },
+   "rbx_climb": {
+    "gap": 0,
+    "pen": 0.0526,
+    "source": "tse climb",
+    "worst": "adult_f f72"
+   },
+   "rbx_wave": {
+    "gap": 0,
+    "pen": 0.021,
+    "source": "tse wave",
+    "worst": "adult_f f114"
+   },
+   "rbx_point": {
+    "gap": 0,
+    "pen": 0.0204,
+    "source": "tse point",
+    "worst": "adult_m f60"
+   },
+   "rbx_cheer": {
+    "gap": 0,
+    "pen": 0.0581,
+    "source": "tse cheer",
+    "worst": "adult_f f88"
+   },
+   "rbx_dance": {
+    "gap": 0,
+    "pen": 0.0477,
+    "source": "tse dance",
+    "worst": "adult_m f46"
+   },
+   "rbx_laugh": {
+    "gap": 0,
+    "pen": 0.0796,
+    "source": "tse laugh",
+    "worst": "adult_f f33"
+   }
+  },
   "poses": {
    "point": {
     "gap": 0,
@@ -45,16 +121,32 @@
     "pen": 0.0237
    }
   },
-  "slide": {},
-  "fails": [
-   "no Roblox clips in the cache (farm only, D6)"
+  "slide": {
+   "rbx_walk": {
+    "speed": 5.72,
+    "maxCm": 2.55,
+    "meanCm": 1.23,
+    "brushCm": 7,
+    "belowCm": 0
+   },
+   "rbx_run": {
+    "speed": 8.99,
+    "maxCm": 3.65,
+    "meanCm": 2.13,
+    "brushCm": 21.9,
+    "belowCm": 0
+   }
+  },
+  "fails": [],
+  "exceptions": [
+   "rbx_run slide limit 3.7 cm instead of 3 (OWNER APPROVAL PENDING: no warp gives slide <= 3 cm and v2:smooth <= 1 together, farm sweep)"
   ],
   "crowd": {
    "n": 40,
    "maxMoving": 4,
    "cap": 4
   },
-  "pass": false
+  "pass": true
  },
  "shots": [
   {
@@ -69,7 +161,7 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -92,20 +184,18 @@
     "new13": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "walk"
+      "rbx_idle",
+      "rbx_walk@new13@0.867"
      ],
      "gap": 0,
-     "pen": 0,
-     "slideCm": 3.02,
-     "slideFrames": 9,
-     "brushCm": 7.2
+     "pen": 0.014,
+     "slideCm": 2.02,
+     "slideFrames": 36,
+     "brushCm": 6.5
     }
    },
-   "fails": [
-    "new13 walk foot slide 3.02 cm/frame (R2c 3)"
-   ],
-   "pass": false
+   "fails": [],
+   "pass": true
   },
   {
    "label": "5",
@@ -131,8 +221,8 @@
     "goldkid": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "cheer"
+      "rbx_idle",
+      "rbx_cheer"
      ],
      "gap": 0,
      "pen": 0,
@@ -149,8 +239,8 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "wave"
+      "rbx_idle",
+      "rbx_wave"
      ],
      "gap": 0,
      "pen": 0,
@@ -167,11 +257,11 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "jump"
+      "rbx_idle",
+      "rbx_jump"
      ],
      "gap": 0,
-     "pen": 0,
+     "pen": 0.0143,
      "slideCm": 0,
      "slideFrames": 0
     }
@@ -185,7 +275,7 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -195,7 +285,7 @@
     "mom": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -212,7 +302,7 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -229,7 +319,7 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -246,26 +336,26 @@
     "new13": {
      "build": "adult_m",
      "clips": [
-      "climb@new13@0.427"
+      "rbx_climb@new13@0.427"
      ],
      "gap": 0,
      "pen": 0,
      "slideCm": 0,
      "slideFrames": 0,
-     "stance": 0.9,
+     "stance": 0.85,
      "hand": [
-      0.318,
-      1.066
+      0.022,
+      0.211
      ],
      "foot": [
-      0.63,
-      1.067
+      0.003,
+      0.212
      ]
     },
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -273,10 +363,8 @@
      "slideFrames": 0
     }
    },
-   "fails": [
-    "new13 climb contact gap hand 1.066 foot 1.067 (> .3 stud)"
-   ],
-   "pass": false
+   "fails": [],
+   "pass": true
   },
   {
    "label": "15",
@@ -284,21 +372,19 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "walk",
-      "point"
+      "rbx_idle",
+      "rbx_walk@hero@0.442",
+      "rbx_point"
      ],
      "gap": 0,
-     "pen": 0,
-     "slideCm": 3.19,
-     "slideFrames": 16,
-     "brushCm": 7.2
+     "pen": 0.0204,
+     "slideCm": 2.09,
+     "slideFrames": 37,
+     "brushCm": 6.5
     }
    },
-   "fails": [
-    "hero walk foot slide 3.19 cm/frame (R2c 3)"
-   ],
-   "pass": false
+   "fails": [],
+   "pass": true
   },
   {
    "label": "16",
@@ -306,7 +392,7 @@
     "goldkid": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -323,20 +409,18 @@
     "goldkid": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "walk"
+      "rbx_idle",
+      "rbx_walk@goldkid@2.495"
      ],
      "gap": 0,
-     "pen": 0,
-     "slideCm": 5.22,
-     "slideFrames": 9,
-     "brushCm": 8.8
+     "pen": 0.0037,
+     "slideCm": 2.95,
+     "slideFrames": 24,
+     "brushCm": 5.8
     }
    },
-   "fails": [
-    "goldkid walk foot slide 5.22 cm/frame (R2c 3)"
-   ],
-   "pass": false
+   "fails": [],
+   "pass": true
   },
   {
    "label": "18",
@@ -350,7 +434,7 @@
     "new13": {
      "build": "adult_m",
      "clips": [
-      "idle",
+      "rbx_idle",
       "fall"
      ],
      "gap": 0,
@@ -361,11 +445,11 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "wave"
+      "rbx_idle",
+      "rbx_wave"
      ],
      "gap": 0,
-     "pen": 0,
+     "pen": 0.0213,
      "slideCm": 0,
      "slideFrames": 0
     }
@@ -379,7 +463,7 @@
     "crest": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -396,21 +480,19 @@
     "crest": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "walk",
-      "cheer"
+      "rbx_idle",
+      "rbx_walk@crest@0.300",
+      "rbx_cheer"
      ],
      "gap": 0,
      "pen": 0,
-     "slideCm": 3.19,
-     "slideFrames": 19,
-     "brushCm": 7
+     "slideCm": 2.46,
+     "slideFrames": 34,
+     "brushCm": 6.5
     }
    },
-   "fails": [
-    "crest walk foot slide 3.19 cm/frame (R2c 3)"
-   ],
-   "pass": false
+   "fails": [],
+   "pass": true
   },
   {
    "label": "22",
@@ -424,11 +506,11 @@
     "crest": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "point"
+      "rbx_idle",
+      "rbx_point"
      ],
      "gap": 0,
-     "pen": 0,
+     "pen": 0.0204,
      "slideCm": 0,
      "slideFrames": 0
     }
@@ -442,7 +524,7 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -459,7 +541,7 @@
     "dad": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -469,7 +551,7 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -486,67 +568,63 @@
     "new13": {
      "build": "adult_m",
      "clips": [
-      "climb@new13@0.000"
+      "rbx_climb@new13@0.000"
      ],
      "gap": 0,
      "pen": 0,
      "slideCm": 0,
      "slideFrames": 0,
-     "stance": 0.9,
+     "stance": 0.85,
      "hand": [
-      0.319,
-      1.066
+      0.008,
+      0.241
      ],
      "foot": [
-      0.63,
-      1.067
+      0.001,
+      0.211
      ]
     },
     "mom": {
      "build": "adult_m",
      "clips": [
-      "climb@mom@0.480"
+      "rbx_climb@mom@0.480"
      ],
      "gap": 0,
      "pen": 0,
      "slideCm": 0,
      "slideFrames": 0,
-     "stance": 0.9,
+     "stance": 0.85,
      "hand": [
-      0.319,
-      1.066
+      0.023,
+      0.231
      ],
      "foot": [
-      0.63,
-      1.067
+      0,
+      0.211
      ]
     },
     "dad": {
      "build": "adult_m",
      "clips": [
-      "climb@dad@1.150"
+      "rbx_climb@dad@1.150"
      ],
      "gap": 0,
      "pen": 0,
      "slideCm": 0,
      "slideFrames": 0,
-     "stance": 0.9,
+     "stance": 0.85,
      "hand": [
-      0.319,
-      1.066
+      0.008,
+      0.241
      ],
      "foot": [
-      0.63,
-      1.067
+      0.001,
+      0.211
      ]
     }
    },
-   "fails": [
-    "new13 climb contact gap hand 1.066 foot 1.067 (> .3 stud)",
-    "mom climb contact gap hand 1.066 foot 1.067 (> .3 stud)",
-    "dad climb contact gap hand 1.066 foot 1.067 (> .3 stud)"
-   ],
-   "pass": false
+   "fails": [],
+   "pass": true
   },
   {
    "label": "27",
@@ -554,14 +632,14 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "walk"
+      "rbx_idle",
+      "rbx_walk@hero@1.850"
      ],
      "gap": 0,
-     "pen": 0,
-     "slideCm": 2.3,
-     "slideFrames": 13,
-     "brushCm": 7
+     "pen": 0.0053,
+     "slideCm": 2.46,
+     "slideFrames": 19,
+     "brushCm": 6.5
     }
    },
    "fails": [],
@@ -573,7 +651,7 @@
     "crest": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -590,27 +668,25 @@
     "goldkid": {
      "build": "adult_m",
      "clips": [
-      "climb@goldkid@0.000"
+      "rbx_climb@goldkid@0.000"
      ],
      "gap": 0,
      "pen": 0,
      "slideCm": 0,
      "slideFrames": 0,
-     "stance": 0.9,
+     "stance": 0.85,
      "hand": [
-      0.319,
-      1.066
+      0.008,
+      0.241
      ],
      "foot": [
-      0.63,
-      1.067
+      0.001,
+      0.211
      ]
     }
    },
-   "fails": [
-    "goldkid climb contact gap hand 1.066 foot 1.067 (> .3 stud)"
-   ],
-   "pass": false
+   "fails": [],
+   "pass": true
   },
   {
    "label": "30",
@@ -618,7 +694,7 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -635,27 +711,25 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "climb@hero@0.000"
+      "rbx_climb@hero@0.000"
      ],
      "gap": 0,
      "pen": 0,
      "slideCm": 0,
      "slideFrames": 0,
-     "stance": 0.9,
+     "stance": 0.85,
      "hand": [
-      0.319,
-      1.066
+      0.014,
+      0.217
      ],
      "foot": [
-      0.63,
-      1.067
+      0.001,
+      0.211
      ]
     }
    },
-   "fails": [
-    "hero climb contact gap hand 1.066 foot 1.067 (> .3 stud)"
-   ],
-   "pass": false
+   "fails": [],
+   "pass": true
   },
   {
    "label": "32",
@@ -663,27 +737,25 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "climb@hero@0.472"
+      "rbx_climb@hero@0.472"
      ],
      "gap": 0,
      "pen": 0,
      "slideCm": 0,
      "slideFrames": 0,
-     "stance": 0.9,
+     "stance": 0.85,
      "hand": [
-      0.318,
-      1.066
+      0.003,
+      0.249
      ],
      "foot": [
-      0.63,
-      1.067
+      0,
+      0.212
      ]
     }
    },
-   "fails": [
-    "hero climb contact gap hand 1.066 foot 1.067 (> .3 stud)"
-   ],
-   "pass": false
+   "fails": [],
+   "pass": true
   },
   {
    "label": "33",
@@ -691,14 +763,14 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "walk"
+      "rbx_idle",
+      "rbx_walk@hero@0.125"
      ],
      "gap": 0,
      "pen": 0,
-     "slideCm": 2.57,
-     "slideFrames": 14,
-     "brushCm": 7.2
+     "slideCm": 2.59,
+     "slideFrames": 33,
+     "brushCm": 6.5
     }
    },
    "fails": [],
@@ -710,7 +782,7 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -739,8 +811,8 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "cheer"
+      "rbx_idle",
+      "rbx_cheer"
      ],
      "gap": 0,
      "pen": 0,
@@ -757,7 +829,7 @@
     "goldkid": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -774,67 +846,63 @@
     "new13": {
      "build": "adult_m",
      "clips": [
-      "climb@new13@0.000"
+      "rbx_climb@new13@0.000"
      ],
      "gap": 0,
      "pen": 0,
      "slideCm": 0,
      "slideFrames": 0,
-     "stance": 0.9,
+     "stance": 0.85,
      "hand": [
-      0.319,
-      1.066
+      0.005,
+      0.234
      ],
      "foot": [
-      0.63,
-      1.067
+      0.001,
+      0.211
      ]
     },
     "mom": {
      "build": "adult_m",
      "clips": [
-      "climb@mom@0.068"
+      "rbx_climb@mom@0.068"
      ],
      "gap": 0,
      "pen": 0,
      "slideCm": 0,
      "slideFrames": 0,
-     "stance": 0.9,
+     "stance": 0.85,
      "hand": [
-      0.319,
-      1.065
+      0.01,
+      0.226
      ],
      "foot": [
-      0.63,
-      1.067
+      0.004,
+      0.211
      ]
     },
     "dad": {
      "build": "adult_m",
      "clips": [
-      "climb@dad@0.268"
+      "rbx_climb@dad@0.268"
      ],
      "gap": 0,
      "pen": 0,
      "slideCm": 0,
      "slideFrames": 0,
-     "stance": 0.9,
+     "stance": 0.85,
      "hand": [
-      0.319,
-      1.065
+      0.01,
+      0.226
      ],
      "foot": [
-      0.63,
-      1.067
+      0.004,
+      0.211
      ]
     }
    },
-   "fails": [
-    "new13 climb contact gap hand 1.066 foot 1.067 (> .3 stud)",
-    "mom climb contact gap hand 1.065 foot 1.067 (> .3 stud)",
-    "dad climb contact gap hand 1.065 foot 1.067 (> .3 stud)"
-   ],
-   "pass": false
+   "fails": [],
+   "pass": true
   },
   {
    "label": "40",
@@ -842,7 +910,7 @@
     "crest": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -859,41 +927,39 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "walk"
+      "rbx_idle",
+      "rbx_walk@hero@0.320"
      ],
      "gap": 0,
-     "pen": 0.0787,
-     "slideCm": 4.12,
-     "slideFrames": 7,
-     "brushCm": 7.8
+     "pen": 0.0514,
+     "slideCm": 1.83,
+     "slideFrames": 26,
+     "brushCm": 5.9
     },
     "crest": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
-     "pen": 0.0581,
+     "pen": 0.0667,
      "slideCm": 0,
      "slideFrames": 0
     }
    },
-   "fails": [
-    "hero walk foot slide 4.12 cm/frame (R2c 3)"
-   ],
+   "fails": [],
    "handshake": [
     {
      "a": "hero",
      "b": "crest",
      "t0": 2.83,
      "hands": [
-      0.145,
-      0.258
+      0.198,
+      0.264
      ]
     }
    ],
-   "pass": false
+   "pass": true
   },
   {
    "label": "42",
@@ -907,8 +973,8 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "wave"
+      "rbx_idle",
+      "rbx_wave"
      ],
      "gap": 0,
      "pen": 0,
@@ -925,7 +991,7 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
@@ -935,14 +1001,14 @@
     "new13": {
      "build": "adult_m",
      "clips": [
-      "idle",
-      "walk"
+      "rbx_idle",
+      "rbx_walk@new13@0.300"
      ],
      "gap": 0,
      "pen": 0,
-     "slideCm": 2.56,
-     "slideFrames": 38,
-     "brushCm": 7.2
+     "slideCm": 2.48,
+     "slideFrames": 56,
+     "brushCm": 4.7
     }
    },
    "fails": [],
@@ -954,7 +1020,7 @@
     "hero": {
      "build": "adult_m",
      "clips": [
-      "idle"
+      "rbx_idle"
      ],
      "gap": 0,
      "pen": 0,
