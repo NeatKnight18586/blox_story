@@ -45,7 +45,7 @@ for (const S of out.shots) { const V = SHOTS3[S.shot] ?? {}; if (V.changed) CHAN
   const p0 = S.cast.find(c => Array.isArray(c.pos)), az0 = V.az ?? (p0 ? azOf(p0.pos) : 180);
   for (const c of S.cast) { const P = V.castPatch?.[c.who]; if (P) Object.assign(c, clone(P)); if (V.acts?.[c.who]) c.act = clone(V.acts[c.who]);
     if (!Array.isArray(c.pos) && c.pos.climb) { const dy = (c.act ?? []).find(a => a.t === 'climb')?.dy ?? 0, sp = climbSpot(S.scene, c.az ?? az0, c.pos.y, dy, 1); SPOTS.push(`${S.shot} ${c.who}: ${sp ? `page bark az ${sp.az} y ${sp.y} (spread ${sp.spread.toFixed(2)})` : 'NO page-bark map: world.json mark'}`); c.pos = sp ? sp.pos : markOf(S.scene, {bark: .9, y: c.pos.y}, c.az ?? az0); }
-    if (!Array.isArray(c.pos)) c.pos = markOf(S.scene, c.pos, c.az ?? az0); delete c.az; }
+    if (!Array.isArray(c.pos)) { c._az = c.az ?? az0; c.pos = markOf(S.scene, c.pos, c._az); } delete c.az; }
   // climbers 26 / 39: new13, mom, dad take the first three bark marks (up / down, staggered on the shot's words); the rest stay dressed extras on the bark
   if (V.climbers) { const who = ['new13', 'mom', 'dad'], ws = V.climbers === 'up' ? ['on', 'big', 'everyone'] : ['the', 'whole', 'town'], dy = V.climbers === 'up' ? 3 : -3; let k = 0;
     for (const c of S.cast) if (c.who === 'town' && k < 3) { Object.assign(c, {who: who[k], face: V.climbers === 'up' ? 'smile' : 'determined', act: [{t: 'climb', dy, word: ws[k]}], pose: 'climb'}); if (V.climbMarks?.[k]) { const m = V.climbMarks[k], sp = climbSpot(S.scene, m.az, m.y, dy, 1); c.pos = sp ? sp.pos : markOf(S.scene, m, m.az); SPOTS.push(`${S.shot} ${who[k]}: ${sp ? `page bark az ${sp.az} y ${sp.y} (spread ${sp.spread.toFixed(2)})` : 'NO page-bark map: world.json mark'}`); } k++; }
@@ -56,7 +56,7 @@ for (const S of out.shots) { const V = SHOTS3[S.shot] ?? {}; if (V.changed) CHAN
       {who: 'crest', pos: H.A.pos.map(r3), yaw: 145, scale: 1, pose: 'stand', face: 'sad', act: [{t: 'turn', yaw: r3(H.A.yaw), lookAt: 'hero', word: 'hand'}, {t: 'gesture', clip: 'look-down', word: 'first', dur: 1.1}, {t: 'face', face: 'smile', word: 'took'}]}];
     S.beats = [{word: 'first', punch: .15}, {word: 'took', punch: .12}]; }
   // walk targets given bark-relative
-  for (const c of S.cast) for (const a of c.act ?? []) if (a.to && !Array.isArray(a.to)) a.to = markOf(S.scene, a.to, azOf(c.pos));
+  for (const c of S.cast) { for (const a of c.act ?? []) if (a.to && !Array.isArray(a.to)) a.to = markOf(S.scene, a.to, c._az ?? azOf(c.pos)); delete c._az; }   // a bark-relative target: the same base azimuth as its cast mark
   const subj = S.cast.find(c => c.who !== 'town') ?? S.cast[0];
   if (V.camera) S.camera = camRel(V.camera, subj?.pos); for (const b of S.beats) if (b.camera?.rel) b.camera = camRel(b.camera, subj?.pos);
   for (const b of S.beats) if (b.camera && b.camera.vfov != null && b.camera.fov == null) { b.camera.fov = b.camera.vfov; delete b.camera.vfov; }
@@ -69,13 +69,13 @@ for (const S of out.shots) { const V = SHOTS3[S.shot] ?? {}; if (V.changed) CHAN
 const HK = {hero: 1.12, dad: 1.19, mom: 1.05, crest: 1, goldkid: .92, new13: .9, town: 1};
 // engineBox (on unless shots3 sets engineBox: false; the v2e expectFix precedent): a cut whose round-1 frame read right in the DP's visual check and whose camera is unchanged takes the engine's own
 // measured boxes from review/last-floor/clay-v3.json as its expect / expectEnd (logged in clay-v3-review.md). A camera change since round 1 falls back to the model (warned).
-const R1 = (() => { try { return Object.fromEntries(JSON.parse(readFileSync('review/last-floor/clay-v3-r1.json', 'utf8')).shots.map(s => [s.id, s])); } catch { return {}; } })(), ENGINE = [];
-const L1 = (() => { try { return Object.fromEntries(JSON.parse(readFileSync(`${DIR}/layout3-r1.json`, 'utf8')).shots.map(s => [s.shot, s])); } catch { return {}; } })();
+// reference rounds (clay result + the layout3.json that round rendered): a setup whose signature matches a round takes that round's measured boxes (mean over matching rounds)
+const REFS = [['review/last-floor/clay-v3-r1.json', `${DIR}/layout3-r1.json`], ['review/last-floor/clay-v3b.json', `${DIR}/layout3-r2.json`]].map(([c, l]) => { try { return {cuts: Object.fromEntries(JSON.parse(readFileSync(c, 'utf8')).shots.map(s => [s.id, s])), lay: Object.fromEntries(JSON.parse(readFileSync(l, 'utf8')).shots.map(s => [s.shot, s]))}; } catch { return null; } }).filter(Boolean), ENGINE = [];
 const sig = S => S && JSON.stringify([S.scene, S.camera, S.move ?? null, S.tilt ?? null, S.light ?? null, S.hideNear ?? null, (S.beats ?? []).map(b => [b.word, b.punch ?? null, b.camera ?? null]), S.cast.map(c => [c.who, c.pos, c.yaw, c.pose, c.act ?? null])]);
-function engineBox(id, S) { const s = R1[id], f0 = s?.frames?.[0], f1 = s?.frames?.[2]; if (!f0?.match || !f1?.match) return null;
-  if (sig(S) !== sig(L1[S.shot])) { return null; }
-  const rows = f => f.match.rows.filter(r => r.box?.length === 4 && r.visible > 0).map(r => ({id: r.id, box: r.box.map(r3), minVisible: Math.min(.6, +(r.visible * .9).toFixed(2))}));
-  return {first: rows(f0), last: rows(f1)}; }
+function engineBox(id, S) { const got = REFS.filter(R => sig(S) === sig(R.lay[S.shot]) && R.cuts[id]?.frames?.[0]?.match && R.cuts[id]?.frames?.[2]?.match).map(R => R.cuts[id]); if (!got.length) return null;
+  const rows = k => { const by = {}; for (const c of got) for (const r of c.frames[k].match.rows) if (r.box?.length === 4 && r.visible > 0) (by[r.id] ??= []).push(r);
+    return Object.entries(by).map(([id, rs]) => ({id, box: [0, 1, 2, 3].map(i => r3(rs.reduce((a, r) => a + r.box[i], 0) / rs.length)), minVisible: Math.min(.6, +(Math.min(...rs.map(r => r.visible)) * .9).toFixed(2))})); };
+  return {first: rows(0), last: rows(2)}; }
 const {spec, errors, soft} = layoutSpecLF(out, cues, {slug: 'last-floor', hideNear: 6, townFaces: true}); if (errors.length) { console.error('spec errors:', errors); process.exitCode = 1; }
 const fps = spec.fps ?? 30, GATES = [], REPORT = [];
 const clip01 = b => { if (!b) return null; const x0 = Math.max(0, b[0]), y0 = Math.max(0, b[1]), x1 = Math.min(1, b[0] + b[2]), y1 = Math.min(1, b[1] + b[3]); return x1 > x0 && y1 > y0 ? [x0, y0, x1 - x0, y1 - y0] : null; };
@@ -104,7 +104,7 @@ for (const S of out.shots) { if (ONLY && !ONLY.includes(S.shot)) continue;
       return E; };
     const A = boxes(t0), B = boxes(t1), strip = E => E.map(({face, ...e}) => e);
     const EB = SHOTS3[S.shot]?.engineBox !== false ? engineBox(z.id, S) : null; if (EB) { A.length = 0; B.length = 0; A.push(...EB.first); B.push(...EB.last); ENGINE.push(z.id); }
-    const FX = L2.expectFix?.[z.id]; if (FX) for (const [id, b] of Object.entries(FX)) { A.push({id, box: b, minVisible: .6}); B.push({id, box: b, minVisible: .6}); }   // 5: the engine's own box (clay v2d), camera unchanged
+    const FX = EB ? null : L2.expectFix?.[z.id];   // the engine's own boxes replace the v2d fix if (FX) for (const [id, b] of Object.entries(FX)) { A.push({id, box: b, minVisible: .6}); B.push({id, box: b, minVisible: .6}); }   // 5: the engine's own box (clay v2d), camera unchanged
     const tgt = L.beat ? S.beats[L.beat - 1] : S; tgt.expect = strip(A); tgt.expectEnd = strip(B);
     const ui = E => E.filter(e => e.face && (e.face[1] + e.face[3] / 2 > .8 || e.face[0] + e.face[2] / 2 > .85)).map(e => e.id);
     REPORT.push(`${z.id} ${L.word ?? ''} ${(t1 - t0 + 1 / fps).toFixed(2)}s | first ${A.map(e => `${e.id} [${e.box.map(v => v.toFixed(2))}]`).join(' ') || '-'} | last ${B.map(e => `${e.id} [${e.box.map(v => v.toFixed(2))}]`).join(' ') || '-'}${ui(A).length || ui(B).length ? ' | FACE IN UI ZONE ' + [...new Set([...ui(A), ...ui(B)])].join(',') : ''}`); }
@@ -116,5 +116,5 @@ const agLines = GATES.map(g => `${g.pass ? 'PASS' : 'FAIL'} shot ${g.label}: ${O
 writeFileSync(`${MD}/clay-${VER}-movegate.txt`, [mgLine, ...agLines, RB.found ? 'clips: the TSE r6.json cache (locked R2c registry)' : 'NO CLIP CACHE: stand-ins planned (local; the farm run uses the real clips)'].join('\n') + '\n');
 writeFileSync(`${MD}/clay-${VER}-movegate.json`, JSON.stringify({library: MG, shots: GATES}, null, 1));
 writeFileSync(`${DIR}/layout3-changes.json`, JSON.stringify(CHANGED, null, 1) + '\n');
-console.log(REPORT.join('\n')); if (SPOTS.length) console.log('climb spots:\n  ' + SPOTS.join('\n  ')); if (ENGINE.length) console.log(`engine boxes (round-1 render, setup unchanged): ${ENGINE.join(' ')}`); console.log(mgLine); console.log(`movegate: ${GATES.filter(g => g.pass).length}/${GATES.length} shots PASS`);
+console.log(REPORT.join('\n')); if (SPOTS.length) console.log('climb spots:\n  ' + SPOTS.join('\n  ')); if (ENGINE.length) console.log(`engine boxes (the rounds that rendered the same setup): ${ENGINE.join(' ')}`); console.log(mgLine); console.log(`movegate: ${GATES.filter(g => g.pass).length}/${GATES.length} shots PASS`);
 console.log(`board v3: ${out.shots.length} setups, ${spec.shots.length} cuts${soft.length ? '; soft: ' + soft.length : ''}${PROBLEMS.length ? '\nPROBLEMS:\n' + PROBLEMS.join('\n') : ''}`);
