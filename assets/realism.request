@@ -1,1 +1,1 @@
-lfgeo lfclay3 ver=v3  # CLAY v3 round 3 (THE LAST FLOOR): all 45 setups (the final sheet set clay-v3-p<k>); fixes 15 (extra clear of his head), 44 (bark-relative walk target fixed, kid clear of the hero), engine boxes from rounds 1-2 for unchanged setups
+lfgeo lfclay3 ver=v3d shots=44  # CLAY v3 round 4 (last): 44 with its round-3 engine boxes (the frame read right; the box model was off on that lens)
