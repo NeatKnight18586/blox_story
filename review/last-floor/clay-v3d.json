@@ -1,0 +1,714 @@
+{
+ "layout": "stories/last-floor/board/layout3.json",
+ "board": "board v3 (2026-12-19, set in-engine by the DP session from INTENT-v3.md; cameras from layout2 / the clay frames that passed)",
+ "ver": "v3d",
+ "dev": false,
+ "size": [
+  270,
+  480
+ ],
+ "cuts": 2,
+ "hardPass": true,
+ "pages": {
+  "lfbBase": {
+   "loadS": 22.4,
+   "errors": []
+  }
+ },
+ "shots": [
+  {
+   "id": "S44a",
+   "motion": {
+    "frames": 37,
+    "jointGap": 0,
+    "climb": {},
+    "hands": {}
+   },
+   "loc": "lfbBase",
+   "setup": "board 44 base",
+   "move": "push in",
+   "size": "MWS",
+   "hard": [],
+   "soft": [
+    "luma 0.336 < .38 at 3334",
+    "luma 0.335 < .38 at 3352",
+    "luma 0.333 < .38 at 3370"
+   ],
+   "frames": [
+    {
+     "f": 3334,
+     "luma": {
+      "mean": 0.336,
+      "std": 0.191,
+      "white": 0.002
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      50.4,
+      4.2,
+      -148.9
+     ],
+     "fov": 70,
+     "hidden": [],
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0003,
+        "dh": 0.0014,
+        "visible": 1,
+        "box": [
+         0.5852,
+         0.325,
+         0.4148,
+         0.3625
+        ],
+        "expect": [
+         0.585,
+         0.325,
+         0.415,
+         0.362
+        ]
+       },
+       {
+        "id": "new13",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0005,
+        "dh": 0,
+        "visible": 0.989,
+        "box": [
+         0.2815,
+         0.4333,
+         0.2519,
+         0.175
+        ],
+        "expect": [
+         0.281,
+         0.433,
+         0.252,
+         0.175
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.191,
+       "mean": 0.336
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         -37.755,
+         0,
+         -140.904
+        ],
+        "yaw": 15
+       },
+       "new13": {
+        "pos": [
+         -30.293951545949,
+         0,
+         -139.94704356961887
+        ],
+        "yaw": 12.2
+       }
+      }
+     }
+    },
+    {
+     "f": 3352,
+     "luma": {
+      "mean": 0.335,
+      "std": 0.189,
+      "white": 0.002
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      50.5,
+      4.2,
+      -148.7
+     ],
+     "fov": 70,
+     "hidden": []
+    },
+    {
+     "f": 3370,
+     "luma": {
+      "mean": 0.333,
+      "std": 0.188,
+      "white": 0.002
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      50.6,
+      4.1,
+      -148.2
+     ],
+     "fov": 70,
+     "hidden": [],
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0003,
+        "dh": 0,
+        "visible": 1,
+        "box": [
+         0.563,
+         0.3167,
+         0.437,
+         0.375
+        ],
+        "expect": [
+         0.563,
+         0.317,
+         0.437,
+         0.375
+        ]
+       },
+       {
+        "id": "new13",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0006,
+        "dh": 0,
+        "visible": 0.982,
+        "box": [
+         0.2667,
+         0.4333,
+         0.2667,
+         0.175
+        ],
+        "expect": [
+         0.267,
+         0.433,
+         0.267,
+         0.175
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.188,
+       "mean": 0.333
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         -37.755,
+         0,
+         -140.904
+        ],
+        "yaw": 74.9
+       },
+       "new13": {
+        "pos": [
+         -29.712,
+         0,
+         -137.751
+        ],
+        "yaw": 14.8
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "new13 inside the bark: moved 1.68 studs radially to the bark surface (OVER the 1.5 limit)",
+    "camera moved 1.68 studs with new13 (rigid: the framing kept) (OVER the 1.5 limit)",
+    "acts: new13: the gait lands on the mark; its start sits 0.203 studs off the board's",
+    "acts (v3): 4 step(s) on hero, new13; idle = rbx_idle + IDLE_VARIANT on 2 cast",
+    "motion hero (adult_m, idle variant 3): reach → spring6 reach @ 1.21 s",
+    "motion new13 (adult_m, idle variant 3): walk gait rbx_walk 2.07 studs, 5.72 studs/s (rate 1.00), 0.00-0.85 s, start 0.203 off; reach → spring6 reach @ 1.21 s",
+    "crowds (spring6 crowdTracks): 32 extras in 2 group(s), clips idle/lookAround/rbx_laugh/shrug/rbx_point/rbx_wave, at most 2 moving at once in the cut",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)",
+    "MOTION AUDIT {\"frames\":37,\"jointGap\":0,\"climb\":{},\"hands\":{}}"
+   ],
+   "standin": null,
+   "match": {
+    "shot": 44,
+    "pass": true,
+    "first": {
+     "pass": true,
+     "fails": [],
+     "rows": [
+      {
+       "id": "hero",
+       "pass": true,
+       "fails": [],
+       "dc": 0.0003,
+       "dh": 0.0014,
+       "visible": 1,
+       "box": [
+        0.5852,
+        0.325,
+        0.4148,
+        0.3625
+       ],
+       "expect": [
+        0.585,
+        0.325,
+        0.415,
+        0.362
+       ]
+      },
+      {
+       "id": "new13",
+       "pass": true,
+       "fails": [],
+       "dc": 0.0005,
+       "dh": 0,
+       "visible": 0.989,
+       "box": [
+        0.2815,
+        0.4333,
+        0.2519,
+        0.175
+       ],
+       "expect": [
+        0.281,
+        0.433,
+        0.252,
+        0.175
+       ]
+      }
+     ],
+     "fog": {
+      "std": 0.191,
+      "mean": 0.336
+     }
+    },
+    "last": {
+     "pass": true,
+     "fails": [],
+     "rows": [
+      {
+       "id": "hero",
+       "pass": true,
+       "fails": [],
+       "dc": 0.0003,
+       "dh": 0,
+       "visible": 1,
+       "box": [
+        0.563,
+        0.3167,
+        0.437,
+        0.375
+       ],
+       "expect": [
+        0.563,
+        0.317,
+        0.437,
+        0.375
+       ]
+      },
+      {
+       "id": "new13",
+       "pass": true,
+       "fails": [],
+       "dc": 0.0006,
+       "dh": 0,
+       "visible": 0.982,
+       "box": [
+        0.2667,
+        0.4333,
+        0.2667,
+        0.175
+       ],
+       "expect": [
+        0.267,
+        0.433,
+        0.267,
+        0.175
+       ]
+      }
+     ],
+     "fog": {
+      "std": 0.188,
+      "mean": 0.333
+     }
+    }
+   },
+   "shot": 44,
+   "beat": 0,
+   "word": null,
+   "cut": true,
+   "scene": "RT",
+   "dur": null
+  },
+  {
+   "id": "S44b",
+   "motion": {
+    "frames": 17,
+    "jointGap": 0,
+    "climb": {},
+    "hands": {}
+   },
+   "loc": "lfbBase",
+   "setup": "board 44 beat 1 punch 15%",
+   "move": "push in",
+   "size": "MWS",
+   "hard": [],
+   "soft": [
+    "luma 0.336 < .38 at 3371",
+    "luma 0.338 < .38 at 3379",
+    "luma 0.339 < .38 at 3387"
+   ],
+   "frames": [
+    {
+     "f": 3371,
+     "luma": {
+      "mean": 0.336,
+      "std": 0.186,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      50.6,
+      4.1,
+      -148.2
+     ],
+     "fov": 61.5,
+     "hidden": [],
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0002,
+        "dh": -0.0008,
+        "visible": 1,
+        "box": [
+         0.5704,
+         0.2833,
+         0.4296,
+         0.4417
+        ],
+        "expect": [
+         0.57,
+         0.283,
+         0.43,
+         0.442
+        ]
+       },
+       {
+        "id": "new13",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0006,
+        "dh": 0.0016,
+        "visible": 0.977,
+        "box": [
+         0.2296,
+         0.4208,
+         0.3185,
+         0.2083
+        ],
+        "expect": [
+         0.23,
+         0.421,
+         0.319,
+         0.208
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.186,
+       "mean": 0.336
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         -37.755,
+         0,
+         -140.904
+        ],
+        "yaw": 74.9
+       },
+       "new13": {
+        "pos": [
+         -29.712,
+         0,
+         -137.751
+        ],
+        "yaw": 14.8
+       }
+      }
+     }
+    },
+    {
+     "f": 3379,
+     "luma": {
+      "mean": 0.338,
+      "std": 0.186,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      50.7,
+      4.1,
+      -148.1
+     ],
+     "fov": 61.5,
+     "hidden": []
+    },
+    {
+     "f": 3387,
+     "luma": {
+      "mean": 0.339,
+      "std": 0.186,
+      "white": 0
+     },
+     "clear": ">4",
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      50.7,
+      4.1,
+      -148
+     ],
+     "fov": 61.5,
+     "hidden": [],
+     "match": {
+      "pass": true,
+      "fails": [],
+      "rows": [
+       {
+        "id": "hero",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0003,
+        "dh": 0.0004,
+        "visible": 1,
+        "box": [
+         0.5778,
+         0.2792,
+         0.4222,
+         0.4542
+        ],
+        "expect": [
+         0.578,
+         0.279,
+         0.422,
+         0.454
+        ]
+       },
+       {
+        "id": "new13",
+        "pass": true,
+        "fails": [],
+        "dc": 0.0006,
+        "dh": 0.0016,
+        "visible": 0.935,
+        "box": [
+         0.2296,
+         0.4208,
+         0.3556,
+         0.2083
+        ],
+        "expect": [
+         0.23,
+         0.421,
+         0.356,
+         0.208
+        ]
+       }
+      ],
+      "fog": {
+       "std": 0.186,
+       "mean": 0.339
+      }
+     },
+     "gate3": {
+      "pass": true,
+      "fails": [],
+      "marks": {
+       "hero": {
+        "pos": [
+         -37.755,
+         0,
+         -140.904
+        ],
+        "yaw": 74.9
+       },
+       "new13": {
+        "pos": [
+         -29.712,
+         0,
+         -137.751
+        ],
+        "yaw": 14.8
+       }
+      }
+     }
+    }
+   ],
+   "log": [
+    "new13 inside the bark: moved 1.68 studs radially to the bark surface (OVER the 1.5 limit)",
+    "camera moved 1.68 studs with new13 (rigid: the framing kept) (OVER the 1.5 limit)",
+    "crowds (spring6 crowdTracks): 32 extras in 2 group(s), clips idle/lookAround/rbx_laugh/shrug/rbx_point/rbx_wave, at most 2 moving at once in the cut",
+    "hide-near (6 studs): no dressed extra near the lens or in front of the cast",
+    "cloud clear r 40: no instanced cloud in range",
+    "haze x0.5 for the cut (cloud clear)",
+    "MOTION AUDIT {\"frames\":17,\"jointGap\":0,\"climb\":{},\"hands\":{}}"
+   ],
+   "standin": null,
+   "match": {
+    "shot": 44,
+    "pass": true,
+    "first": {
+     "pass": true,
+     "fails": [],
+     "rows": [
+      {
+       "id": "hero",
+       "pass": true,
+       "fails": [],
+       "dc": 0.0002,
+       "dh": -0.0008,
+       "visible": 1,
+       "box": [
+        0.5704,
+        0.2833,
+        0.4296,
+        0.4417
+       ],
+       "expect": [
+        0.57,
+        0.283,
+        0.43,
+        0.442
+       ]
+      },
+      {
+       "id": "new13",
+       "pass": true,
+       "fails": [],
+       "dc": 0.0006,
+       "dh": 0.0016,
+       "visible": 0.977,
+       "box": [
+        0.2296,
+        0.4208,
+        0.3185,
+        0.2083
+       ],
+       "expect": [
+        0.23,
+        0.421,
+        0.319,
+        0.208
+       ]
+      }
+     ],
+     "fog": {
+      "std": 0.186,
+      "mean": 0.336
+     }
+    },
+    "last": {
+     "pass": true,
+     "fails": [],
+     "rows": [
+      {
+       "id": "hero",
+       "pass": true,
+       "fails": [],
+       "dc": 0.0003,
+       "dh": 0.0004,
+       "visible": 1,
+       "box": [
+        0.5778,
+        0.2792,
+        0.4222,
+        0.4542
+       ],
+       "expect": [
+        0.578,
+        0.279,
+        0.422,
+        0.454
+       ]
+      },
+      {
+       "id": "new13",
+       "pass": true,
+       "fails": [],
+       "dc": 0.0006,
+       "dh": 0.0016,
+       "visible": 0.935,
+       "box": [
+        0.2296,
+        0.4208,
+        0.3556,
+        0.2083
+       ],
+       "expect": [
+        0.23,
+        0.421,
+        0.356,
+        0.208
+       ]
+      }
+     ],
+     "fog": {
+      "std": 0.186,
+      "mean": 0.339
+     }
+    }
+   },
+   "shot": 44,
+   "beat": 1,
+   "word": "ROOTS",
+   "cut": true,
+   "scene": "RT",
+   "dur": null
+  }
+ ]
+}

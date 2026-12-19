@@ -1,0 +1,4 @@
+clay3 S44a (RT): ok | soft luma 0.336 < .38 at 3334; luma 0.335 < .38 at 3352; luma 0.333 < .38 at 3370
+clay3 S44b (RT): ok | soft luma 0.336 < .38 at 3371; luma 0.338 < .38 at 3379; luma 0.339 < .38 at 3387
+sheets: 1 page(s) -> review/last-floor/clay-v3d-p1..1.png (1592 px wide)
+clay v3d: 2 cuts, hard gates PASS
