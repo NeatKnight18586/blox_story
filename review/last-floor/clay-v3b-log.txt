@@ -1,0 +1,53 @@
+clay3 S01a (SK): ok
+clay3 S01b (SK): ok
+clay3 S02 (RT): ok
+clay3 S04a (RT): ok | soft luma 0.265 < .38 at 217; luma 0.263 < .38 at 245; luma 0.263 < .38 at 273
+clay3 S04b (RT): ok | soft luma 0.251 < .38 at 274; luma 0.251 < .38 at 283; luma 0.273 < .38 at 292
+clay3 S04c (RT): ok | soft luma 0.242 < .38 at 293; luma 0.243 < .38 at 298; luma 0.243 < .38 at 303
+clay3 S04d (RT): ok | soft luma 0.227 < .38 at 304; luma 0.228 < .38 at 316; luma 0.228 < .38 at 327
+clay3 S04e (RT): ok | soft luma 0.216 < .38 at 328; luma 0.216 < .38 at 370; luma 0.216 < .38 at 412
+clay3 S09a (RT): ok | soft luma 0.362 < .38 at 622; luma 0.362 < .38 at 650; luma 0.366 < .38 at 678
+clay3 S09b (RT): ok
+clay3 S10a (RT): ok
+clay3 S10b (RT): ok
+clay3 S11a (RT): ok
+clay3 S11b (RT): ok
+clay3 S12a (RT): ok | soft luma 0.368 < .38 at 858; luma 0.371 < .38 at 871; luma 0.373 < .38 at 883
+clay3 S12b (RT): ok | soft luma 0.377 < .38 at 915
+clay3 S13a (RT): ok
+clay3 S13b (RT): ok
+clay3 S14 (RT): ok | soft camera clearance 1.86 < 2 studs at 964; luma 0.319 < .38 at 964; luma 0.32 < .38 at 998; luma 0.324 < .38 at 1032; climb town: a contact 0.81 stud off the bark (> 0.3)
+clay3 S15a (RT): ok | soft luma 0.347 < .38 at 1033; luma 0.313 < .38 at 1072; luma 0.308 < .38 at 1110
+clay3 S15b (RT): ok | soft luma 0.33 < .38 at 1111; luma 0.345 < .38 at 1136; luma 0.33 < .38 at 1161
+clay3 S19a (RT): ok | soft luma 0.373 < .38 at 1416; luma 0.373 < .38 at 1433; luma 0.373 < .38 at 1450
+clay3 S19b (RT): ok | soft luma 0.371 < .38 at 1497; luma 0.373 < .38 at 1543
+clay3 S19c (RT): ok
+clay3 S24a (RT): ok | soft camera clearance 1.29 < 2 studs at 1886; luma 0.32 < .38 at 1886; camera clearance 1.52 < 2 studs at 1923; luma 0.315 < .38 at 1923; camera clearance 1.88 < 2 studs at 1960; luma 0.313 < .38 at 1960
+clay3 S24b (RT): ok | soft camera clearance 1.88 < 2 studs at 1961; luma 0.341 < .38 at 1961; camera clearance 1.86 < 2 studs at 1968; luma 0.32 < .38 at 1968; camera clearance 1.85 < 2 studs at 1974; luma 0.32 < .38 at 1974
+clay3 S25a (RT): ok | soft luma 0.323 < .38 at 1975; luma 0.319 < .38 at 1993; luma 0.322 < .38 at 2011
+clay3 S25b (RT): ok | soft luma 0.325 < .38 at 2012; luma 0.324 < .38 at 2025; luma 0.323 < .38 at 2038
+clay3 S26a (RT): ok | soft luma 0.24 < .38 at 2039; luma 0.24 < .38 at 2056; luma 0.239 < .38 at 2072; climb new13: a contact 0.82 stud off the bark (> 0.3); climb mom: a contact 0.84 stud off the bark (> 0.3); climb dad: a contact 0.76 stud off the bark (> 0.3)
+clay3 S26b (RT): ok | soft luma 0.227 < .38 at 2073; luma 0.227 < .38 at 2095; luma 0.227 < .38 at 2117; climb new13: a contact 0.43 stud off the bark (> 0.3); climb mom: a contact 0.86 stud off the bark (> 0.3); climb dad: a contact 0.81 stud off the bark (> 0.3)
+clay3 S27a (RT): ok
+clay3 S27b (RT): ok | soft camera clearance 1.03 < 2 studs at 2170; camera clearance 1 < 2 studs at 2180; camera clearance 0.99 < 2 studs at 2189
+clay3 S30a (RT): ok
+clay3 S30b (RT): ok | soft camera clearance 1.32 < 2 studs at 2396; luma 0.306 < .38 at 2396; camera clearance 1.43 < 2 studs at 2406; luma 0.297 < .38 at 2406; camera clearance 1.48 < 2 studs at 2416; luma 0.297 < .38 at 2416
+clay3 S39 (RT): HARD MATCH at 3041: dad: height 20 % vs the board (> ±20 %) | soft luma 0.241 < .38 at 3041; luma 0.241 < .38 at 3064; luma 0.241 < .38 at 3086; climb new13: a contact 0.81 stud off the bark (> 0.3); climb mom: a contact 0.86 stud off the bark (> 0.3); climb dad: a contact 0.81 stud off the bark (> 0.3)
+clay3 S44a (RT): HARD MATCH at 3334: new13: visible 0.54 < 0.6; MATCH at 3370: new13: centre off by 0.155 of frame (> 0.05; board 0.51,0.52, render 0.35,0.53) | soft luma 0.319 < .38 at 3334; luma 0.32 < .38 at 3352; luma 0.324 < .38 at 3370
+clay3 S44b (RT): HARD MATCH at 3371: new13: centre off by 0.187 of frame (> 0.05; board 0.51,0.52, render 0.32,0.54); MATCH at 3387: new13: centre off by 0.211 of frame (> 0.05; board 0.51,0.52, render 0.30,0.53) | soft luma 0.329 < .38 at 3371; luma 0.328 < .38 at 3379; luma 0.328 < .38 at 3387
+clay3 S45 (RT): ok | soft luma 0.329 < .38 at 3388; luma 0.339 < .38 at 3424; luma 0.331 < .38 at 3459
+clay3 S03a (SK): ok
+clay3 S03b (SK): ok
+clay3 S06a (TI-rain): ok
+clay3 S06b (TI-rain): HARD MATCH at 527: town: height 20 % vs the board (> ±20 %)
+clay3 S07 (TI-white): ok
+clay3 S29 (TI-gold): ok | soft climb goldkid: a contact 1.04 stud off the bark (> 0.3)
+clay3 S31a (SK): ok | soft luma 0.321 < .38 at 2417; luma 0.319 < .38 at 2433; luma 0.311 < .38 at 2449; climb hero: a contact 0.61 stud off the bark (> 0.3)
+clay3 S31b (SK): ok | soft luma 0.322 < .38 at 2450; luma 0.307 < .38 at 2478; luma 0.304 < .38 at 2506; climb hero: a contact 1.01 stud off the bark (> 0.3)
+clay3 S41a (TI-gold): ok
+clay3 S41b (TI-gold): ok | soft camera clearance 1.71 < 2 studs at 3185; camera clearance 1.43 < 2 studs at 3205
+clay3 S41c (TI-gold): HARD MATCH at 3224: hero: centre off by 0.169 of frame (> 0.05; board 0.43,0.47, render 0.26,0.45); MATCH at 3224: crest: centre off by 0.107 of frame (> 0.05; board 0.57,0.53, render 0.67,0.50) | soft camera clearance 1.42 < 2 studs at 3206; camera clearance 1.35 < 2 studs at 3215; camera clearance 1.32 < 2 studs at 3224
+clay3 S37a (LF): ok | soft luma 0.366 < .38 at 2831; luma 0.368 < .38 at 2874
+clay3 S37b (LF): HARD MATCH at 2917: hero: centre off by 0.083 of frame (> 0.05; board 0.38,0.68, render 0.45,0.72)
+sheets: 5 page(s) -> review/last-floor/clay-v3b-p1..5.png (1592 px wide)
+clay v3b: 51 cuts, hard gates FAIL (S06b S37b S39 S41c S44a S44b)

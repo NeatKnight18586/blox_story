@@ -1,0 +1,4 @@
+bark probe RT: 81 x 71 points, 377 misses
+bark probe SK: 61 x 56 points, 281 misses
+bark probe TI-gold: 61 x 41 points, 116 misses
+-> stories/last-floor/board/bark3.json

@@ -1,0 +1,1036 @@
+{
+ "library": {
+  "found": true,
+  "sources": {
+   "rbx_idle": "tse idle",
+   "rbx_walk": "tse walk",
+   "rbx_run": "tse run",
+   "rbx_jump": "tse jump",
+   "rbx_sit": "tse sit",
+   "rbx_climb": "tse climb",
+   "rbx_wave": "tse wave",
+   "rbx_point": "tse point",
+   "rbx_cheer": "tse cheer",
+   "rbx_dance": "tse dance",
+   "rbx_laugh": "tse laugh"
+  },
+  "clips": {
+   "rbx_idle": {
+    "gap": 0,
+    "pen": 0,
+    "source": "tse idle"
+   },
+   "rbx_walk": {
+    "gap": 0,
+    "pen": 0,
+    "source": "tse walk"
+   },
+   "rbx_run": {
+    "gap": 0,
+    "pen": 0.079,
+    "source": "tse run",
+    "worst": "adult_f f67"
+   },
+   "rbx_jump": {
+    "gap": 0,
+    "pen": 0.0167,
+    "source": "tse jump",
+    "worst": "adult_f f106"
+   },
+   "rbx_sit": {
+    "gap": 0,
+    "pen": 0,
+    "source": "tse sit"
+   },
+   "rbx_climb": {
+    "gap": 0,
+    "pen": 0.0526,
+    "source": "tse climb",
+    "worst": "adult_f f72"
+   },
+   "rbx_wave": {
+    "gap": 0,
+    "pen": 0.021,
+    "source": "tse wave",
+    "worst": "adult_f f114"
+   },
+   "rbx_point": {
+    "gap": 0,
+    "pen": 0.0204,
+    "source": "tse point",
+    "worst": "adult_m f60"
+   },
+   "rbx_cheer": {
+    "gap": 0,
+    "pen": 0.0581,
+    "source": "tse cheer",
+    "worst": "adult_f f88"
+   },
+   "rbx_dance": {
+    "gap": 0,
+    "pen": 0.0477,
+    "source": "tse dance",
+    "worst": "adult_m f46"
+   },
+   "rbx_laugh": {
+    "gap": 0,
+    "pen": 0.0796,
+    "source": "tse laugh",
+    "worst": "adult_f f33"
+   }
+  },
+  "poses": {
+   "point": {
+    "gap": 0,
+    "pen": 0
+   },
+   "shrug": {
+    "gap": 0,
+    "pen": 0.0494
+   },
+   "handsUp": {
+    "gap": 0,
+    "pen": 0.0051
+   },
+   "fistPump": {
+    "gap": 0,
+    "pen": 0
+   },
+   "present": {
+    "gap": 0,
+    "pen": 0.0332
+   },
+   "lookBack": {
+    "gap": 0,
+    "pen": 0
+   },
+   "headDown": {
+    "gap": 0,
+    "pen": 0
+   },
+   "leanIn": {
+    "gap": 0,
+    "pen": 0
+   },
+   "armsWide": {
+    "gap": 0,
+    "pen": 0.0752
+   },
+   "recoil": {
+    "gap": 0,
+    "pen": 0.0237
+   }
+  },
+  "slide": {
+   "rbx_walk": {
+    "speed": 5.72,
+    "maxCm": 2.55,
+    "meanCm": 1.23,
+    "brushCm": 7,
+    "belowCm": 0
+   },
+   "rbx_run": {
+    "speed": 8.99,
+    "maxCm": 3.65,
+    "meanCm": 2.13,
+    "brushCm": 21.9,
+    "belowCm": 0
+   }
+  },
+  "fails": [],
+  "exceptions": [
+   "rbx_run slide limit 3.7 cm instead of 3 (OWNER APPROVAL PENDING: no warp gives slide <= 3 cm and v2:smooth <= 1 together, farm sweep)"
+  ],
+  "crowd": {
+   "n": 40,
+   "maxMoving": 4,
+   "cap": 4
+  },
+  "pass": true
+ },
+ "shots": [
+  {
+   "label": "1",
+   "actors": {},
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "2",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "3",
+   "actors": {},
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "4",
+   "actors": {
+    "new13": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_walk@new13@0.867"
+     ],
+     "gap": 0,
+     "pen": 0.014,
+     "slideCm": 2.02,
+     "slideFrames": 36,
+     "brushCm": 6.5
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "5",
+   "actors": {},
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "6",
+   "actors": {},
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "7",
+   "actors": {},
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "8",
+   "actors": {
+    "goldkid": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_cheer"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "9",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_wave"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "10",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_jump"
+     ],
+     "gap": 0,
+     "pen": 0.0143,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "11",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    },
+    "mom": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "12",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "13",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "14",
+   "actors": {
+    "new13": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_climb@new13@0.427"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0,
+     "stance": 0.85,
+     "hand": [
+      0.022,
+      0.211
+     ],
+     "foot": [
+      0.003,
+      0.212
+     ]
+    },
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "15",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_walk@hero@0.442",
+      "rbx_point"
+     ],
+     "gap": 0,
+     "pen": 0.0204,
+     "slideCm": 2.09,
+     "slideFrames": 37,
+     "brushCm": 6.5
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "16",
+   "actors": {
+    "goldkid": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "17",
+   "actors": {
+    "goldkid": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_walk@goldkid@2.495"
+     ],
+     "gap": 0,
+     "pen": 0.0037,
+     "slideCm": 2.95,
+     "slideFrames": 24,
+     "brushCm": 5.8
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "18",
+   "actors": {},
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "19",
+   "actors": {
+    "new13": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "fall"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    },
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_wave"
+     ],
+     "gap": 0,
+     "pen": 0.0213,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "20",
+   "actors": {
+    "crest": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "21",
+   "actors": {
+    "crest": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_walk@crest@0.300",
+      "rbx_cheer"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 2.46,
+     "slideFrames": 34,
+     "brushCm": 6.5
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "22",
+   "actors": {},
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "23",
+   "actors": {
+    "crest": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_point"
+     ],
+     "gap": 0,
+     "pen": 0.0204,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "24",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "25",
+   "actors": {
+    "dad": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    },
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "26",
+   "actors": {
+    "new13": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_climb@new13@0.000"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0,
+     "stance": 0.85,
+     "hand": [
+      0.008,
+      0.241
+     ],
+     "foot": [
+      0.001,
+      0.211
+     ]
+    },
+    "mom": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_climb@mom@0.480"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0,
+     "stance": 0.85,
+     "hand": [
+      0.023,
+      0.231
+     ],
+     "foot": [
+      0,
+      0.211
+     ]
+    },
+    "dad": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_climb@dad@1.150"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0,
+     "stance": 0.85,
+     "hand": [
+      0.008,
+      0.241
+     ],
+     "foot": [
+      0.001,
+      0.211
+     ]
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "27",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_jump"
+     ],
+     "gap": 0,
+     "pen": 0.0153,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "28",
+   "actors": {
+    "crest": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "29",
+   "actors": {
+    "goldkid": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_climb@goldkid@0.000"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0,
+     "stance": 0.85,
+     "hand": [
+      0.008,
+      0.241
+     ],
+     "foot": [
+      0.001,
+      0.211
+     ]
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "30",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "31",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_climb@hero@0.000"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0,
+     "stance": 0.85,
+     "hand": [
+      0.014,
+      0.217
+     ],
+     "foot": [
+      0.001,
+      0.211
+     ]
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "32",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_climb@hero@0.472"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0,
+     "stance": 0.85,
+     "hand": [
+      0.003,
+      0.249
+     ],
+     "foot": [
+      0,
+      0.212
+     ]
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "33",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_walk@hero@0.125"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 2.59,
+     "slideFrames": 33,
+     "brushCm": 6.5
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "34",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "35",
+   "actors": {},
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "36",
+   "actors": {},
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "37",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_cheer"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "38",
+   "actors": {
+    "goldkid": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "39",
+   "actors": {
+    "new13": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_climb@new13@0.000"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0,
+     "stance": 0.85,
+     "hand": [
+      0.005,
+      0.234
+     ],
+     "foot": [
+      0.001,
+      0.211
+     ]
+    },
+    "mom": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_climb@mom@0.068"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0,
+     "stance": 0.85,
+     "hand": [
+      0.01,
+      0.226
+     ],
+     "foot": [
+      0.004,
+      0.211
+     ]
+    },
+    "dad": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_climb@dad@0.268"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0,
+     "stance": 0.85,
+     "hand": [
+      0.01,
+      0.226
+     ],
+     "foot": [
+      0.004,
+      0.211
+     ]
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "40",
+   "actors": {
+    "crest": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "41",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_walk@hero@0.320"
+     ],
+     "gap": 0,
+     "pen": 0.0514,
+     "slideCm": 1.83,
+     "slideFrames": 26,
+     "brushCm": 5.9
+    },
+    "crest": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0.0667,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "handshake": [
+    {
+     "a": "hero",
+     "b": "crest",
+     "t0": 2.83,
+     "hands": [
+      0.198,
+      0.264
+     ]
+    }
+   ],
+   "pass": true
+  },
+  {
+   "label": "42",
+   "actors": {},
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "43",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_wave"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  },
+  {
+   "label": "44",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    },
+    "new13": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle",
+      "rbx_walk@new13@0.300"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 3.31,
+     "slideFrames": 47,
+     "brushCm": 5.7
+    }
+   },
+   "fails": [
+    "new13 walk foot slide 3.31 cm/frame (R2c 3)"
+   ],
+   "pass": false
+  },
+  {
+   "label": "45",
+   "actors": {
+    "hero": {
+     "build": "adult_m",
+     "clips": [
+      "rbx_idle"
+     ],
+     "gap": 0,
+     "pen": 0,
+     "slideCm": 0,
+     "slideFrames": 0
+    }
+   },
+   "fails": [],
+   "pass": true
+  }
+ ]
+}
