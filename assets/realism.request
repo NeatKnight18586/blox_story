@@ -1,1 +1,1 @@
-lfgeo lfclay3 ver=v3  # CLAY v3 round 1 (THE LAST FLOOR, board v3 set in-engine from INTENT-v3): all 45 setups, first / middle / last frame per cut through the reel path (acts on), movegate
+lfgeo lfclay3 ver=v3b shots=1,2,3,4,6,7,9,10,11,12,13,14,15,19,24,25,26,27,29,30,31,37,39,41,44,45  # CLAY v3 round 2 (THE LAST FLOOR): bark probe first (climber marks on the page bark), then the failing + changed setups; calibrated box model + engine boxes for unchanged setups

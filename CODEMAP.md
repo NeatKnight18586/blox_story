@@ -567,6 +567,7 @@ scripts/v2/kit2-sheet.js — tuft 2B: ONE sheet + phone read + demo → review/b
 scripts/v2/kraken-prep.js — KRAKEN-1b: the base of the kraken tentacle = ONE arm of the CC-BY-4.0 "Octopus rig" by Dirk.z
 scripts/v2/kraken.js — KRAKEN-1b renders (engine/fixtures/fleet/?kraken; farm job `kraken`, 20 shards). The fleet must be prepared first (ship-real-prep.js + ocean
 scripts/v2/layout.js — node scripts/v2/layout.js <episode.json> → the laid-out shots (engine/timeline.js) as JSON on stdout, for the Python tools.
+scripts/v2/lf-barkprobe.js — BOARD v3 (THE LAST FLOOR): the page's own bark radius (eplayout.js barkProbe = the ray barkStand / place use for climbers) on a board
 scripts/v2/lf-board3.js — BOARD v3 builder (THE LAST FLOOR): layout2.json + stories/last-floor/board/shots3.js (the DP's per-setup changes from INTENT-v3.md)
 scripts/v2/lf-cast.js — THE LAST FLOOR CAST look-dev frames (farm). Reads cast/lastfloor.json (scripts/v2/lf-cast-pick.py) + cast/hero-beanie.json, drives
 scripts/v2/lf-cast5.js — THE LAST FLOOR CAST 5 candidate renders (farm word lfcast5; owner 2026-12-15, LESSONS 19: see before you pin).

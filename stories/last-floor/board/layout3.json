@@ -36,14 +36,14 @@
      "do": "cut on CLIMB: the camera close on the bark, looking up the stalk past Mist",
      "camera": {
       "pos": [
-       60,
-       170,
-       -230
+       -80,
+       40,
+       -300
       ],
       "look": [
-       0,
-       520,
-       -60
+       -20,
+       420,
+       -120
       ],
       "roll": -8,
       "fov": 74
@@ -58,7 +58,7 @@
     "to": 820,
     "word": "climb"
    },
-   "note3": "scene RT -> SK: the base page carries only the Mist cloud; the whole tower (five clouds) lives on the tiers page. The rise on CLIMB = a new camera low on the bark looking up past Mist (engine moves are 6-8 % of the lens distance, so a fast rise = a cut + the tilt).",
+   "note3": "scene RT -> SK: the base page carries only the Mist cloud; the whole tower (five clouds) lives on the tiers page. The rise on CLIMB = a new camera low by the stalk looking up the bark into Mist, between the leaves (round 1: a leaf filled that lens) (engine moves are 6-8 % of the lens distance, so a fast rise = a cut + the tilt).",
    "expect": [],
    "expectEnd": []
   },
@@ -123,10 +123,10 @@
     {
      "id": "hero",
      "box": [
-      0.286,
-      0.306,
-      0.218,
-      0.233
+      0.148,
+      0.175,
+      0.474,
+      0.367
      ],
      "minVisible": 0.6
     }
@@ -135,10 +135,10 @@
     {
      "id": "hero",
      "box": [
-      0.261,
-      0.284,
-      0.243,
-      0.259
+      0.111,
+      0.133,
+      0.526,
+      0.412
      ],
      "minVisible": 0.6
     }
@@ -154,14 +154,14 @@
    "props": [],
    "camera": {
     "pos": [
-     150,
-     150,
-     -300
+     300,
+     100,
+     -560
     ],
     "look": [
-     70,
-     330,
-     -140
+     40,
+     520,
+     -60
     ],
     "vfov": 74,
     "roll": 0
@@ -182,7 +182,7 @@
     "to": 1000,
     "word": "clouds"
    },
-   "note3": "the rise past each deck = a low camera under the Mist deck tilting up the stalk (Mist -> Gold stacked overhead): an engine move is 6 % of the lens distance, it cannot travel 650 studs in one cut.",
+   "note3": "the rise past each deck = a wide low camera 560 studs out tilting up the stalk, the cloud decks stacked up it (round 1, from under Mist, the decks did not read): an engine move is 6 % of the lens distance, it cannot travel 650 studs in one cut.",
    "expect": [],
    "expectEnd": []
   },
@@ -318,10 +318,10 @@
       {
        "id": "new13",
        "box": [
-        0.46,
-        0.57,
-        0.097,
-        0.144
+        0.407,
+        0.592,
+        0.215,
+        0.121
        ],
        "minVisible": 0.6
       }
@@ -330,10 +330,10 @@
       {
        "id": "new13",
        "box": [
-        0.46,
-        0.571,
-        0.099,
-        0.146
+        0.407,
+        0.596,
+        0.215,
+        0.117
        ],
        "minVisible": 0.6
       }
@@ -346,10 +346,10 @@
       {
        "id": "new13",
        "box": [
-        0.454,
-        0.58,
-        0.112,
-        0.166
+        0.393,
+        0.608,
+        0.244,
+        0.133
        ],
        "minVisible": 0.6
       }
@@ -358,10 +358,10 @@
       {
        "id": "new13",
        "box": [
-        0.472,
-        0.579,
-        0.073,
-        0.17
+        0.467,
+        0.588,
+        0.082,
+        0.158
        ],
        "minVisible": 0.6
       }
@@ -374,10 +374,10 @@
       {
        "id": "new13",
        "box": [
-        0.471,
-        0.592,
-        0.082,
-        0.196
+        0.452,
+        0.6,
+        0.126,
+        0.183
        ],
        "minVisible": 0.6
       }
@@ -386,10 +386,10 @@
       {
        "id": "new13",
        "box": [
-        0.445,
-        0.595,
-        0.133,
-        0.197
+        0.356,
+        0.6,
+        0.296,
+        0.188
        ],
        "minVisible": 0.6
       }
@@ -402,10 +402,10 @@
       {
        "id": "new13",
        "box": [
-        0.435,
-        0.612,
-        0.157,
-        0.232
+        0.333,
+        0.617,
+        0.348,
+        0.225
        ],
        "minVisible": 0.6
       }
@@ -414,10 +414,10 @@
       {
        "id": "new13",
        "box": [
-        0.432,
-        0.617,
-        0.164,
-        0.243
+        0.326,
+        0.621,
+        0.363,
+        0.233
        ],
        "minVisible": 0.6
       }
@@ -431,10 +431,10 @@
     {
      "id": "new13",
      "box": [
-      0.466,
-      0.554,
-      0.088,
-      0.129
+      0.407,
+      0.558,
+      0.193,
+      0.121
      ],
      "minVisible": 0.6
     }
@@ -443,10 +443,10 @@
     {
      "id": "new13",
      "box": [
-      0.466,
-      0.559,
-      0.083,
-      0.123
+      0.422,
+      0.579,
+      0.178,
+      0.1
      ],
      "minVisible": 0.6
     }
@@ -511,6 +511,16 @@
        "box": [
         0,
         0.2,
+        0.785,
+        0.621
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "town",
+       "box": [
+        0,
+        0.2,
         0.7778,
         0.6208
        ],
@@ -518,6 +528,16 @@
       }
      ],
      "expectEnd": [
+      {
+       "id": "town",
+       "box": [
+        0,
+        0.2,
+        0.793,
+        0.621
+       ],
+       "minVisible": 0.6
+      },
       {
        "id": "town",
        "box": [
@@ -539,6 +559,16 @@
      "id": "town",
      "box": [
       0,
+      0.246,
+      0.756,
+      0.525
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "town",
+     "box": [
+      0,
       0.2458,
       0.7407,
       0.5292
@@ -547,6 +577,16 @@
     }
    ],
    "expectEnd": [
+    {
+     "id": "town",
+     "box": [
+      0,
+      0.246,
+      0.741,
+      0.529
+     ],
+     "minVisible": 0.6
+    },
     {
      "id": "town",
      "box": [
@@ -605,9 +645,19 @@
        "id": "town",
        "box": [
         0,
+        0.096,
+        0.822,
+        0.683
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "town",
+       "box": [
         0,
-        0.595,
-        0.807
+        0.096,
+        0.822,
+        0.683
        ],
        "minVisible": 0.6
       },
@@ -627,9 +677,19 @@
        "id": "town",
        "box": [
         0,
+        0.017,
+        0.881,
+        0.825
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "town",
+       "box": [
         0,
-        0.616,
-        0.877
+        0.017,
+        0.881,
+        0.825
        ],
        "minVisible": 0.6
       },
@@ -653,10 +713,10 @@
     {
      "id": "town",
      "box": [
-      0.147,
-      0.137,
-      0.42,
-      0.58
+      0.007,
+      0.212,
+      0.726,
+      0.483
      ],
      "minVisible": 0.6
     }
@@ -665,10 +725,10 @@
     {
      "id": "town",
      "box": [
-      0.103,
-      0.096,
-      0.473,
-      0.647
+      0,
+      0.179,
+      0.756,
+      0.542
      ],
      "minVisible": 0.6
     }
@@ -718,10 +778,10 @@
     {
      "id": "town",
      "box": [
-      0.303,
-      0.16,
-      0.54,
-      0.722
+      0.067,
+      0.225,
+      0.933,
+      0.65
      ],
      "minVisible": 0.6
     }
@@ -730,10 +790,10 @@
     {
      "id": "town",
      "box": [
-      0.232,
-      0.061,
-      0.741,
-      0.939
+      0,
+      0.142,
+      1,
+      0.858
      ],
      "minVisible": 0.6
     }
@@ -808,10 +868,10 @@
       {
        "id": "goldkid",
        "box": [
-        0.452,
-        0.598,
-        0.164,
-        0.234
+        0.378,
+        0.613,
+        0.304,
+        0.217
        ],
        "minVisible": 0.6
       }
@@ -820,10 +880,10 @@
       {
        "id": "goldkid",
        "box": [
-        0.452,
-        0.598,
-        0.164,
-        0.234
+        0.37,
+        0.621,
+        0.319,
+        0.208
        ],
        "minVisible": 0.6
       }
@@ -837,10 +897,10 @@
     {
      "id": "goldkid",
      "box": [
-      0.459,
-      0.583,
-      0.143,
-      0.199
+      0.407,
+      0.596,
+      0.252,
+      0.183
      ],
      "minVisible": 0.6
     }
@@ -849,10 +909,10 @@
     {
      "id": "goldkid",
      "box": [
-      0.459,
-      0.583,
-      0.14,
-      0.199
+      0.4,
+      0.596,
+      0.259,
+      0.183
      ],
      "minVisible": 0.6
     }
@@ -962,10 +1022,10 @@
       {
        "id": "hero",
        "box": [
-        0.025,
-        0.331,
-        0.949,
-        0.669
+        0,
+        0.113,
+        1,
+        0.887
        ],
        "minVisible": 0.6
       }
@@ -974,10 +1034,10 @@
       {
        "id": "hero",
        "box": [
-        0.018,
-        0.329,
-        0.965,
-        0.671
+        0,
+        0.146,
+        1,
+        0.854
        ],
        "minVisible": 0.6
       }
@@ -991,10 +1051,10 @@
     {
      "id": "hero",
      "box": [
-      0.304,
-      0.167,
-      0.391,
-      0.462
+      0.141,
+      0.063,
+      0.719,
+      0.558
      ],
      "minVisible": 0.6
     }
@@ -1003,10 +1063,10 @@
     {
      "id": "hero",
      "box": [
-      0.285,
-      0.139,
-      0.43,
-      0.499
+      0.104,
+      0.017,
+      0.785,
+      0.613
      ],
      "minVisible": 0.6
     }
@@ -1070,26 +1130,26 @@
      "word": "down",
      "camera": {
       "pos": [
-       88.02,
-       24.4,
-       -162.25
+       86.6,
+       20.6,
+       -161.4
       ],
       "look": [
        90,
-       15.2,
+       20.8,
        -158
       ],
-      "roll": 8,
-      "fov": 74
+      "roll": 6,
+      "fov": 66
      },
      "expect": [
       {
        "id": "hero",
        "box": [
-        0.268,
         0,
-        0.732,
-        0.474
+        0.027,
+        1,
+        0.973
        ],
        "minVisible": 0.6
       }
@@ -1098,10 +1158,10 @@
       {
        "id": "hero",
        "box": [
-        0.262,
         0,
-        0.738,
-        0.474
+        0.022,
+        1,
+        0.978
        ],
        "minVisible": 0.6
       }
@@ -1110,15 +1170,15 @@
    ],
    "note": "Younger birthday: he crouches on the first leaf, proud; the town + square below behind him. DOWN = the drop.",
    "clear": 40,
-   "note3": "as INTENT-v3",
+   "note3": "DOWN = a front close-up just under his eye line (his scared face over the leaf edge); the v2 top-down beat showed only his hat.",
    "expect": [
     {
      "id": "hero",
      "box": [
-      0.363,
-      0.258,
-      0.277,
-      0.355
+      0.233,
+      0.207,
+      0.524,
+      0.418
      ],
      "minVisible": 0.6
     }
@@ -1127,10 +1187,10 @@
     {
      "id": "hero",
      "box": [
-      0.351,
-      0.237,
-      0.302,
-      0.385
+      0.208,
+      0.177,
+      0.571,
+      0.458
      ],
      "minVisible": 0.6
     }
@@ -1166,7 +1226,7 @@
      "who": "mom",
      "pos": [
       84,
-      9,
+      6,
       -156
      ],
      "yaw": 60,
@@ -1189,9 +1249,9 @@
     {
      "who": "town",
      "pos": [
-      70,
+      81.5,
       0,
-      -176
+      -161.5
      ],
      "yaw": 60,
      "scale": 1,
@@ -1201,13 +1261,13 @@
     {
      "who": "town",
      "pos": [
-      74,
+      78.5,
       0,
-      -181
+      -159.5
      ],
      "yaw": 40,
      "scale": 1,
-     "pose": "stand",
+     "pose": "point",
      "face": "smile"
     }
    ],
@@ -1224,14 +1284,14 @@
    ],
    "camera": {
     "pos": [
-     66.08,
-     6.7,
-     -170.55
+     68,
+     23,
+     -184
     ],
     "look": [
-     84,
+     86,
      11,
-     -158
+     -157
     ],
     "vfov": 72,
     "roll": 0
@@ -1245,20 +1305,20 @@
       {
        "id": "hero",
        "box": [
-        0.259,
-        0.208,
-        0.097,
-        0.137
+        0.195,
+        0.158,
+        0.218,
+        0.176
        ],
        "minVisible": 0.6
       },
       {
        "id": "mom",
        "box": [
-        0.539,
-        0.381,
-        0.152,
-        0.207
+        0.509,
+        0.478,
+        0.189,
+        0.159
        ],
        "minVisible": 0.6
       }
@@ -1267,20 +1327,20 @@
       {
        "id": "hero",
        "box": [
-        0.254,
-        0.202,
-        0.099,
-        0.14
+        0.186,
+        0.148,
+        0.224,
+        0.182
        ],
        "minVisible": 0.6
       },
       {
        "id": "mom",
        "box": [
-        0.54,
-        0.378,
-        0.156,
-        0.213
+        0.51,
+        0.478,
+        0.194,
+        0.163
        ],
        "minVisible": 0.6
       }
@@ -1293,25 +1353,25 @@
     "fill": 0.5,
     "key": "front"
    },
-   "note3": "mom does not climb the ladder: rbx_climb plays on the bark only (the climber is snapped to the trunk, 50 studs away from the leaf); she stands on the ladder and reaches up to him on GET. The laughing kids = dressed extras pointing (crowd idles; no laugh clip on the instanced crowd).",
+   "note3": "the camera rises to 23 studs over the square (round 1: from the low v2 angle the leaf hid him). Mom does not climb the ladder: rbx_climb plays on the bark only (the climber is snapped to the trunk, 50 studs away from the leaf); she stands on the ladder and reaches up to him on GET. The laughing kids = dressed extras pointing (crowd idles; no laugh clip on the instanced crowd).",
    "expect": [
     {
      "id": "hero",
      "box": [
-      0.316,
-      0.277,
-      0.074,
-      0.105
+      0.271,
+      0.244,
+      0.163,
+      0.131
      ],
      "minVisible": 0.6
     },
     {
      "id": "mom",
      "box": [
-      0.53,
-      0.41,
-      0.115,
-      0.157
+      0.507,
+      0.484,
+      0.143,
+      0.12
      ],
      "minVisible": 0.6
     }
@@ -1320,20 +1380,20 @@
     {
      "id": "hero",
      "box": [
-      0.308,
-      0.267,
-      0.078,
-      0.11
+      0.256,
+      0.227,
+      0.174,
+      0.14
      ],
      "minVisible": 0.6
     },
     {
      "id": "mom",
      "box": [
-      0.531,
-      0.405,
-      0.121,
-      0.166
+      0.507,
+      0.483,
+      0.151,
+      0.127
      ],
      "minVisible": 0.6
     }
@@ -1420,10 +1480,10 @@
       {
        "id": "hero",
        "box": [
-        0.303,
-        0.218,
-        0.392,
-        0.566
+        0,
+        0,
+        0.948,
+        0.775
        ],
        "minVisible": 0.6
       }
@@ -1432,10 +1492,10 @@
       {
        "id": "hero",
        "box": [
-        0.293,
-        0.203,
-        0.411,
-        0.597
+        0,
+        0,
+        0.97,
+        0.796
        ],
        "minVisible": 0.6
       }
@@ -1449,10 +1509,10 @@
     {
      "id": "hero",
      "box": [
-      0.348,
-      0.284,
-      0.302,
-      0.435
+      0.074,
+      0.063,
+      0.77,
+      0.65
      ],
      "minVisible": 0.6
     }
@@ -1461,10 +1521,10 @@
     {
      "id": "hero",
      "box": [
-      0.342,
-      0.275,
-      0.313,
-      0.451
+      0.052,
+      0.004,
+      0.807,
+      0.713
      ],
      "minVisible": 0.6
     }
@@ -1506,14 +1566,14 @@
    "props": [],
    "camera": {
     "pos": [
-     3.38,
-     4.32,
-     -132.55
+     3.6,
+     4.4,
+     -132.2
     ],
     "look": [
-     0.6,
-     4.2,
-     -134.5
+     0,
+     4.4,
+     -136
     ],
     "vfov": 72,
     "roll": 0
@@ -1527,10 +1587,10 @@
       {
        "id": "hero",
        "box": [
-        0.429,
-        0.27,
-        0.571,
-        0.73
+        0,
+        0.205,
+        1,
+        0.795
        ],
        "minVisible": 0.6
       }
@@ -1539,10 +1599,10 @@
       {
        "id": "hero",
        "box": [
-        0.426,
-        0.254,
-        0.574,
-        0.746
+        0,
+        0.177,
+        1,
+        0.823
        ],
        "minVisible": 0.6
       }
@@ -1551,15 +1611,15 @@
    ],
    "note": "INSERT: his palm flat on the bark, eyes closed, listening; the roots and mud below.",
    "clear": 40,
-   "note3": "as INTENT-v3",
+   "note3": "the lens re-aimed on him (round 1: his face sat on the right edge, in the Shorts UI zone).",
    "expect": [
     {
      "id": "hero",
      "box": [
-      0.44,
-      0.306,
-      0.56,
-      0.694
+      0.034,
+      0.253,
+      0.966,
+      0.747
      ],
      "minVisible": 0.6
     }
@@ -1568,10 +1628,10 @@
     {
      "id": "hero",
      "box": [
-      0.44,
-      0.304,
-      0.56,
-      0.696
+      0.029,
+      0.25,
+      0.971,
+      0.75
      ],
      "minVisible": 0.6
     }
@@ -1587,11 +1647,11 @@
     {
      "who": "town",
      "pos": [
-      9.65,
-      12,
-      -138.06
+      4.321,
+      40,
+      -123.734
      ],
-     "yaw": 355,
+     "yaw": 358,
      "scale": 1,
      "pose": "climb",
      "face": "open",
@@ -1618,11 +1678,11 @@
     {
      "who": "hero",
      "pos": [
-      6,
+      3.5,
       0,
-      -160
+      -153
      ],
-     "yaw": 200,
+     "yaw": 160,
      "scale": 1,
      "pose": "crouch",
      "face": "open",
@@ -1660,15 +1720,29 @@
    "beats": [],
    "note": "LOW at the mud (puddle stand-in): climbers on the bark above, the hero crouched by the puddle watching it ripple.",
    "clear": 40,
-   "note3": "as INTENT-v3",
+   "light": {
+    "fill": 0.5,
+    "key": "front"
+   },
+   "note3": "the climber goes on a smooth stretch of the page bark (scripts/v2/lf-barkprobe.js; round 1: her mark was 30 studs off the page bark, the page moved the lens with her and lost the hero); the hero stands front-left in the frame, looking down at the puddle.",
    "expect": [
     {
      "id": "new13",
      "box": [
-      0.205,
-      0.378,
-      0.103,
-      0.119
+      0.451,
+      0.123,
+      0.1,
+      0.066
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0.049,
+      0.45,
+      0.503,
+      0.448
      ],
      "minVisible": 0.6
     }
@@ -1677,10 +1751,20 @@
     {
      "id": "new13",
      "box": [
-      0.229,
-      0.347,
-      0.098,
-      0.115
+      0.445,
+      0.067,
+      0.105,
+      0.069
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "hero",
+     "box": [
+      0,
+      0.438,
+      0.567,
+      0.562
      ],
      "minVisible": 0.6
     }
@@ -1746,10 +1830,10 @@
       {
        "id": "hero",
        "box": [
-        0.261,
-        0.343,
-        0.53,
-        0.657
+        0.007,
+        0.225,
+        0.993,
+        0.775
        ],
        "minVisible": 0.6
       }
@@ -1758,10 +1842,10 @@
       {
        "id": "hero",
        "box": [
-        0.253,
-        0.337,
-        0.548,
-        0.663
+        0,
+        0.217,
+        1,
+        0.783
        ],
        "minVisible": 0.6
       }
@@ -1776,10 +1860,10 @@
     {
      "id": "hero",
      "box": [
-      0.149,
-      0.356,
-      0.493,
-      0.644
+      0,
+      0.242,
+      0.978,
+      0.758
      ],
      "minVisible": 0.6
     }
@@ -1788,10 +1872,10 @@
     {
      "id": "hero",
      "box": [
-      0.333,
-      0.39,
-      0.371,
-      0.554
+      0.156,
+      0.308,
+      0.807,
+      0.621
      ],
      "minVisible": 0.6
     }
@@ -1949,10 +2033,10 @@
     {
      "id": "goldkid",
      "box": [
-      0.128,
-      0.41,
-      0.748,
-      0.59
+      0,
+      0.454,
+      0.97,
+      0.546
      ],
      "minVisible": 0.6
     }
@@ -1961,10 +2045,10 @@
     {
      "id": "goldkid",
      "box": [
-      0.121,
-      0.428,
-      0.769,
-      0.572
+      0,
+      0.45,
+      1,
+      0.55
      ],
      "minVisible": 0.6
     }
@@ -2002,24 +2086,24 @@
       {
        "id": "giant.head",
        "box": [
-        0.52,
+        0.518,
         0.037,
-        0.343,
-        0.291
+        0.348,
+        0.292
        ],
-       "minVisible": 0.5
+       "minVisible": 0.6
       }
      ],
      "expectEnd": [
       {
        "id": "giant.head",
        "box": [
-        0.52,
-        0.027,
-        0.35,
-        0.298
+        0.518,
+        0.029,
+        0.348,
+        0.296
        ],
-       "minVisible": 0.5
+       "minVisible": 0.6
       }
      ]
     }
@@ -2032,24 +2116,24 @@
     {
      "id": "giant.head",
      "box": [
-      0.515,
-      0.14,
-      0.268,
-      0.226
+      0.518,
+      0.142,
+      0.267,
+      0.225
      ],
-     "minVisible": 0.5
+     "minVisible": 0.6
     }
    ],
    "expectEnd": [
     {
      "id": "giant.head",
      "box": [
-      0.516,
-      0.13,
+      0.518,
+      0.129,
       0.274,
-      0.232
+      0.233
      ],
-     "minVisible": 0.5
+     "minVisible": 0.6
     }
    ]
   },
@@ -2163,19 +2247,19 @@
        "id": "new13",
        "box": [
         0,
-        0.196,
-        0.206,
-        0.322
+        0.208,
+        0.304,
+        0.304
        ],
        "minVisible": 0.6
       },
       {
        "id": "hero",
        "box": [
-        0.51,
-        0.31,
-        0.318,
-        0.446
+        0.4,
+        0.25,
+        0.57,
+        0.496
        ],
        "minVisible": 0.6
       }
@@ -2185,19 +2269,19 @@
        "id": "new13",
        "box": [
         0,
-        0.179,
-        0.191,
-        0.34
+        0.192,
+        0.326,
+        0.321
        ],
        "minVisible": 0.6
       },
       {
        "id": "hero",
        "box": [
-        0.511,
-        0.295,
-        0.342,
-        0.481
+        0.393,
+        0.229,
+        0.607,
+        0.537
        ],
        "minVisible": 0.6
       }
@@ -2211,19 +2295,19 @@
        "id": "new13",
        "box": [
         0,
-        0.123,
-        0.136,
-        0.4
+        0.138,
+        0.296,
+        0.375
        ],
        "minVisible": 0.6
       },
       {
        "id": "hero",
        "box": [
-        0.513,
-        0.258,
-        0.403,
-        0.566
+        0.37,
+        0.183,
+        0.63,
+        0.629
        ],
        "minVisible": 0.6
       }
@@ -2233,19 +2317,19 @@
        "id": "new13",
        "box": [
         0,
-        0.119,
-        0.133,
-        0.404
+        0.138,
+        0.296,
+        0.379
        ],
        "minVisible": 0.6
       },
       {
        "id": "hero",
        "box": [
-        0.513,
-        0.254,
-        0.409,
-        0.575
+        0.363,
+        0.163,
+        0.637,
+        0.654
        ],
        "minVisible": 0.6
       }
@@ -2259,20 +2343,20 @@
     {
      "id": "new13",
      "box": [
-      0.062,
-      0.259,
-      0.204,
-      0.255
+      0,
+      0.271,
+      0.348,
+      0.242
      ],
      "minVisible": 0.6
     },
     {
      "id": "hero",
      "box": [
-      0.508,
-      0.35,
-      0.252,
-      0.353
+      0.415,
+      0.3,
+      0.452,
+      0.396
      ],
      "minVisible": 0.6
     }
@@ -2281,20 +2365,20 @@
     {
      "id": "new13",
      "box": [
-      0.059,
-      0.257,
-      0.205,
-      0.257
+      0,
+      0.267,
+      0.341,
+      0.246
      ],
      "minVisible": 0.6
     },
     {
      "id": "hero",
      "box": [
-      0.508,
-      0.348,
-      0.254,
-      0.356
+      0.415,
+      0.3,
+      0.459,
+      0.396
      ],
      "minVisible": 0.6
     }
@@ -2380,10 +2464,10 @@
       {
        "id": "crest",
        "box": [
-        0.238,
-        0.293,
-        0.529,
-        0.707
+        0,
+        0.267,
+        1,
+        0.733
        ],
        "minVisible": 0.6
       }
@@ -2392,10 +2476,10 @@
       {
        "id": "crest",
        "box": [
-        0.224,
-        0.283,
-        0.559,
-        0.717
+        0,
+        0.258,
+        1,
+        0.742
        ],
        "minVisible": 0.6
       }
@@ -2409,10 +2493,10 @@
     {
      "id": "crest",
      "box": [
-      0.281,
-      0.313,
-      0.443,
-      0.638
+      0.163,
+      0.304,
+      0.741,
+      0.629
      ],
      "minVisible": 0.6
     }
@@ -2421,10 +2505,10 @@
     {
      "id": "crest",
      "box": [
-      0.278,
-      0.325,
-      0.448,
-      0.624
+      0.067,
+      0.304,
+      0.874,
+      0.633
      ],
      "minVisible": 0.6
     }
@@ -2515,10 +2599,10 @@
       {
        "id": "crest",
        "box": [
-        0.293,
-        0.261,
-        0.432,
-        0.642
+        0.059,
+        0.25,
+        0.896,
+        0.637
        ],
        "minVisible": 0.6
       }
@@ -2527,10 +2611,10 @@
       {
        "id": "crest",
        "box": [
-        0.29,
-        0.256,
-        0.44,
-        0.654
+        0,
+        0.258,
+        1,
+        0.613
        ],
        "minVisible": 0.6
       }
@@ -2544,10 +2628,10 @@
     {
      "id": "crest",
      "box": [
-      0.314,
-      0.347,
-      0.276,
-      0.396
+      0.185,
+      0.342,
+      0.533,
+      0.392
      ],
      "minVisible": 0.6
     }
@@ -2556,10 +2640,10 @@
     {
      "id": "crest",
      "box": [
-      0.324,
-      0.297,
-      0.367,
-      0.545
+      0.126,
+      0.287,
+      0.763,
+      0.542
      ],
      "minVisible": 0.6
     }
@@ -2686,10 +2770,10 @@
       {
        "id": "crest",
        "box": [
-        0.171,
-        0.339,
-        0.675,
-        0.661
+        0,
+        0.317,
+        1,
+        0.683
        ],
        "minVisible": 0.6
       }
@@ -2698,10 +2782,10 @@
       {
        "id": "crest",
        "box": [
-        0.163,
-        0.336,
-        0.691,
-        0.664
+        0,
+        0.317,
+        1,
+        0.683
        ],
        "minVisible": 0.6
       }
@@ -2715,10 +2799,10 @@
     {
      "id": "crest",
      "box": [
-      0.259,
-      0.38,
-      0.495,
-      0.62
+      0.03,
+      0.367,
+      0.926,
+      0.633
      ],
      "minVisible": 0.6
     }
@@ -2727,10 +2811,10 @@
     {
      "id": "crest",
      "box": [
-      0.237,
-      0.372,
-      0.539,
-      0.628
+      0.03,
+      0.354,
+      0.97,
+      0.646
      ],
      "minVisible": 0.6
     }
@@ -2822,10 +2906,10 @@
       {
        "id": "hero",
        "box": [
-        0.07,
-        0.233,
-        0.434,
-        0.637
+        0,
+        0.167,
+        0.689,
+        0.692
        ],
        "minVisible": 0.6
       }
@@ -2834,10 +2918,10 @@
       {
        "id": "hero",
        "box": [
-        0.067,
-        0.231,
-        0.437,
-        0.642
+        0,
+        0.167,
+        0.726,
+        0.692
        ],
        "minVisible": 0.6
       }
@@ -2851,10 +2935,10 @@
     {
      "id": "hero",
      "box": [
-      0.165,
-      0.294,
-      0.338,
-      0.493
+      0.015,
+      0.242,
+      0.622,
+      0.533
      ],
      "minVisible": 0.6
     }
@@ -2863,10 +2947,10 @@
     {
      "id": "hero",
      "box": [
-      0.135,
-      0.274,
-      0.369,
-      0.541
+      0,
+      0.217,
+      0.644,
+      0.588
      ],
      "minVisible": 0.6
     }
@@ -2948,20 +3032,20 @@
       {
        "id": "dad",
        "box": [
-        0.73,
-        0.425,
-        0.202,
-        0.287
+        0.607,
+        0.362,
+        0.393,
+        0.342
        ],
        "minVisible": 0.6
       },
       {
        "id": "hero",
        "box": [
-        0.194,
-        0.391,
-        0.202,
-        0.367
+        0.156,
+        0.342,
+        0.304,
+        0.404
        ],
        "minVisible": 0.6
       }
@@ -2970,20 +3054,20 @@
       {
        "id": "dad",
        "box": [
-        0.739,
+        0.578,
+        0.354,
         0.422,
-        0.21,
-        0.298
+        0.358
        ],
        "minVisible": 0.6
       },
       {
        "id": "hero",
        "box": [
-        0.18,
-        0.386,
-        0.211,
-        0.386
+        0.141,
+        0.329,
+        0.319,
+        0.433
        ],
        "minVisible": 0.6
       }
@@ -2997,20 +3081,20 @@
     {
      "id": "dad",
      "box": [
-      0.674,
-      0.443,
-      0.153,
-      0.216
+      0.578,
+      0.396,
+      0.341,
+      0.258
      ],
      "minVisible": 0.6
     },
     {
      "id": "hero",
      "box": [
-      0.247,
-      0.42,
-      0.189,
-      0.271
+      0.156,
+      0.383,
+      0.356,
+      0.3
      ],
      "minVisible": 0.6
     }
@@ -3019,20 +3103,20 @@
     {
      "id": "dad",
      "box": [
-      0.684,
-      0.44,
-      0.162,
-      0.229
+      0.585,
+      0.392,
+      0.363,
+      0.271
      ],
      "minVisible": 0.6
     },
     {
      "id": "hero",
      "box": [
-      0.256,
-      0.413,
-      0.161,
-      0.293
+      0.23,
+      0.371,
+      0.237,
+      0.325
      ],
      "minVisible": 0.6
     }
@@ -3048,11 +3132,11 @@
     {
      "who": "new13",
      "pos": [
-      12.37,
-      10,
-      -141.36
+      13.29,
+      38,
+      -126.446
      ],
-     "yaw": 0,
+     "yaw": 354,
      "scale": 1,
      "pose": "climb",
      "face": "smile",
@@ -3067,11 +3151,11 @@
     {
      "who": "mom",
      "pos": [
-      -13.86,
-      18,
-      -131.83
+      -8.399,
+      46,
+      -120.118
      ],
-     "yaw": 0,
+     "yaw": 4,
      "scale": 1,
      "pose": "climb",
      "face": "smile",
@@ -3086,11 +3170,11 @@
     {
      "who": "dad",
      "pos": [
-      24.33,
-      26,
-      -138
+      4.293,
+      54,
+      -122.938
      ],
-     "yaw": 0,
+     "yaw": 358,
      "scale": 1,
      "pose": "climb",
      "face": "smile",
@@ -3164,20 +3248,30 @@
       {
        "id": "new13",
        "box": [
-        0.122,
-        0.576,
-        0.078,
-        0.086
+        0.164,
+        0.292,
+        0.096,
+        0.056
        ],
        "minVisible": 0.6
       },
       {
        "id": "mom",
        "box": [
-        0.763,
-        0.542,
-        0.06,
-        0.067
+        0.607,
+        0.308,
+        0.076,
+        0.052
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "dad",
+       "box": [
+        0.387,
+        0.227,
+        0.074,
+        0.056
        ],
        "minVisible": 0.6
       }
@@ -3186,20 +3280,30 @@
       {
        "id": "new13",
        "box": [
-        0.122,
-        0.576,
-        0.078,
-        0.086
+        0.163,
+        0.292,
+        0.096,
+        0.056
        ],
        "minVisible": 0.6
       },
       {
        "id": "mom",
        "box": [
-        0.752,
-        0.534,
-        0.057,
-        0.065
+        0.604,
+        0.305,
+        0.074,
+        0.051
+       ],
+       "minVisible": 0.6
+      },
+      {
+       "id": "dad",
+       "box": [
+        0.394,
+        0.225,
+        0.07,
+        0.054
        ],
        "minVisible": 0.6
       }
@@ -3208,25 +3312,35 @@
    ],
    "note": "LOW from the empty square: the whole town climbing the bark above, up into the mist.",
    "clear": 40,
-   "note3": "three cast actors climb (new13, mom, dad on rbx_climb, staggered); the rest of the town are dressed extras posed on the bark (the instanced crowd cannot climb).",
+   "note3": "three cast actors climb (new13, mom, dad on rbx_climb, staggered) on smooth stretches of the page bark (lf-barkprobe.js; round 1 their marks sat in the root coils, 12-60 studs off the bark the page climbs on); the rest of the town are dressed extras posed on the bark (the instanced crowd cannot climb).",
    "expect": [
     {
      "id": "new13",
      "box": [
-      0.147,
-      0.594,
-      0.074,
-      0.08
+      0.233,
+      0.372,
+      0.078,
+      0.046
      ],
      "minVisible": 0.6
     },
     {
      "id": "mom",
      "box": [
-      0.738,
-      0.545,
-      0.054,
-      0.06
+      0.594,
+      0.342,
+      0.066,
+      0.045
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "dad",
+     "box": [
+      0.404,
+      0.268,
+      0.063,
+      0.048
      ],
      "minVisible": 0.6
     }
@@ -3235,20 +3349,30 @@
     {
      "id": "new13",
      "box": [
-      0.178,
-      0.565,
-      0.067,
-      0.073
+      0.214,
+      0.324,
+      0.082,
+      0.048
      ],
      "minVisible": 0.6
     },
     {
      "id": "mom",
      "box": [
-      0.725,
-      0.536,
-      0.051,
-      0.057
+      0.591,
+      0.337,
+      0.064,
+      0.044
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "dad",
+     "box": [
+      0.404,
+      0.268,
+      0.063,
+      0.048
      ],
      "minVisible": 0.6
     }
@@ -3284,13 +3408,9 @@
        "face": "wide"
       },
       {
-       "t": "walk",
-       "word": "were",
-       "to": [
-        1.2,
-        0,
-        -201.6
-       ]
+       "t": "gesture",
+       "word": "groaning",
+       "clip": "jump"
       }
      ]
     }
@@ -3335,10 +3455,10 @@
       {
        "id": "hero",
        "box": [
-        0.462,
-        0.484,
-        0.058,
-        0.063
+        0.472,
+        0.476,
+        0.046,
+        0.071
        ],
        "minVisible": 0.6
       }
@@ -3347,10 +3467,10 @@
       {
        "id": "hero",
        "box": [
-        0.479,
-        0.487,
-        0.063,
-        0.062
+        0.472,
+        0.476,
+        0.046,
+        0.07
        ],
        "minVisible": 0.6
       }
@@ -3359,15 +3479,15 @@
    ],
    "note": "Alone in the empty square, looking at the stalk; GROANING = low dutch on the roots.",
    "clear": 40,
-   "note3": "no hand on the bark: the empty-square frame is shot from the bark side (the bark is behind the lens); he looks up at the stalk, then startles back on GROANING.",
+   "note3": "no hand on the bark: the empty-square frame is shot from the bark side (the bark is behind the lens); he looks up at the stalk, then startles (a small jump, face wide) on GROANING: the step back cannot finish inside the 2.4 s shot with the real walk clip.",
    "expect": [
     {
      "id": "hero",
      "box": [
-      0.299,
-      0.386,
-      0.319,
-      0.472
+      0.198,
+      0.315,
+      0.558,
+      0.571
      ],
      "minVisible": 0.6
     }
@@ -3376,10 +3496,10 @@
     {
      "id": "hero",
      "box": [
-      0.32,
-      0.392,
-      0.273,
-      0.447
+      0.218,
+      0.328,
+      0.524,
+      0.53
      ],
      "minVisible": 0.6
     }
@@ -3453,10 +3573,10 @@
       {
        "id": "crest",
        "box": [
-        0.533,
-        0.612,
-        0.162,
-        0.187
+        0.504,
+        0.608,
+        0.23,
+        0.188
        ],
        "minVisible": 0.6
       }
@@ -3465,10 +3585,10 @@
       {
        "id": "crest",
        "box": [
-        0.54,
-        0.635,
-        0.198,
-        0.235
+        0.504,
+        0.629,
+        0.289,
+        0.237
        ],
        "minVisible": 0.6
       }
@@ -3507,10 +3627,10 @@
     {
      "id": "crest",
      "box": [
-      0.525,
-      0.587,
-      0.126,
-      0.144
+      0.504,
+      0.583,
+      0.178,
+      0.146
      ],
      "minVisible": 0.6
     }
@@ -3519,9 +3639,9 @@
     {
      "id": "crest",
      "box": [
-      0.528,
-      0.594,
-      0.137,
+      0.504,
+      0.592,
+      0.193,
       0.158
      ],
      "minVisible": 0.6
@@ -3542,7 +3662,7 @@
       3,
       -66.8
      ],
-     "yaw": 180,
+     "yaw": 358.971,
      "scale": 1,
      "pose": "climb",
      "face": "scared",
@@ -3646,15 +3766,15 @@
    "beats": [],
    "note": "Gold panics: kids run for the bark and climb HIGHER, past the castle corner; low from the Gold deck.",
    "clear": 40,
-   "note3": "no run -> climb in one cut: a planned climber is on the bark from its first frame (engine/acts.js samples the climb clip for the whole shot), so the gold kid is already on the bark and scrambles up on EVERYBODY; closer than v2c 29 (from 100 studs she was a speck).",
+   "note3": "no run -> climb in one cut: a planned climber is on the bark from its first frame (engine/acts.js samples the climb clip for the whole shot), so the gold kid is already on the bark and scrambles up on EVERYBODY; closer than v2c 29 (from 100 studs she was a speck); she faces the bark (round 1 had her yaw 180 off the climb stance).",
    "expect": [
     {
      "id": "goldkid",
      "box": [
-      0.387,
-      0.511,
-      0.152,
-      0.216
+      0.315,
+      0.527,
+      0.293,
+      0.199
      ],
      "minVisible": 0.6
     }
@@ -3663,10 +3783,10 @@
     {
      "id": "goldkid",
      "box": [
-      0.392,
-      0.403,
-      0.145,
-      0.202
+      0.323,
+      0.418,
+      0.28,
+      0.188
      ],
      "minVisible": 0.6
     }
@@ -3747,10 +3867,10 @@
       {
        "id": "hero",
        "box": [
-        0.215,
-        0.669,
-        0.544,
-        0.331
+        0.067,
+        0.633,
+        0.748,
+        0.367
        ],
        "minVisible": 0.6
       }
@@ -3759,10 +3879,10 @@
       {
        "id": "hero",
        "box": [
-        0.201,
+        0.156,
+        0.629,
         0.674,
-        0.57,
-        0.326
+        0.371
        ],
        "minVisible": 0.6
       }
@@ -3776,10 +3896,10 @@
     {
      "id": "hero",
      "box": [
-      0.158,
-      0.34,
-      0.683,
-      0.66
+      0,
+      0.183,
+      1,
+      0.817
      ],
      "minVisible": 0.6
     }
@@ -3788,10 +3908,10 @@
     {
      "id": "hero",
      "box": [
-      0.134,
-      0.328,
-      0.733,
-      0.672
+      0,
+      0.163,
+      1,
+      0.838
      ],
      "minVisible": 0.6
     }
@@ -3849,10 +3969,10 @@
       {
        "id": "hero",
        "box": [
-        0.095,
-        0.338,
-        0.294,
-        0.363
+        0.23,
+        0.204,
+        0.541,
+        0.467
        ],
        "minVisible": 0.6
       }
@@ -3861,10 +3981,10 @@
       {
        "id": "hero",
        "box": [
-        0.13,
-        0.444,
-        0.296,
-        0.354
+        0.156,
+        0.354,
+        0.511,
+        0.4
        ],
        "minVisible": 0.6
       }
@@ -3881,10 +4001,10 @@
     {
      "id": "hero",
      "box": [
-      0.216,
-      0.41,
-      0.245,
-      0.333
+      0.252,
+      0.358,
+      0.548,
+      0.396
      ],
      "minVisible": 0.6
     }
@@ -3893,10 +4013,10 @@
     {
      "id": "hero",
      "box": [
-      0.177,
-      0.369,
-      0.235,
-      0.292
+      0.259,
+      0.263,
+      0.459,
+      0.379
      ],
      "minVisible": 0.6
     }
@@ -4023,24 +4143,24 @@
     {
      "id": "giant.head",
      "box": [
-      0.33,
-      0.33,
-      0.316,
-      0.252
+      0.333,
+      0.329,
+      0.311,
+      0.254
      ],
-     "minVisible": 0.5
+     "minVisible": 0.6
     }
    ],
    "expectEnd": [
     {
      "id": "giant.head",
      "box": [
-      0.314,
-      0.316,
-      0.344,
-      0.272
+      0.319,
+      0.317,
+      0.341,
+      0.271
      ],
-     "minVisible": 0.5
+     "minVisible": 0.6
     }
    ]
   },
@@ -4102,9 +4222,9 @@
       {
        "id": "hero",
        "box": [
-        0.406,
-        0.761,
-        0.033,
+        0.393,
+        0.758,
+        0.059,
         0.046
        ],
        "minVisible": 0.6
@@ -4112,34 +4232,34 @@
       {
        "id": "giant.head",
        "box": [
-        0.389,
-        0.074,
-        0.279,
+        0.393,
+        0.075,
+        0.274,
         0.192
        ],
-       "minVisible": 0.5
+       "minVisible": 0.6
       }
      ],
      "expectEnd": [
       {
        "id": "hero",
        "box": [
-        0.404,
-        0.766,
-        0.034,
-        0.047
+        0.385,
+        0.758,
+        0.067,
+        0.05
        ],
        "minVisible": 0.6
       },
       {
        "id": "giant.head",
        "box": [
-        0.387,
-        0.068,
-        0.282,
+        0.385,
+        0.067,
+        0.281,
         0.196
        ],
-       "minVisible": 0.5
+       "minVisible": 0.6
       }
      ]
     }
@@ -4152,24 +4272,24 @@
     {
      "id": "giant.head",
      "box": [
-      0.412,
-      0.165,
-      0.221,
-      0.148
+      0.415,
+      0.167,
+      0.222,
+      0.146
      ],
-     "minVisible": 0.5
+     "minVisible": 0.6
     }
    ],
    "expectEnd": [
     {
      "id": "giant.head",
      "box": [
-      0.406,
+      0.407,
       0.138,
       0.237,
       0.163
      ],
-     "minVisible": 0.5
+     "minVisible": 0.6
     }
    ]
   },
@@ -4205,24 +4325,24 @@
     {
      "id": "giant.head",
      "box": [
-      0.322,
-      0.39,
-      0.33,
-      0.228
+      0.326,
+      0.392,
+      0.326,
+      0.225
      ],
-     "minVisible": 0.5
+     "minVisible": 0.6
     }
    ],
    "expectEnd": [
     {
      "id": "giant.head",
      "box": [
-      0.305,
-      0.38,
-      0.359,
+      0.304,
+      0.379,
+      0.363,
       0.25
      ],
-     "minVisible": 0.5
+     "minVisible": 0.6
     }
    ]
   },
@@ -4266,24 +4386,24 @@
     {
      "id": "giant.head",
      "box": [
-      0.476,
+      0.474,
       0,
-      0.401,
-      0.22
+      0.4,
+      0.221
      ],
-     "minVisible": 0.5
+     "minVisible": 0.6
     }
    ],
    "expectEnd": [
     {
      "id": "giant.head",
      "box": [
-      0.475,
+      0.474,
       0,
       0.415,
-      0.211
+      0.212
      ],
-     "minVisible": 0.5
+     "minVisible": 0.6
     }
    ]
   },
@@ -4297,11 +4417,11 @@
     {
      "who": "hero",
      "pos": [
-      -5.609,
+      -5.527,
       0,
-      -33.656
+      -33.163
      ],
-     "yaw": 9.462,
+     "yaw": 279.462,
      "scale": 1,
      "pose": "stand",
      "face": "closed",
@@ -4309,8 +4429,7 @@
       {
        "t": "gesture",
        "word": "listened",
-       "clip": "reach",
-       "dur": 1.4
+       "clip": "nod"
       },
       {
        "t": "turn",
@@ -4333,14 +4452,14 @@
    "props": [],
    "camera": {
     "pos": [
-     -10.146,
-     4.6,
-     -35.333
+     -10.262,
+     2.4,
+     -39.673
     ],
     "look": [
-     -5.609,
-     4.5,
-     -33.656
+     -5.527,
+     4,
+     -33.163
     ],
     "vfov": 62,
     "roll": 0
@@ -4351,14 +4470,14 @@
      "word": "yelled",
      "camera": {
       "pos": [
-       -5.05,
+       -4.968,
        0.6,
-       -40.035
+       -39.542
       ],
       "look": [
-       -5.609,
+       -5.527,
        6,
-       -33.656
+       -33.163
       ],
       "roll": 0,
       "fov": 74
@@ -4367,10 +4486,10 @@
       {
        "id": "hero",
        "box": [
-        0.222,
-        0.486,
-        0.616,
-        0.514
+        0,
+        0.366,
+        0.755,
+        0.634
        ],
        "minVisible": 0.6
       },
@@ -4378,9 +4497,9 @@
        "id": "giant.head",
        "box": [
         0.19,
-        0.187,
-        0.341,
-        0.273
+        0.184,
+        0.343,
+        0.274
        ],
        "minVisible": 0.5
       }
@@ -4389,20 +4508,20 @@
       {
        "id": "hero",
        "box": [
-        0.179,
-        0.51,
-        0.673,
-        0.49
+        0,
+        0.448,
+        1,
+        0.552
        ],
        "minVisible": 0.6
       },
       {
        "id": "giant.head",
        "box": [
-        0.189,
-        0.187,
-        0.342,
-        0.273
+        0.19,
+        0.183,
+        0.343,
+        0.274
        ],
        "minVisible": 0.5
       }
@@ -4412,15 +4531,19 @@
    "note": "KEY CU 5: hand on the bark, eyes closed, listening; YELLED = the low angle.",
    "clear": 40,
    "giant": "hug",
-   "note3": "as INTENT-v3",
+   "light": {
+    "fill": 0.6,
+    "key": "front"
+   },
+   "note3": "the ear to the bark = he stands side-on with his head at the bark, eyes closed, a slow nod on LISTENED (a Roblox head has no face on its side: facing the bark, the closed eyes cannot read from any lens outside the 1.2 stud gap); then he turns out and yells.",
    "expect": [
     {
      "id": "hero",
      "box": [
-      0.247,
-      0.337,
-      0.58,
-      0.663
+      0.163,
+      0.218,
+      0.558,
+      0.782
      ],
      "minVisible": 0.6
     }
@@ -4429,10 +4552,10 @@
     {
      "id": "hero",
      "box": [
-      0.174,
-      0.32,
-      0.557,
-      0.68
+      0.036,
+      0.217,
+      0.827,
+      0.783
      ],
      "minVisible": 0.6
     }
@@ -4523,10 +4646,10 @@
       {
        "id": "goldkid",
        "box": [
-        0.095,
-        0.283,
-        0.816,
-        0.717
+        0,
+        0.346,
+        1,
+        0.654
        ],
        "minVisible": 0.6
       }
@@ -4535,10 +4658,10 @@
       {
        "id": "goldkid",
        "box": [
-        0.088,
-        0.28,
-        0.829,
-        0.72
+        0,
+        0.35,
+        1,
+        0.65
        ],
        "minVisible": 0.6
       }
@@ -4552,10 +4675,10 @@
     {
      "id": "goldkid",
      "box": [
-      0.206,
-      0.339,
-      0.591,
-      0.661
+      0.022,
+      0.392,
+      0.889,
+      0.608
      ],
      "minVisible": 0.6
     }
@@ -4564,10 +4687,10 @@
     {
      "id": "goldkid",
      "box": [
-      0.176,
-      0.326,
-      0.652,
-      0.674
+      0,
+      0.379,
+      0.948,
+      0.621
      ],
      "minVisible": 0.6
     }
@@ -4583,11 +4706,11 @@
     {
      "who": "new13",
      "pos": [
-      12.37,
-      10,
-      -141.36
+      13.731,
+      41,
+      -130.638
      ],
-     "yaw": 0,
+     "yaw": 354,
      "scale": 1,
      "pose": "climb",
      "face": "determined",
@@ -4602,11 +4725,11 @@
     {
      "who": "mom",
      "pos": [
-      -13.86,
-      18,
-      -131.83
+      -8.231,
+      49,
+      -117.714
      ],
-     "yaw": 0,
+     "yaw": 4,
      "scale": 1,
      "pose": "climb",
      "face": "determined",
@@ -4621,11 +4744,11 @@
     {
      "who": "dad",
      "pos": [
-      24.33,
-      26,
-      -138
+      4.19,
+      57,
+      -119.98
      ],
-     "yaw": 0,
+     "yaw": 358,
      "scale": 1,
      "pose": "climb",
      "face": "determined",
@@ -4681,25 +4804,35 @@
    "beats": [],
    "note": "From the square: the whole town coming DOWN the bark, the bent stalk easing.",
    "clear": 40,
-   "note3": "three cast actors climb down (new13, mom, dad), the rest are dressed extras posed on the bark.",
+   "note3": "three cast actors climb down (new13, mom, dad) on smooth page bark (as 26), the rest are dressed extras posed on the bark.",
    "expect": [
     {
      "id": "new13",
      "box": [
-      0.149,
-      0.593,
-      0.074,
-      0.08
+      0.212,
+      0.321,
+      0.082,
+      0.047
      ],
      "minVisible": 0.6
     },
     {
      "id": "mom",
      "box": [
-      0.735,
-      0.546,
-      0.054,
-      0.06
+      0.584,
+      0.334,
+      0.063,
+      0.044
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "dad",
+     "box": [
+      0.406,
+      0.266,
+      0.06,
+      0.045
      ],
      "minVisible": 0.6
     }
@@ -4708,20 +4841,30 @@
     {
      "id": "new13",
      "box": [
-      0.126,
-      0.632,
-      0.079,
-      0.085
+      0.23,
+      0.371,
+      0.078,
+      0.046
      ],
      "minVisible": 0.6
     },
     {
      "id": "mom",
      "box": [
-      0.758,
-      0.567,
-      0.059,
-      0.064
+      0.591,
+      0.342,
+      0.066,
+      0.046
+     ],
+     "minVisible": 0.6
+    },
+    {
+     "id": "dad",
+     "box": [
+      0.401,
+      0.268,
+      0.063,
+      0.048
      ],
      "minVisible": 0.6
     }
@@ -4781,10 +4924,10 @@
     {
      "id": "crest",
      "box": [
-      0.454,
-      0.484,
-      0.092,
-      0.131
+      0.407,
+      0.483,
+      0.185,
+      0.129
      ],
      "minVisible": 0.6
     }
@@ -4793,10 +4936,10 @@
     {
      "id": "crest",
      "box": [
-      0.457,
-      0.485,
-      0.085,
-      0.122
+      0.415,
+      0.496,
+      0.17,
+      0.108
      ],
      "minVisible": 0.6
     }
@@ -4892,15 +5035,15 @@
    "camera": {
     "pos": [
      0.4,
-     5.2,
-     -174.5
+     5.5,
+     -177
     ],
     "look": [
      -0.4,
      3.9,
      -159.6
     ],
-    "vfov": 44,
+    "vfov": 39,
     "roll": 0
    },
    "move": "push in",
@@ -4912,20 +5055,20 @@
       {
        "id": "hero",
        "box": [
-        0.119,
-        0.232,
-        0.286,
-        0.523
+        0.049,
+        0.165,
+        0.406,
+        0.607
        ],
        "minVisible": 0.6
       },
       {
        "id": "crest",
        "box": [
-        0.598,
-        0.207,
-        0.364,
-        0.611
+        0.526,
+        0.214,
+        0.474,
+        0.621
        ],
        "minVisible": 0.6
       }
@@ -4934,20 +5077,20 @@
       {
        "id": "hero",
        "box": [
-        0.101,
-        0.219,
-        0.299,
-        0.547
+        0.027,
+        0.148,
+        0.426,
+        0.637
        ],
        "minVisible": 0.6
       },
       {
        "id": "crest",
        "box": [
-        0.602,
-        0.191,
-        0.384,
-        0.644
+        0.528,
+        0.198,
+        0.472,
+        0.656
        ],
        "minVisible": 0.6
       }
@@ -4960,20 +5103,20 @@
       {
        "id": "hero",
        "box": [
-        0.114,
-        0.229,
-        0.289,
-        0.529
+        0.043,
+        0.16,
+        0.412,
+        0.616
        ],
        "minVisible": 0.6
       },
       {
        "id": "crest",
        "box": [
-        0.599,
-        0.201,
-        0.372,
-        0.623
+        0.527,
+        0.208,
+        0.473,
+        0.634
        ],
        "minVisible": 0.6
       }
@@ -4982,20 +5125,20 @@
       {
        "id": "hero",
        "box": [
-        0.111,
-        0.226,
-        0.292,
-        0.533
+        0.039,
+        0.157,
+        0.778,
+        0.621
        ],
        "minVisible": 0.6
       },
       {
        "id": "crest",
        "box": [
-        0.599,
-        0.199,
-        0.375,
-        0.628
+        0.141,
+        0.205,
+        0.859,
+        0.64
        ],
        "minVisible": 0.6
       }
@@ -5004,25 +5147,25 @@
    ],
    "note": "The standoff on the empty Gold deck: hero screen-left, the castle behind Crest. FIRST = reverse; TOOK = the hands.",
    "clear": 40,
-   "note3": "as INTENT-v3",
+   "note3": "the two-shot camera 2.5 studs further back on a 39 deg lens (same framing): round 1 pushed the lens into the set on TOOK.",
    "expect": [
     {
      "id": "hero",
      "box": [
-      0.005,
-      0.28,
-      0.183,
-      0.426
+      0,
+      0.226,
+      0.204,
+      0.495
      ],
      "minVisible": 0.6
     },
     {
      "id": "crest",
      "box": [
-      0.544,
-      0.262,
-      0.36,
-      0.495
+      0.416,
+      0.27,
+      0.584,
+      0.491
      ],
      "minVisible": 0.6
     }
@@ -5031,20 +5174,20 @@
     {
      "id": "hero",
      "box": [
-      0.176,
-      0.272,
-      0.243,
-      0.444
+      0.117,
+      0.215,
+      0.345,
+      0.516
      ],
      "minVisible": 0.6
     },
     {
      "id": "crest",
      "box": [
-      0.583,
-      0.251,
-      0.309,
-      0.519
+      0.522,
+      0.257,
+      0.443,
+      0.527
      ],
      "minVisible": 0.6
     }
@@ -5150,12 +5293,12 @@
       {
        "id": "giant.head",
        "box": [
-        0.323,
-        0.366,
-        0.344,
-        0.235
+        0.326,
+        0.367,
+        0.341,
+        0.233
        ],
-       "minVisible": 0.5
+       "minVisible": 0.6
       }
      ],
      "expectEnd": [
@@ -5163,11 +5306,11 @@
        "id": "giant.head",
        "box": [
         0.319,
-        0.363,
-        0.351,
-        0.24
+        0.362,
+        0.356,
+        0.242
        ],
-       "minVisible": 0.5
+       "minVisible": 0.6
       }
      ]
     }
@@ -5180,24 +5323,24 @@
     {
      "id": "giant.head",
      "box": [
-      0.623,
-      0.373,
-      0.3,
-      0.216
+      0.622,
+      0.375,
+      0.304,
+      0.212
      ],
-     "minVisible": 0.5
+     "minVisible": 0.55
     }
    ],
    "expectEnd": [
     {
      "id": "giant.head",
      "box": [
-      0.629,
-      0.366,
-      0.317,
-      0.227
+      0.63,
+      0.367,
+      0.319,
+      0.225
      ],
-     "minVisible": 0.5
+     "minVisible": 0.52
     }
    ]
   },
@@ -5235,11 +5378,11 @@
     {
      "who": "new13",
      "pos": [
-      -33.682,
+      -34.671,
       0,
-      -142.736
+      -140.822
      ],
-     "yaw": 13.277,
+     "yaw": 13.831,
      "scale": 1,
      "pose": "stand",
      "face": "smile",
@@ -5248,9 +5391,9 @@
        "t": "walk",
        "word": "now",
        "to": [
-        -29.219,
+        -31.006,
         0,
-        -137.537
+        -138.3
        ]
       },
       {
@@ -5263,11 +5406,11 @@
     {
      "who": "town",
      "pos": [
-      -43.379,
+      -30.493,
       0,
-      -144.488
+      -139.236
      ],
-     "yaw": 16.711,
+     "yaw": 12.353,
      "scale": 1,
      "pose": "stand",
      "face": "smile"
@@ -5275,11 +5418,11 @@
     {
      "who": "town",
      "pos": [
-      -30.908,
+      -27.549,
       0,
-      -145.195
+      -136.796
      ],
-     "yaw": 12.017,
+     "yaw": 11.386,
      "scale": 1,
      "pose": "stand",
      "face": "smile"
@@ -5310,20 +5453,20 @@
       {
        "id": "hero",
        "box": [
-        0.589,
-        0.331,
-        0.255,
-        0.453
+        0.435,
+        0.271,
+        0.564,
+        0.518
        ],
        "minVisible": 0.6
       },
       {
        "id": "new13",
        "box": [
-        0.255,
-        0.367,
-        0.217,
-        0.294
+        0.337,
+        0.401,
+        0.348,
+        0.229
        ],
        "minVisible": 0.6
       }
@@ -5332,20 +5475,20 @@
       {
        "id": "hero",
        "box": [
-        0.591,
-        0.327,
-        0.26,
-        0.464
+        0.433,
+        0.265,
+        0.567,
+        0.531
        ],
        "minVisible": 0.6
       },
       {
        "id": "new13",
        "box": [
-        0.333,
-        0.372,
-        0.193,
-        0.263
+        0.334,
+        0.4,
+        0.353,
+        0.232
        ],
        "minVisible": 0.6
       }
@@ -5354,25 +5497,25 @@
    ],
    "note": "The kids gathered at the stalk foot round the hero, hands on the bark; the square behind.",
    "clear": 40,
-   "note3": "one kid (the birthday kid) walks to the bark and puts her hand on it beside the hero; the others are dressed extras behind (they cannot walk).",
+   "note3": "one kid (the birthday kid) steps up to the bark (1.2 studs: a longer walk cannot finish in the 1.8 s shot) and puts her hand on it beside the hero; the others are dressed extras (they cannot walk).",
    "expect": [
     {
      "id": "hero",
      "box": [
-      0.554,
-      0.367,
-      0.254,
-      0.356
+      0.476,
+      0.314,
+      0.445,
+      0.428
      ],
      "minVisible": 0.6
     },
     {
      "id": "new13",
      "box": [
-      0.21,
-      0.381,
-      0.191,
-      0.289
+      0.347,
+      0.41,
+      0.328,
+      0.27
      ],
      "minVisible": 0.6
     }
@@ -5381,20 +5524,20 @@
     {
      "id": "hero",
      "box": [
-      0.575,
-      0.357,
-      0.216,
-      0.384
+      0.445,
+      0.306,
+      0.478,
+      0.439
      ],
      "minVisible": 0.6
     },
     {
      "id": "new13",
      "box": [
-      0.287,
-      0.386,
-      0.186,
-      0.252
+      0.361,
+      0.416,
+      0.296,
+      0.194
      ],
      "minVisible": 0.6
     }
@@ -5465,10 +5608,10 @@
     {
      "id": "hero",
      "box": [
-      0.282,
-      0.368,
-      0.426,
-      0.581
+      0.118,
+      0.296,
+      0.807,
+      0.637
      ],
      "minVisible": 0.6
     }
@@ -5477,10 +5620,10 @@
     {
      "id": "hero",
      "box": [
-      0.282,
-      0.41,
-      0.437,
-      0.59
+      0.096,
+      0.35,
+      0.822,
+      0.642
      ],
      "minVisible": 0.6
     }

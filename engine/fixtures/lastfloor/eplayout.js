@@ -293,9 +293,11 @@ export async function installLayout(host, spec) {
       camera.aspect = w / h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); scene.updateMatrixWorld(true); const R = W2.registry(wctx), tg = {};
       for (const n of it.names) { if (n === '@stalk') { tg[n] = {objects: [L.stalk.stalk], clipY: it.stalkY ? it.stalkY.map(y => y + A.o[1]) : null}; continue; } const u = R.units.find(q => q.name === n); if (!u) continue; if (u.split) continue; tg[n] = {objects: u.objs}; }
       out.push({shot: it.shot, scene: it.scene, boxes: W2.idMeasure(wctx, tg, w, h)}); } return out; }
+  // BOARD v3 (opt-in, read-only): the page's own bark radius (the climbers' barkStand ray) at board points [{az (deg, board), y (board)}] of a scene -> [r | null]
+  function barkProbe(sc, pts) { const A = anchorOf(sc); return pts.map(({az, y}) => { const pe = toEngine(A, [Math.sin(az * D) * 300, y, Math.cos(az * D) * 300]), r = barkR(A.o, Math.atan2(pe[0] - A.o[0], pe[2] - A.o[2]), pe[1]); return r == null ? null : +r.toFixed(2); }); }
   function setState(st = {}) { if (st.tubSlide != null && cur?.tub) P2.tubSlide(T, cur.tub.tub, st.tubSlide, cur.tub.ctx); return true; }
   // the anchors in the log (board origin in engine studs + azimuth), once per scene on this page
   for (const z of cutsHere) { try { const A = anchorOf(z.scene); LOG['anchors'] ??= []; const m = `${z.scene}: o ${A.o.map(v => v.toFixed(1))} az ${A.az.toFixed(1)}`; if (!LOG.anchors.includes(m)) LOG.anchors.push(m); } catch (e) { errors.push(e.message); } }
-  const ep = {ready: true, location: spec.location, layout: true, ...(V2 ? {v2: true, clayShot, exportWorld, worldCheck, setState, anchors: () => Object.fromEntries(Object.entries(ANCH).map(([k, a]) => [k, {o: a.o, az: a.az}]))} : {}), shots: here.map(s => ({id: s.id, start: s.start, frames: s.frames, setup: 'board ' + s.lay.n})), renderFrame, planShot, index: id => shots.findIndex(s => s.id === id), errors, layoutLog: LOG, fromEngine};
+  const ep = {ready: true, location: spec.location, layout: true, ...(V2 ? {v2: true, clayShot, exportWorld, worldCheck, setState, barkProbe, anchors: () => Object.fromEntries(Object.entries(ANCH).map(([k, a]) => [k, {o: a.o, az: a.az}]))} : {}), shots: here.map(s => ({id: s.id, start: s.start, frames: s.frames, setup: 'board ' + s.lay.n})), renderFrame, planShot, index: id => shots.findIndex(s => s.id === id), errors, layoutLog: LOG, fromEngine};
   window.__episode = ep; return ep;
 }
